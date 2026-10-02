@@ -46,7 +46,7 @@ SPARE = ("cyan", (40, 210, 220))
 # Shared output codebook: arbitrary single-letter codes (no vowels, so no English words).
 CODE_POOL = list("BDFGHJKLMNPQRSTVWXZ")
 # Pixels per merged visual token: Qwen2.5-VL patch 14 x merge 2 = 28; Qwen3-VL 16 x 2 = 32.
-TOKEN_PX = {"qwen2.5-vl": 28, "qwen3-vl": 32, "internvl": 28}   # InternVL resizes to one 448-px tile
+TOKEN_PX = {"qwen2.5-vl": 28, "qwen3-vl": 32, "internvl": 28, "gemma3": 28}   # InternVL / Gemma-3 resize (448 / 896 px)
 PAD_SENTENCE = "This sentence is padding and carries no information."
 
 # name: (image kind, state-text kind)

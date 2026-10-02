@@ -18,7 +18,7 @@ def image_key(item):
 MODEL_IDS = {"qwen2.5-vl-7b": "Qwen/Qwen2.5-VL-7B-Instruct", "qwen2.5-vl-3b": "Qwen/Qwen2.5-VL-3B-Instruct",
              "qwen3-vl-8b": "Qwen/Qwen3-VL-8B-Instruct",
              "qwen2.5-vl-32b-4bit": "Qwen/Qwen2.5-VL-32B-Instruct",   # *-4bit: NF4 language model, bf16 vision
-             "internvl3.5-8b": "OpenGVLab/InternVL3_5-8B-HF"}
+             "internvl3.5-8b": "OpenGVLab/InternVL3_5-8B-HF", "gemma3-12b": "google/gemma-3-12b-it"}
 
 
 class Scorer:
@@ -38,10 +38,12 @@ class Scorer:
         self.model = AutoModelForImageTextToText.from_pretrained(mid, dtype=torch.bfloat16, attn_implementation=attn,
                                                                  device_map=device, quantization_config=quant).eval()
         self.device = device
-        self.family = "qwen3-vl" if model.startswith("qwen3") else "internvl" if model.startswith("internvl") \
-            else "qwen2.5-vl"
+        self.family = ("qwen3-vl" if model.startswith("qwen3") else "internvl" if model.startswith("internvl")
+                       else "gemma3" if model.startswith("gemma3") else "qwen2.5-vl")
         if self.family == "internvl":   # one 448-px tile per image (no dynamic tiling): 256 visual tokens
             self.image_pad_id, self.img_tokens, self.proc_kw = self.processor.image_token_id, 256, {"crop_to_patches": False}
+        elif self.family == "gemma3":   # one 896-px SigLIP view (pan-and-scan off): 256 soft image tokens
+            self.image_pad_id, self.img_tokens, self.proc_kw = self.tok.image_token_id, 256, {"do_pan_and_scan": False}
         else:
             self.image_pad_id, self.img_tokens, self.proc_kw = self.tok.convert_tokens_to_ids("<|image_pad|>"), 324, {}
         self._vis_cache, self._tok_cache = {}, {}
@@ -110,7 +112,7 @@ class Scorer:
     @torch.no_grad()
     def forward(self, enc, keys=None, output_hidden_states=False):
         kw = dict(enc.items())
-        if keys is not None and self.family != "internvl":   # the vision-feature cache is Qwen-specific
+        if keys is not None and self.family.startswith("qwen"):   # the vision-feature cache is Qwen-specific
             kw.pop("pixel_values")
             kw["mm_encoder_outputs"] = {"image": self.image_features(enc, keys)}
         return self.model(**kw, output_hidden_states=output_hidden_states, use_cache=False)

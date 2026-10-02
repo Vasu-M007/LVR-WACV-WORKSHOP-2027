@@ -26,7 +26,7 @@ Two tmux queues, in order (`tmux ls`; logs in `logs/`):
 | 32B / prefill batch | Done: rotations infeasible; swaps on 32B have range; image > text |
 | Rethink + validation | Done: see RETHINK.md (recommend option 1: silent visual advantage + lexical capture) |
 | M1 format check (32B) | Done: gap halves under format-robust scoring; 1-swap advantage gone vs H/E; H6 robust |
-| Confirmatory runs (PREREG) | Done (32B, 7B, InternVL3.5-8B); H8 causal test running |
+| Confirmatory runs (PREREG) | Done (32B, 7B, InternVL3.5-8B); H8 done (guarded); codebook control running |
 | E1 headline ΔD (Gate 2) | Not started |
 | E2 controls (Gate 3) | Not started |
 | E4 probes / E5 back-patching | Not started |
@@ -37,6 +37,24 @@ Two tmux queues, in order (`tmux ls`; logs in `logs/`):
 ---
 
 ## Fri 2 Oct 2026
+
+### ~22:25: H8 causal test, Qwen2.5-VL-7B (answer-position attention masking; PREREG Amendment 2) [Observed]
+`results/qwen2.5-vl-7b/h8_mask.jsonl` (46,800 passes), `analyse_h8.py`. Masking verified first on the 3B (CPU): empty
+mask bit-identical to no mask; only text-decoder layers ≥ ℓ touched; the state span decodes exactly to the row list.
+
+- **Primary (text arm, ℓ = 14):** capture(control) − capture(state) **+0.262 [+0.232, +0.291]**; accuracy state − control
+  −0.032 [−0.058, −0.005]. **The pre-registered guard is triggered** (state-mask accuracy 0.149 ≤ 0.15), so by the rule
+  this is reported as *"the answer position's direct access to the state tokens is necessary for the answer (correct or
+  captured)"*, **not** as capture-specific re-reading. [Post hoc note: the unmasked pooled accuracy is itself only 0.181,
+  so the guard threshold was close to baseline; the wording follows the rule regardless.]
+- **Layer sweep:** masking from layer ≥ 21 has the full effect; from ≥ 24 almost none. The answer position reads the
+  state directly in **layers ~21–23 of 28**, in both modalities.
+- **Text, minimal (1 swap):** state mask at ≥ 14 → accuracy 0.342 → 0.220, capture 0.302 → 0.132, other colours
+  0.357 → 0.648. Text answers (right or captured) are late direct reads of state words.
+- **Image arm (exploratory):** masking the 324 image tokens at ≥ 14 → minimal accuracy 0.587 → 0.332, but capture does
+  **not** fall (0.257 → 0.298). [Interpretation] In text, the source-state answers ride on the late direct read; in images
+  they do not. Dissociation; 7B only; colour mode only.
+- Not yet tested where the headline effect lives (update + lookup, code mode, 32B / InternVL): AUDIT W3.
 
 ### ~22:05: CONFIRMATORY RESULTS, InternVL3.5-8B (non-Qwen family; grids 100–159) [Observed]
 `results/internvl3.5-8b/swap_confirm.jsonl` (31,080 passes, 1,030 s). Passed the PREREG competence rule on the pilot
