@@ -3,10 +3,10 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 2 Oct 18:47 IST)
+## Now running (updated 2 Oct 19:25 IST)
 
-Nothing is running. Batch 1 (32B + 7B with prefill) finished. **Waiting for the user's Gate 1 re-check decision:** pursue
-the "image advantage / text copy-capture" reframe on 32B swaps, or stop and rethink. See the 18:45 summary below.
+Nothing is running. The validation pilot and the CoT check are finished. **The full rethink and recommendation are in
+[RETHINK.md](RETHINK.md).** Waiting for the user's decision on the recommended reframe.
 
 ---
 
@@ -20,7 +20,8 @@ the "image advantage / text copy-capture" reframe on 32B swaps, or stop and reth
 | Pivot diagnostic: swap operations | Done: 1 swap solvable (img 0.50, txt 0.40), any extra clause collapses to ~chance |
 | Direction after Gate 1 failure | User chose: bigger model (32B 4-bit) + fixed swap diagnostics (~18:05) |
 | 32B / prefill batch | Done: rotations infeasible; swaps on 32B have range; image > text |
-| **Decision needed** | Reframe vs rethink (Gate 1 re-check) |
+| Rethink + validation | Done: see RETHINK.md (recommend option 1: silent visual advantage + lexical capture) |
+| **Decision needed** | Approve the reframe? |
 | E1 headline ΔD (Gate 2) | Not started |
 | E2 controls (Gate 3) | Not started |
 | E4 probes / E5 back-patching | Not started |
@@ -31,6 +32,14 @@ the "image advantage / text copy-capture" reframe on 32B swaps, or stop and reth
 ---
 
 ## Fri 2 Oct 2026
+
+### ~19:20: Rethink validation: channel controls + CoT on 32B swaps [Observed]
+- `swap_pilot.py` (32B, 20 grids; conditions A/B/H/G/E colour + A/B codebook) and `swap_cot.py` (CoT, 30 per cell).
+- On 3 genuine swaps, image beats every token condition by ≈0.12 (CIs exclude 0), while text rendered as pixels matches the image
+  (+0.020 [−0.040, +0.075]). ASCII layout ≈ text rows. Padding closes only the 1-swap gap.
+- Codebook: text at chance (0.110) with 70–87% capture; image 0.620 (weak answer mass, ~6%).
+- CoT: both modalities 0.93–1.00, gap ≈ 0 (after fixing a parser bug on "Answer: Answer: X").
+- Full analysis and options: [RETHINK.md](RETHINK.md).
 
 ### ~18:45: Qwen2.5-VL-7B re-run with the "Answer:" prefill (protocol parity) [Observed]
 - **Rotation/flip task (E0p):** unchanged from E0. Image 0.011–0.062, text 0.132–0.139 (chance 0.111); readback 0.983 / 1.000;
