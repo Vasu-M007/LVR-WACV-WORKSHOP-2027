@@ -58,8 +58,10 @@ straightforward confound to point at.
 | Codebook, per-grid consistency | 58/59 grids | 36/42 | 54/56 | pending |
 | Codebook control: rendered rows behave like… | text (A − G +0.156) | n/a | image (G − B +0.114) | pending |
 
-\* = Holm-adjusted p < 0.05 (bootstrap p-values); GEE logistic models agree in sign and significance (codebook image
-odds ratios: 32B 4.09 [3.42, 4.90], InternVL 2.53 [2.16, 2.97]).
+\* = Holm-adjusted p < 0.05 (bootstrap p-values). GEE logistic models (image × multi-swap, minimal as reference) give the
+image effect *at 1 swap*: codebook odds ratios 32B 4.09 [3.42, 4.90], InternVL 2.53 [2.16, 2.97]; colour mode 32B 1.16
+[0.92, 1.47] (n.s., matching the per-family bootstrap at 1 swap). [Corrected 3 Oct: an earlier sentence said the GEE
+models 'agree in significance' with the pooled H1, which compares a different contrast.]
 
 ---
 
@@ -102,7 +104,7 @@ LLMs (until Gemma); anything about "visual reasoning", "visual working memory", 
 
 | ID | Weakness | Evidence | Fix (experiment) |
 |---|---|---|---|
-| **W-A** | **Text positional indexing confound (new).** Row-list text requires mapping a cell name to the k-th word of row r; the text deficit concentrates on non-initial positions | 32B code mode, text accuracy by queried cell: row-initial TL 0.62 / ML 0.42 / BL 0.39 vs others 0.06–0.28 (image 0.31–0.92). Same pattern in colour mode and at 7B | **Labelled-text baseline** ("top-left: red; top-middle: green; …"), colour + code modes, all models. If the image still wins in code mode, C2 is much stronger; if the gap closes, C2 becomes an indexing finding |
+| **W-A** | **Text positional indexing confound (new).** Row-list text requires mapping a cell name to the k-th word of row r; the text deficit concentrates on non-initial positions | 32B code mode, text accuracy by position within the row: 0.49 / 0.16 / 0.11 (image 0.68 / 0.59 / 0.52); gap(later) − gap(first) +0.219 [+0.125, +0.310]. InternVL code: text 0.36 / 0.12 / 0.12 vs image 0.36 / 0.37 / 0.52, so **at row-initial cells there is no codebook gap at all**; gap(later) − gap(first) +0.364 [+0.291, +0.437]. Colour mode: present at 32B (+0.176 [+0.107, +0.249]), not significant at InternVL or 7B. [Corrected 3 Oct: earlier text said 'same pattern in colour mode and at 7B'.] | **Labelled-text baseline** ("top-left: red; top-middle: green; …"), colour + code modes, all models. If the image still wins in code mode, C2 is much stronger; if the gap closes, C2 becomes an indexing finding |
 | **W-B** | **"Two families" share Qwen LLMs** | InternVL3.5-8B = InternViT + Qwen3-8B (config) | Gemma-3-12B (running) |
 | **W-C** | **No mechanism for the headline effect; the rendered-text result is model-dependent** | G ≈ text at 32B, ≈ image at InternVL; H8 tested colour mode on the 7B only | (i) 2×2 design: state format (patch vs word) × codebook format (word list vs colour-patch legend) dissects lexical matching vs symbolic state; (ii) answer-position masking + linear probes in code mode on 32B / InternVL (is the *updated* colour decodable when the code is wrong?) |
 | **W-D** | **The inert-step effect (H6) is wording-dependent** | 32B noop3: text capture 0.56 when both NOOPs follow the swap vs 0.31 when they precede it (image 0.31 vs 0.12); "Keep all the tiles exactly where they are" reads as "restore". Pilot: "Do nothing in this step" hurt text far less | Re-run noop3 with neutral inert wordings, or demote H6 to an appendix observation |

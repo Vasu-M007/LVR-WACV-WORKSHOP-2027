@@ -3,15 +3,13 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 2 Oct 22:50 IST)
+## Now running (updated 2 Oct 23:35 IST)
 
-**HOLD after step 5 (user, 2 Oct ~22:50 IST):** no new experiments are launched after step 5. Next is a full review from
-scratch with the user, then targeting further weaknesses ([AUDIT.md](AUDIT.md)).
-
-1. `step4` ([logs/step4_codectl.sh](logs/step4_codectl.sh)): codebook confound control (G/H/E in code mode), 32B then
-   InternVL. ETA ~23:05 IST.
-2. `step5` ([logs/step5_gemma.sh](logs/step5_gemma.sh)): Gemma-3-12B-it pilot under both prefills → prefill rule →
-   competence rule → confirmatory run (colour + code incl. G/H/E). ETA ~01:00 IST. **Queue ends here.**
+**Nothing is running. All work is stopped** (user: stop after the Gemma-27B download; GPU off at 2 a.m.).
+- Step 5: Gemma-3-12B **failed the competence rule** (u = 1: 0.29 / 0.25 and 0.29 / 0.30); not admitted.
+- Gemma-3-27B-it downloaded (54.9 GB); Gemma-3-12B deleted (24.4 GB freed); 68 GB free.
+- **Read first tomorrow: [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md)** (every number re-computed, 53/53 PASS; to-dos
+  checked against the code; decisions needed). Background: [REVIEW3_DEEP.md](REVIEW3_DEEP.md), [AUDIT.md](AUDIT.md).
 
 ---
 

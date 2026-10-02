@@ -1,0 +1,66 @@
+== Confirmatory pre-registered contrasts ==
+PASS  32B H1 A-B pooled                                              got [0.044, 0.016, 0.072]  doc [0.044, 0.016, 0.072]
+PASS  32B H2a A-H                                                    got [0.032, 0.002, 0.06]  doc [0.032, 0.002, 0.06]
+PASS  32B H2b A-E                                                    got [0.043, 0.013, 0.073]  doc [0.043, 0.013, 0.073]
+PASS  32B H3 G-B (estimate)                                          got [0.012]  doc [0.012]
+PASS  32B H4 cap|err B-A                                             got [0.049, 0.005, 0.09]  doc [0.049, 0.005, 0.09]
+PASS  32B H5 nc3-minimal                                             got [0.045, -0.007, 0.097]  doc [0.045, -0.007, 0.097]
+PASS  32B H5 nc5-minimal (estimate)                                  got [0.012]  doc [0.012]
+PASS  32B H6 noop3-minimal                                           got [0.205, 0.167, 0.245]  doc [0.205, 0.167, 0.245]
+PASS  32B H9a code A-B                                               got [0.212, 0.186, 0.238]  doc [0.212, 0.186, 0.238]
+PASS  32B H9b code cap|err B-A                                       got [0.103, 0.058, 0.148]  doc [0.103, 0.058, 0.148]
+PASS  7B H1                                                          got [0.137, 0.11, 0.162]  doc [0.137, 0.11, 0.163]
+PASS  7B H2a / H2b / H3 (estimates)                                  got [0.157, 0.123, 0.063]  doc [0.157, 0.123, 0.063]
+PASS  7B H5 / H6 (estimates)                                         got [-0.237, -0.202]  doc [-0.237, -0.202]
+PASS  7B H9a code A-B (estimate)                                     got [0.047]  doc [0.047]
+PASS  InternVL H1                                                    got [0.006, -0.018, 0.03]  doc [0.006, -0.018, 0.03]
+PASS  InternVL H4 (estimate)                                         got [-0.063]  doc [-0.063]
+PASS  InternVL H5 nc3 / nc5 (estimates)                              got [0.045, 0.052]  doc [0.045, 0.052]
+PASS  InternVL H6 (estimate)                                         got [0.037]  doc [0.037]
+PASS  InternVL H9a code A-B                                          got [0.157, 0.132, 0.184]  doc [0.157, 0.132, 0.184]
+PASS  InternVL H9b (estimate)                                        got [0.005]  doc [0.005]
+
+== Accuracies cited in the text ==
+PASS  32B colour minimal A / B                                       got [0.832, 0.81]  doc [0.832, 0.81]
+PASS  32B colour noncancel3 A / B                                    got [0.333, 0.267]  doc [0.333, 0.267]
+PASS  32B colour noncancel5 A / B                                    got [0.217, 0.183]  doc [0.217, 0.183]
+PASS  32B code minimal A / B                                         got [0.635, 0.298]  doc [0.635, 0.298]
+PASS  32B code readback A / B                                        got [0.998, 0.935]  doc [0.998, 0.935]
+PASS  composition shortfall 32B text / image                         got [0.459, 0.195]  doc [0.459, 0.195]
+PASS  composition shortfall InternVL text / image                    got [0.118, -0.076]  doc [0.118, -0.076]
+PASS  InternVL colour minimal A / B                                  got [0.363, 0.38]  doc [0.363, 0.38]
+
+== Codebook confound control ==
+PASS  32B code A-G / G-B (estimates)                                 got [0.156, 0.056]  doc [0.156, 0.056]
+PASS  InternVL code A-G / G-B (estimates)                            got [0.042, 0.114]  doc [0.042, 0.114]
+
+== Deep checks ==
+PASS  deep_checks.txt contains 'image > text in 58/59 grids'
+PASS  deep_checks.txt contains 'image > text in 54/56 grids'
+PASS  deep_checks.txt contains 'u=3: est +0.045, 5th pct +0.002'
+PASS  deep_checks.txt contains 'u=3: est +0.045, 5th pct +0.003'
+PASS  deep_checks.txt contains 'u=5: est +0.012, 5th pct -0.028'
+PASS  deep_checks.txt contains 'image OR 4.09 [3.42, 4.90]'
+PASS  deep_checks.txt contains 'image OR 2.53 [2.16, 2.97]'
+PASS  deep_checks.txt contains 'mean gap +0.057'
+PASS  deep_checks.txt contains 'mean gap +0.106'
+PASS  deep_checks.txt contains 'mean gap +0.239'
+PASS  deep_checks.txt contains 'mean gap +0.023'
+PASS  32B noop3 capture text pos0 / pos2                             got [0.564, 0.314]  doc [0.564, 0.314]
+PASS  32B noop3 capture image pos0 / pos2                            got [0.307, 0.123]  doc [0.307, 0.123]
+PASS  32B code text by queried cell TL / ML / BL                     got [0.615, 0.417, 0.393]  doc [0.62, 0.42, 0.39]
+PASS  32B code text other cells within [0.06, 0.28]                  got [1.0, 1.0]  doc [1.0, 1.0]
+
+== H8, H7 ==
+PASS  H8 capture control-state @14 (estimate)                        got [0.262]  doc [0.262]
+PASS  H8 text accuracy under state mask @14                          got [0.149]  doc [0.149]
+PASS  H8 capture control-state @24 (estimate)                        got [0.052]  doc [0.052]
+PASS  H7 CoT accuracy A / B                                          got [0.95, 1.0]  doc [0.95, 1.0]
+PASS  H7 all 80 CoT outputs parse                                    got [1.0]  doc [1.0]
+
+== Facts ==
+PASS  InternVL3.5-8B language model is Qwen3 (config: qwen3)
+PASS  confirmatory passes, 3 models (colour+code)                    got [93240.0]  doc [93240.0]
+PASS  Gemma-12B pilot 'Answer:' minimal A / B (< 0.40 competence)    got [0.29, 0.25]  doc [0.29, 0.25]
+
+TOTAL: 53 PASS, 0 FAIL

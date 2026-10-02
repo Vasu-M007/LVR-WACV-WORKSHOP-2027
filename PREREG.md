@@ -76,6 +76,12 @@ Added **after** seeing the pilot codebook result under format-robust scoring (32
 |---|---|---|---|---|
 | H9 | An extra output lookup (shared codebook) magnifies the pixel-state advantage via source-state capture | 32B, codebook mode: (a) A − B pooled over `minimal` + `noncancel3`; (b) capture given error B − A, pooled | Both CIs > 0 | Either CI includes 0 |
 
+### Integrity note on Amendment 3 (added 2 Oct 2026, ~23:35 IST, independent review)
+Git shows Amendment 3 committed at 16:16 UTC, **after** the 32B confirmatory codebook data were generated (finished
+15:44 UTC). The text was written before that run, but this cannot be verified, so **H9 is not described as pre-registered
+for the 32B**. InternVL's codebook data (~16:21–16:27 UTC) were produced after the commit. Paper wording: "discovered in
+the 32B pilot, replicated on fresh 32B grids, then replicated in a second model after the hypothesis was committed".
+
 ## Amendment 4 (2 Oct 2026, ~22:45 IST, before any Gemma data): a model with a non-Qwen language model
 InternVL3.5-8B's language model is **Qwen3-8B** (verified from its config: `Qwen3ForCausalLM`), so it is a different
 vision encoder and training recipe but not a different LLM family. The pre-specified next candidate,
