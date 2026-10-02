@@ -38,7 +38,7 @@ for cond, mode in RUNS:
     batch = []
     for g in range(n_grids):
         names = grid_colours(g)
-        image, text = S.make_input(cond, names, family=sc.family, pad_to_tokens=324, count_tokens=count)
+        image, text = S.make_input(cond, names, family=sc.family, pad_to_tokens=sc.img_tokens, count_tokens=count)
         cb, order = make_codebook(random.Random(f"code-{g}")) if mode == "code" else (None, None)
         opts = {c: c for c in COLOURS} if mode == "colour" else {cb[c]: c for c in COLOURS}
         key = ("pilot", cond, tuple(names))

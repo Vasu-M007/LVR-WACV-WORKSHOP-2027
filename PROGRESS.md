@@ -3,10 +3,14 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 2 Oct 19:25 IST)
+## Now running (updated 2 Oct 19:50 IST)
 
-Nothing is running. The validation pilot and the CoT check are finished. **The full rethink and recommendation are in
-[RETHINK.md](RETHINK.md).** Waiting for the user's decision on the recommended reframe.
+Two tmux queues, in order (`tmux ls`; logs in `logs/`):
+1. `step1` ([logs/step1_fmt.sh](logs/step1_fmt.sh)): 7B pilot with all controls under both prefills (format check, grids
+   0–19); 32B codebook under "Answer: \*\*".
+2. `step2` ([logs/step2_confirm.sh](logs/step2_confirm.sh), starts when step1 ends): InternVL3.5-8B pilot/format check →
+   **32B confirmatory run** (grids 100–159, A/B/H/E/G colour + A/B codebook) → 32B CoT on `noncancel5` (H7) →
+   **7B confirmatory run** → InternVL3.5-8B confirmatory run if it passes the u = 1 competence rule. Estimated finish ~23:00 IST.
 
 ---
 
@@ -21,7 +25,8 @@ Nothing is running. The validation pilot and the CoT check are finished. **The f
 | Direction after Gate 1 failure | User chose: bigger model (32B 4-bit) + fixed swap diagnostics (~18:05) |
 | 32B / prefill batch | Done: rotations infeasible; swaps on 32B have range; image > text |
 | Rethink + validation | Done: see RETHINK.md (recommend option 1: silent visual advantage + lexical capture) |
-| **Decision needed** | Approve the reframe? |
+| M1 format check (32B) | Done: gap halves under format-robust scoring; 1-swap advantage gone vs H/E; H6 robust |
+| Confirmatory runs (PREREG) | Running overnight (32B, 7B, InternVL3.5-8B) |
 | E1 headline ΔD (Gate 2) | Not started |
 | E2 controls (Gate 3) | Not started |
 | E4 probes / E5 back-patching | Not started |
@@ -32,6 +37,40 @@ Nothing is running. The validation pilot and the CoT check are finished. **The f
 ---
 
 ## Fri 2 Oct 2026
+
+### ~19:45: M1 format check on the 32B: format compliance was depressing text accuracy [Observed]
+`results/qwen2.5-vl-32b-4bit/swap_pilot_boldprefix.jsonl` (pilot grids 0–19, same items as `swap_pilot.jsonl`), prefill
+"Answer: \*\*". Option mass is now 0.994–0.998 in **every** condition (was 0.06–0.44). Predictions agree with the old
+prefill on only 83–89% of items. Analysis: `analyse_swap.py` (95% cluster bootstrap, 4,000 resamples).
+
+| Accuracy | minimal | filler3 | noop3 | chain2 | noncancel3 |
+|---|---|---|---|---|---|
+| A image | 0.835 | 0.785 | 0.590 | 0.493 | 0.385 |
+| B text rows | 0.770 | 0.745 | 0.385 | 0.390 | 0.315 |
+| H ASCII | 0.835 | 0.805 | 0.380 | 0.437 | 0.310 |
+| E padded | 0.860 | 0.795 | 0.430 | 0.417 | 0.285 |
+| G rendered rows | 0.740 | 0.680 | 0.410 | 0.417 | 0.350 |
+
+| PREREG contrast (pilot) | Old prefill "Answer:" | **Format-robust "Answer: \*\*"** |
+|---|---|---|
+| H1 A − B, pooled minimal + noncancel3 | +0.115 [+0.073, +0.160] | **+0.068 [+0.022, +0.117]** |
+| H2a A − H | +0.095 [+0.055, +0.140] | +0.037 [−0.015, +0.093] |
+| H2b A − E | +0.075 [+0.035, +0.120] | +0.037 [−0.005, +0.085] |
+| H3 G − B | +0.055 [+0.015, +0.093] | **+0.003 [−0.037, +0.040]** |
+| H4 capture given error, B − A | +0.093 [−0.036, +0.211] | +0.067 [−0.015, +0.152] |
+| H5 gap(noncancel3) − gap(minimal) | +0.010 [−0.100, +0.130] | +0.005 [−0.090, +0.105] |
+| H6 gap(noop3) − gap(minimal) | +0.160 [+0.095, +0.225] | **+0.140 [+0.060, +0.210]** |
+
+- **The M1 kill rule is not triggered** (the A − B gap does not disappear), but the old prefill **inflated it about 2×**.
+- **At 1 swap the image advantage is gone** once format is fixed: A − H = 0.000 [−0.050, +0.050], A − E = −0.025 [−0.070, +0.020].
+  The image advantage that survives is on **multi-step histories**: noop3 (+0.16 to +0.21 vs every token condition), chain2
+  (+0.06 to +0.10), noncancel3 (+0.07 to +0.10).
+- **The "channel" claim (H3) is not supported in the pilot:** rendered rows ≈ text rows.
+- **Inert-step amplification (H6) is the most robust effect** in the pilot.
+- **Readback errors are all at one cell** (middle-left, q = 3) and only in the row-list formats (B 7/20 grids, G 13/20);
+  the grid image and ASCII have none. With the paired readback filter (M4): H1 +0.057 [+0.003, +0.114]; H6 +0.190 [+0.098, +0.278].
+- [Interpretation] Expect H2 and H3 to fail in the confirmatory run, and H1 to be small. The confirmatory run decides; no
+  hypothesis was changed (see PREREG Amendment 1).
 
 ### ~19:20: Rethink validation: channel controls + CoT on 32B swaps [Observed]
 - `swap_pilot.py` (32B, 20 grids; conditions A/B/H/G/E colour + A/B codebook) and `swap_cot.py` (CoT, 30 per cell).

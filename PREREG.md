@@ -37,6 +37,23 @@ Allowed only if supported: H1–H8 as worded. **Never:** "VLMs reason visually";
 reasoning"; "visual working memory"; "lexical capture is caused by late-layer attention" (unless H8 holds, and then only
 as "access to source-state tokens contributes"); "visual depth tax" (falsified).
 
+## Amendment 1 (2 Oct 2026, ~19:50 IST, before any confirmatory data were run)
+Fills in details the frozen plan left open. No hypothesis, contrast or decision rule changed.
+- **Prefill rule** (`choose_prefix.py`): from the pilot runs only (grids 0–19, colour mode), of "Answer:" and
+  "Answer: \*\*", take the one whose minimum mean option mass over the colour conditions is higher. Outcome for the 32B:
+  "Answer: \*\*" (min mass 0.996 vs 0.093).
+- **E padding target** = the model's visual-token count (324 for Qwen2.5-VL; 256 for InternVL3.5 at one 448-px tile).
+- **Items** (`swap_confirm.py`): 5 nets per grid drawn as in the pilot; queries are the cells whose answer differs from the
+  visible colour (2 per net; 3 for `chain2`); `noncancel5` is drawn from its own seed (`nc5-{grid}-{net}`).
+  4,440 items per condition and answer mode over 60 grids, including readback of all 9 cells.
+- **Statistics** (`analyse_swap.py`): rates are ratio-of-sums within each bootstrap resample of grids.
+- **Readback sensitivity (M4):** the primary analysis uses all items. A paired sensitivity analysis drops items whose
+  queried or source cell was misread at readback in *any* condition of that grid (`--rb-filter`); reported alongside, never instead.
+- **Codebook answer mode** (A, B) is run and reported as **exploratory**.
+- **H7** compares the CoT A − B gap with the silent A − B gap on the same 40 paired `noncancel5` items (`swap_cot_confirm.py`).
+- **Non-Qwen model:** Gemma-3-12B-it is gated on the Hub (manual licence approval), so only InternVL3.5-8B is tried
+  unless the user grants access.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
