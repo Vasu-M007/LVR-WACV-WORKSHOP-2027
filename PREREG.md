@@ -76,6 +76,14 @@ Added **after** seeing the pilot codebook result under format-robust scoring (32
 |---|---|---|---|---|
 | H9 | An extra output lookup (shared codebook) magnifies the pixel-state advantage via source-state capture | 32B, codebook mode: (a) A − B pooled over `minimal` + `noncancel3`; (b) capture given error B − A, pooled | Both CIs > 0 | Either CI includes 0 |
 
+## Amendment 4 (2 Oct 2026, ~22:45 IST, before any Gemma data): a model with a non-Qwen language model
+InternVL3.5-8B's language model is **Qwen3-8B** (verified from its config: `Qwen3ForCausalLM`), so it is a different
+vision encoder and training recipe but not a different LLM family. The pre-specified next candidate,
+**Gemma-3-12B-it** (bf16; SigLIP encoder, one 896-px view, pan-and-scan off, 256 image tokens), is added under the same
+rules: prefill by `choose_prefix.py` on pilot grids 0–19; admitted if image or text `minimal` accuracy ≥ 0.40 under that
+prefill; confirmatory grids 100–159; colour mode A/B/H/E/G and code mode A/B/G/H/E. InternVL results remain reported
+(described as "InternViT + Qwen3 LLM"). The H1 rule ("CI > 0 in the 32B and in at least one other model") is unchanged.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
