@@ -54,6 +54,28 @@ Fills in details the frozen plan left open. No hypothesis, contrast or decision 
 - **Non-Qwen model:** Gemma-3-12B-it is gated on the Hub (manual licence approval), so only InternVL3.5-8B is tried
   unless the user grants access.
 
+## Amendment 2 (2 Oct 2026, ~20:15 IST, before any H8 data): H8 specification
+- **Implementation** (`attnmask.py`, `h8_mask.py`): at text-decoder layers ≥ ℓ, only the **last (answer) query position**
+  is blocked from the chosen key positions, via an explicit boolean mask passed to SDPA (equivalent to eager masking).
+  Other positions and the vision tower are untouched.
+- **Items:** Qwen2.5-VL-7B, prefill "Answer:" (by the prefill rule), confirmatory grids 100–159, families `minimal`,
+  `noop3`, `noncancel3`, colour mode. 1,800 items per arm.
+- **Masks:** *state* = the row-list tokens (text arm B, 29 tokens) or the 324 image tokens (image arm A). *control* = the
+  first N tokens of the instruction sentence ("Apply the following operations …") and then the header sentence, where
+  N = the text arm's state size for that grid. *none* = unmasked.
+- **Primary:** text arm, **ℓ = 14** (half of 28 layers): capture(control) − capture(state), pooled over the three families.
+  Supported if the CI > 0. The sweep ℓ ∈ {0, 7, 14, 18, 21, 24} and the image arm are exploratory.
+- **Guard:** if text accuracy under the state mask at ℓ = 14 is ≤ 0.15 (near chance), a capture drop is reported as
+  "late access to the state tokens is necessary for any answer", **not** as support for capture-specific re-reading.
+
+## Amendment 3 (2 Oct 2026, ~20:20 IST, before any confirmatory codebook data): H9, added from the pilot
+Added **after** seeing the pilot codebook result under format-robust scoring (32B, grids 0–19: A − B pooled +0.220
+[+0.158, +0.283]; capture given error B − A +0.137 [+0.046, +0.224]). Labelled as pilot-derived in the paper.
+
+| ID | Hypothesis | Primary contrast | Supported if | Falsified if |
+|---|---|---|---|---|
+| H9 | An extra output lookup (shared codebook) magnifies the pixel-state advantage via source-state capture | 32B, codebook mode: (a) A − B pooled over `minimal` + `noncancel3`; (b) capture given error B − A, pooled | Both CIs > 0 | Either CI includes 0 |
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

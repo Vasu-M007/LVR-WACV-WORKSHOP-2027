@@ -27,6 +27,13 @@ ap.add_argument("--max-new", type=int, default=1200)
 ap.add_argument("--bs", type=int, default=20)
 a = ap.parse_args()
 
+
+def parse(txt):
+    """Last colour word that directly follows an "Answer:" (overlapping matches, so "Answer:\n**Answer: blue**" -> blue)."""
+    cols = [w.lower() for w in re.findall(r"(?=Answer:\s*\**\s*([A-Za-z]+))", txt) if w.lower() in COLOURS]
+    return cols[-1] if cols else None
+
+
 lo, hi = map(int, a.grids.split("-"))
 S = GridSpace(3)
 sc = Scorer(a.model)
@@ -64,8 +71,7 @@ for cond in ("A_img_grid", "B_txt_rows"):
         for x, gtoks in zip(ch, gen):
             new = gtoks[enc["input_ids"].shape[1]:]
             txt = sc.tok.decode(new, skip_special_tokens=True)
-            m = re.findall(r"Answer:\s*\**\s*([A-Za-z]+)", txt)
-            pred = m[-1].lower() if m else None
+            pred = parse(txt)
             rows.append(dict(cond=cond, family=a.family, grid=x["grid"], q=x["q"], seq=x["seq"], target=x["target"],
                              pred=pred, correct=pred == x["target"], capture=pred == x["orig"],
                              parsed=pred in COLOURS, n_gen=int((new != sc.tok.pad_token_id).sum()), text=txt))

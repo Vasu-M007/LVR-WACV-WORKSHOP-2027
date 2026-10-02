@@ -38,6 +38,76 @@ Two tmux queues, in order (`tmux ls`; logs in `logs/`):
 
 ## Fri 2 Oct 2026
 
+### ~21:50: CONFIRMATORY RESULTS, Qwen2.5-VL-32B and -7B (PREREG, fresh grids 100–159) [Observed]
+Files: `results/{qwen2.5-vl-32b-4bit,qwen2.5-vl-7b}/swap_confirm.jsonl` (31,080 passes each; explog.jsonl). Prefill by
+rule: 32B "Answer: \*\*", 7B "Answer:"; option mass ≥ 0.97 everywhere. Analysis: `analyse_swap.py` (60 grids, 4,000
+cluster-bootstrap resamples). ✔ = supported by the pre-registered rule, ✘ = falsified, ~ = inconclusive.
+
+Colour accuracy, 32B:
+
+| | minimal | filler3 | noop3 | chain2 | noncancel3 | noncancel5 |
+|---|---|---|---|---|---|---|
+| A image | 0.832 | 0.800 | 0.612 | 0.506 | 0.333 | 0.217 |
+| B text rows | 0.810 | 0.777 | 0.385 | 0.454 | 0.267 | 0.183 |
+| H ASCII | 0.825 | 0.793 | 0.427 | 0.452 | 0.277 | 0.205 |
+| E padded | 0.823 | 0.792 | 0.460 | 0.447 | 0.255 | 0.177 |
+| G rendered rows | 0.767 | 0.715 | 0.407 | 0.460 | 0.335 | 0.230 |
+
+Colour accuracy, 7B: A 0.590 / 0.600 / 0.183 / 0.254 / 0.095 / 0.085; B 0.335 / 0.277 / 0.130 / 0.147 / 0.077 / 0.067
+(same column order).
+
+| Hyp. | Contrast | 32B | 7B | Verdict |
+|---|---|---|---|---|
+| H1 | A − B, pooled minimal + noncancel3 | +0.044 [+0.016, +0.072] | +0.137 [+0.110, +0.163] | **✔** (small at 32B) |
+| H2 | A − H / A − E (32B) | +0.032 [+0.002, +0.060] / +0.043 [+0.013, +0.073] | +0.157 / +0.123 (both CIs > 0) | **✔** (A − H barely) |
+| H3 | G − B (32B) | +0.012 [−0.013, +0.037] | +0.063 [+0.032, +0.096] | **✘ at 32B** (the channel claim is dropped) |
+| H4 | capture given error, B − A (32B) | +0.049 [+0.005, +0.090] | −0.032 [−0.075, +0.012] | **✔ at 32B, fragile** (readback filter: +0.046 [−0.001, +0.092]) |
+| H5 | gap(noncancel3) − gap(minimal) | +0.045 [−0.007, +0.097]; noncancel5: +0.012 [−0.035, +0.058] | −0.237 (floor compression) | no growth: **depth tax falsified** |
+| H6 | gap(noop3) − gap(minimal) (32B) | **+0.205 [+0.167, +0.245]** | −0.202 (floor) | **✔** |
+| H7 | CoT on noncancel5, 40 paired items (32B) | CoT A 0.95 / B 1.00; silent on the same items A 0.20 / B 0.20 | n/a | **~ inconclusive** (CoT at ceiling; text ≥ image under CoT) |
+| H9 | codebook: A − B pooled; capture given error B − A (32B) | **+0.212 [+0.186, +0.238]**; **+0.103 [+0.058, +0.148]** | +0.047 [+0.029, +0.063]; −0.033 (n.s.) | **✔** (pilot-derived) |
+
+- **Readback-filtered sensitivity (M4):** H1, H2 and H6 unchanged at both scales; H4 at 32B loses significance (above).
+- **Where the 32B advantage lives:** ≈ 0 at 1 swap vs every token condition; +0.15 to +0.23 under inert steps (noop3);
+  +0.05 to +0.08 on chain2 / noncancel3; +0.01 to +0.04 at noncancel5 (both near floor). At 7B it is at 1 swap (+0.23 to +0.29).
+- **Codebook (32B):** text at 1 swap drops 0.810 → 0.298 with an extra lookup (image 0.832 → 0.635); text answers the
+  code of the original colour 54–79% of the time.
+- H7 note: the first parse of the CoT outputs scored text at 0.475 because of a parser bug ("### Answer:\n\*\*Answer: blue\*\*");
+  fixed in `swap_cot_confirm.py` and re-parsed from the saved generations (all 80 parse).
+
+### ~20:05: 7B pilot with all controls, and codebook mode under format-robust scoring [Observed]
+Files: `results/qwen2.5-vl-7b/swap_pilot{,_boldprefix}.jsonl`, `results/qwen2.5-vl-32b-4bit/swap_pilot_boldprefix.jsonl`
+(code mode). Pilot grids 0–19.
+
+**7B format check:** "Answer:" min option mass 0.989 (vs 0.975 for "Answer: \*\*"), so the 7B keeps "Answer:"; both
+prefills give the same picture. 7B colour accuracy ("Answer:"):
+
+| | minimal | filler3 | noop3 | chain2 | noncancel3 |
+|---|---|---|---|---|---|
+| A image | 0.555 | 0.615 | 0.185 | 0.247 | 0.130 |
+| B text rows | 0.325 | 0.265 | 0.140 | 0.157 | 0.085 |
+| H ASCII | 0.245 | 0.190 | 0.100 | 0.120 | 0.100 |
+| E padded | 0.350 | 0.420 | 0.180 | 0.267 | 0.090 |
+| G rendered rows | 0.370 | 0.445 | 0.205 | 0.213 | 0.150 |
+
+- 7B PREREG contrasts (pilot): H1 +0.138 [+0.108, +0.167]; H2a A − H +0.170 [+0.122, +0.218]; H2b A − E +0.123
+  [+0.092, +0.155]; H3 G − B +0.055 [+0.007, +0.100]; H4 −0.023 (n.s.); H5 −0.185 and H6 −0.185 (floor compression).
+- **At 7B the image advantage is at 1 swap and survives layout and length controls; at 32B it is at multi-step histories.**
+  [Interpretation, untested] The advantage sits where the task is at the edge of the model's competence.
+
+**Codebook mode (32B, "Answer: \*\*"):** option mass is now 0.97–0.998 (was ~0.06), so the earlier codebook caveat is gone.
+
+| | minimal | filler3 | noop3 | chain2 | noncancel3 |
+|---|---|---|---|---|---|
+| A image | 0.645 | 0.585 | 0.335 | 0.350 | 0.195 |
+| B text rows | 0.310 | 0.205 | 0.085 | 0.203 | 0.090 |
+| capture, A / B | 0.22 / 0.55 | 0.29 / 0.67 | 0.51 / 0.80 | 0.20 / 0.40 | 0.42 / 0.55 |
+
+- A − B pooled **+0.220 [+0.158, +0.283]**; capture given error B − A **+0.137 [+0.046, +0.224]**. An extra output lookup hurts
+  text states far more than image states (text 0.770 → 0.310 at 1 swap; image 0.835 → 0.645), and text errors are mostly
+  the code of the *original* colour. Registered as **H9** (PREREG Amendment 3, pilot-derived) before the confirmatory codebook data.
+- 7B codebook mode is at floor for both modalities (0.165 / 0.085).
+
 ### ~19:45: M1 format check on the 32B: format compliance was depressing text accuracy [Observed]
 `results/qwen2.5-vl-32b-4bit/swap_pilot_boldprefix.jsonl` (pilot grids 0–19, same items as `swap_pilot.jsonl`), prefill
 "Answer: \*\*". Option mass is now 0.994–0.998 in **every** condition (was 0.06–0.44). Predictions agree with the old

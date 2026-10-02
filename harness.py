@@ -123,14 +123,17 @@ class Scorer:
                                 [it["id"] for it in items], keep_hidden, use_vis_cache)
 
     @torch.no_grad()
-    def score_pairs(self, pairs, keys, options, targets, ids, keep_hidden=False, use_vis_cache=True):
-        """pairs: [(PIL image or None, prompt)]; keys: image cache keys; options: [{answer word: label}]."""
+    def score_pairs(self, pairs, keys, options, targets, ids, keep_hidden=False, use_vis_cache=True, pre_forward=None):
+        """pairs: [(PIL image or None, prompt)]; keys: image cache keys; options: [{answer word: label}].
+        pre_forward(enc, texts): optional callback run on the padded batch before the forward pass (used by H8)."""
         has_img = {p[0] is not None for p in pairs}
         assert len(has_img) == 1, "a batch must be all-image or all-text"
         has_img = has_img.pop()
         texts = [self.chat_text(t, has_img) for _, t in pairs]
         enc = self.processor(text=texts, images=[p[0] for p in pairs] if has_img else None, padding=True,
                              return_tensors="pt", **(self.proc_kw if has_img else {})).to(self.device)
+        if pre_forward is not None:
+            pre_forward(enc, texts)
         out = self.forward(enc, keys if (has_img and use_vis_cache) else None, output_hidden_states=keep_hidden)
         logp = torch.log_softmax(out.logits[:, -1, :].float(), dim=-1)
         res = []
