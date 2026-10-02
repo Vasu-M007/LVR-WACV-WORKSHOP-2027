@@ -68,6 +68,10 @@ class Scorer:
             return {c: c for c in present}
         return {item["codebook"][c]: c for c in present}   # code -> colour
 
+    def batch_images(self, images):
+        """Gemma-3's processor wants one list of images per prompt; the Qwen / InternVL processors take a flat list."""
+        return [[im] for im in images] if self.family == "gemma3" else images
+
     def chat_text(self, prompt, has_image):
         content = ([{"type": "image"}] if has_image else []) + [{"type": "text", "text": prompt}]
         text = self.processor.apply_chat_template([{"role": "user", "content": content}], tokenize=False,
@@ -79,7 +83,7 @@ class Scorer:
         has_img = [p[0] is not None for p in pairs]
         assert len(set(has_img)) == 1, "a batch must be all-image or all-text"
         texts = [self.chat_text(t, has_img[0]) for _, t in pairs]
-        images = [p[0] for p in pairs] if has_img[0] else None
+        images = self.batch_images([p[0] for p in pairs]) if has_img[0] else None
         enc = self.processor(text=texts, images=images, padding=True, return_tensors="pt",
                              **(self.proc_kw if images else {})).to(self.device)
         keys = [image_key(it) for it in items] if images is not None else None   # identical images share features
@@ -132,7 +136,7 @@ class Scorer:
         assert len(has_img) == 1, "a batch must be all-image or all-text"
         has_img = has_img.pop()
         texts = [self.chat_text(t, has_img) for _, t in pairs]
-        enc = self.processor(text=texts, images=[p[0] for p in pairs] if has_img else None, padding=True,
+        enc = self.processor(text=texts, images=self.batch_images([p[0] for p in pairs]) if has_img else None, padding=True,
                              return_tensors="pt", **(self.proc_kw if has_img else {})).to(self.device)
         if pre_forward is not None:
             pre_forward(enc, texts)

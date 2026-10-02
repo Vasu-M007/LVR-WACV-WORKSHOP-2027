@@ -1,0 +1,181 @@
+models with confirmatory data: ['qwen2.5-vl-32b-4bit', 'qwen2.5-vl-7b', 'internvl3.5-8b']
+
+=== 1. [primary-derived] Holm-adjusted bootstrap p-values (one family of tests per model) ===
+  qwen2.5-vl-32b-4bit
+    H1 A-B pooled            est +0.044  p 0.0037  Holm 0.0187  *
+    H2a A-H                  est +0.032  p 0.0367  Holm 0.0848  
+    H2b A-E                  est +0.043  p 0.0067  Holm 0.0270  *
+    H3 G-B                   est +0.012  p 0.3317  Holm 0.3317  
+    H4 cap|err B-A           est +0.049  p 0.0283  Holm 0.0848  
+    H6 noop3 amplification   est +0.205  p 0.0003  Holm 0.0020  *
+    H9a code A-B             est +0.212  p 0.0003  Holm 0.0020  *
+    H9b code cap|err B-A     est +0.103  p 0.0003  Holm 0.0020  *
+  qwen2.5-vl-7b
+    H1 A-B pooled            est +0.137  p 0.0003  Holm 0.0020  *
+    H2a A-H                  est +0.157  p 0.0003  Holm 0.0020  *
+    H2b A-E                  est +0.123  p 0.0003  Holm 0.0020  *
+    H3 G-B                   est +0.063  p 0.0003  Holm 0.0020  *
+    H4 cap|err B-A           est -0.032  p 0.1462  Holm 0.2465  
+    H6 noop3 amplification   est -0.202  p 0.0003  Holm 0.0020  *
+    H9a code A-B             est +0.047  p 0.0003  Holm 0.0020  *
+    H9b code cap|err B-A     est -0.033  p 0.1232  Holm 0.2465  
+  internvl3.5-8b
+    H1 A-B pooled            est +0.006  p 0.6522  Holm 1.0000  
+    H2a A-H                  est +0.024  p 0.0357  Holm 0.1787  
+    H2b A-E                  est -0.001  p 0.9952  Holm 1.0000  
+    H3 G-B                   est +0.034  p 0.0092  Holm 0.0555  
+    H4 cap|err B-A           est -0.063  p 0.0037  Holm 0.0262  *
+    H6 noop3 amplification   est +0.037  p 0.0553  Holm 0.2210  
+    H9a code A-B             est +0.157  p 0.0003  Holm 0.0020  *
+    H9b code cap|err B-A     est +0.005  p 0.8417  Holm 1.0000  
+
+=== 2. [primary-derived] Depth-tax equivalence: one-sided 95% lower bound of [A-B](noncancelK) - [A-B](minimal) ===
+    (a depth tax would make this negative; the bound says how large a tax the data can still allow)
+  qwen2.5-vl-32b-4bit    u=3: est +0.045, 5th pct +0.002   (mean acc at u=3: 0.300; chance 0.111)
+  qwen2.5-vl-32b-4bit    u=5: est +0.012, 5th pct -0.028   (mean acc at u=5: 0.200; chance 0.111)
+  qwen2.5-vl-7b          u=3: est -0.237, 5th pct -0.287   (mean acc at u=3: 0.086; chance 0.111)
+  qwen2.5-vl-7b          u=5: est -0.237, 5th pct -0.290   (mean acc at u=5: 0.076; chance 0.111)
+  internvl3.5-8b         u=3: est +0.045, 5th pct +0.003   (mean acc at u=3: 0.206; chance 0.111)
+  internvl3.5-8b         u=5: est +0.052, 5th pct +0.015   (mean acc at u=5: 0.131; chance 0.111)
+
+=== 3. [primary-derived] GEE logistic (binomial, exchangeable within grid): correct ~ image * family ===
+  qwen2.5-vl-32b-4bit    colour image OR 1.16 [0.92, 1.47]  image x multi OR 1.19 [0.88, 1.60]
+  qwen2.5-vl-32b-4bit    code   image OR 4.09 [3.42, 4.90]  image x multi OR 0.46 [0.34, 0.61]
+  qwen2.5-vl-7b          colour image OR 2.86 [2.31, 3.53]  image x multi OR 0.44 [0.29, 0.69]
+  qwen2.5-vl-7b          code   image OR 2.25 [1.79, 2.83]  image x multi OR 0.30 [0.18, 0.49]
+  internvl3.5-8b         colour image OR 0.93 [0.79, 1.10]  image x multi OR 1.28 [1.00, 1.63]
+  internvl3.5-8b         code   image OR 2.53 [2.16, 2.97]  image x multi OR 1.06 [0.75, 1.50]
+
+=== 4. [exploratory] noop3: accuracy / capture by position of the real swap (0 = first, 2 = last) ===
+    If 'Keep all the tiles exactly where they are.' is read as 'restore', capture should be highest when NOOPs FOLLOW the swap (position 0).
+  qwen2.5-vl-32b-4bit
+               capture               correct              
+    pos              0      1      2       0      1      2
+    cond                                                  
+    A_img_grid   0.307  0.270  0.123   0.540  0.551  0.727
+    B_txt_rows   0.564  0.478  0.314   0.347  0.287  0.500
+  qwen2.5-vl-7b
+               capture               correct              
+    pos              0      1      2       0      1      2
+    cond                                                  
+    A_img_grid    0.53  0.691  0.595   0.243  0.090  0.205
+    B_txt_rows    0.55  0.562  0.518   0.119  0.062  0.195
+  internvl3.5-8b
+               capture               correct              
+    pos              0      1      2       0      1      2
+    cond                                                  
+    A_img_grid   0.480  0.483  0.555   0.297  0.376  0.309
+    B_txt_rows   0.441  0.551  0.459   0.342  0.208  0.350
+
+=== 5. [exploratory] Code mode: error taxonomy at minimal (1 swap) ===
+    source = code of the original colour (capture); adjacent = code listed next to the correct one in the codebook; other
+  qwen2.5-vl-32b-4bit
+                  correct  source  adjacent  other
+    cond                                          
+    A_img_grid      0.635   0.253     0.025  0.087
+    B_txt_rows      0.298   0.537     0.043  0.122
+    E_txt_padded    0.313   0.510     0.042  0.135
+    G_pix_rows      0.372   0.422     0.043  0.163
+    H_txt_ascii     0.320   0.555     0.025  0.100
+    accuracy when the target's code equals its initial letter (e.g. red = R):
+                                   mean  count
+      cond         initial_match              
+      A_img_grid   False          0.638    578
+                   True           0.545     22
+      B_txt_rows   False          0.306    578
+                   True           0.091     22
+      E_txt_padded False          0.320    578
+                   True           0.136     22
+      G_pix_rows   False          0.381    578
+                   True           0.136     22
+      H_txt_ascii  False          0.325    578
+                   True           0.182     22
+  qwen2.5-vl-7b
+                correct  source  adjacent  other
+    cond                                        
+    A_img_grid    0.223   0.390     0.082  0.305
+    B_txt_rows    0.113   0.452     0.100  0.335
+    accuracy when the target's code equals its initial letter (e.g. red = R):
+                                 mean  count
+      cond       initial_match              
+      A_img_grid False          0.220    578
+                 True           0.318     22
+      B_txt_rows False          0.116    578
+                 True           0.045     22
+  internvl3.5-8b
+                  correct  source  adjacent  other
+    cond                                          
+    A_img_grid      0.417   0.412     0.043  0.128
+    B_txt_rows      0.220   0.463     0.077  0.240
+    E_txt_padded    0.248   0.535     0.040  0.177
+    G_pix_rows      0.360   0.235     0.077  0.328
+    H_txt_ascii     0.272   0.385     0.082  0.262
+    accuracy when the target's code equals its initial letter (e.g. red = R):
+                                   mean  count
+      cond         initial_match              
+      A_img_grid   False          0.415    578
+                   True           0.455     22
+      B_txt_rows   False          0.223    578
+                   True           0.136     22
+      E_txt_padded False          0.249    578
+                   True           0.227     22
+      G_pix_rows   False          0.363    578
+                   True           0.273     22
+      H_txt_ascii  False          0.275    578
+                   True           0.182     22
+
+=== 6. [exploratory] Image - text gap vs mean accuracy, every (model, mode, family) cell ===
+              model   mode     family  mean_acc    gap
+      qwen2.5-vl-7b   code noncancel3     0.045 -0.017
+      qwen2.5-vl-7b   code noncancel5     0.061 -0.015
+      qwen2.5-vl-7b   code      noop3     0.072  0.023
+      qwen2.5-vl-7b colour noncancel5     0.076  0.018
+      qwen2.5-vl-7b colour noncancel3     0.086  0.018
+      qwen2.5-vl-7b   code     chain2     0.088  0.041
+     internvl3.5-8b   code noncancel5     0.103  0.035
+qwen2.5-vl-32b-4bit   code noncancel5     0.103  0.017
+     internvl3.5-8b colour noncancel5     0.131  0.035
+     internvl3.5-8b   code noncancel3     0.145  0.117
+      qwen2.5-vl-7b colour      noop3     0.157  0.053
+      qwen2.5-vl-7b   code    filler3     0.166  0.102
+      qwen2.5-vl-7b   code    minimal     0.168  0.110
+     internvl3.5-8b   code      noop3     0.170  0.157
+qwen2.5-vl-32b-4bit   code noncancel3     0.170  0.087
+     internvl3.5-8b   code     chain2     0.183  0.133
+qwen2.5-vl-32b-4bit colour noncancel5     0.200  0.033
+      qwen2.5-vl-7b colour     chain2     0.201  0.108
+     internvl3.5-8b colour noncancel3     0.206  0.028
+qwen2.5-vl-32b-4bit   code      noop3     0.209  0.248
+     internvl3.5-8b   code    filler3     0.300  0.237
+qwen2.5-vl-32b-4bit colour noncancel3     0.300  0.067
+     internvl3.5-8b colour     chain2     0.309 -0.082
+     internvl3.5-8b colour      noop3     0.315  0.020
+     internvl3.5-8b   code    minimal     0.318  0.197
+qwen2.5-vl-32b-4bit   code     chain2     0.321  0.182
+     internvl3.5-8b colour    minimal     0.372 -0.017
+qwen2.5-vl-32b-4bit   code    filler3     0.385  0.357
+     internvl3.5-8b colour    filler3     0.392  0.003
+      qwen2.5-vl-7b colour    filler3     0.438  0.323
+      qwen2.5-vl-7b colour    minimal     0.462  0.255
+qwen2.5-vl-32b-4bit   code    minimal     0.467  0.337
+qwen2.5-vl-32b-4bit colour     chain2     0.480  0.051
+qwen2.5-vl-32b-4bit colour      noop3     0.498  0.227
+qwen2.5-vl-32b-4bit colour    filler3     0.788  0.023
+qwen2.5-vl-32b-4bit colour    minimal     0.821  0.022
+  mean acc in [0.0, 0.2): n=16 cells, mean gap +0.057
+  mean acc in [0.2, 0.4): n=13 cells, mean gap +0.106
+  mean acc in [0.4, 0.6): n= 5 cells, mean gap +0.239
+  mean acc in [0.6, 1.0): n= 2 cells, mean gap +0.023
+
+=== 7. [primary-derived] Per-grid consistency: share of the 60 grids where image > text (ties excluded) ===
+  qwen2.5-vl-32b-4bit    colour image > text in 33/54 grids (median per-grid gap +0.050)
+  qwen2.5-vl-32b-4bit    code   image > text in 58/59 grids (median per-grid gap +0.200)
+  qwen2.5-vl-7b          colour image > text in 54/58 grids (median per-grid gap +0.150)
+  qwen2.5-vl-7b          code   image > text in 36/42 grids (median per-grid gap +0.050)
+  internvl3.5-8b         colour image > text in 25/44 grids (median per-grid gap +0.000)
+  internvl3.5-8b         code   image > text in 54/56 grids (median per-grid gap +0.150)
+
+=== 8. [exploratory] Code-mode A - B gap at minimal by queried cell (checks the middle-left readback issue) ===
+  qwen2.5-vl-32b-4bit: gap by cell 0:-0.22 1:+0.25 2:+0.12 3:+0.47 4:+0.52 5:+0.59 6:+0.28 7:+0.52 8:+0.55
+  qwen2.5-vl-7b: gap by cell 0:+0.04 1:+0.16 2:-0.03 3:+0.21 4:+0.15 5:+0.28 6:+0.08 7:+0.09 8:-0.01
+  internvl3.5-8b: gap by cell 0:-0.10 1:+0.29 2:-0.02 3:+0.14 4:+0.14 5:+0.65 6:-0.03 7:+0.29 8:+0.37
