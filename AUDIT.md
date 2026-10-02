@@ -21,7 +21,11 @@ Status: ✅ evidence in hand · ⏳ running / queued · 🔲 to do · ⚠️ lim
 
 | # | Objection (as a reviewer would write it) | Answer | Status |
 |---|---|---|---|
-| W1 | "Two lists of colour words in the text+codebook prompt cause interference; not a modality effect" | Codebook control: G (same row text as pixels, one token list), H, E in code mode | ⏳ running |
+| W1 | "Two lists of colour words in the text+codebook prompt cause interference; not a modality effect" | Codebook control done: H, E ≈ text in both models (layout, length ruled out); rendered rows (one token list) ≈ text at 32B (A − G +0.156) but ≈ image at InternVL (G − B +0.114) → interference is not the 32B explanation; the account is model-dependent | ✅ (model-dependent) |
+| W1b | **"Text requires positional indexing (cell name → k-th word of row r); that, not modality, drives the deficit"** (found 3 Oct in deep checks) | Text accuracy by queried cell: row-initial cells fine, others collapse (32B code: TL 0.62, ML 0.42, BL 0.39 vs 0.06–0.28). Fix: labelled-text baseline L ("top-left: red", reading order) and L2 (shuffled order), colour + code, all models | 🔲 **P1, top priority** (code ready, not run) |
+| W1c | "Inert steps are read as 'restore'" (H6 wording) | 32B noop3: text capture 0.56 when NOOPs follow the swap vs 0.31 when they precede it; neutral wordings needed | 🔲 P4 |
+| W1d | "Gap differences between models are difficulty artefacts" | Gap by mean accuracy: < 0.2: +0.06; 0.2–0.4: +0.11; 0.4–0.6: +0.24; > 0.6: +0.02 | 🔲 analysis + framing |
+| W1e | "VLMs Need Words (2604.02486) says VLMs turn images into words" | Discuss: given words at fixed positions behave worse under composition than internally derived labels; P1/P2 test it | framing |
 | W2 | **"Both 'families' use Qwen LLMs"** (InternVL3.5-8B = InternViT + Qwen3-8B, verified from config) | Gemma-3-12B-it (PREREG's pre-specified next candidate); fallback Idefics3-8B (Llama 3) by Sat 10:00 IST | 🔲 waiting on HF access |
 | W3 | "No mechanism for the headline effect; LVR wants interpretability" | Probe for the *updated* colour at the answer position in code mode (text vs image); if decodable but the code is wrong → composition/utilization failure. Pair with answer-position masking in code mode (probes alone are not causal: *Reason Through the Latent!*) | 🔲 Sat |
 | W4 | "Image wins only because CoT is banned; MET-Bench finds text ≫ image with CoT" | CoT on an off-ceiling setting (InternVL or 7B, code mode); expected regime flip | 🔲 Sat |
@@ -45,5 +49,5 @@ MET-Bench (2502.10886; state-modality experiment uses CoT); CrossMath / "Do VLMs
 (2604.14888); Reason Through the Latent! (2609.06746); Beyond Visual Memory (2606.01287); Do LMs Track Entities Across
 State Changes? (2605.30233, ICML 2026); retrieval-conditioned rebinding circuit (2606.08644); Semantic Fixation
 (2604.12119); Which Source Wins? (2608.17205); latent multi-hop (2402.16837); two-hop latent reasoning (2411.16353).
-Still to verify before citing: Kim & Schuster 2023 (ACL), BIG-bench tracking_shuffled_objects, IsoBench, VisTIRA.
+Verified 3 Oct: Kim & Schuster ACL 2023 (pp. 3835–3855); IsoBench (COLM 2024, 2404.01266); VisTIRA (2601.14440); Liu et al. ICLR 2023 (2210.10749); Merrill et al. ICML 2024 (2404.08819); VLMs Need Words (2604.02486); VLM Stroop papers (2505.18969, 2510.24804). Still to verify: BIG-bench (TMLR 2023) citation for tracking_shuffled_objects.
 **No paper found showing the C2 effect** (web search; a deeper pass is planned during writing).

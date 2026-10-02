@@ -151,7 +151,7 @@ Writing takes ~1 day once the claims are frozen; the experiments below decide th
 | Priority | Experiment | Answers | GPU (approx.) |
 |---|---|---|---|
 | **P0** | Gemma-3-12B confirmatory | W-B | running (~70 min) |
-| **P1** | **Labelled-text baseline**, colour + code, all four models | W-A (the biggest open threat) | ~40 min |
+| **P1** | **Labelled-text baseline** (L: reading order; L2: shuffled order), colour + code, all four models. Code ready (`L_txt_labelled`, `L2_txt_labelled_shuf`), not run | W-A (the biggest open threat) | ~40 min |
 | **P2** | **2×2 lookup dissection**: state (patch / word) × codebook (word list / patch legend), 32B + InternVL (+ Gemma) | W-C (lexical match vs symbolic state) | ~1.5 h |
 | **P3** | Code-mode mechanism: answer-position masking (state vs control) + linear probes for the updated colour, 32B or InternVL | W-C, W-O, W-P | ~2 h |
 | P4 | Neutral inert-step wordings (noop3), 32B + InternVL | W-D | ~30 min |
@@ -181,5 +181,5 @@ Spatial-Gym 2604.09338; Recompute or Reuse? 2608.01930; Reasoning Dynamics 2604.
 parallel aggregation at the last token); retrieval-conditioned rebinding circuit 2606.08644; Semantic Fixation
 2604.12119; Which Source Wins? 2608.17205; **VLMs Need Words 2604.02486**; latent multi-hop 2402.16837; two-hop latent
 reasoning 2411.16353; **The Illusion of State 2404.08819 (ICML 2024)**; VLM Stroop / conflict papers 2505.18969,
-2510.24804. Still to verify before citing: Kim & Schuster ACL 2023; BIG-bench tracking_shuffled_objects; IsoBench;
-VisTIRA; Liu et al. "Transformers learn shortcuts to automata". **No prior work found that shows C2.**
+2510.24804. Also verified (3 Oct): Kim & Schuster ACL 2023 (pp. 3835–3855); IsoBench COLM 2024 (2404.01266); VisTIRA 2601.14440;
+Liu et al. ICLR 2023 (2210.10749). Still to verify: the BIG-bench (TMLR 2023) citation for tracking_shuffled_objects. **No prior work found that shows C2.**

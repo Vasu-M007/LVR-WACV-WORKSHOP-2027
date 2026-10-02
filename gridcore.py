@@ -59,6 +59,8 @@ CONDITIONS = {
     "F_img_lowtok": ("grid_low", None),    # same grid with ~1/4 of the visual tokens
     "G_pix_rows": ("rows_pixels", None),   # pixels x row list (text rendered as image)
     "H_txt_ascii": (None, "ascii"),        # tokens x grid layout
+    "L_txt_labelled": (None, "labelled"),  # tokens, every cell named ("top-left: red"): no positional indexing
+    "L2_txt_labelled_shuf": (None, "labelled_shuffled"),   # same, lines in a fixed random order
 }
 ANSWER_MODES = ("colour", "code")
 
@@ -156,6 +158,14 @@ class GridSpace:
     def rows_text(self, names):
         return "\n".join(f"Row {r + 1}: " + ", ".join(names[r * self.n:(r + 1) * self.n]) for r in range(self.n))
 
+    def labelled_text(self, names, shuffle=False):
+        """One line per cell, "<cell name>: <colour>"; shuffle=True uses a fixed random line order per grid."""
+        lines = [f"{self.cell_name[q]}: {names[q]}" for q in range(self.n * self.n)]
+        if shuffle:
+            import random
+            random.Random("lab-" + ",".join(names)).shuffle(lines)
+        return "\n".join(lines)
+
     def ascii_grid(self, names):
         w = max(len(x) for x in names)
         line = "+" + "+".join("-" * (w + 2) for _ in range(self.n)) + "+"
@@ -205,6 +215,8 @@ class GridSpace:
             text = self.rows_text(names)
         elif txt_kind == "ascii":
             text = self.ascii_grid(names)
+        elif txt_kind in ("labelled", "labelled_shuffled"):
+            text = self.labelled_text(names, shuffle=txt_kind == "labelled_shuffled")
         if txt_kind == "rows+pad":
             assert pad_to_tokens and count_tokens, "padding needs a target token count and a tokenizer counter"
             pads = []
