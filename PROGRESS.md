@@ -10,7 +10,8 @@ Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice m
 | CP2 idea decision | Approved 2 Oct with the external reviewer's required changes |
 | Environment + harness | Done and verified (2 Oct) |
 | E0 feasibility (Gate 1) | **FAILED** (2 Oct): rotations/flips are at chance silently for both models; fallback ladder exhausted |
-| Pivot diagnostic: swap operations | Running (2 Oct ~18:00) |
+| Pivot diagnostic: swap operations | Done: 1 swap solvable (img 0.50, txt 0.40), any extra clause collapses to ~chance |
+| **Decision needed** | Which direction after Gate 1 failure (see 18:15 entry) |
 | E1 headline ΔD (Gate 2) | Not started |
 | E2 controls (Gate 3) | Not started |
 | E4 probes / E5 back-patching | Not started |
@@ -22,7 +23,24 @@ Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice m
 
 ## Fri 2 Oct 2026
 
-### ~18:00: Gate 1 FAILED; pivot diagnostic (tile swaps) started [Decision pending]
+### ~18:15: Swap-operation diagnostic, Qwen2.5-VL-7B [Observed]
+`diag_swap.py`, 20 grids × 5 net swaps × 5 families × the 2 moved cells; colour answers; chance 0.111.
+Results in `results/qwen2.5-vl-7b/diag_swap.jsonl`.
+
+| | minimal (1 swap) | noop3 | noncancel3 | noop5 | noncancel5 |
+|---|---|---|---|---|---|
+| Image (A) | **0.500** | 0.175 | 0.150 | 0.165 | 0.065 |
+| Text (B) | **0.395** | 0.155 | 0.085 | 0.175 | 0.090 |
+| Capture share, image | 0.31 | 0.66 | 0.46 | 0.66 | 0.50 |
+| Capture share, text | 0.35 | 0.48 | 0.30 | 0.46 | 0.34 |
+
+- A single swap is solved well above chance silently, and **image > text** at u = 1.
+- Adding inert NOOP clauses ("Keep all the tiles exactly where they are.") collapses accuracy to ~0.16 **regardless of the
+  swap's position** (0.10–0.25 at every position from the end) and doubles capture for images. Either the NOOP wording is
+  read as "restore", or any extra clause pushes the model back to the given state. This is untested.
+- Three or more genuine swaps are at chance.
+
+### ~18:00: Gate 1 FAILED; pivot diagnostic (tile swaps) started
 Gate 1 required readback ≥95%, image single-update accuracy ≥ chance + 30 pts, and text u = 5 accuracy ≥ chance + 15 pts.
 It fails on the second and third criteria for every variant tried (the plan's fallback ladder):
 
