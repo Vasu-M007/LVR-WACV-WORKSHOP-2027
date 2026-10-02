@@ -80,7 +80,9 @@ def prompt(seq, q, has_image, state_text, filler=False):
 
 
 model = sys.argv[1] if len(sys.argv) > 1 else "qwen2.5-vl-7b"
-sc = Scorer(model)
+prefix = sys.argv[2] if len(sys.argv) > 2 else None
+sc = Scorer(model, answer_prefix=prefix)
+tag = "_prefix" if prefix else ""
 rows = []
 for cond in ("A_img_grid", "B_txt_rows"):
     batch = []
@@ -118,7 +120,7 @@ df = pd.DataFrame(rows)
 import os
 os.makedirs(f"results/{model}", exist_ok=True)
 df["capture"] = df.pred == df.orig
-df.to_json(f"results/{model}/diag_swap_v2.jsonl", orient="records", lines=True)
+df.to_json(f"results/{model}/diag_swap_v2{tag}.jsonl", orient="records", lines=True)
 pd.set_option("display.width", 200)
 cols = ["minimal", "filler3", "pause3", "noop3", "chain2", "noncancel3"]
 print(df.pivot_table(index="cond", columns="family", values="correct", aggfunc="mean")[cols].round(3))

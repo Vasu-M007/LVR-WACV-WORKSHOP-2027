@@ -35,6 +35,7 @@ def main():
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--n", type=int, default=3, help="grid side (3 or 2)")
     ap.add_argument("--nets", nargs="+", default=["R90", "R270", "R180", "FLR", "FTB"])
+    ap.add_argument("--prefix", default=None, help='assistant-turn prefill, e.g. "Answer:"')
     ap.add_argument("--hidden", action="store_true", help="save answer-position hidden states (all layers)")
     a = ap.parse_args()
 
@@ -61,7 +62,7 @@ def main():
         cur.append(it)
     batches.append(cur)
 
-    sc = Scorer(a.model)
+    sc = Scorer(a.model, answer_prefix=a.prefix)
     t0, n = time.time(), 0
     torch.cuda.reset_peak_memory_stats()
     with open(path, "a") as f:

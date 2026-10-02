@@ -21,7 +21,10 @@ MODEL_IDS = {"qwen2.5-vl-7b": "Qwen/Qwen2.5-VL-7B-Instruct", "qwen2.5-vl-3b": "Q
 
 
 class Scorer:
-    def __init__(self, model="qwen2.5-vl-7b", attn="sdpa", device="cuda"):
+    def __init__(self, model="qwen2.5-vl-7b", attn="sdpa", device="cuda", answer_prefix=None):
+        """answer_prefix: text pre-filled at the start of the assistant turn (e.g. "Answer:"); the answer is then
+        scored at the next token, using the space-prefixed forms of the answer words."""
+        self.answer_prefix = answer_prefix
         mid = MODEL_IDS[model]
         self.processor = AutoProcessor.from_pretrained(mid)
         self.tok = self.processor.tokenizer
@@ -43,7 +46,8 @@ class Scorer:
         if word in self._tok_cache:
             return self._tok_cache[word]
         ids = []
-        for w in {word, word.lower(), word.capitalize()}:
+        sp = " " if self.answer_prefix else ""
+        for w in {sp + word, sp + word.lower(), sp + word.capitalize()}:
             t = self.tok(w, add_special_tokens=False).input_ids
             assert len(t) == 1, (w, t)
             ids.append(t[0])
@@ -58,8 +62,9 @@ class Scorer:
 
     def chat_text(self, prompt, has_image):
         content = ([{"type": "image"}] if has_image else []) + [{"type": "text", "text": prompt}]
-        return self.processor.apply_chat_template([{"role": "user", "content": content}], tokenize=False,
+        text = self.processor.apply_chat_template([{"role": "user", "content": content}], tokenize=False,
                                                   add_generation_prompt=True)
+        return text + self.answer_prefix if self.answer_prefix else text
 
     def encode(self, items):
         pairs = [prompt_for(it, self.family) for it in items]

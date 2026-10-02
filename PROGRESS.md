@@ -11,7 +11,7 @@ Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice m
 | Environment + harness | Done and verified (2 Oct) |
 | E0 feasibility (Gate 1) | **FAILED** (2 Oct): rotations/flips are at chance silently for both models; fallback ladder exhausted |
 | Pivot diagnostic: swap operations | Done: 1 swap solvable (img 0.50, txt 0.40), any extra clause collapses to ~chance |
-| **Decision needed** | Which direction after Gate 1 failure (see 18:15 entry) |
+| **Decision needed** | Which direction after Gate 1 failure (see 18:00 entry) |
 | E1 headline ΔD (Gate 2) | Not started |
 | E2 controls (Gate 3) | Not started |
 | E4 probes / E5 back-patching | Not started |
@@ -23,8 +23,8 @@ Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice m
 
 ## Fri 2 Oct 2026
 
-### ~18:45: Swap diagnostic v2, Qwen2.5-VL-7B [Observed]
-User decision (18:20): run bigger-model + fixed-swap diagnostics tonight; Gate 1 re-check Sat 09:00.
+### ~18:10: Swap diagnostic v2, Qwen2.5-VL-7B [Observed]
+User decision (~18:05): run bigger-model + fixed-swap diagnostics tonight; Gate 1 re-check Sat 09:00.
 `diag_swap.py` v2, results in `results/qwen2.5-vl-7b/diag_swap_v2.jsonl` (chance 0.111):
 
 | Family | Image | Text | Capture img / txt |
@@ -41,7 +41,7 @@ User decision (18:20): run bigger-model + fixed-swap diagnostics tonight; Gate 1
 - **Image > text** at every above-chance level of the swap task: the *opposite* sign from the visual-depth-tax hypothesis.
 - The usable range is u = 1 (≈0.4–0.5), u = 2 (≈0.2–0.3); u = 3 is at chance.
 
-### ~18:15: Swap-operation diagnostic, Qwen2.5-VL-7B [Observed]
+### ~18:00: Swap-operation diagnostic, Qwen2.5-VL-7B [Observed]
 `diag_swap.py`, 20 grids × 5 net swaps × 5 families × the 2 moved cells; colour answers; chance 0.111.
 Results in `results/qwen2.5-vl-7b/diag_swap.jsonl`.
 
@@ -58,7 +58,7 @@ Results in `results/qwen2.5-vl-7b/diag_swap.jsonl`.
   read as "restore", or any extra clause pushes the model back to the given state. This is untested.
 - Three or more genuine swaps are at chance.
 
-### ~18:00: Gate 1 FAILED; pivot diagnostic (tile swaps) started
+### ~17:55: Gate 1 FAILED; pivot diagnostic (tile swaps) started
 Gate 1 required readback ≥95%, image single-update accuracy ≥ chance + 30 pts, and text u = 5 accuracy ≥ chance + 15 pts.
 It fails on the second and third criteria for every variant tried (the plan's fallback ladder):
 
@@ -71,6 +71,12 @@ It fails on the second and third criteria for every variant tried (the plan's fa
 
 Next step under test: replace D4 operations with **tile swaps** ("Swap the tiles in the top-left and bottom-right
 cells"), keeping the endpoint-fixed, length-matched, image-vs-text design (`diag_swap.py`).
+
+### ~17:50: Qwen3-VL-8B support and E0 [Observed]
+- Harness extended: 576-px images (32 px per token → 324 visual tokens, verified). The vision cache includes the DeepStack
+  features (cached = uncached exactly).
+- E0 (A, B × 5 families, colour mode, 20 grids): readback A 0.939 / B 0.994; task accuracy 0.06–0.16 everywhere,
+  i.e. at chance. Text forced-choice mass is only 0.197 (the model wants to reason first).
 
 ### ~17:30: E0 results, Qwen2.5-VL-7B [Observed]
 Files: `results/qwen2.5-vl-7b/E0/results.jsonl`; compute log in `explog.jsonl` (25,080 passes, 819 s, 30.6 items/s, 22.3 GB peak).
@@ -89,12 +95,6 @@ Files: `results/qwen2.5-vl-7b/E0/results.jsonl`; compute log in `explog.jsonl` (
   single-operation text accuracy is 12/40, and rotations are correct 2/28 vs flips 10/15. The traces show wrong
   rotation rules and invented extra steps. **Qwen2.5-VL-7B does not reliably know how to rotate a 3×3 grid even
   explicitly**, so silent D4 tracking is outside its competence.
-
-### ~17:50: Qwen3-VL-8B support and E0 [Observed]
-- Harness extended: 576-px images (32 px per token → 324 visual tokens, verified). The vision cache includes the DeepStack
-  features (cached = uncached exactly).
-- E0 (A, B × 5 families, colour mode, 20 grids): readback A 0.939 / B 0.994; task accuracy 0.06–0.16 everywhere,
-  i.e. at chance. Text forced-choice mass is only 0.197 (the model wants to reason first).
 
 ### ~17:15: E0 launched
 - `run.py --exp E0 --grids 0-19`: conditions A/B/D × families minimal/noop3/noncancel3/noop5/noncancel5 ×
