@@ -18,12 +18,17 @@ from swapcore import PAIRS, apply, families, hops, prompt
 
 model = sys.argv[1] if len(sys.argv) > 1 else "qwen2.5-vl-32b-4bit"
 n_grids = int(sys.argv[2]) if len(sys.argv) > 2 else 20
+prefix = sys.argv[3] if len(sys.argv) > 3 else "Answer:"
+runs_arg = sys.argv[4] if len(sys.argv) > 4 else "all"
 RUNS = [("A_img_grid", "colour"), ("B_txt_rows", "colour"), ("H_txt_ascii", "colour"), ("G_pix_rows", "colour"),
         ("E_txt_padded", "colour"), ("A_img_grid", "code"), ("B_txt_rows", "code")]
 S = GridSpace(3)
-sc = Scorer(model, answer_prefix="Answer:")
+sc = Scorer(model, answer_prefix=prefix)
+if runs_arg == "colour":
+    RUNS = [r for r in RUNS if r[1] == "colour"]
 count = lambda s: len(sc.tok(s, add_special_tokens=False).input_ids)
-out = f"results/{model}/swap_pilot.jsonl"
+tag = "" if prefix == "Answer:" else "_boldprefix"
+out = f"results/{model}/swap_pilot{tag}.jsonl"
 os.makedirs(os.path.dirname(out), exist_ok=True)
 done = set()
 if os.path.exists(out):

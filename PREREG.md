@@ -1,0 +1,42 @@
+# Pre-registration: confirmatory phase (frozen 2 Oct 2026, evening IST)
+
+From this point **no new tasks are explored**. The experiments below confirm or falsify this exact pivot. Anything not
+listed here is reported as **exploratory**. Changing a primary analysis after seeing confirmatory data is not allowed.
+
+## Task (fixed)
+3×3 colour grid; operations are tile swaps between named cells; silent single-pass forced choice over the 9 colour words
+(next-token log-probabilities, log-sum-exp over case variants); assistant prefill fixed per model by the format check
+(M1 in REVIEW2_VALIDATION.md). Families for a net swap (a b), all with the same S₀, S_T and answer (endpoint-controlled):
+`minimal` (1 swap), `filler3` (1 swap + non-step filler), `noop3` (1 swap + 2 inert numbered steps),
+`noncancel3` (3 genuine swaps), `noncancel5` (5 genuine swaps). `chain2` (2 swaps, 3-cycle endpoint) is secondary.
+Queries: the cells whose answer differs from the visible colour. Grids: ids **100–159** (fresh; not used in any pilot).
+
+## Conditions (fixed)
+A image grid · B text rows · H ASCII grid · E text padded to the image token count · G rows rendered as pixels.
+
+## Models (fixed)
+Qwen2.5-VL-32B (NF4, primary), Qwen2.5-VL-7B (bf16), one non-Qwen model in bf16 (chosen by a u = 1 competence check:
+image or text minimal accuracy ≥ 0.40 on pilot grids 0–19; the candidate order is fixed in advance: InternVL3.5-8B, then Gemma-3-12B-it).
+
+## Hypotheses, primary contrasts, decision rules
+All CIs are 95% paired cluster bootstraps over grids (4,000 resamples). One primary contrast per hypothesis.
+
+| ID | Hypothesis | Primary contrast | Supported if | Falsified if |
+|---|---|---|---|---|
+| H1 | Silent pixel-state advantage | A − B, pooled over `minimal` + `noncancel3`, per model | CI > 0 in the 32B and in at least one other model | CI includes 0 in the 32B |
+| H2 | Not layout or length | A − H and A − E, pooled as in H1 (32B) | Both CIs > 0 | Either CI includes 0 |
+| H3 | Partly channel | G − B, pooled as in H1 (32B) | CI > 0 | CI includes 0 or < 0 |
+| H4 | Text failures are source-state capture | capture(B) − capture(A) over errors, pooled (32B) | CI > 0 | CI includes 0 |
+| H5 | No growth with endpoint-matched history | [A−B](noncancel3) − [A−B](minimal) | CI includes 0 (reported as the falsified depth tax) | n/a (two-sided, descriptive) |
+| H6 | Inert steps amplify text capture | [A−B](noop3) − [A−B](minimal) (32B) | CI > 0 | CI includes 0 |
+| H7 | Silent-specific | CoT, 5 swaps (`noncancel5`), 40 items per modality (32B) | A − B CoT gap smaller than the silent gap, off ceiling (both < 0.9) | CoT gap ≥ silent gap |
+| H8 (causal) | Late access to source-state tokens drives text capture | Mask answer-position attention to state tokens at layers ≥ ℓ vs an equal-size mask on irrelevant instruction tokens (7B, eager attention) | Text capture falls more under the state mask than the control mask (CI on the difference > 0) | Difference CI includes 0 |
+
+## Claims allowed / disallowed
+Allowed only if supported: H1–H8 as worded. **Never:** "VLMs reason visually"; "images are better than text for
+reasoning"; "visual working memory"; "lexical capture is caused by late-layer attention" (unless H8 holds, and then only
+as "access to source-state tokens contributes"); "visual depth tax" (falsified).
+
+## Kill / narrow rules
+- **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
+- **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

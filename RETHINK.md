@@ -1,5 +1,8 @@
 # Rethink after Gate 1 (2 Oct 2026, evening IST)
 
+> **Revised after the second external review:** see [REVIEW2_VALIDATION.md](REVIEW2_VALIDATION.md) for corrections
+> (claims narrowed, the phenomenon renamed to *source-state capture*, the format-compliance threat M1 added).
+
 This document rethinks the project from scratch using the evidence gathered on 2 Oct. It decides which direction the
 paper should take. Every number below comes from a finished run in `results/` (files named per row). Labels:
 **[Observed]**, **[Hypothesis]**, **[Interpretation]**.
@@ -42,7 +45,8 @@ Image (A) minus condition, colour answers, mean [95% cluster-bootstrap CI over g
 - **Layout does not explain it:** the ASCII grid behaves like text rows.
 - **Token count explains only the single-swap gap:** padding text to the image length closes the 1-swap gap, but not
   the multi-step gaps.
-- **Channel explains the multi-step gap:** on 3 genuine swaps, the *same text rendered as pixels* is statistically
+- **Channel explains part of the multi-step gap** (corrected after review 2: rendered text equals *text* at 1 swap and is
+  intermediate at noop3/2 swaps): on 3 genuine swaps, the *same text rendered as pixels* is statistically
   indistinguishable from the colour-grid image (+0.020, CI includes 0), while all three token conditions trail the image by ≈0.12.
   This holds despite the rendered text having worse readback (0.922 vs 1.000).
 
@@ -70,13 +74,14 @@ All of these let the model *generate* (and mostly reason). Ours is *silent*: one
 ## 3. Candidate thesis
 
 > **[Hypothesis]** In silent (single-pass) computation, a state that arrives through the **visual channel** is updated
-> more reliably than the same state arriving as **text tokens**. Textual states suffer **lexical capture**: the answer is
+> more reliably than the same state arriving as **text tokens**. Textual states suffer **source-state capture**: the answer is
 > read back from the given token instead of from the updated state. Capture grows with inert steps and with extra
 > lookups, and it is reduced (not removed) by spreading the text over more positions.
 
-**Why this matters for LVR:** it is direct evidence for the premise of latent visual reasoning, namely that a visual state
-can serve as a *better* working memory than its verbal equivalent when the model cannot externalise its reasoning. It also
-predicts when textual intermediate states are brittle.
+**Why this matters for LVR (revised after review 2):** it identifies a regime, silent single-pass updating, in which
+pixel-encoded states are updated more reliably than token-encoded ones. *Not claimed:* that models store or use a visual
+working memory (see *Reason Through the Latent!*, arXiv 2609.06746, and *Beyond Visual Memory*, arXiv 2606.01287, on why
+such claims need causal evidence).
 
 ## 4. Validations still needed (ordered by how much each could kill the thesis)
 
@@ -104,11 +109,11 @@ predicts when textual intermediate states are brittle.
 
 ## 5. The three options, evaluated against the evidence
 
-| Criterion | **1. Reframe: silent visual advantage + lexical capture** | 2. Report the depth tax as a null | 3. Stop and rethink |
+| Criterion | **1. Reframe: silent visual advantage + source-state capture** | 2. Report the depth tax as a null | 3. Stop and rethink |
 |---|---|---|---|
 | Evidence in hand | Strong: replicated at 7B and 32B; CIs exclude 0; survives layout and length controls; channel-specific on multi-step updates; dissociates from CoT | Weak: the D4 null is uninformative (floor); the swap null is real but is a by-product of option 1's finding | None yet |
-| Novelty | Moderate–high: opposite direction to MET-Bench, Spatial-Gym, VisTIRA; the silent-vs-verbal dissociation and lexical capture are not in the papers found so far | Low: "no effect" on a narrow task | Unknown |
-| LVR fit | Very high: direct evidence that a visual state is better working memory than text when computation is latent | Low | Unknown |
+| Novelty | Moderate–high: opposite direction to MET-Bench, Spatial-Gym, VisTIRA; the silent-vs-verbal dissociation and source-state capture are not in the papers found so far | Low: "no effect" on a narrow task | Unknown |
+| LVR fit | High: a controlled regime where pixel states beat token states under silent computation (no working-memory claim) | Low | Unknown |
 | Feasible by Fri 9 Oct | Yes: infrastructure, controls and statistics already run; remaining work is scale, one more model family and one causal test | Yes, but the paper would be thin | Doubtful: 7 days, no data, the whole pipeline would need re-validating |
 | Main risks | Qwen-only so far; 32B is 4-bit; weak next-token mass on answers for the 32B (format); CoT at ceiling | Reviewers: "the task was too hard / the null is uninterpretable" | Missing the deadline |
 
@@ -123,7 +128,7 @@ Working title options: *"Seeing Beats Reading in Silent State Tracking"*; *"Pixe
 Capture in Single-Pass Multimodal Computation"*.
 
 **Claims, if the validations hold:** (C1) silent visual advantage, endpoint-controlled, two scales and two families;
-(C2) it follows the channel (pixels vs tokens), not layout or token count; (C3) the text failure mode is lexical capture,
+(C2) it follows the channel (pixels vs tokens), not layout or token count; (C3) the text failure mode is source-state capture,
 amplified by inert steps and extra lookups; (C4) it is specific to silent computation (vanishes with CoT); (C5, causal)
 blocking late access to the given state tokens reduces textual capture.
 

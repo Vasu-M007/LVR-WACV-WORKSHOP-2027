@@ -46,7 +46,8 @@ class Scorer:
         if word in self._tok_cache:
             return self._tok_cache[word]
         ids = []
-        sp = " " if self.answer_prefix else ""
+        # after a prefill ending in a word/colon the answer token carries a leading space; after "**" it does not
+        sp = " " if self.answer_prefix and not self.answer_prefix.endswith("**") else ""
         for w in {sp + word, sp + word.lower(), sp + word.capitalize()}:
             t = self.tok(w, add_special_tokens=False).input_ids
             assert len(t) == 1, (w, t)
