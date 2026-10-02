@@ -6,30 +6,36 @@ import random
 
 from gridcore import COLOURS, CONDITIONS, REAL_OPS, GridSpace, make_codebook
 
-S = GridSpace(3)
+SPACES = {3: GridSpace(3), 2: GridSpace(2)}
+S = SPACES[3]
 
 
-def grid_colours(grid_id):
-    rng = random.Random(f"grid-{grid_id}")
+def grid_colours(grid_id, n=3):
+    """n=3: a permutation of all 9 colours; n=2: 4 distinct colours sampled from the 9."""
+    rng = random.Random(f"grid-{grid_id}" if n == 3 else f"grid{n}-{grid_id}")
     names = COLOURS[:]
     rng.shuffle(names)
-    return names
+    return names[:n * n]
 
 
 def item_id(d):
-    key = json.dumps({k: d[k] for k in ("kind", "grid", "net", "family", "query", "condition", "mode")}, sort_keys=True)
+    key = {k: d[k] for k in ("kind", "grid", "net", "family", "query", "condition", "mode")}
+    if d.get("n", 3) != 3:
+        key["n"] = d["n"]
+    key = json.dumps(key, sort_keys=True)
     return hashlib.md5(key.encode()).hexdigest()[:16]
 
 
-def make_items(grids, conditions, modes, families, nets=REAL_OPS, queries=None, readback=True):
+def make_items(grids, conditions, modes, families, nets=REAL_OPS, queries=None, readback=True, n=3):
+    S = SPACES[n]
     queries = queries or S.outer
     out = []
     for g in grids:
-        names = grid_colours(g)
-        codebook, order = make_codebook(random.Random(f"code-{g}"))
-        base = dict(grid=g, colours=names, codebook=codebook, code_order=order)
+        names = grid_colours(g, n)
+        codebook, order = make_codebook(random.Random(f"code-{g}"), colours=sorted(names, key=COLOURS.index))
+        base = dict(grid=g, n=n, colours=names, codebook=codebook, code_order=order)
         if readback:
-            for q in range(9):
+            for q in range(n * n):
                 for c in conditions:
                     for m in modes:
                         d = dict(base, kind="readback", net=None, family="readback", ops=[], u=0, query=q,
@@ -50,9 +56,10 @@ def make_items(grids, conditions, modes, families, nets=REAL_OPS, queries=None, 
     return out
 
 
-def prompt_for(item, count_tokens=None, pad_to_tokens=None):
-    """(PIL image or None, prompt text) for an item."""
-    image, state_text = S.make_input(item["condition"], item["colours"], pad_to_tokens=pad_to_tokens,
+def prompt_for(item, family="qwen2.5-vl", count_tokens=None, pad_to_tokens=None):
+    """(PIL image or None, prompt text) for an item. family sets the pixels per visual token."""
+    S = SPACES[item.get("n", 3)]
+    image, state_text = S.make_input(item["condition"], item["colours"], family=family, pad_to_tokens=pad_to_tokens,
                                      count_tokens=count_tokens)
     cb = (item["codebook"], item["code_order"]) if item["mode"] == "code" else (None, None)
     if item["kind"] == "readback":

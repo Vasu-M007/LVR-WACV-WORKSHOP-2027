@@ -15,7 +15,7 @@ import torch
 from harness import Scorer
 from items import make_items
 
-META = ("id", "kind", "grid", "net", "family", "ops", "u", "query", "target", "fixed", "condition", "mode")
+META = ("id", "kind", "grid", "n", "net", "family", "ops", "u", "query", "target", "fixed", "condition", "mode")
 
 
 def parse_range(s):
@@ -33,6 +33,8 @@ def main():
     ap.add_argument("--families", nargs="+", default=["minimal", "noop3", "noncancel3", "noop5", "noncancel5"])
     ap.add_argument("--no-readback", action="store_true")
     ap.add_argument("--bs", type=int, default=32)
+    ap.add_argument("--n", type=int, default=3, help="grid side (3 or 2)")
+    ap.add_argument("--nets", nargs="+", default=["R90", "R270", "R180", "FLR", "FTB"])
     ap.add_argument("--hidden", action="store_true", help="save answer-position hidden states (all layers)")
     a = ap.parse_args()
 
@@ -43,7 +45,8 @@ def main():
     if os.path.exists(path):
         with open(path) as f:
             done = {json.loads(l)["id"] for l in f}
-    items = make_items(parse_range(a.grids), a.conditions, a.modes, a.families, readback=not a.no_readback)
+    items = make_items(parse_range(a.grids), a.conditions, a.modes, a.families, nets=a.nets,
+                       readback=not a.no_readback, n=a.n)
     todo = [it for it in items if it["id"] not in done]
     print(f"{len(items)} items, {len(done)} done, {len(todo)} to run", flush=True)
     if not todo:

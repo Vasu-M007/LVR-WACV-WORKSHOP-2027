@@ -28,6 +28,7 @@ class Scorer:
         self.model = AutoModelForImageTextToText.from_pretrained(mid, dtype=torch.bfloat16, attn_implementation=attn,
                                                                  device_map=device).eval()
         self.device = device
+        self.family = "qwen3-vl" if model.startswith("qwen3") else "qwen2.5-vl"
         self.image_pad_id = self.tok.convert_tokens_to_ids("<|image_pad|>")
         self._vis_cache, self._tok_cache = {}, {}
 
@@ -44,9 +45,10 @@ class Scorer:
         return self._tok_cache[word]
 
     def options(self, item):
+        present = [c for c in COLOURS if c in item["colours"]]   # forced choice over the colours on the grid
         if item["mode"] == "colour":
-            return {c: c for c in COLOURS}
-        return {item["codebook"][c]: c for c in COLOURS}   # code -> colour
+            return {c: c for c in present}
+        return {item["codebook"][c]: c for c in present}   # code -> colour
 
     def chat_text(self, prompt, has_image):
         content = ([{"type": "image"}] if has_image else []) + [{"type": "text", "text": prompt}]
@@ -54,7 +56,7 @@ class Scorer:
                                                   add_generation_prompt=True)
 
     def encode(self, items):
-        pairs = [prompt_for(it) for it in items]
+        pairs = [prompt_for(it, self.family) for it in items]
         has_img = [p[0] is not None for p in pairs]
         assert len(set(has_img)) == 1, "a batch must be all-image or all-text"
         texts = [self.chat_text(t, has_img[0]) for _, t in pairs]
@@ -75,10 +77,17 @@ class Scorer:
         if missing:
             pv = torch.cat([c for c, _ in missing.values()])
             thw = torch.stack([t for _, t in missing.values()])
-            feats = self.model.model.get_image_features(pv, thw, return_dict=True).pooler_output
-            for k, f in zip(missing, feats):
-                self._vis_cache[k] = f
-        return BaseModelOutputWithPooling(pooler_output=tuple(self._vis_cache[k] for k in keys))
+            out = self.model.model.get_image_features(pv, thw, return_dict=True)
+            deep = getattr(out, "deepstack_features", None)   # Qwen3-VL: per-layer lists of per-image features
+            self._vis_cls = type(out)
+            for i, k in enumerate(missing):
+                self._vis_cache[k] = (out.pooler_output[i], [layer[i] for layer in deep] if deep else None)
+        pooled = tuple(self._vis_cache[k][0] for k in keys)
+        if self._vis_cache[keys[0]][1] is None:
+            return BaseModelOutputWithPooling(pooler_output=pooled)
+        n_layers = len(self._vis_cache[keys[0]][1])
+        deep = [tuple(self._vis_cache[k][1][j] for k in keys) for j in range(n_layers)]
+        return self._vis_cls(pooler_output=pooled, deepstack_features=deep)
 
     @torch.no_grad()
     def forward(self, enc, keys=None, output_hidden_states=False):
@@ -90,23 +99,32 @@ class Scorer:
 
     @torch.no_grad()
     def score(self, items, keep_hidden=False, use_vis_cache=True):
-        enc, keys = self.encode(items)
-        out = self.forward(enc, keys if use_vis_cache else None, output_hidden_states=keep_hidden)
+        pairs = [prompt_for(it, self.family) for it in items]
+        keys = [image_key(it) for it in items]
+        return self.score_pairs(pairs, keys, [self.options(it) for it in items], [it["target"] for it in items],
+                                [it["id"] for it in items], keep_hidden, use_vis_cache)
+
+    @torch.no_grad()
+    def score_pairs(self, pairs, keys, options, targets, ids, keep_hidden=False, use_vis_cache=True):
+        """pairs: [(PIL image or None, prompt)]; keys: image cache keys; options: [{answer word: label}]."""
+        has_img = {p[0] is not None for p in pairs}
+        assert len(has_img) == 1, "a batch must be all-image or all-text"
+        has_img = has_img.pop()
+        texts = [self.chat_text(t, has_img) for _, t in pairs]
+        enc = self.processor(text=texts, images=[p[0] for p in pairs] if has_img else None, padding=True,
+                             return_tensors="pt").to(self.device)
+        out = self.forward(enc, keys if (has_img and use_vis_cache) else None, output_hidden_states=keep_hidden)
         logp = torch.log_softmax(out.logits[:, -1, :].float(), dim=-1)
         res = []
-        for b, it in enumerate(items):
-            opts = self.options(it)
-            scores = {}
-            for word, colour in opts.items():
-                ids = self.token_ids(word)
-                scores[colour] = torch.logsumexp(logp[b, ids], dim=0).item()
+        for b in range(len(pairs)):
+            scores = {label: torch.logsumexp(logp[b, self.token_ids(word)], dim=0).item()
+                      for word, label in options[b].items()}
             pred = max(scores, key=scores.get)
-            mass = math.fsum(math.exp(v) for v in scores.values())
-            r = dict(id=it["id"], pred=pred, correct=pred == it["target"], scores=scores, option_mass=mass,
-                     top_token=self.tok.decode(logp[b].argmax().item()),
-                     n_tokens=int(enc["attention_mask"][b].sum()),
-                     n_image_tokens=int((enc["input_ids"][b] == self.image_pad_id).sum()))
-            res.append(r)
+            res.append(dict(id=ids[b], pred=pred, correct=pred == targets[b], scores=scores,
+                            option_mass=math.fsum(math.exp(v) for v in scores.values()),
+                            top_token=self.tok.decode(logp[b].argmax().item()),
+                            n_tokens=int(enc["attention_mask"][b].sum()),
+                            n_image_tokens=int((enc["input_ids"][b] == self.image_pad_id).sum())))
         hidden = None
         if keep_hidden:   # answer position, every layer (embeddings + each decoder layer), fp16
             hidden = torch.stack([h[:, -1, :] for h in out.hidden_states], dim=1).half().cpu()

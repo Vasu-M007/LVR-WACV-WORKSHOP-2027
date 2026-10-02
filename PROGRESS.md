@@ -9,7 +9,8 @@ Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice m
 |---|---|
 | CP2 idea decision | Approved 2 Oct with the external reviewer's required changes |
 | Environment + harness | Done and verified (2 Oct) |
-| E0 feasibility (Gate 1) | **Running** (started 2 Oct 17:15) |
+| E0 feasibility (Gate 1) | **FAILED** (2 Oct): rotations/flips are at chance silently for both models; fallback ladder exhausted |
+| Pivot diagnostic: swap operations | Running (2 Oct ~18:00) |
 | E1 headline ΔD (Gate 2) | Not started |
 | E2 controls (Gate 3) | Not started |
 | E4 probes / E5 back-patching | Not started |
@@ -21,7 +22,45 @@ Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice m
 
 ## Fri 2 Oct 2026
 
-### ~17:15: E0 launched [Observed: run in progress]
+### ~18:00: Gate 1 FAILED; pivot diagnostic (tile swaps) started [Decision pending]
+Gate 1 required readback ≥95%, image single-update accuracy ≥ chance + 30 pts, and text u = 5 accuracy ≥ chance + 15 pts.
+It fails on the second and third criteria for every variant tried (the plan's fallback ladder):
+
+| Variant | Text, u = 1 | Image, u = 1 | Chance |
+|---|---|---|---|
+| Qwen2.5-VL-7B, 3×3, colour answer | 0.146 | 0.061 | 0.111 |
+| Qwen2.5-VL-7B, 2×2, colour answer (`E0b_2x2`) | 0.228 | 0.108 | 0.250 |
+| Qwen3-VL-8B, 3×3, colour answer | 0.099 | 0.097 | 0.111 |
+| Rotation-only nets (subset of the 7B 3×3 data) | R90 0.150 / R270 0.069 / R180 0.150 | 0.044 / 0.025 / 0.100 | 0.111 |
+
+Next step under test: replace D4 operations with **tile swaps** ("Swap the tiles in the top-left and bottom-right
+cells"), keeping the endpoint-fixed, length-matched, image-vs-text design (`diag_swap.py`).
+
+### ~17:30: E0 results, Qwen2.5-VL-7B [Observed]
+Files: `results/qwen2.5-vl-7b/E0/results.jsonl`; compute log in `explog.jsonl` (25,080 passes, 819 s, 30.6 items/s, 22.3 GB peak).
+
+- **Readback (no operations):** colour mode A 0.983 / B 1.000 / D 1.000; code mode A 0.911 / B 0.872 / D 0.872.
+- **Task accuracy (non-fixed cells, chance 0.111), colour mode:** text B 0.136–0.151 for every family; image A
+  0.012–0.061. Code mode is lower still (A 0.006–0.032; B 0.075–0.128).
+- **Capture dominates:** the share of answers equal to the *original* colour at the queried cell is 0.53–0.83 for
+  image and 0.24–0.49 for text. The model largely does not apply the operations, and capture is stronger for images.
+- **Code mode with text input is ill-posed:** only 0.063 of the next-token probability falls on the codes, because
+  the model wants to start with "To"/"Let" (it tries to reason). The image and blank-image conditions put 0.88–0.97
+  of the mass on the codes.
+- Length-matched ΔD (reported only for completeness; the task is at floor, so this is not interpretable):
+  colour mode B−A ΔD₅ = −0.036 [−0.054, −0.017]; code mode B−A ΔD₅ = +0.026 [−0.003, +0.054].
+- **Chain-of-thought check** (`diag_cot.py`, 40 items per cell, diagnostic only): with step-by-step reasoning,
+  single-operation text accuracy is 12/40, and rotations are correct 2/28 vs flips 10/15. The traces show wrong
+  rotation rules and invented extra steps. **Qwen2.5-VL-7B does not reliably know how to rotate a 3×3 grid even
+  explicitly**, so silent D4 tracking is outside its competence.
+
+### ~17:50: Qwen3-VL-8B support and E0 [Observed]
+- Harness extended: 576-px images (32 px per token → 324 visual tokens, verified). The vision cache includes the DeepStack
+  features (cached = uncached exactly).
+- E0 (A, B × 5 families, colour mode, 20 grids): readback A 0.939 / B 0.994; task accuracy 0.06–0.16 everywhere,
+  i.e. at chance. Text forced-choice mass is only 0.197 (the model wants to reason first).
+
+### ~17:15: E0 launched
 - `run.py --exp E0 --grids 0-19`: conditions A/B/D × families minimal/noop3/noncancel3/noop5/noncancel5 ×
   answer modes colour/code × 5 nets × 8 outer-cell queries, plus readback of all 9 cells. **25,080 forward passes.**
 - Throughput ~24–27 items/s on average (images ~22/s, text ~55/s).
