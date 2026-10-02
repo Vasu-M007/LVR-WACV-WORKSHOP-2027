@@ -16,7 +16,8 @@ def image_key(item):
     return ("blank",) if kind == "blank" else (kind, tuple(item["colours"]))
 
 MODEL_IDS = {"qwen2.5-vl-7b": "Qwen/Qwen2.5-VL-7B-Instruct", "qwen2.5-vl-3b": "Qwen/Qwen2.5-VL-3B-Instruct",
-             "qwen3-vl-8b": "Qwen/Qwen3-VL-8B-Instruct"}
+             "qwen3-vl-8b": "Qwen/Qwen3-VL-8B-Instruct",
+             "qwen2.5-vl-32b-4bit": "Qwen/Qwen2.5-VL-32B-Instruct"}   # *-4bit: NF4 language model, bf16 vision
 
 
 class Scorer:
@@ -25,8 +26,13 @@ class Scorer:
         self.processor = AutoProcessor.from_pretrained(mid)
         self.tok = self.processor.tokenizer
         self.tok.padding_side = "left"
+        quant = None
+        if model.endswith("-4bit"):
+            from transformers import BitsAndBytesConfig
+            quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16,
+                                       llm_int8_skip_modules=["visual", "lm_head"])
         self.model = AutoModelForImageTextToText.from_pretrained(mid, dtype=torch.bfloat16, attn_implementation=attn,
-                                                                 device_map=device).eval()
+                                                                 device_map=device, quantization_config=quant).eval()
         self.device = device
         self.family = "qwen3-vl" if model.startswith("qwen3") else "qwen2.5-vl"
         self.image_pad_id = self.tok.convert_tokens_to_ids("<|image_pad|>")

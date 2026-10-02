@@ -16,13 +16,15 @@ S = GridSpace(3)
 NAMES = CELL_NAMES[3]
 PAIRS = list(itertools.combinations(range(9), 2))
 NOOP = "Keep all the tiles exactly where they are."
+PAUSE = "Do nothing in this step."
+FILLER = ["Each tile is a solid square of one color.", "Tiles never change color."]
 
 
 def apply(seq):
     st = list(range(9))
     traj = [tuple(st)]
     for p in seq:
-        if p is not None:
+        if isinstance(p, tuple):
             a, b = p
             st[a], st[b] = st[b], st[a]
         traj.append(tuple(st))
@@ -50,7 +52,7 @@ def noncancel(net, k, rng, tries=200000):
 def hops(seq, q):
     """Number of swaps that moved the tile which ends at cell q."""
     pos, n = q, 0
-    for p in reversed([p for p in seq if p is not None]):
+    for p in reversed([p for p in seq if isinstance(p, tuple)]):
         if pos in p:
             pos = p[1] if pos == p[0] else p[0]
             n += 1
@@ -58,15 +60,21 @@ def hops(seq, q):
 
 
 def step_text(p):
-    return NOOP if p is None else f"Swap the tiles in the {NAMES[p[0]]} and {NAMES[p[1]]} cells."
+    if p is None or p == "noop":
+        return NOOP
+    if p == "pause":
+        return PAUSE
+    return f"Swap the tiles in the {NAMES[p[0]]} and {NAMES[p[1]]} cells."
 
 
-def prompt(seq, q, has_image, state_text):
+def prompt(seq, q, has_image, state_text, filler=False):
     head = ([f"The image shows a 3x3 grid of colored tiles."] if has_image
             else ["Here is a 3x3 grid of colored tiles:", state_text])
     head.append("Apply the following operations to the grid, in order. Each operation moves whole tiles; "
                 "tiles keep their color.")
     steps = "\n".join(f"{i + 1}. {step_text(p)}" for i, p in enumerate(seq))
+    if filler:
+        steps += "\n" + " ".join(FILLER)
     return "\n".join(head + [steps, f"After all the operations, what color is the tile in the {NAMES[q]} cell? "
                                     "Answer with one word."])
 
@@ -81,21 +89,23 @@ for cond in ("A_img_grid", "B_txt_rows"):
         image, text = S.make_input(cond, names, family=sc.family)
         rng = random.Random(f"swap-{g}")
         for net in rng.sample(PAIRS, 5):
-            fam = {"minimal": [net]}
-            for k in (3, 5):
-                s = [None] * k
-                s[rng.randrange(k)] = net
-                fam[f"noop{k}"] = s
-                fam[f"noncancel{k}"] = noncancel(net, k, rng)
-            final = apply([net])[-1]
-            for f, seq in fam.items():
-                assert apply(seq)[-1] == final
+            fams = {"minimal": ([net], False), "filler3": ([net], True)}
+            for name, marker in (("noop3", "noop"), ("pause3", "pause")):
+                s = [marker] * 3
+                s[rng.randrange(3)] = net
+                fams[name] = (s, False)
+            fams["noncancel3"] = (noncancel(net, 3, rng), False)
+            # chain2: two swaps sharing a cell (net is a 3-cycle, so it has its own endpoint)
+            c = rng.choice([x for x in range(9) if x not in net])
+            fams["chain2"] = ([net, tuple(sorted((net[1], c)))], False)
+            for f, (seq, fil) in fams.items():
+                final = apply(seq)[-1]
                 for q in range(9):
                     if final[q] == q:      # fixed cell: answer equals the visible colour
                         continue
                     batch.append(dict(cond=cond, grid=g, family=f, q=q, target=names[final[q]], hops=hops(seq, q),
-                                      u=sum(p is not None for p in seq),
-                                      pair=(image, prompt(seq, q, image is not None, text)),
+                                      u=sum(isinstance(p, tuple) for p in seq), orig=names[q],
+                                      pair=(image, prompt(seq, q, image is not None, text, fil)),
                                       key=("swapdiag", cond, tuple(names))))
     for i in range(0, len(batch), 32):
         ch = batch[i:i + 32]
@@ -105,8 +115,13 @@ for cond in ("A_img_grid", "B_txt_rows"):
             rows.append({k: v for k, v in b.items() if k not in ("pair", "key")} | {"correct": r["correct"],
                                                                                    "pred": r["pred"]})
 df = pd.DataFrame(rows)
-df.to_json(f"results/{model}/diag_swap.jsonl", orient="records", lines=True)
+import os
+os.makedirs(f"results/{model}", exist_ok=True)
+df["capture"] = df.pred == df.orig
+df.to_json(f"results/{model}/diag_swap_v2.jsonl", orient="records", lines=True)
 pd.set_option("display.width", 200)
-print(df.pivot_table(index="cond", columns="family", values="correct", aggfunc="mean")
-      [["minimal", "noop3", "noncancel3", "noop5", "noncancel5"]].round(3))
+cols = ["minimal", "filler3", "pause3", "noop3", "chain2", "noncancel3"]
+print(df.pivot_table(index="cond", columns="family", values="correct", aggfunc="mean")[cols].round(3))
+print("capture share")
+print(df.pivot_table(index="cond", columns="family", values="capture", aggfunc="mean")[cols].round(3))
 print(df.pivot_table(index="cond", columns="hops", values="correct", aggfunc=["mean", "count"]).round(3))

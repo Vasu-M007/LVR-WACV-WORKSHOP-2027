@@ -23,6 +23,24 @@ Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice m
 
 ## Fri 2 Oct 2026
 
+### ~18:45: Swap diagnostic v2, Qwen2.5-VL-7B [Observed]
+User decision (18:20): run bigger-model + fixed-swap diagnostics tonight; Gate 1 re-check Sat 09:00.
+`diag_swap.py` v2, results in `results/qwen2.5-vl-7b/diag_swap_v2.jsonl` (chance 0.111):
+
+| Family | Image | Text | Capture img / txt |
+|---|---|---|---|
+| minimal (1 swap) | 0.485 | 0.390 | 0.31 / 0.35 |
+| filler3 (1 swap + 2 non-step filler sentences) | **0.565** | 0.295 | 0.25 / 0.46 |
+| pause3 (1 swap + 2 × "Do nothing in this step.") | 0.260 | 0.195 | 0.61 / 0.50 |
+| noop3 (1 swap + 2 × original NOOP wording) | 0.155 | 0.160 | 0.68 / 0.48 |
+| chain2 (2 swaps sharing a cell) | 0.277 | 0.173 | 0.37 / 0.36 |
+| noncancel3 (3 swaps) | 0.080 | 0.110 | 0.44 / 0.32 |
+
+- **Numbered inert steps hurt and raise capture, especially for images.** Non-step filler does not hurt images.
+  So the length-matched control has to use non-step filler, or the inert-step effect becomes its own variable.
+- **Image > text** at every above-chance level of the swap task: the *opposite* sign from the visual-depth-tax hypothesis.
+- The usable range is u = 1 (≈0.4–0.5), u = 2 (≈0.2–0.3); u = 3 is at chance.
+
 ### ~18:15: Swap-operation diagnostic, Qwen2.5-VL-7B [Observed]
 `diag_swap.py`, 20 grids × 5 net swaps × 5 families × the 2 moved cells; colour answers; chance 0.111.
 Results in `results/qwen2.5-vl-7b/diag_swap.jsonl`.
