@@ -3,6 +3,27 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
+## Now running (updated 2 Oct 18:17 IST)
+
+**What:** batch `logs/batch1.sh` in tmux session `batch1`, in this order:
+1. **E0p, Qwen2.5-VL-32B (NF4 4-bit language model, bf16 vision)**: rotation/flip task, image vs text, 5 families, 20 grids, with the
+   `"Answer:"` assistant prefill. *Running: 1,632 / ~8,360 items.*
+2. Swap diagnostic v2 on the 32B (with prefill).
+3. E0p on Qwen2.5-VL-7B with the same prefill (protocol parity with the 32B).
+4. Swap diagnostic v2 on the 7B with prefill.
+
+**Why:** Gate 1 failed for 7B/8B models (operations at chance when silent). The user chose to test (a) whether silent
+competence appears at 32B and (b) whether the swap task's collapse was caused by the NOOP wording. The answer is
+read after the `"Answer:"` prefill because the 32B (like the 7B/8B on some prompts) otherwise starts by explaining
+("Let…", "To…", "The color of … is **purple**"), which leaves no probability on the answer words at position 0.
+
+**Partial observation (image condition only; text not yet run; chance 0.111):** readback 1.000; minimal 0.299;
+noop3 0.238; noncancel3 0.115. Only ~48% of next-token mass falls on colour words after the prefill.
+
+**Next decision:** Gate 1 re-check (user), Sat 3 Oct 09:00 IST, or earlier if the batch finishes tonight.
+
+---
+
 ## Status board
 
 | Item | State |
@@ -11,7 +32,8 @@ Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice m
 | Environment + harness | Done and verified (2 Oct) |
 | E0 feasibility (Gate 1) | **FAILED** (2 Oct): rotations/flips are at chance silently for both models; fallback ladder exhausted |
 | Pivot diagnostic: swap operations | Done: 1 swap solvable (img 0.50, txt 0.40), any extra clause collapses to ~chance |
-| **Decision needed** | Which direction after Gate 1 failure (see 18:00 entry) |
+| Direction after Gate 1 failure | User chose: bigger model (32B 4-bit) + fixed swap diagnostics (~18:05) |
+| 32B / prefill batch | **Running** (see Now running) |
 | E1 headline ΔD (Gate 2) | Not started |
 | E2 controls (Gate 3) | Not started |
 | E4 probes / E5 back-patching | Not started |
