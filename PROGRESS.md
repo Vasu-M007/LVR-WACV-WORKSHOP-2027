@@ -3,24 +3,10 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 2 Oct 18:35 IST)
+## Now running (updated 2 Oct 18:47 IST)
 
-**What:** batch `logs/batch1.sh` in tmux session `batch1`, in this order:
-1. **E0p, Qwen2.5-VL-32B (NF4 4-bit language model, bf16 vision)**: rotation/flip task, image vs text, 5 families, 20 grids, with the
-   `"Answer:"` assistant prefill. **Done**: see the 18:25 entry (Gate 1 still fails).
-2. Swap diagnostic v2 on the 32B (with prefill). **Done**: see the 18:33 entry (range exists; image > text).
-3. E0p on Qwen2.5-VL-7B with the same prefill (protocol parity with the 32B). *Running.*
-4. Swap diagnostic v2 on the 7B with prefill.
-
-**Why:** Gate 1 failed for 7B/8B models (operations at chance when silent). The user chose to test (a) whether silent
-competence appears at 32B and (b) whether the swap task's collapse was caused by the NOOP wording. The answer is
-read after the `"Answer:"` prefill because the 32B (like the 7B/8B on some prompts) otherwise starts by explaining
-("Let…", "To…", "The color of … is **purple**"), which leaves no probability on the answer words at position 0.
-
-**Partial observation (image condition only; text not yet run; chance 0.111):** readback 1.000; minimal 0.299;
-noop3 0.238; noncancel3 0.115. Only ~48% of next-token mass falls on colour words after the prefill.
-
-**Next decision:** Gate 1 re-check (user), Sat 3 Oct 09:00 IST, or earlier if the batch finishes tonight.
+Nothing is running. Batch 1 (32B + 7B with prefill) finished. **Waiting for the user's Gate 1 re-check decision:** pursue
+the "image advantage / text copy-capture" reframe on 32B swaps, or stop and rethink. See the 18:45 summary below.
 
 ---
 
@@ -33,7 +19,8 @@ noop3 0.238; noncancel3 0.115. Only ~48% of next-token mass falls on colour word
 | E0 feasibility (Gate 1) | **FAILED** (2 Oct): rotations/flips are at chance silently for both models; fallback ladder exhausted |
 | Pivot diagnostic: swap operations | Done: 1 swap solvable (img 0.50, txt 0.40), any extra clause collapses to ~chance |
 | Direction after Gate 1 failure | User chose: bigger model (32B 4-bit) + fixed swap diagnostics (~18:05) |
-| 32B / prefill batch | **Running** (see Now running) |
+| 32B / prefill batch | Done: rotations infeasible; swaps on 32B have range; image > text |
+| **Decision needed** | Reframe vs rethink (Gate 1 re-check) |
 | E1 headline ΔD (Gate 2) | Not started |
 | E2 controls (Gate 3) | Not started |
 | E4 probes / E5 back-patching | Not started |
@@ -44,6 +31,30 @@ noop3 0.238; noncancel3 0.115. Only ~48% of next-token mass falls on colour word
 ---
 
 ## Fri 2 Oct 2026
+
+### ~18:45: Qwen2.5-VL-7B re-run with the "Answer:" prefill (protocol parity) [Observed]
+- **Rotation/flip task (E0p):** unchanged from E0. Image 0.011–0.062, text 0.132–0.139 (chance 0.111); readback 0.983 / 1.000;
+  forced-choice mass now 0.98 in both modalities. The 7B's failure is not a formatting artefact.
+- **Swap task:** `results/qwen2.5-vl-7b/diag_swap_v2_prefix.jsonl`
+
+| Family | Image | Text | Capture img / txt |
+|---|---|---|---|
+| minimal (1 swap) | 0.560 | 0.335 | 0.23 / 0.32 |
+| filler3 | 0.620 | 0.260 | 0.21 / 0.41 |
+| pause3 | 0.240 | 0.215 | 0.58 / 0.53 |
+| noop3 | 0.185 | 0.155 | 0.66 / 0.55 |
+| chain2 (2 swaps) | 0.270 | 0.170 | 0.34 / 0.38 |
+| noncancel3 (3 swaps) | 0.135 | 0.105 | 0.40 / 0.37 |
+
+- **Image > text on swaps replicates at 7B** (as at 32B). At 7B, numbered inert steps hurt both modalities; at 32B only text is hurt.
+
+### Summary at the Gate 1 re-check (2 Oct ~18:45) [Interpretation]
+- The **rotation/flip task is infeasible silently** at 7B, 8B and 32B (u ≥ 3 at floor everywhere).
+- The **swap task on the 32B** gives dynamic range (u = 1 → 3: image 0.84 → 0.39; text 0.72 → 0.24).
+- The **visual-depth-tax hypothesis is not supported on this platform:** images are tracked *better* than text at both scales,
+  and the gap does not grow with genuine updates.
+- The **robust observed pattern** is an image advantage plus text-specific capture under inert steps. Candidate reframe
+  (hypothesis): textual states invite lexical copying of the original token, while perceptual states do not.
 
 ### ~18:33: Swap diagnostic v2, Qwen2.5-VL-32B (4-bit, "Answer:" prefill) [Observed]
 `results/qwen2.5-vl-32b-4bit/diag_swap_v2_prefix.jsonl` (chance 0.111):
