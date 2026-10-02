@@ -3,12 +3,12 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 2 Oct 18:17 IST)
+## Now running (updated 2 Oct 18:27 IST)
 
 **What:** batch `logs/batch1.sh` in tmux session `batch1`, in this order:
 1. **E0p, Qwen2.5-VL-32B (NF4 4-bit language model, bf16 vision)**: rotation/flip task, image vs text, 5 families, 20 grids, with the
-   `"Answer:"` assistant prefill. *Running: 1,632 / ~8,360 items.*
-2. Swap diagnostic v2 on the 32B (with prefill).
+   `"Answer:"` assistant prefill. **Done**: see the 18:25 entry (Gate 1 still fails).
+2. Swap diagnostic v2 on the 32B (with prefill). *Running.*
 3. E0p on Qwen2.5-VL-7B with the same prefill (protocol parity with the 32B).
 4. Swap diagnostic v2 on the 7B with prefill.
 
@@ -44,6 +44,24 @@ noop3 0.238; noncancel3 0.115. Only ~48% of next-token mass falls on colour word
 ---
 
 ## Fri 2 Oct 2026
+
+### ~18:25: E0p, Qwen2.5-VL-32B (4-bit) rotation/flip task [Observed]
+`results/qwen2.5-vl-32b-4bit/E0p/results.jsonl`; 8,360 passes, 818 s, 10.2 items/s, 23.7 GB peak. "Answer:" prefill.
+
+| Family | Image | Text | Capture img / txt |
+|---|---|---|---|
+| minimal (u = 1) | 0.299 | 0.329 | 0.03 / 0.12 |
+| noop3 (u = 1) | 0.244 | 0.224 | 0.14 / 0.28 |
+| noncancel3 (u = 3) | 0.132 | 0.157 | 0.06 / 0.06 |
+| noop5 (u = 1) | 0.203 | 0.178 | 0.22 / 0.40 |
+| noncancel5 (u = 5) | 0.136 | 0.150 | 0.05 / 0.06 |
+
+- Readback: image 1.000, text 0.989. The 32B is above chance on a single operation (FLR 0.575 and R180 0.469 from images),
+  but u ≥ 3 is near chance (0.13–0.16) for **both** modalities. **Gate 1 still fails** (image u = 1 needs ≥ 0.43; text u = 5 needs ≥ 0.26).
+- Length-matched ΔD₃ = +0.046 [+0.003, +0.087]; ΔD₅ = +0.039 [−0.004, +0.081]. This is **not** evidence for a visual depth tax:
+  it comes from *text* being hurt more by inert NOOP steps (text capture rises to 0.40 at noop5), while noncancel accuracy is at floor for both modalities.
+- Format: after the prefill, only 0.44 (image) and 0.10 (text) of next-token mass falls on colour words. The model prefers " **"
+  (markdown bold). A re-score check with an "Answer: **" prefill is pending.
 
 ### ~18:10: Swap diagnostic v2, Qwen2.5-VL-7B [Observed]
 User decision (~18:05): run bigger-model + fixed-swap diagnostics tonight; Gate 1 re-check Sat 09:00.
