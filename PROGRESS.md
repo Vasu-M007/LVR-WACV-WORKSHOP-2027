@@ -26,7 +26,7 @@ Two tmux queues, in order (`tmux ls`; logs in `logs/`):
 | 32B / prefill batch | Done: rotations infeasible; swaps on 32B have range; image > text |
 | Rethink + validation | Done: see RETHINK.md (recommend option 1: silent visual advantage + lexical capture) |
 | M1 format check (32B) | Done: gap halves under format-robust scoring; 1-swap advantage gone vs H/E; H6 robust |
-| Confirmatory runs (PREREG) | Running overnight (32B, 7B, InternVL3.5-8B) |
+| Confirmatory runs (PREREG) | Done (32B, 7B, InternVL3.5-8B); H8 causal test running |
 | E1 headline ΔD (Gate 2) | Not started |
 | E2 controls (Gate 3) | Not started |
 | E4 probes / E5 back-patching | Not started |
@@ -37,6 +37,48 @@ Two tmux queues, in order (`tmux ls`; logs in `logs/`):
 ---
 
 ## Fri 2 Oct 2026
+
+### ~22:05: CONFIRMATORY RESULTS, InternVL3.5-8B (non-Qwen family; grids 100–159) [Observed]
+`results/internvl3.5-8b/swap_confirm.jsonl` (31,080 passes, 1,030 s). Passed the PREREG competence rule on the pilot
+(text u = 1 accuracy 0.44 ≥ 0.40); prefill "Answer: \*\*" by rule (min mass 0.986 vs 0.516). One 448-px tile, 256 visual tokens.
+
+| Colour accuracy | minimal | filler3 | noop3 | chain2 | noncancel3 | noncancel5 |
+|---|---|---|---|---|---|---|
+| A image | 0.363 | 0.393 | 0.325 | 0.268 | 0.220 | 0.148 |
+| B text rows | 0.380 | 0.390 | 0.305 | 0.350 | 0.192 | 0.113 |
+| G rendered rows | 0.432 | 0.440 | 0.368 | 0.281 | 0.208 | 0.155 |
+
+- **No plain image advantage outside Qwen:** H1 A − B **+0.006 [−0.018, +0.030]**; readback-filtered +0.000 [−0.032, +0.031].
+  H4 reverses (capture given error B − A −0.063 [−0.109, −0.018]: *image* errors are more often the source colour).
+  H6 +0.037 [+0.000, +0.073] (borderline). H3 G − B +0.034 [+0.008, +0.060].
+- **No depth tax here either:** gap(noncancel3) − gap(minimal) +0.045 [−0.005, +0.090]; gap(noncancel5) − gap(minimal)
+  **+0.052 [+0.007, +0.097]** (if anything the image's standing *improves* with more genuine updates).
+- **The codebook effect generalises:** code-mode A − B pooled **+0.157 [+0.132, +0.184]** (text 0.380 → 0.220 at 1 swap
+  with the extra lookup; image 0.363 → 0.417). The capture-difference part does not (B − A +0.005, n.s.).
+
+**Codebook effect, readback-filtered (drops items whose cells were misread at zero-operation readback in code mode),
+A − B pooled minimal + noncancel3:** 32B **+0.216 [+0.188, +0.243]**; InternVL **+0.156 [+0.124, +0.190]**; 7B
++0.048 [+0.025, +0.071] (near floor). So the text deficit under an extra output lookup is not explained by a harder
+zero-operation lookup.
+
+**Cross-model summary [Interpretation]:**
+| Finding | Qwen-7B | Qwen-32B | InternVL-8B |
+|---|---|---|---|
+| No depth tax (H5) | floor (n/a) | ✔ | ✔ |
+| Extra lookup hurts text states more (codebook A − B) | ✔ (small) | ✔ large | ✔ large |
+| Plain image > text (H1) | ✔ large | ✔ small | ✘ null |
+| Inert steps amplify the gap (H6) | floor | ✔ large | borderline |
+| Text errors more often the source colour (H4) | ✘ | ✔ fragile | ✘ reversed |
+
+### ~21:55: Stale-operand errors on multi-hop items (exploratory, post hoc) [Observed]
+`stale_operand.py` on the confirmatory files. For a query whose tile moved ≥ 2 times, a *stale-operand* answer is the
+colour the partner cell had in the **given** state (the last swap applied to the source state instead of the updated one).
+- **32B:** the dominant error on multi-hop items in every condition. On `chain2` 2-hop items, text answers it 65% (ASCII
+  69%) vs image 42% and rendered rows 39%; text accuracy there is 0.110 vs image 0.353. Pooled over chain2/noncancel3/
+  noncancel5: stale-operand rate B − A **+0.102 [+0.059, +0.143]**, B − G +0.115 [+0.081, +0.149].
+- **7B:** the reverse (B − A −0.078 [−0.114, −0.044]); 7B errors are mostly full capture of the source colour.
+- [Interpretation] At 32B, text-state failures on multi-step histories look like operands being read from the given
+  state; this is a finer-grained form of source-state reading. Not pre-registered: report as exploratory only.
 
 ### ~21:50: CONFIRMATORY RESULTS, Qwen2.5-VL-32B and -7B (PREREG, fresh grids 100–159) [Observed]
 Files: `results/{qwen2.5-vl-32b-4bit,qwen2.5-vl-7b}/swap_confirm.jsonl` (31,080 passes each; explog.jsonl). Prefill by
