@@ -183,3 +183,58 @@ parallel aggregation at the last token); retrieval-conditioned rebinding circuit
 reasoning 2411.16353; **The Illusion of State 2404.08819 (ICML 2024)**; VLM Stroop / conflict papers 2505.18969,
 2510.24804. Also verified (3 Oct): Kim & Schuster ACL 2023 (pp. 3835–3855); IsoBench COLM 2024 (2404.01266); VisTIRA 2601.14440;
 Liu et al. ICLR 2023 (2210.10749). Still to verify: the BIG-bench (TMLR 2023) citation for tracking_shuffled_objects. **No prior work found that shows C2.**
+
+---
+
+## 9. Experiment designs (ready to implement after the review; each pre-registered as an amendment before it runs)
+
+All on confirmatory grids 100–159 unless noted, same prefill rule, grid-clustered bootstrap (4,000), Holm within the
+experiment. "Pooled" = minimal + noncancel3, as in PREREG.
+
+**P1. Best-case text baseline (W-A).** New conditions L (`top-left: red`, one line per cell, reading order) and L2
+(same lines, fixed random order). Colour + code modes, all six families, 32B / InternVL / Gemma / 7B.
+- Primary: code mode, A − L pooled. Secondary: L − B, L2 − L, per-cell accuracy profile of L.
+- Decision: A − L CI > 0 and ≥ ½ of A − B → the composition deficit is *not* an indexing artefact (C2 stands as worded).
+  A − L CI includes 0 → C2 is reframed as "positional indexing of word-encoded states breaks under composition".
+  L2 ≈ L → serial position is irrelevant once cells are named.
+
+**P2. 2×2 lookup dissection (W-C).** State format {colour patches (A), named words (L)} × codebook format {word list
+(current), colour-patch legend (an image of the 9 colours, each with its letter)}. The grid image stays identical to A
+(legend passed as a second image).
+- Predictions: a *lexical-shortcut* account (state word "red" matches codebook word "red" and its code is copied)
+  predicts that L + patch legend improves and A + patch legend does not; a *symbolic-state* account predicts that L stays
+  low with either codebook. Primary: the state × codebook interaction on accuracy (pooled), code mode.
+- Needs multi-image support in the harness (Qwen2.5-VL, InternVL and Gemma processors all accept it).
+
+**P3. Mechanism in code mode (W-C, W-O, W-P).** On the model with the largest effect (32B; InternVL as replication):
+- (a) answer-position masking of the state tokens vs an equal-size control, layers ≥ ℓ (sweep), code mode, A and B/L;
+  outcome = source-code errors and accuracy.
+- (b) Linear probes at the answer position, every layer: decode the **updated** colour (target) and the **source**
+  colour; train on grids 100–139, test on 140–159. Key test: on text items answered with the *source* code, is the
+  *target* colour still decodable? Yes → "computed but not used" (a utilization failure, cf. latent multi-hop work);
+  no → the update itself fails under the lookup prompt. Probes are paired with (a), since probes alone are not causal.
+
+**P4. Inert-step wording (W-D).** noop3 with three inert wordings: original ("Keep all the tiles exactly where they
+are."), neutral ("Do nothing in this step."), irrelevant ("Take a short pause."); swap position balanced; A vs B; colour
+mode; 32B, InternVL, Gemma. H6 stays in the main text only if the amplification holds for the neutral wording.
+
+**P5. CoT off-ceiling (W-E).** InternVL and Gemma, code mode, minimal + noncancel3, 40 paired items per family, greedy,
+up to 1,200 tokens, robust parser. Primary: silent A − B gap minus CoT A − B gap on the same items. Prediction: the
+gap shrinks or reverses under CoT (regime dependence, reconciling with MET-Bench / CrossMath).
+
+**P6. Robustness (W-M).** Code mode, pooled families, 32B + InternVL: two paraphrases of the instruction and question;
+a misaligned grid (490 px, 7-px offset); digit codes instead of letters. Decision: the sign holds and ≥ 50% of the
+effect is retained in every variant.
+
+**P7 (optional). Content other than colour (W-M).** Nine black shapes (circle, square, triangle, star, heart, cross,
+diamond, moon, arrow) drawn vs named; code mode; 32B + InternVL.
+
+| Exp | GPU (approx.) | Changes the claims? |
+|---|---|---|
+| P1 | 40 min | **Yes**: decides the C2 wording |
+| P2 | 1.5 h (+30 min code) | **Yes**: decides the mechanism story |
+| P3 | 2 h (+1 h code; probes on CPU) | Yes: adds the mechanism section |
+| P4 | 30 min | Decides whether H6 stays in the main text |
+| P5 | 45 min | Decides the "silent-specific" claim |
+| P6 | 45 min | Robustness only |
+| P7 | 1.5 h | Generality only |
