@@ -1,0 +1,119 @@
+"""Model harness: silent forced-choice scoring of items with Qwen2.5-VL (next-token logits at
+the answer position, no generated text)."""
+import math
+
+import torch
+from transformers import AutoModelForImageTextToText, AutoProcessor
+from transformers.modeling_outputs import BaseModelOutputWithPooling
+
+from gridcore import COLOURS, CONDITIONS
+from items import prompt_for
+
+
+def image_key(item):
+    """Items whose input images are pixel-identical share a key."""
+    kind = CONDITIONS[item["condition"]][0]
+    return ("blank",) if kind == "blank" else (kind, tuple(item["colours"]))
+
+MODEL_IDS = {"qwen2.5-vl-7b": "Qwen/Qwen2.5-VL-7B-Instruct", "qwen2.5-vl-3b": "Qwen/Qwen2.5-VL-3B-Instruct",
+             "qwen3-vl-8b": "Qwen/Qwen3-VL-8B-Instruct"}
+
+
+class Scorer:
+    def __init__(self, model="qwen2.5-vl-7b", attn="sdpa", device="cuda"):
+        mid = MODEL_IDS[model]
+        self.processor = AutoProcessor.from_pretrained(mid)
+        self.tok = self.processor.tokenizer
+        self.tok.padding_side = "left"
+        self.model = AutoModelForImageTextToText.from_pretrained(mid, dtype=torch.bfloat16, attn_implementation=attn,
+                                                                 device_map=device).eval()
+        self.device = device
+        self.image_pad_id = self.tok.convert_tokens_to_ids("<|image_pad|>")
+        self._vis_cache, self._tok_cache = {}, {}
+
+    def token_ids(self, word):
+        """Single-token ids for the lower-case and capitalised forms of an answer word."""
+        if word in self._tok_cache:
+            return self._tok_cache[word]
+        ids = []
+        for w in {word, word.lower(), word.capitalize()}:
+            t = self.tok(w, add_special_tokens=False).input_ids
+            assert len(t) == 1, (w, t)
+            ids.append(t[0])
+        self._tok_cache[word] = sorted(set(ids))
+        return self._tok_cache[word]
+
+    def options(self, item):
+        if item["mode"] == "colour":
+            return {c: c for c in COLOURS}
+        return {item["codebook"][c]: c for c in COLOURS}   # code -> colour
+
+    def chat_text(self, prompt, has_image):
+        content = ([{"type": "image"}] if has_image else []) + [{"type": "text", "text": prompt}]
+        return self.processor.apply_chat_template([{"role": "user", "content": content}], tokenize=False,
+                                                  add_generation_prompt=True)
+
+    def encode(self, items):
+        pairs = [prompt_for(it) for it in items]
+        has_img = [p[0] is not None for p in pairs]
+        assert len(set(has_img)) == 1, "a batch must be all-image or all-text"
+        texts = [self.chat_text(t, has_img[0]) for _, t in pairs]
+        images = [p[0] for p in pairs] if has_img[0] else None
+        enc = self.processor(text=texts, images=images, padding=True, return_tensors="pt").to(self.device)
+        keys = [image_key(it) for it in items] if images is not None else None   # identical images share features
+        return enc, keys
+
+    @torch.no_grad()
+    def image_features(self, enc, keys):
+        """Per-image vision-encoder outputs, computed once per distinct image and cached."""
+        sizes = enc["image_grid_thw"].prod(-1).tolist()
+        chunks = torch.split(enc["pixel_values"], sizes)
+        missing = {}
+        for k, chunk, thw in zip(keys, chunks, enc["image_grid_thw"]):
+            if k not in self._vis_cache and k not in missing:
+                missing[k] = (chunk, thw)
+        if missing:
+            pv = torch.cat([c for c, _ in missing.values()])
+            thw = torch.stack([t for _, t in missing.values()])
+            feats = self.model.model.get_image_features(pv, thw, return_dict=True).pooler_output
+            for k, f in zip(missing, feats):
+                self._vis_cache[k] = f
+        return BaseModelOutputWithPooling(pooler_output=tuple(self._vis_cache[k] for k in keys))
+
+    @torch.no_grad()
+    def forward(self, enc, keys=None, output_hidden_states=False):
+        kw = dict(enc.items())
+        if keys is not None:
+            kw.pop("pixel_values")
+            kw["mm_encoder_outputs"] = {"image": self.image_features(enc, keys)}
+        return self.model(**kw, output_hidden_states=output_hidden_states, use_cache=False)
+
+    @torch.no_grad()
+    def score(self, items, keep_hidden=False, use_vis_cache=True):
+        enc, keys = self.encode(items)
+        out = self.forward(enc, keys if use_vis_cache else None, output_hidden_states=keep_hidden)
+        logp = torch.log_softmax(out.logits[:, -1, :].float(), dim=-1)
+        res = []
+        for b, it in enumerate(items):
+            opts = self.options(it)
+            scores = {}
+            for word, colour in opts.items():
+                ids = self.token_ids(word)
+                scores[colour] = torch.logsumexp(logp[b, ids], dim=0).item()
+            pred = max(scores, key=scores.get)
+            mass = math.fsum(math.exp(v) for v in scores.values())
+            r = dict(id=it["id"], pred=pred, correct=pred == it["target"], scores=scores, option_mass=mass,
+                     top_token=self.tok.decode(logp[b].argmax().item()),
+                     n_tokens=int(enc["attention_mask"][b].sum()),
+                     n_image_tokens=int((enc["input_ids"][b] == self.image_pad_id).sum()))
+            res.append(r)
+        hidden = None
+        if keep_hidden:   # answer position, every layer (embeddings + each decoder layer), fp16
+            hidden = torch.stack([h[:, -1, :] for h in out.hidden_states], dim=1).half().cpu()
+        return res, hidden
+
+    @torch.no_grad()
+    def generate(self, items, max_new_tokens=5):
+        enc, _ = self.encode(items)
+        out = self.model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False)
+        return [self.tok.decode(o[enc["input_ids"].shape[1]:], skip_special_tokens=True).strip() for o in out]
