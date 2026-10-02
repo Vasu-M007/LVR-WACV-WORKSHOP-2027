@@ -3,13 +3,13 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 2 Oct 18:27 IST)
+## Now running (updated 2 Oct 18:35 IST)
 
 **What:** batch `logs/batch1.sh` in tmux session `batch1`, in this order:
 1. **E0p, Qwen2.5-VL-32B (NF4 4-bit language model, bf16 vision)**: rotation/flip task, image vs text, 5 families, 20 grids, with the
    `"Answer:"` assistant prefill. **Done**: see the 18:25 entry (Gate 1 still fails).
-2. Swap diagnostic v2 on the 32B (with prefill). *Running.*
-3. E0p on Qwen2.5-VL-7B with the same prefill (protocol parity with the 32B).
+2. Swap diagnostic v2 on the 32B (with prefill). **Done**: see the 18:33 entry (range exists; image > text).
+3. E0p on Qwen2.5-VL-7B with the same prefill (protocol parity with the 32B). *Running.*
 4. Swap diagnostic v2 on the 7B with prefill.
 
 **Why:** Gate 1 failed for 7B/8B models (operations at chance when silent). The user chose to test (a) whether silent
@@ -44,6 +44,27 @@ noop3 0.238; noncancel3 0.115. Only ~48% of next-token mass falls on colour word
 ---
 
 ## Fri 2 Oct 2026
+
+### ~18:33: Swap diagnostic v2, Qwen2.5-VL-32B (4-bit, "Answer:" prefill) [Observed]
+`results/qwen2.5-vl-32b-4bit/diag_swap_v2_prefix.jsonl` (chance 0.111):
+
+| Family | Image | Text | D = text − image | Capture img / txt |
+|---|---|---|---|---|
+| minimal (1 swap) | **0.835** | 0.720 | −0.115 | 0.08 / 0.21 |
+| filler3 (1 swap + non-step filler) | 0.800 | 0.695 | −0.105 | 0.11 / 0.20 |
+| pause3 (1 swap + "Do nothing in this step." ×2) | 0.810 | 0.620 | −0.190 | 0.09 / 0.25 |
+| noop3 (1 swap + original NOOP ×2) | 0.585 | 0.305 | −0.280 | 0.26 / **0.57** |
+| chain2 (2 swaps) | 0.507 | 0.383 | −0.124 | 0.09 / 0.14 |
+| noncancel3 (3 swaps) | 0.385 | 0.240 | −0.145 | 0.20 / 0.32 |
+
+By hops (swaps that moved the answer tile): 1 hop image 0.699 / text 0.537; 2 hops 0.276 / 0.149.
+
+- **First setting with dynamic range:** accuracy falls from ~0.8 (1 swap) to ~0.5 (2) to ~0.4 (3) for images.
+- **The sign is the opposite of the visual-depth-tax hypothesis:** image > text at every level, by 0.10–0.15 for genuine
+  updates. With the endpoint fixed, the gap does **not** grow with genuine updates (D(noncancel3) − D(minimal) = −0.03).
+- **Text is far more vulnerable to inert steps**, and the failure is capture (text capture 0.57 at noop3 vs image 0.26).
+  Hypothesis (untested): in text, the original colour word sits at the queried cell's position and can be copied, so
+  inert steps trigger lexical copying. The shared-codebook answer mode and the ASCII/rendered-text controls can test this.
 
 ### ~18:25: E0p, Qwen2.5-VL-32B (4-bit) rotation/flip task [Observed]
 `results/qwen2.5-vl-32b-4bit/E0p/results.jsonl`; 8,360 passes, 818 s, 10.2 items/s, 23.7 GB peak. "Answer:" prefill.
