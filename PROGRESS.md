@@ -3,14 +3,15 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 2 Oct 19:50 IST)
+## Now running (updated 2 Oct 22:50 IST)
 
-Two tmux queues, in order (`tmux ls`; logs in `logs/`):
-1. `step1` ([logs/step1_fmt.sh](logs/step1_fmt.sh)): 7B pilot with all controls under both prefills (format check, grids
-   0–19); 32B codebook under "Answer: \*\*".
-2. `step2` ([logs/step2_confirm.sh](logs/step2_confirm.sh), starts when step1 ends): InternVL3.5-8B pilot/format check →
-   **32B confirmatory run** (grids 100–159, A/B/H/E/G colour + A/B codebook) → 32B CoT on `noncancel5` (H7) →
-   **7B confirmatory run** → InternVL3.5-8B confirmatory run if it passes the u = 1 competence rule. Estimated finish ~23:00 IST.
+**HOLD after step 5 (user, 2 Oct ~22:50 IST):** no new experiments are launched after step 5. Next is a full review from
+scratch with the user, then targeting further weaknesses ([AUDIT.md](AUDIT.md)).
+
+1. `step4` ([logs/step4_codectl.sh](logs/step4_codectl.sh)): codebook confound control (G/H/E in code mode), 32B then
+   InternVL. ETA ~23:05 IST.
+2. `step5` ([logs/step5_gemma.sh](logs/step5_gemma.sh)): Gemma-3-12B-it pilot under both prefills → prefill rule →
+   competence rule → confirmatory run (colour + code incl. G/H/E). ETA ~01:00 IST. **Queue ends here.**
 
 ---
 
