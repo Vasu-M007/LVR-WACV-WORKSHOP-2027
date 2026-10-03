@@ -167,6 +167,70 @@ def fig_order():
     fig.legend(handles=h, loc="upper center", ncol=2, frameon=False, fontsize=6.5, bbox_to_anchor=(0.6, 1.08))
     save(fig, "fig_order")
 
+
+def fig_photo(tag=""):
+    """P10: (a) an example photo grid; (b) stale answers with colour tiles vs photo tiles (image arm, 3 swaps);
+    (c, d) photo grids, 3 swaps: stale share and accuracy when the queried tile, the correct tile or the swap steps are
+    hidden from the question (from layer 0). Solid = registered (32B); dashed = exploratory (pilot rule)."""
+    from gridsim.objects import grid_objects, render as render_objects
+    fig = plt.figure(figsize=(COL2, 1.9))
+    gs = fig.add_gridspec(1, 5, width_ratios=[0.78, 0.42, 1.0, 0.85, 0.85], wspace=0.5)
+    ax = fig.add_subplot(gs[0])
+    names, paths = grid_objects(400)
+    ax.imshow(render_objects(paths, "qwen2.5-vl"))
+    ax.set_axis_off()
+    ax.set_title("(a) photo tiles", loc="left")
+    ax = fig.add_subplot(gs[2])
+    rows = []
+    for m, name in MODELS:
+        f = f"results/{m}/p10_behaviour{tag}.jsonl"
+        if not os.path.exists(f):
+            continue
+        i = len(rows)
+        col = load(f"results/{m}/p1_labelled.jsonl")
+        col = col[(col["mode"] == "code") & (col.cond == "A_img_grid")]
+        ph = load(f)
+        ph = ph[ph.cond == "A_img_grid"]
+        for j, (d, mfc, lab) in enumerate(((col, C["A_img_grid"], "colour"), (ph, "white", "photo"))):
+            e, lo, hi = ci(Boot(d).rate("A_img_grid", ["noncancel3"], "capture"))
+            y = i + (j - 0.5) * 0.3
+            ax.plot([lo, hi], [y, y], color=C["A_img_grid"], lw=1.2, alpha=0.5)
+            ax.plot(e, y, "o", ms=4, color=C["A_img_grid"], mfc=mfc, mew=0.9, label=lab if i == 0 else None, zorder=3)
+        rows.append(name.replace("Qwen2.5-VL-", "Qwen-").replace("InternVL3.5-", "InternVL-").replace("Gemma-3-", "Gemma-"))
+    ax.axvline(CHANCE, color=C["muted"], lw=0.6, ls=(0, (2, 2)))
+    ax.set_yticks(range(len(rows)), rows, fontsize=6.5)
+    ax.set_ylim(len(rows) - 0.5, -0.6)
+    ax.set_xlim(0, 1)
+    ax.set_xlabel("stale (image, 3 swaps)")
+    ax.set_title("(b) colour vs photo", loc="left")
+    ax.legend(loc="upper right", frameon=False, fontsize=6, handletextpad=0.1, borderaxespad=0.1)
+    ax.grid(axis="x", color="#eeeeee", lw=0.5)
+    kms = [(m, n) for m, n in MODELS if os.path.exists(f"results/{m}/p10_knockout{tag}.jsonl")]
+    runs = [("none|-1", "none"), ("source|0", "queried"), ("target|0", "correct"), ("steps|0", "steps")]
+    marks = {"qwen2.5-vl-32b-4bit": "o", "gemma3-27b-4bit": "s", "internvl3.5-8b": "^"}
+    for p_, (key, title) in enumerate((("capture", "(c) stale"), ("correct", "(d) accuracy"))):
+        ax = fig.add_subplot(gs[3 + p_])
+        for m, name in kms:
+            k = load(f"results/{m}/p10_knockout{tag}.jsonl")
+            k = k[(k.cond == "A_img_grid") & (k.family == "noncancel3")]
+            k["layer"] = k.layer.fillna(-1).astype(int)
+            k = k.assign(run=k.cell + "|" + k.layer.astype(str))
+            v = [k[k.run == r][key].mean() for r, _ in runs]
+            reg = m == "qwen2.5-vl-32b-4bit"
+            ax.plot(range(len(runs)), v, ls="-" if reg else (0, (3, 2)), marker=marks.get(m, "o"), ms=3.4, lw=1.0,
+                    color=C["stale"] if key == "capture" else C["correct"], mfc="white" if not reg else None,
+                    label=name.split("-")[0].replace("Qwen2.5", "Qwen-32B").replace("InternVL3.5", "InternVL"))
+        ax.set_xticks(range(len(runs)), [r[1] for r in runs], fontsize=6, rotation=35, ha="right")
+        ax.set_ylim(0, 1)
+        ax.set_title(title, loc="left")
+        ax.set_xlabel("hidden from question", fontsize=6.5, labelpad=1)
+        ax.grid(axis="y", color="#eeeeee", lw=0.5)
+        if p_ == 0:
+            ax.set_ylabel("share (photo, 3 swaps)", fontsize=7)
+        else:
+            ax.legend(loc="upper right", frameon=False, fontsize=5.6, handlelength=1.6)
+    save(fig, "fig_photo" + tag)
+
 P3C = [("internvl3.5-8b", "p3c_knockout", "L_txt_labelled", "InternVL · labelled"),
        ("internvl3.5-8b", "p3c_knockout_colour", "L_txt_labelled", "InternVL · labelled · colour"),
        ("qwen2.5-vl-7b", "p3c_knockout", "L_txt_labelled", "Qwen-7B · labelled"),
@@ -456,7 +520,7 @@ def fig_mechanism():
 
 FIGS = {"signflip": fig_signflip, "operations": fig_operations, "knockout": fig_knockout, "timing": fig_timing,
         "written": fig_written, "heads": fig_heads, "heads_gemma": lambda: fig_heads("gemma3-27b-4bit", "Gemma-3-27B"),
-        "paint": fig_paint, "order": fig_order, "mechanism": fig_mechanism}
+        "paint": fig_paint, "order": fig_order, "photo": fig_photo, "mechanism": fig_mechanism}
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for n in (sys.argv[1:] or FIGS):
