@@ -40,6 +40,17 @@ replication if the pilot passes; story freeze Tue 6 Oct. Dropped before data: P2
 
 ## Sun 4 Oct 2026
 
+### ~04:50 IST: P10 Gemma (exploratory): colour-selected lookup heads carry the stale lookup for photos [Observed, exploratory]
+Excluded from the registered test by the pilot range rule (accuracy below chance because stale answers dominate);
+identical design and analysis. Image readback 0.857; image-arm stale at 3 swaps 0.625 (accuracy 0.072).
+- Queried photo hidden from the question: stale 0.625 → 0.248 (+0.377 [+0.337, +0.418]), accuracy +0.065; correct
+  photo hidden: accuracy −0.027 (floor; `minimal` −0.178); untouched photo: −0.017.
+- Swap steps hidden: stale 0.759, accuracy 0.023 (pooled; − instruction +0.254).
+- **Heads chosen on the colour grids** (P3e lists), queried photo hidden in 64 heads only: colour image-arm heads
+  +0.335 [+0.288, +0.383] (89% of all heads' +0.377), colour text-arm heads +0.238 [+0.198, +0.280], random −0.000.
+  The lookup heads transfer across stimuli (colour → photo) and modalities (text → photo).
+- Timing: the queried photo's effect from half depth is +0.067 (vs +0.377 from layer 0); steps from half depth +0.052.
+
 ### ~03:40 IST: P10 registered (32B): the stale lookup holds with natural photos; all three primaries pass [Observed, pre-registered]
 Amendment 18, fresh grids 400–459, Qwen2.5-VL-32B (image readback 0.956).
 - **P10a passes:** image-arm stale share at 3 swaps 0.293 [0.265, 0.323] (chance 0.111); it grows with swaps
