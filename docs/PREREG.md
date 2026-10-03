@@ -311,7 +311,7 @@ from the instruction sentence, at layer fractions {0, ¼, ½, ¾}; same items; I
 Analyses: `analysis/analyse_phase2.py p3e p3f`, committed with this amendment and dry-run on smoke data. Smoke tests
 used pilot grids 0–3, which no analysis uses.
 
-## Amendment 14 (Sat 3 Oct 2026, 23:04 IST, before any of its data): are the shared heads causally shared? (P3e-transfer)
+## Amendment 14 (Sat 3 Oct 2026, 23:04 IST = commit 0adce62, before any of its data): are the shared heads causally shared? (P3e-transfer)
 **Why:** P3e (InternVL) found that the heads attending from the question to the queried and source entries are largely
 the same for labelled text and for the image (per-head scores: Spearman ρ 0.85; 11 of the two top-16 sets shared,
 chance 0.22). That is correlational, and attention balance is a weak signal in the image arm (pointer AUC 0.37), so

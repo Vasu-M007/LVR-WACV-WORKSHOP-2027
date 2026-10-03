@@ -388,6 +388,70 @@ P3c: attention knockout (fresh grids 220-279; amendments 10-11)
   REPLICATION H10c capture(L) - capture(A), noncancel3: -0.097 [-0.148, -0.047]  * | accuracy(L, noncancel3) 0.283, upper 95% bound 0.315 vs chance 1/9 -> not shown below chance
 
 ====================================================================================================
+P3e: lookup heads (code mode; heads chosen on grids 220-249, tested on 250-279)
+====================================================================================================
+
+## internvl3.5-8b
+  A_img_grid: lookup heads (top 16 by attention to the queried + source entries, selection grids): [(13, 10), (20, 15), (15, 8), (17, 27), (21, 18), (23, 10), (15, 11), (0, 5)] ...
+    pointer index (source - queried attention, top-16 heads) predicts correct vs stale answer: AUC 0.371 [0.304, 0.445] (n correct 199, stale 239) -> not shown
+      minimal    AUC 0.398
+      noncancel3 AUC 0.344
+    knockout of the queried entry from the readout, noncancel3: all heads: stale reduction +0.407 [+0.360, +0.453]  * | accuracy change +0.097 [+0.053, +0.143]  *
+      k=  4: top heads: stale reduction +0.070 (acc +0.030) | random heads: stale reduction -0.013 (acc -0.003) | top - random +0.083 [+0.050, +0.120]  * | top - half of all -0.133 [-0.165, -0.100]  *
+      k= 16: top heads: stale reduction +0.100 (acc +0.027) | random heads: stale reduction +0.003 (acc +0.007) | top - random +0.097 [+0.063, +0.130]  * | top - half of all -0.103 [-0.137, -0.068]  *
+      k= 64: top heads: stale reduction +0.217 (acc +0.053) | random heads: stale reduction -0.007 (acc +0.000) | top - random +0.223 [+0.183, +0.260]  * | top - half of all +0.013 [-0.023, +0.048]
+    knockout of the queried entry from the readout, pooled: all heads: stale reduction +0.385 [+0.338, +0.427]  * | accuracy change +0.105 [+0.067, +0.137]  *
+      k=  4: top heads: stale reduction +0.098 (acc +0.038) | random heads: stale reduction -0.005 (acc -0.002) | top - random +0.103 [+0.080, +0.127]  * | top - half of all -0.094 [-0.113, -0.073]  *
+      k= 16: top heads: stale reduction +0.130 (acc +0.048) | random heads: stale reduction +0.003 (acc +0.003) | top - random +0.127 [+0.097, +0.157]  * | top - half of all -0.062 [-0.088, -0.036]  *
+      k= 64: top heads: stale reduction +0.232 (acc +0.083) | random heads: stale reduction -0.002 (acc -0.002) | top - random +0.233 [+0.197, +0.268]  * | top - half of all +0.039 [+0.010, +0.066]  *
+  L_txt_labelled: lookup heads (top 16 by attention to the queried + source entries, selection grids): [(23, 10), (13, 10), (15, 11), (20, 15), (24, 5), (24, 29), (19, 13), (17, 27)] ...
+    PRIMARY pointer index (source - queried attention, top-16 heads) predicts correct vs stale answer: AUC 0.639 [0.588, 0.686] (n correct 199, stale 361) -> where the lookup heads look predicts the answer
+      minimal    AUC 0.627
+      noncancel3 AUC 0.638
+    knockout of the queried entry from the readout, noncancel3: all heads: stale reduction +0.763 [+0.703, +0.820]  * | accuracy change +0.287 [+0.223, +0.360]  *
+      k=  4: top heads: stale reduction +0.023 (acc +0.017) | random heads: stale reduction -0.010 (acc -0.007) | top - random +0.033 [+0.013, +0.057]  * | top - half of all -0.358 [-0.395, -0.322]  *
+      k= 16: top heads: stale reduction +0.153 (acc +0.073) | random heads: stale reduction -0.010 (acc -0.007) | top - random +0.163 [+0.123, +0.210]  * | top - half of all -0.228 [-0.277, -0.178]  *  <- PRIMARY => not shown
+      k= 64: top heads: stale reduction +0.310 (acc +0.140) | random heads: stale reduction -0.010 (acc -0.003) | top - random +0.320 [+0.263, +0.377]  * | top - half of all -0.072 [-0.123, -0.020]  *
+    knockout of the queried entry from the readout, pooled: all heads: stale reduction +0.582 [+0.545, +0.617]  * | accuracy change +0.255 [+0.207, +0.307]  *
+      k=  4: top heads: stale reduction +0.020 (acc +0.013) | random heads: stale reduction -0.007 (acc -0.007) | top - random +0.027 [+0.012, +0.042]  * | top - half of all -0.271 [-0.293, -0.248]  *
+      k= 16: top heads: stale reduction +0.122 (acc +0.067) | random heads: stale reduction -0.007 (acc -0.005) | top - random +0.128 [+0.103, +0.157]  * | top - half of all -0.169 [-0.198, -0.139]  *
+      k= 64: top heads: stale reduction +0.258 (acc +0.125) | random heads: stale reduction -0.007 (acc -0.005) | top - random +0.265 [+0.230, +0.302]  * | top - half of all -0.032 [-0.064, -0.001]  *
+  cross-modal transfer (amendment 14): hide the queried entry from the readout in the OTHER arm's top heads
+    A_img noncancel3, k=16: stale reduction with the other arm's heads +0.100 [+0.070, +0.130]  * | own heads +0.100 | random +0.003 | transferred - random +0.097 [+0.067, +0.127]  * | transferred - half of own +0.050 [+0.022, +0.080]  *
+    A_img noncancel3, k=64: stale reduction with the other arm's heads +0.253 [+0.213, +0.290]  * | own heads +0.217 | random -0.007 | transferred - random +0.260 [+0.220, +0.297]  * | transferred - half of own +0.145 [+0.118, +0.170]  *  <- PRIMARY => shared heads, causally
+    L_txt noncancel3, k=16: stale reduction with the other arm's heads +0.117 [+0.083, +0.153]  * | own heads +0.153 | random -0.010 | transferred - random +0.127 [+0.090, +0.167]  * | transferred - half of own +0.040 [+0.017, +0.067]  *
+    L_txt noncancel3, k=64: stale reduction with the other arm's heads +0.283 [+0.233, +0.337]  * | own heads +0.310 | random -0.010 | transferred - random +0.293 [+0.240, +0.347]  * | transferred - half of own +0.128 [+0.097, +0.160]  *  <- PRIMARY => shared heads, causally
+  cross-modal: Spearman rho of head lookup scores, text vs image arm 0.847; top-16 overlap 11 (chance 0.22, hypergeometric p 1.7e-19); shared heads [(13, 10), (15, 8), (15, 9), (15, 11), (17, 27), (19, 13), (20, 15), (21, 10), (21, 11), (23, 10), (24, 5)]
+
+## qwen2.5-vl-7b
+  L_txt_labelled: lookup heads (top 16 by attention to the queried + source entries, selection grids): [(19, 17), (19, 22), (22, 1), (12, 24), (24, 21), (16, 1), (14, 8), (14, 12)] ...
+    PRIMARY pointer index (source - queried attention, top-16 heads) predicts correct vs stale answer: AUC 0.429 [0.374, 0.491] (n correct 140, stale 354) -> not shown
+      minimal    AUC 0.339
+      noncancel3 AUC 0.352
+    knockout of the queried entry from the readout, noncancel3: all heads: stale reduction +0.717 [+0.663, +0.770]  * | accuracy change +0.133 [+0.097, +0.173]  *
+      k=  4: top heads: stale reduction +0.010 (acc +0.000) | random heads: stale reduction +0.000 (acc +0.000) | top - random +0.010 [-0.013, +0.033] | top - half of all -0.348 [-0.377, -0.322]  *
+      k= 16: top heads: stale reduction +0.067 (acc +0.017) | random heads: stale reduction -0.010 (acc -0.007) | top - random +0.077 [+0.043, +0.110]  * | top - half of all -0.292 [-0.327, -0.255]  *  <- PRIMARY => not shown
+      k= 64: top heads: stale reduction +nan (acc +nan) | random heads: stale reduction +nan (acc +nan) | top - random +nan [+nan, +nan] | top - half of all +nan [+nan, +nan]
+    knockout of the queried entry from the readout, pooled: all heads: stale reduction +0.537 [+0.497, +0.578]  * | accuracy change +0.080 [+0.050, +0.117]  *
+      k=  4: top heads: stale reduction +0.045 (acc +0.020) | random heads: stale reduction +0.000 (acc -0.002) | top - random +0.045 [+0.025, +0.067]  * | top - half of all -0.223 [-0.242, -0.206]  *
+      k= 16: top heads: stale reduction +0.083 (acc +0.033) | random heads: stale reduction -0.010 (acc -0.007) | top - random +0.093 [+0.068, +0.120]  * | top - half of all -0.185 [-0.208, -0.161]  *
+      k= 64: top heads: stale reduction +nan (acc +nan) | random heads: stale reduction +nan (acc +nan) | top - random +nan [+nan, +nan] | top - half of all +nan [+nan, +nan]
+
+====================================================================================================
+P3f: the question without the swap steps (code mode, grids 220-279)
+====================================================================================================
+
+## internvl3.5-8b  (layers [0, 9, 18, 27])
+  A_img pooled    : none acc 0.331 stale 0.389 | steps hidden from l>=0: acc 0.014 stale 0.882 | stale(steps) - stale(instruction) +0.518 [+0.481, +0.553]  * | acc(instruction) - acc(steps) +0.333 [+0.305, +0.362]  *  <- PRIMARY => without the steps, the lookup lands on the queried cell's original value
+      by layer (steps hidden from l>=): l>=0: acc 0.01 stale 0.88 | l>=9: acc 0.02 stale 0.81 | l>=18: acc 0.06 stale 0.51 | l>=27: acc 0.33 stale 0.39
+  A_img noncancel3: none acc 0.225 stale 0.395 | steps hidden from l>=0: acc 0.013 stale 0.888 | stale(steps) - stale(instruction) +0.498 [+0.450, +0.545]  * | acc(instruction) - acc(steps) +0.242 [+0.208, +0.275]  *
+  A_img minimal   : none acc 0.437 stale 0.383 | steps hidden from l>=0: acc 0.015 stale 0.877 | stale(steps) - stale(instruction) +0.538 [+0.502, +0.573]  * | acc(instruction) - acc(steps) +0.425 [+0.387, +0.462]  *
+  L_txt pooled    : none acc 0.309 stale 0.616 | steps hidden from l>=0: acc 0.000 stale 0.994 | stale(steps) - stale(instruction) +0.507 [+0.479, +0.535]  * | acc(instruction) - acc(steps) +0.395 [+0.373, +0.417]  *  <- PRIMARY => without the steps, the lookup lands on the queried cell's original value
+      by layer (steps hidden from l>=): l>=0: acc 0.00 stale 0.99 | l>=9: acc 0.00 stale 0.99 | l>=18: acc 0.02 stale 0.94 | l>=27: acc 0.31 stale 0.62
+  L_txt noncancel3: none acc 0.068 stale 0.803 | steps hidden from l>=0: acc 0.000 stale 0.995 | stale(steps) - stale(instruction) +0.388 [+0.348, +0.430]  * | acc(instruction) - acc(steps) +0.185 [+0.155, +0.213]  *
+  L_txt minimal   : none acc 0.550 stale 0.428 | steps hidden from l>=0: acc 0.000 stale 0.993 | stale(steps) - stale(instruction) +0.625 [+0.593, +0.657]  * | acc(instruction) - acc(steps) +0.605 [+0.577, +0.635]  *
+
+====================================================================================================
 P2: state format x codebook format (code mode, grids 160-219)
 ====================================================================================================
 
