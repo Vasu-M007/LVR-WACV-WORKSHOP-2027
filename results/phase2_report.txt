@@ -13,6 +13,9 @@ P1: labelled-text baseline (fresh grids 160-219)
   P1a: A - L -0.072 [-0.100, -0.042]  * | A - B +0.212 [+0.185, +0.238]  * | ratio -0.34 -> indexing EXPLAINS it
        L - B +0.283 [+0.253, +0.314]  *
   P1c: L2 - L +0.048 [+0.019, +0.077]  *
+  H10a: [A - L](noncancel3) - [A - L](minimal) +0.113 [+0.058, +0.168]  * | (exploratory, noncancel5) +0.105 [+0.057, +0.155]  *
+  (exploratory) chance-corrected retention vs minimal, R_A - R_L: noncancel3 +0.013 [-0.048, +0.079] (R_A +0.18, R_L +0.17) | noncancel5 -0.027 [-0.069, +0.019] (R_A +0.05, R_L +0.07)
+  H10c: capture(L) - capture(A), noncancel3 +0.073 [+0.030, +0.117]  * | capture L 0.493, A 0.420
   accuracy by position of the queried cell in its row (0 = first):
     col                       0      1      2
     cond                                     
@@ -31,6 +34,8 @@ P1: labelled-text baseline (fresh grids 160-219)
   P1b: A - L -0.062 [-0.086, -0.036]  * | A - B +0.098 [+0.073, +0.123]  * | ratio -0.63 -> indexing EXPLAINS it
        L - B +0.159 [+0.134, +0.185]  *
   P1c: L2 - L +0.040 [+0.016, +0.063]  *
+  H10b: [A - L](noncancel3) - [A - L](minimal) +0.053 [-0.002, +0.110] | (exploratory, noncancel5) +0.017 [-0.035, +0.067]
+  (exploratory) chance-corrected retention vs minimal, R_A - R_L: noncancel3 -0.006 [-0.067, +0.055] (R_A +0.34, R_L +0.34) | noncancel5 -0.068 [-0.119, -0.020]  * (R_A +0.16, R_L +0.23)
   accuracy by position of the queried cell in its row (0 = first):
     col                       0      1      2
     cond                                     
@@ -50,6 +55,9 @@ P1: labelled-text baseline (fresh grids 160-219)
   P1a: A - L +0.010 [-0.016, +0.036] | A - B +0.153 [+0.128, +0.179]  * | ratio 0.07 -> indexing EXPLAINS it
        L - B +0.143 [+0.123, +0.165]  *
   P1c: L2 - L -0.045 [-0.063, -0.026]  *
+  H10a: [A - L](noncancel3) - [A - L](minimal) +0.287 [+0.233, +0.342]  * | (exploratory, noncancel5) +0.227 [+0.180, +0.275]  *
+  (exploratory) chance-corrected retention vs minimal, R_A - R_L: noncancel3 +0.444 [+0.328, +0.578]  * (R_A +0.33, R_L -0.12) | noncancel5 +0.217 [+0.147, +0.290]  * (R_A +0.02, R_L -0.19)
+  H10c: capture(L) - capture(A), noncancel3 +0.428 [+0.390, +0.465]  * | capture L 0.822, A 0.393
   accuracy by position of the queried cell in its row (0 = first):
     col                       0      1      2
     cond                                     
@@ -68,6 +76,8 @@ P1: labelled-text baseline (fresh grids 160-219)
   P1b: A - L -0.188 [-0.220, -0.157]  * | A - B +0.005 [-0.020, +0.031] | ratio -37.50 -> indexing EXPLAINS it
        L - B +0.193 [+0.163, +0.223]  *
   P1c: L2 - L -0.061 [-0.091, -0.031]  *
+  H10b: [A - L](noncancel3) - [A - L](minimal) +0.332 [+0.277, +0.385]  * | (exploratory, noncancel5) +0.373 [+0.322, +0.427]  *
+  (exploratory) chance-corrected retention vs minimal, R_A - R_L: noncancel3 +0.243 [+0.110, +0.377]  * (R_A +0.49, R_L +0.25) | noncancel5 +0.082 [-0.023, +0.191] (R_A +0.09, R_L +0.01)
   accuracy by position of the queried cell in its row (0 = first):
     col                       0      1      2
     cond                                     
@@ -87,6 +97,9 @@ P1: labelled-text baseline (fresh grids 160-219)
   P1a: A - L -0.057 [-0.082, -0.032]  * | A - B +0.079 [+0.060, +0.098]  * | ratio -0.72 -> indexing EXPLAINS it
        L - B +0.136 [+0.109, +0.162]  *
   P1c: L2 - L +0.049 [+0.023, +0.077]  *
+  H10a: [A - L](noncancel3) - [A - L](minimal) +0.143 [+0.093, +0.190]  * | (exploratory, noncancel5) +0.178 [+0.130, +0.227]  *
+  (exploratory) chance-corrected retention vs minimal, R_A - R_L: noncancel3 -0.226 [-0.489, -0.049]  * (R_A -0.55, R_L -0.32) | noncancel5 -0.017 [-0.283, +0.201] (R_A -0.42, R_L -0.40)
+  H10c: capture(L) - capture(A), noncancel3 +0.250 [+0.207, +0.292]  * | capture L 0.795, A 0.545
   accuracy by position of the queried cell in its row (0 = first):
     col                       0      1      2
     cond                                     
@@ -105,6 +118,8 @@ P1: labelled-text baseline (fresh grids 160-219)
   P1b: A - L -0.109 [-0.136, -0.085]  * | A - B +0.104 [+0.080, +0.127]  * | ratio -1.05 -> indexing EXPLAINS it
        L - B +0.213 [+0.188, +0.239]  *
   P1c: L2 - L +0.021 [+0.000, +0.042]
+  H10b: [A - L](noncancel3) - [A - L](minimal) +0.262 [+0.208, +0.310]  * | (exploratory, noncancel5) +0.285 [+0.233, +0.337]  *
+  (exploratory) chance-corrected retention vs minimal, R_A - R_L: noncancel3 +0.011 [-0.045, +0.063] (R_A -0.06, R_L -0.07) | noncancel5 +0.053 [+0.000, +0.106]  * (R_A -0.04, R_L -0.09)
   accuracy by position of the queried cell in its row (0 = first):
     col                       0      1      2
     cond                                     
@@ -112,3 +127,69 @@ P1: labelled-text baseline (fresh grids 160-219)
     B_txt_rows            0.390  0.311  0.222
     L2_txt_labelled_shuf  0.834  0.861  0.724
     L_txt_labelled        0.764  0.845  0.628
+
+## gemma3-27b-4bit  (35520 items; conds ['A_img_grid', 'B_txt_rows', 'L2_txt_labelled_shuf', 'L_txt_labelled'])
+  code accuracy:
+    family                readback  minimal  filler3  noop3  chain2  noncancel3  noncancel5
+    cond                                                                                   
+    A_img_grid               0.944    0.683    0.568  0.380   0.272       0.180       0.077
+    B_txt_rows               0.889    0.467    0.430  0.202   0.210       0.077       0.042
+    L2_txt_labelled_shuf     1.000    0.980    0.963  0.802   0.501       0.435       0.175
+    L_txt_labelled           1.000    0.950    0.915  0.657   0.491       0.332       0.143
+  P1a: A - L -0.209 [-0.243, -0.174]  * | A - B +0.160 [+0.135, +0.187]  * | ratio -1.31 -> indexing EXPLAINS it
+       L - B +0.369 [+0.340, +0.398]  *
+  P1c: L2 - L +0.067 [+0.042, +0.092]  *
+  H10a: [A - L](noncancel3) - [A - L](minimal) +0.115 [+0.070, +0.162]  * | (exploratory, noncancel5) +0.200 [+0.148, +0.247]  *
+  (exploratory) chance-corrected retention vs minimal, R_A - R_L: noncancel3 -0.143 [-0.200, -0.080]  * (R_A +0.12, R_L +0.26) | noncancel5 -0.099 [-0.145, -0.053]  * (R_A -0.06, R_L +0.04)
+  H10c: capture(L) - capture(A), noncancel3 -0.130 [-0.172, -0.088]  * | capture L 0.442, A 0.572
+  accuracy by position of the queried cell in its row (0 = first):
+    col                       0      1      2
+    cond                                     
+    A_img_grid            0.794  0.495  0.569
+    B_txt_rows            0.593  0.395  0.342
+    L2_txt_labelled_shuf  0.988  0.997  0.929
+    L_txt_labelled        0.942  0.995  0.862
+  capture | error: A_img_ 0.642  B_txt_ 0.701  L2_txt 0.450  L_txt_ 0.680
+  colour accuracy:
+    family                readback  minimal  filler3  noop3  chain2  noncancel3  noncancel5
+    cond                                                                                   
+    A_img_grid               0.937    0.757    0.667  0.545   0.346       0.252       0.153
+    B_txt_rows               0.939    0.752    0.697  0.508   0.358       0.277       0.162
+    L2_txt_labelled_shuf     1.000    0.998    0.993  0.972   0.552       0.577       0.337
+    L_txt_labelled           1.000    0.998    0.988  0.970   0.544       0.562       0.340
+  P1b: A - L -0.276 [-0.304, -0.247]  * | A - B -0.010 [-0.033, +0.013] | ratio 27.58 -> indexing EXPLAINS it
+       L - B +0.266 [+0.234, +0.297]  *
+  P1c: L2 - L +0.007 [-0.010, +0.025]
+  H10b: [A - L](noncancel3) - [A - L](minimal) -0.068 [-0.113, -0.022]  * | (exploratory, noncancel5) +0.055 [+0.007, +0.103]  *
+  (exploratory) chance-corrected retention vs minimal, R_A - R_L: noncancel3 -0.290 [-0.341, -0.236]  * (R_A +0.22, R_L +0.51) | noncancel5 -0.193 [-0.239, -0.149]  * (R_A +0.07, R_L +0.26)
+  accuracy by position of the queried cell in its row (0 = first):
+    col                       0      1      2
+    cond                                     
+    A_img_grid            0.879  0.611  0.628
+    B_txt_rows            0.855  0.574  0.727
+    L2_txt_labelled_shuf  0.995  1.000  0.992
+    L_txt_labelled        1.000  1.000  0.980
+
+====================================================================================================
+P4: inert-step wording (grids 100-159)
+====================================================================================================
+
+====================================================================================================
+P3a: answer-position masking, code mode (32B, grids 160-219)
+====================================================================================================
+
+====================================================================================================
+P2: state format x codebook format (code mode, grids 160-219)
+====================================================================================================
+
+====================================================================================================
+P5: CoT vs silent on the same items (code mode, grids 160-219)
+====================================================================================================
+
+====================================================================================================
+P6: robustness (code mode, grids 160-219, pooled)
+====================================================================================================
+
+====================================================================================================
+P7: shapes instead of colours (code mode, grids 160-219)
+====================================================================================================

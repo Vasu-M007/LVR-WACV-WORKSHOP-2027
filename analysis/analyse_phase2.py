@@ -62,6 +62,22 @@ if "p1" in want:
                 log(f"       L - B {fmt(r('L_txt_labelled', 'B_txt_rows'))}")
             if {"L_txt_labelled", "L2_txt_labelled_shuf"} <= have:
                 log(f"  P1c: L2 - L {fmt(r('L2_txt_labelled_shuf', 'L_txt_labelled'))}")
+            # H10 (Amendment 7): does the image gain ground on labelled text as genuine updates accumulate?
+            if {"A_img_grid", "L_txt_labelled"} <= have:
+                gap = lambda f: B.rate("A_img_grid", [f]) - B.rate("L_txt_labelled", [f])
+                tag = "H10a" if mode == "code" else "H10b"
+                log(f"  {tag}: [A - L](noncancel3) - [A - L](minimal) {fmt(gap('noncancel3') - gap('minimal'))}"
+                    f" | (exploratory, noncancel5) {fmt(gap('noncancel5') - gap('minimal'))}")
+                # exploratory scale check (not registered): an absolute-difference interaction can be produced by the
+                # starting level alone, so compare the share of above-chance accuracy each format keeps from 1 swap
+                ret = lambda c, f: (B.rate(c, [f]) - 1 / 9) / (B.rate(c, ["minimal"]) - 1 / 9)
+                log("  (exploratory) chance-corrected retention vs minimal, R_A - R_L: " + " | ".join(
+                    f"{f} {fmt(ret('A_img_grid', f) - ret('L_txt_labelled', f))} (R_A {ret('A_img_grid', f)[0]:+.2f},"
+                    f" R_L {ret('L_txt_labelled', f)[0]:+.2f})" for f in ("noncancel3", "noncancel5")))
+                if mode == "code":
+                    cap = lambda c: B.rate(c, ["noncancel3"], "capture")
+                    log(f"  H10c: capture(L) - capture(A), noncancel3 {fmt(cap('L_txt_labelled') - cap('A_img_grid'))}"
+                        f" | capture L {cap('L_txt_labelled')[0]:.3f}, A {cap('A_img_grid')[0]:.3f}")
             # row-position profile (minimal + filler3): does labelling remove the position effect?
             y = x[x.family.isin(["minimal", "filler3"])].assign(col=lambda z: z.q % 3)
             prof = y.pivot_table(index="cond", columns="col", values="correct", aggfunc="mean").round(3)

@@ -28,7 +28,7 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
 | Phase 0: rotations / flips (D4) feasibility | Done. Infeasible silently for every model (all near chance at ≥ 3 operations) |
 | Phase 1: confirmatory swap experiments (grids 100–159; Qwen2.5-VL-32B, -7B, InternVL3.5-8B) | Done |
 | Phase 2: P1 labelled-text baseline (fresh grids 160–219; 32B, InternVL, 7B) | Done |
-| Phase 2: Gemma-3-27B (non-Qwen language model) | Running: passed both competence rules; its P1 run is the clean test of H10 |
+| Phase 2: Gemma-3-27B (non-Qwen language model) | Done (3 Oct): P1 replicates; H10 only partly holds (see finding 3) |
 | Phase 2: mechanism (P3a′ masking, P3b probes), P7 shapes, P5′ chain-of-thought | Queued on the GPU (see [jobs/](jobs/)) |
 | Writing | Not started; claims are frozen only after the queued experiments |
 
@@ -36,8 +36,8 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
 
 1. **No visual depth tax** (pre-registered H5). With the endpoint fixed, the image–text gap does not move against the
    image as genuine updates are added: Qwen2.5-VL-32B +0.045 [−0.007, +0.097], InternVL3.5-8B +0.045 [−0.005, +0.090]
-   at 3 swaps (one-sided 95% bounds exclude any tax). Against labelled text (finding 3) the image *gains* ground with depth.
-2. **"Images are tracked better than text" is a text-format artefact** (P1, three models, fresh grids). The row-list
+   at 3 swaps (one-sided 95% bounds exclude any tax). Against labelled text the picture is model-specific (finding 3).
+2. **"Images are tracked better than text" is a text-format artefact** (P1, four models, fresh grids). The row-list
    text format (`Row 2: yellow, brown, black`) makes the model locate the k-th word of a row; giving the same state as
    labelled lines (`middle-right: black`) removes every image advantage. Code mode, image − text, pooled 1 and 3 swaps:
 
@@ -46,20 +46,24 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
    | Qwen2.5-VL-32B (4-bit) | +0.212 [+0.185, +0.238] | **−0.072 [−0.100, −0.042]** |
    | InternVL3.5-8B | +0.153 [+0.128, +0.179] | +0.010 [−0.016, +0.036] |
    | Qwen2.5-VL-7B | +0.079 [+0.060, +0.098] | **−0.057 [−0.082, −0.032]** |
+   | Gemma-3-27B (4-bit; confirmatory) | +0.160 [+0.135, +0.187] | **−0.209 [−0.243, −0.174]** |
 
-3. **Read-vs-update crossover** (H10; *discovered* in P1, being confirmed). Labelled text is the easiest format to
-   *read* but loses its lead as silent updates accumulate; in InternVL and the 7B it collapses below chance, with most
-   answers being the cell's *original* colour (source-state capture). Code mode, labelled text vs image:
+3. **Read-vs-update crossover: model-specific, not general** (H10; discovered in three models, tested on Gemma).
+   Labelled text is the easiest format to *read*. In InternVL and the 7B it collapses below chance as silent updates
+   accumulate, with most answers being the cell's *original* colour (source-state capture). Code mode, labelled / image:
 
    | Model | 1 swap (labelled / image) | 3 swaps | 5 swaps | labelled answers = original colour, 1 → 5 swaps |
    |---|---|---|---|---|
    | Qwen2.5-VL-32B | 0.760 / 0.632 | 0.222 / 0.207 | 0.158 / 0.135 | 0.21 → 0.49 |
    | InternVL3.5-8B | 0.555 / 0.422 | **0.060** / 0.213 | **0.025** / 0.118 | 0.43 → 0.92 |
    | Qwen2.5-VL-7B | 0.357 / 0.228 | **0.032** / 0.047 | **0.012** / 0.062 | 0.40 → 0.87 |
+   | Gemma-3-27B | 0.950 / 0.683 | 0.332 / 0.180 | 0.143 / 0.077 | 0.05 → 0.59 (image 0.16 → 0.66) |
 
-   All three models share a Qwen-family language model. Gemma-3-27B's pilot (grids 0–19, colour) shows labelled text at
-   1.00 / 0.54 / 0.35 for 1 / 3 / 5 swaps with **no collapse**, so the crossover may be model-family specific; Gemma's
-   confirmatory run decides.
+   Gemma (confirmatory): the registered code-mode test holds (+0.115 [+0.070, +0.162]) but the colour-mode test and the
+   capture test reverse (labelled text captures *less* than the image). An exploratory scale check (share of
+   above-chance accuracy kept from 1 to 3 swaps) shows the image holding up better only in InternVL (+0.444); the 32B
+   is even (+0.013) and Gemma favours labelled text (−0.143). So the absolute-difference test mostly reflects labelled
+   text starting near ceiling; the genuine collapse is specific to InternVL and the 7B.
 4. **What did not hold:** the pre-registered "pixel channel" account (H3), a general "inert steps hurt text" effect (H6
    is a row-list effect), and any claim that chain-of-thought dissociates the modalities (H7 hit ceiling).
 
@@ -87,9 +91,9 @@ explog.jsonl         compute log: one line per GPU run (model, passes, runtime, 
 | H1–H9 | Confirmatory swap contrasts (grids 100–159) | `experiments/swaps/swap_confirm.py` | `swap_confirm.jsonl` | PREREG + Am. 1–4 | See PROGRESS (2 Oct) |
 | H7 | Chain-of-thought, 5 swaps | `experiments/swaps/swap_cot_confirm.py` | `swap_cot_confirm.jsonl` | PREREG | Ceiling: inconclusive |
 | H8 | Late access to state tokens (7B) | `experiments/mechanism/h8_mask.py` | `h8_mask.jsonl` | Am. 2 | Guarded: access necessary |
-| P1 | Is the image advantage a text-indexing artefact? | `experiments/swaps/swap_confirm.py --exp p1_labelled` | `p1_labelled.jsonl` | Am. 5 | Yes, in all 3 models |
-| H10 | Depth × text format (labelled text) | P1 data | `p1_labelled.jsonl` | Am. 7, 9 | Discovery (3 models); Gemma = clean test |
-| G27 | Gemma-3-27B: competence + P1 | `swap_pilot.py`, `swap_confirm.py` | `results/gemma3-27b-4bit/` | Am. 5, 9 | Admitted; P1 running |
+| P1 | Is the image advantage a text-indexing artefact? | `experiments/swaps/swap_confirm.py --exp p1_labelled` | `p1_labelled.jsonl` | Am. 5 | Yes, in all 4 models |
+| H10 | Depth × text format (labelled text) | P1 data | `p1_labelled.jsonl` | Am. 7, 9 | Gemma: H10a holds, H10b/c reverse; model-specific |
+| G27 | Gemma-3-27B: competence + P1 | `swap_pilot.py`, `swap_confirm.py` | `results/gemma3-27b-4bit/` | Am. 5, 9 | Done; P1 replicates |
 | P3a′ | Is labelled-text capture late re-reading of the queried line? | `experiments/mechanism/p3_line_mask.py` | `p3_line_mask.jsonl` | Am. 8 | Queued |
 | P3b | Is the updated colour decodable when the model copies? | `experiments/mechanism/p3_probe_dump.py` + `analysis/p3_probe.py` | `p3_hidden_*.npy` (not in git), `p3_probe.txt` | Am. 5, 7 | Queued |
 | P5′ | Does chain-of-thought rescue labelled text at depth? | `experiments/phase2/p5_cot.py` | `p5b_cot_labelled.jsonl` | Am. 7 | Queued |

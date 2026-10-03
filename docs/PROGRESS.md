@@ -3,15 +3,16 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 3 Oct ~16:00 IST)
+## Now running (updated 3 Oct ~16:40 IST)
 
 **Repository restructured** (3 Oct): library in `gridsim/`, scripts in `experiments/` and `analysis/`, the GPU queue in
 `jobs/`, documents in `docs/` (this file). Behaviour unchanged (identical prompt/image hashes; `verify_claims.py` 53/53;
 reports regenerate byte-identically). Old → new file names: [README.md](README.md#old-file-names--new-locations-prereg-and-older-progress-entries-use-the-old-names).
 Older entries below use the old file names.
 
-GPU queue (`jobs/queue/`, run by `jobs/runner.sh`): **Gemma-3-27B P1** (running; the clean test of H10) → P3b hidden
-states (32B, InternVL) → P3a′ single-cell masking (InternVL) → P7 shapes (32B, InternVL) → P5′ chain-of-thought (InternVL).
+Gemma-3-27B P1 finished 16:24 IST (entry below). GPU queue (`jobs/queue/`, run by `jobs/runner.sh`): **P3b hidden
+states, 32B** (running) → P3b InternVL → P3a′ single-cell masking (InternVL) → P7 shapes (32B, InternVL) → P5′
+chain-of-thought (InternVL).
 Dropped before data: P2, P4, P6, Gemma on grids 100–159 (Amendment 6). On hold: P3a (Amendment 8).
 
 ---
@@ -39,6 +40,43 @@ Dropped before data: P2, P4, P6, Gemma on grids 100–159 (Amendment 6). On hold
 ---
 
 ## Sat 3 Oct 2026
+
+### ~16:40 IST: Gemma-3-27B P1, the confirmatory test of H10 [Observed, pre-registered]
+`results/gemma3-27b-4bit/p1_labelled.jsonl` (35,520 passes, prefill `Answer: **`, grids 160–219). Its data did not
+exist when Amendments 5, 7 and 9 were pushed, so every test below is confirmatory for this model.
+
+| Code mode | 1 swap | noop3 | chain2 | 3 swaps | 5 swaps |
+|---|---|---|---|---|---|
+| A image | 0.683 | 0.380 | 0.272 | 0.180 | 0.077 |
+| B row list | 0.467 | 0.202 | 0.210 | 0.077 | 0.042 |
+| L labelled | 0.950 | 0.657 | 0.491 | 0.332 | 0.143 |
+| L2 labelled, shuffled | 0.980 | 0.802 | 0.501 | 0.435 | 0.175 |
+
+Colour mode: A 0.757 / 0.252 / 0.153 and L 0.998 / 0.562 / 0.340 at 1 / 3 / 5 swaps.
+
+| Test (registered rule) | Result | Verdict |
+|---|---|---|
+| P1a code: image − labelled | −0.209 [−0.243, −0.174] (image − row list +0.160) | indexing explains it |
+| P1b colour: image − labelled | −0.276 [−0.304, −0.247] (image − row list −0.010) | indexing explains it |
+| H10a code: change of (image − labelled), 3 swaps vs 1 | +0.115 [+0.070, +0.162] | holds |
+| H10b colour: same | −0.068 [−0.113, −0.022] | fails (reversed) |
+| H10c code: capture(labelled) − capture(image), 3 swaps | −0.130 [−0.172, −0.088] | fails (reversed) |
+
+- **P1 replicates in a non-Qwen language model:** the image advantage over row lists (+0.160) becomes a large
+  disadvantage against labelled lines. The artefact now holds in 4 of 4 models.
+- **H10 is not general.** Only the absolute-difference test in code mode holds. Gemma's labelled text does not fall
+  back to the original colour more than its image does (code capture at 3 swaps: labelled 0.44, image 0.57; colour:
+  labelled 0.05, image 0.36).
+- **Exploratory scale check (not registered; in `analysis/analyse_phase2.py`).** An absolute-difference interaction
+  can come from the starting level alone: labelled text starts near ceiling, so it has more to lose. Measured as the
+  share of above-chance accuracy (chance 1/9) kept from 1 to 3 swaps, R_A − R_L is: InternVL +0.444 [+0.328, +0.578]
+  (code) and +0.243 (colour); 32B +0.013 [−0.048, +0.079] (code) and −0.006 (colour); Gemma −0.143 [−0.200, −0.080]
+  (code) and −0.290 (colour). The 7B is too close to chance at 1 swap for this ratio to be stable.
+- **Reading:** the image holding up better at depth than labelled text is a property of InternVL (and plausibly the 7B,
+  through its labelled-text capture 0.40 → 0.87), not of VLMs in general. In the 32B the two formats lose the same share;
+  in Gemma labelled text holds up better. The 32B's and Gemma's positive H10a mostly reflect the starting level.
+- Capture at depth is common to every model in code mode for **both** formats (image 0.39–0.66 at 5 swaps). Only in
+  InternVL and the 7B does labelled text capture far more than the image.
 
 ### ~15:10 IST: P1 on InternVL and the 7B; the depth crossover (H10, discovered) [Observed]
 `results/{internvl3.5-8b,qwen2.5-vl-7b}/p1_labelled.jsonl` (35,520 passes each). Full tables: `results/phase2_report.txt`.
