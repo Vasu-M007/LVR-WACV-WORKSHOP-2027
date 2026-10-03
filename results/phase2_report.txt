@@ -391,6 +391,9 @@ P3c: attention knockout (fresh grids 220-279; amendments 10-11)
 P3e: lookup heads (code mode; heads chosen on grids 220-249, tested on 250-279)
 ====================================================================================================
 
+## qwen2.5-vl-32b-4bit
+  selection grids only (amendment 19): Spearman rho of head lookup scores, text vs image 0.877; top-16 overlap 8 of 16 (2560 heads; chance 0.10)
+
 ## internvl3.5-8b
   A_img_grid: lookup heads (top 16 by attention to the queried + source entries, selection grids): [(13, 10), (20, 15), (15, 8), (17, 27), (21, 18), (23, 10), (15, 11), (0, 5)] ...
     pointer index (source - queried attention, top-16 heads) predicts correct vs stale answer: AUC 0.371 [0.304, 0.445] (n correct 199, stale 239) -> not shown
@@ -968,8 +971,12 @@ P10: natural photos of objects in the tiles (code mode)
   A_img pooled     steps hidden from l>=0: stale 0.772, acc 0.027 | stale(steps) - stale(instruction) +0.588 [+0.533, +0.639]  *  <- PRIMARY P10c => without the steps the answer is the original object
   A_img noncancel3 timing: queried tile hidden from l>=0 +0.133 [+0.107, +0.162]  * vs from l>=32 +0.068 [+0.048, +0.090]  * (difference +0.065 [+0.047, +0.085]  *) | correct tile: from 0 +0.157 [+0.127, +0.188]  * vs from 32 +0.093 [+0.067, +0.122]  *
                    steps hidden from l>=32: stale(steps) - stale(instruction) +0.458 [+0.408, +0.508]  *  (move information still needed at half depth if > 0)
+                   heads chosen on COLOUR grids, queried tile hidden: image-arm top-64 +0.017 [+0.003, +0.030]  * | text-arm top-64 +0.003 [-0.010, +0.017] | random-64 +0.000 [-0.012, +0.012]
+                     image top-64 - random +0.017 [+0.002, +0.033]  * | text top-64 - random +0.003 [-0.010, +0.017] | all heads +0.133 [+0.107, +0.162]  *
   A_img pooled     timing: queried tile hidden from l>=0 +0.078 [+0.062, +0.095]  * vs from l>=32 +0.042 [+0.028, +0.055]  * (difference +0.037 [+0.027, +0.047]  *) | correct tile: from 0 +0.218 [+0.190, +0.247]  * vs from 32 +0.120 [+0.101, +0.139]  *
                    steps hidden from l>=32: stale(steps) - stale(instruction) +0.538 [+0.493, +0.581]  *  (move information still needed at half depth if > 0)
+                   heads chosen on COLOUR grids, queried tile hidden: image-arm top-64 +0.011 [+0.003, +0.018]  * | text-arm top-64 +0.004 [-0.003, +0.012] | random-64 +0.000 [-0.006, +0.006]
+                     image top-64 - random +0.011 [+0.003, +0.019]  * | text top-64 - random +0.004 [-0.003, +0.011] | all heads +0.078 [+0.062, +0.095]  *
   L_txt noncancel3 tiles from l>=0: queried hidden: stale reduction +0.497 [+0.453, +0.537]  *, accuracy change +0.242 [+0.203, +0.280]  * | correct hidden: accuracy drop +0.213 [+0.185, +0.243]  * | control hidden: stale reduction -0.028 [-0.050, -0.005]  *
   L_txt minimal    tiles from l>=0: queried hidden: stale reduction +0.058 [+0.037, +0.082]  *, accuracy change +0.038 [+0.015, +0.063]  * | correct hidden: accuracy drop +0.738 [+0.698, +0.778]  * | control hidden: stale reduction -0.015 [-0.028, -0.003]  *
   L_txt pooled     steps hidden from l>=0: stale 0.901, acc 0.014 | stale(steps) - stale(instruction) +0.716 [+0.677, +0.752]  *

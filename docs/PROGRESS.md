@@ -40,6 +40,19 @@ replication if the pilot passes; story freeze Tue 6 Oct. Dropped before data: P2
 
 ## Sun 4 Oct 2026
 
+### ~05:30 IST: P10h (Amendment 19, 32B): registered primary FAILS; head sharing across formats replicates [Observed, pre-registered]
+- **Colour-grid head overlap in the 32B (secondary):** Spearman ρ of head lookup scores, text vs image, 0.877; top-16
+  overlap 8 of 16 (2560 heads; chance 0.10). Cross-format head sharing now holds in four models (InternVL, 7B-not-run,
+  Gemma, 32B: ρ 0.85, 0.90, 0.877).
+- **Primary (both parts): fails.** Photo grids, image arm, 3 swaps, queried photo hidden in 64 heads chosen on the
+  colour grids: image-arm heads − random +0.017 [+0.002, +0.033] (passes, but 13% of the all-heads +0.133); text-arm
+  heads − random +0.003 [−0.010, +0.017] (fails).
+- **Reading:** colour-chosen heads carry most of the photo lookup in Gemma (0.335 of 0.377, exploratory), a small part
+  in InternVL (0.045 vs 0.015 random, of 0.152, exploratory), and very little in the 32B with 64 of 2560 heads
+  (registered). The claim "the same heads read photos" is narrowed to Gemma; the open question is whether the 32B's
+  lookup is spread over more heads (64 is 2.5% of its heads vs 3.2% Gemma, 5.6% InternVL). Exploratory dose check
+  below (k = 256).
+
 ### ~05:10 IST: P10 InternVL and 7B (exploratory); photo test complete in all four models [Observed, exploratory]
 Excluded from the registered test by the pilot rules (InternVL recognition 0.848 here, 0.844 in the pilot; the 7B
 below-chance accuracy); identical design and analysis.

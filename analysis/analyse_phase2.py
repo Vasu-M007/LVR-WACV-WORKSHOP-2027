@@ -18,7 +18,7 @@ want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", 
 
 
 def load(path):
-    if not os.path.exists(path):
+    if not os.path.exists(path) or os.path.getsize(path) == 0:
         return None
     d = pd.read_json(path, lines=True)
     d["correct"], d["capture"] = d.correct.astype(bool), d.capture.astype(bool)
