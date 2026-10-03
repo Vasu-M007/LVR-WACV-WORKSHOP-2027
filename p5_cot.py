@@ -21,6 +21,8 @@ ap.add_argument("--grids", default="160-219")
 ap.add_argument("--n", type=int, default=40)
 ap.add_argument("--max-new", type=int, default=1200)
 ap.add_argument("--bs", type=int, default=20)
+ap.add_argument("--conds", nargs="+", default=["A_img_grid", "B_txt_rows"], help="arms (P5' uses A_img_grid L_txt_labelled)")
+ap.add_argument("--exp", default="p5_cot")
 a = ap.parse_args()
 
 
@@ -45,7 +47,7 @@ for g in range(lo, hi + 1):
 sample = [(f, x) for f in pool for x in random.Random(f"cot5-{f}").sample(pool[f], a.n)]
 
 rows, t0 = [], time.time()
-for cond in ("A_img_grid", "B_txt_rows"):
+for cond in a.conds:
     items = []
     for f, (g, seq, fil, q) in sample:
         names = grid_colours(g)
@@ -74,7 +76,7 @@ for cond in ("A_img_grid", "B_txt_rows"):
                              parsed=code is not None, n_gen=int((new != sc.tok.pad_token_id).sum()), text=txt))
     print(f"{cond}: {sum(r['correct'] for r in rows if r['cond'] == cond)}/{2 * a.n} correct, "
           f"{sum(r['parsed'] for r in rows if r['cond'] == cond)} parsed, {time.time() - t0:.0f} s", flush=True)
-with open(f"results/{a.model}/p5_cot.jsonl", "w") as fh:
+with open(f"results/{a.model}/{a.exp}.jsonl", "w") as fh:
     for r in rows:
         fh.write(json.dumps(r) + "\n")
 print("DONE", flush=True)

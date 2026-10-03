@@ -162,6 +162,20 @@ Each remaining experiment's premise was re-checked on the P1 data (`results/qwen
   P1 run (A/B/L/L2, all families, fresh grids) contains every contrast still in question, including depth.
 - **P5 pending:** decided after InternVL's P1 result.
 
+## Amendment 7 (Sat 3 Oct 2026, ~14:55 IST): H10 (depth x text format) and P5', registered after the P1 discovery
+**Discovery (not pre-registered):** in P1, labelled text beats the image at 1 swap but loses ground as genuine updates
+accumulate. Image − L, change from `minimal` to `noncancel3` (code): 32B +0.113 [+0.058, +0.168], InternVL +0.287
+[+0.233, +0.342]; InternVL's labelled text falls below chance (code 0.060 at 3 swaps) with 82–92% source-colour answers.
+- **H10a (primary, code mode):** [A − L](noncancel3) − [A − L](minimal) > 0 (CI > 0). **H10b (colour mode)**: same.
+  **H10c:** capture(L, noncancel3) − capture(A, noncancel3) > 0 (code). Each model separately.
+- **Status per model:** Gemma-27B = confirmatory (its P1 data do not exist yet). 7B = registered before analysis but
+  after its P1 data generation started (09:11:50 UTC), so not verifiably pre-registered. 32B and InternVL = discovery.
+- **P5 as designed (image vs row list) is dropped** (it targets the row-list artefact). **P5':** InternVL, code mode,
+  arms A and L, 40 paired items each from `minimal` and `noncancel3` (seed `cot5-<family>`), CoT as before.
+  **Primary:** on the same `noncancel3` items, (silent [A − L]) − (CoT [A − L]) > 0 (item bootstrap) → the textual
+  depth cost is specific to silent computation. Secondary: CoT capture rates for L and A.
+- **P3b extension:** the hidden-state dump and probes are also run on InternVL (same procedure as the 32B).
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
