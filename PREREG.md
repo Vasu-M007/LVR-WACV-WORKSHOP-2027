@@ -147,6 +147,21 @@ Holds if, per variant, A − B keeps its sign with CI > 0 and ≥ 50% of the P1 
 square, triangle, star, heart, cross, diamond, moon, arrow) drawn (A_shape) vs named in rows (B_shape) and labelled
 (L_shape). **Primary:** A_shape − B_shape and A_shape − L_shape, CI > 0.
 
+## Amendment 6 (Sat 3 Oct 2026, ~14:45 IST): experiments dropped after P1, with data-based reasons, before any of their data
+P1 (32B) showed that every image advantage was a property of the row-list text format (labelled text beats the image).
+Each remaining experiment's premise was re-checked on the P1 data (`results/qwen2.5-vl-32b-4bit/p1_labelled.jsonl`):
+- **P2 dropped.** Premise (the image composes update + lookup better than text) is false against labelled text:
+  composition shortfall image 0.229 vs labelled 0.195, difference +0.033 [−0.012, +0.077]. Only the row list has an
+  excess shortfall (0.400), which is the indexing failure examined by P3.
+- **P4 dropped as designed** (image vs row list). Its premise (inert steps hurt text more) is false against labelled text:
+  inert-step drop image 0.283, row list 0.402, labelled 0.163, labelled-shuffled 0.107; image − labelled +0.120
+  [+0.075, +0.165]. Any inert-step claim in the paper is therefore descriptive only, unless a redesigned P4 is registered.
+- **P6 dropped.** It tests the robustness of image − row list (+0.212), which P1 identified as a format artefact
+  (image − labelled −0.072, image − labelled-shuffled −0.120).
+- **Gemma-27B on grids 100–159 dropped as redundant.** All its conditions are position-indexed text formats; Gemma's
+  P1 run (A/B/L/L2, all families, fresh grids) contains every contrast still in question, including depth.
+- **P5 pending:** decided after InternVL's P1 result.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
