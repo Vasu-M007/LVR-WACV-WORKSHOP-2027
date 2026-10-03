@@ -1,0 +1,3 @@
+internvl3.5-8b: labelled-text CoT items 80; written final grid present 0.16; stale answers 9, of which the model's own written grid shows the correct value at the queried cell: 2 (0.22)
+qwen2.5-vl-7b: labelled-text CoT items 80; written final grid present 0.59; stale answers 28, of which the model's own written grid shows the correct value at the queried cell: 5 (0.18)
+gemma3-27b-4bit: labelled-text CoT items 80; written final grid present 0.91; stale answers 22, of which the model's own written grid shows the correct value at the queried cell: 21 (0.95)

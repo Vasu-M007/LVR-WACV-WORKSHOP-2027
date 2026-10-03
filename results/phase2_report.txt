@@ -411,6 +411,38 @@ P5: CoT vs silent on the same items (code mode, grids 160-219)
   noncancel3 L_txt PRIMARY (Am. 12) stale silent - stale CoT +0.700 [+0.525, +0.850] (parsed 1.00) -> stale answers fall with written reasoning
   noncancel3 A_img stale silent - stale CoT +0.300 [+0.100, +0.500] (parsed 1.00) -> stale answers fall with written reasoning
 
+## qwen2.5-vl-7b [p5b_cot_labelled: A vs L_txt_labelled]: 240 paired items, CoT parsed 0.956
+                               correct_cot  correct_silent  capture_cot  capture_silent
+    family     cond                                                                    
+    minimal    A_img_grid             0.60           0.262        0.200           0.450
+               L_txt_labelled         0.55           0.412        0.350           0.388
+    noncancel3 A_img_grid             0.35           0.100        0.075           0.475
+               L_txt_labelled         0.40           0.000        0.350           0.850
+  minimal+noncancel3  silent A-L                     -0.025 [-0.125, +0.069]
+  minimal+noncancel3  CoT A-L                        +0.000 [-0.150, +0.150]
+  minimal+noncancel3  silent gap - CoT gap           -0.025 [-0.200, +0.156]
+  noncancel3          silent A-L                     +0.100 [+0.025, +0.200]
+  noncancel3          CoT A-L                        -0.050 [-0.250, +0.175]
+  noncancel3          PRIMARY silent gap - CoT gap   +0.150 [-0.100, +0.400]
+  noncancel3 L_txt PRIMARY (Am. 12) stale silent - stale CoT +0.500 [+0.325, +0.650] (parsed 0.95) -> stale answers fall with written reasoning
+  noncancel3 A_img stale silent - stale CoT +0.400 [+0.225, +0.575] (parsed 0.97) -> stale answers fall with written reasoning
+
+## gemma3-27b-4bit [p5b_cot_labelled: A vs L_txt_labelled]: 240 paired items, CoT parsed 1.000
+                               correct_cot  correct_silent  capture_cot  capture_silent
+    family     cond                                                                    
+    minimal    A_img_grid            0.625           0.700        0.225           0.188
+               L_txt_labelled        0.625           0.962        0.325           0.025
+    noncancel3 A_img_grid            0.475           0.250        0.250           0.425
+               L_txt_labelled        0.575           0.400        0.225           0.425
+  minimal+noncancel3  silent A-L                     -0.206 [-0.331, -0.087]
+  minimal+noncancel3  CoT A-L                        -0.050 [-0.175, +0.087]
+  minimal+noncancel3  silent gap - CoT gap           -0.156 [-0.331, +0.025]
+  noncancel3          silent A-L                     -0.150 [-0.350, +0.050]
+  noncancel3          CoT A-L                        -0.100 [-0.300, +0.100]
+  noncancel3          PRIMARY silent gap - CoT gap   -0.050 [-0.325, +0.225]
+  noncancel3 L_txt PRIMARY (Am. 12) stale silent - stale CoT +0.200 [+0.000, +0.400] (parsed 1.00) -> no reduction shown
+  noncancel3 A_img stale silent - stale CoT +0.175 [-0.025, +0.375] (parsed 1.00) -> no reduction shown
+
 ====================================================================================================
 P6: robustness (code mode, grids 160-219, pooled)
 ====================================================================================================
