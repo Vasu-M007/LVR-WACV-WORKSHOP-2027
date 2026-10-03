@@ -1,0 +1,20 @@
+{
+ "internvl3.5-8b": {
+  "items": 80,
+  "stale": 9,
+  "stale_with_correct_written_grid": 2,
+  "written_grid_present": 0.163
+ },
+ "qwen2.5-vl-7b": {
+  "items": 80,
+  "stale": 28,
+  "stale_with_correct_written_grid": 5,
+  "written_grid_present": 0.588
+ },
+ "gemma3-27b-4bit": {
+  "items": 80,
+  "stale": 22,
+  "stale_with_correct_written_grid": 21,
+  "written_grid_present": 0.912
+ }
+}

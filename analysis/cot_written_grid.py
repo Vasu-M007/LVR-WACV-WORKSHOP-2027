@@ -3,7 +3,7 @@ reasoning, does its own last written grid already show the correct value at the 
 
 Reads results/<model>/p5b_cot_labelled.jsonl (P5'), labelled-text arm. A "written grid" is the last block of three
 lines of exactly three capital code letters in the model's output; its cell q is compared with the correct code.
-Writes results/cot_written_grid.txt. Usage: python analysis/cot_written_grid.py"""
+Writes results/cot_written_grid.txt and .json. Usage: python analysis/cot_written_grid.py"""
 import random
 import re
 
@@ -25,7 +25,7 @@ def last_grid(txt):
     return found
 
 
-lines = []
+lines, summary = [], {}
 for m in ["internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-4bit"]:
     c = pd.read_json(f"results/{m}/p5b_cot_labelled.jsonl", lines=True)
     c = c[c.cond == "L_txt_labelled"]
@@ -37,8 +37,12 @@ for m in ["internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-4bit"]:
                          grid_right=g is not None and g[r.q] == cb[r.target]))
     o = pd.DataFrame(rows)
     st = o[o.stale]
+    summary[m] = {"items": len(o), "stale": len(st), "stale_with_correct_written_grid": int(st.grid_right.sum()),
+                  "written_grid_present": round(float(o.has_grid.mean()), 3)}
     lines.append(f"{m}: labelled-text CoT items {len(o)}; written final grid present {o.has_grid.mean():.2f}; stale answers "
                  f"{len(st)}, of which the model's own written grid shows the correct value at the queried cell: "
                  f"{int(st.grid_right.sum())} ({st.grid_right.mean():.2f})")
 open("results/cot_written_grid.txt", "w").write("\n".join(lines) + "\n")
+import json  # noqa: E402
+json.dump(summary, open("results/cot_written_grid.json", "w"), indent=1)
 print("\n".join(lines))
