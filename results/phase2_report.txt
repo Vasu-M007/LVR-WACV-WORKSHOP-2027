@@ -431,11 +431,11 @@ P3e: lookup heads (code mode; heads chosen on grids 220-249, tested on 250-279)
     knockout of the queried entry from the readout, noncancel3: all heads: stale reduction +0.717 [+0.663, +0.770]  * | accuracy change +0.133 [+0.097, +0.173]  *
       k=  4: top heads: stale reduction +0.010 (acc +0.000) | random heads: stale reduction +0.000 (acc +0.000) | top - random +0.010 [-0.013, +0.033] | top - half of all -0.348 [-0.377, -0.322]  *
       k= 16: top heads: stale reduction +0.067 (acc +0.017) | random heads: stale reduction -0.010 (acc -0.007) | top - random +0.077 [+0.043, +0.110]  * | top - half of all -0.292 [-0.327, -0.255]  *  <- PRIMARY => not shown
-      k= 64: top heads: stale reduction +nan (acc +nan) | random heads: stale reduction +nan (acc +nan) | top - random +nan [+nan, +nan] | top - half of all +nan [+nan, +nan]
+      k= 64: top heads: stale reduction +0.437 (acc +0.083) | random heads: stale reduction -0.013 (acc -0.007) | top - random +0.450 [+0.370, +0.533]  * | top - half of all +0.078 [+0.015, +0.143]  *
     knockout of the queried entry from the readout, pooled: all heads: stale reduction +0.537 [+0.497, +0.578]  * | accuracy change +0.080 [+0.050, +0.117]  *
       k=  4: top heads: stale reduction +0.045 (acc +0.020) | random heads: stale reduction +0.000 (acc -0.002) | top - random +0.045 [+0.025, +0.067]  * | top - half of all -0.223 [-0.242, -0.206]  *
       k= 16: top heads: stale reduction +0.083 (acc +0.033) | random heads: stale reduction -0.010 (acc -0.007) | top - random +0.093 [+0.068, +0.120]  * | top - half of all -0.185 [-0.208, -0.161]  *
-      k= 64: top heads: stale reduction +nan (acc +nan) | random heads: stale reduction +nan (acc +nan) | top - random +nan [+nan, +nan] | top - half of all +nan [+nan, +nan]
+      k= 64: top heads: stale reduction +0.332 (acc +0.068) | random heads: stale reduction -0.025 (acc -0.015) | top - random +0.357 [+0.303, +0.412]  * | top - half of all +0.063 [+0.024, +0.102]  *
 
 ====================================================================================================
 P3f: the question without the swap steps (code mode, grids 220-279)
@@ -450,6 +450,12 @@ P3f: the question without the swap steps (code mode, grids 220-279)
       by layer (steps hidden from l>=): l>=0: acc 0.00 stale 0.99 | l>=9: acc 0.00 stale 0.99 | l>=18: acc 0.02 stale 0.94 | l>=27: acc 0.31 stale 0.62
   L_txt noncancel3: none acc 0.068 stale 0.803 | steps hidden from l>=0: acc 0.000 stale 0.995 | stale(steps) - stale(instruction) +0.388 [+0.348, +0.430]  * | acc(instruction) - acc(steps) +0.185 [+0.155, +0.213]  *
   L_txt minimal   : none acc 0.550 stale 0.428 | steps hidden from l>=0: acc 0.000 stale 0.993 | stale(steps) - stale(instruction) +0.625 [+0.593, +0.657]  * | acc(instruction) - acc(steps) +0.605 [+0.577, +0.635]  *
+
+## qwen2.5-vl-7b  (layers [0, 7, 14, 21])
+  L_txt pooled    : none acc 0.228 stale 0.602 | steps hidden from l>=0: acc 0.005 stale 0.988 | stale(steps) - stale(instruction) +0.257 [+0.241, +0.274]  * | acc(instruction) - acc(steps) +0.200 [+0.186, +0.215]  *  <- PRIMARY => without the steps, the lookup lands on the queried cell's original value
+      by layer (steps hidden from l>=): l>=0: acc 0.01 stale 0.99 | l>=7: acc 0.01 stale 0.98 | l>=14: acc 0.01 stale 0.97 | l>=21: acc 0.23 stale 0.60
+  L_txt noncancel3: none acc 0.053 stale 0.823 | steps hidden from l>=0: acc 0.005 stale 0.988 | stale(steps) - stale(instruction) +0.053 [+0.033, +0.073]  * | acc(instruction) - acc(steps) +0.018 [+0.008, +0.030]  *
+  L_txt minimal   : none acc 0.402 stale 0.380 | steps hidden from l>=0: acc 0.005 stale 0.988 | stale(steps) - stale(instruction) +0.462 [+0.435, +0.487]  * | acc(instruction) - acc(steps) +0.382 [+0.353, +0.410]  *
 
 ====================================================================================================
 P2: state format x codebook format (code mode, grids 160-219)

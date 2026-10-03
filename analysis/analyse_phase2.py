@@ -1,6 +1,7 @@
 """Phase-2 analyses (PREREG amendment 5), each applying its pre-registered decision rule. Sections run only when their
 data exist. Writes results/phase2_report.txt. Usage: python analysis/analyse_phase2.py [p1 p2 p3 p4 p5 p6 p7]"""
 import io
+import json
 import os
 import sys
 
@@ -248,6 +249,12 @@ if "p3e" in want:
             sel, ev = mc[mc.split == "sel"], mc[mc.split == "eval"]
             look = (A[sel.row, :, :, 0] + A[sel.row, :, :, 1]).mean(0)                # lookup score per (layer, head)
             scores[cond] = (A[mc.row, :, :, 0] + A[mc.row, :, :, 1]).mean(0)
+            hs_path = f"results/{m}/p3e_head_scores.json"   # compact per-head summary (the .npy arrays are not in git)
+            hs = json.load(open(hs_path)) if os.path.exists(hs_path) else {}
+            hs[cond] = {"lookup": np.round(scores[cond], 5).tolist(),
+                        "queried": np.round(A[mc.row, :, :, 0].mean(0), 5).tolist(),
+                        "source": np.round(A[mc.row, :, :, 1].mean(0), 5).tolist()}
+            json.dump(hs, open(hs_path, "w"))
             top = np.argsort(-look, axis=None)[:16]
             tl = [divmod(int(x), A.shape[2]) for x in top]
             delta = sum(A[ev.row, l, h, 1] - A[ev.row, l, h, 0] for l, h in tl)          # source minus queried, top-16 heads

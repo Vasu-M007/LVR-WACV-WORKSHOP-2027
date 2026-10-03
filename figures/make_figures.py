@@ -1,7 +1,7 @@
 """Paper figures, generated from the result files (no hand-entered numbers). Writes figures/*.pdf (vector) and *.png.
 
 Usage: python figures/make_figures.py [names...]   (default: all available)
-Figures: signflip, operations, knockout, timing, written (and heads once P3e exists)."""
+Figures: mechanism, signflip, operations, knockout, timing, heads, written."""
 import json
 import os
 import sys
@@ -173,6 +173,15 @@ def fig_timing():
         st = [t.loc[("source", l), "capture"] / t.loc[("none", -1), "capture"] for l in L]
         ax.plot(L, acc, "-o", color=C["correct"], lw=1.2, ms=3)
         ax.plot(L, st, "--o", color=C["stale"], lw=1.2, ms=3, mfc="white")
+        pf = f"results/{m}/p3f_pointer.jsonl"
+        if os.path.exists(pf):   # P3f: the swap steps hidden from the question
+            q = load(pf)
+            q = q[q.cond == cond]
+            q["layer"] = q.layer.fillna(-1).astype(int)
+            tq = q.groupby(["keyset", "layer"]).correct.mean()
+            Lq = sorted(q.layer[q.layer >= 0].unique())
+            if len(Lq) and ("none", -1) in tq.index:
+                ax.plot(Lq, [tq[("steps", l)] / tq[("none", -1)] for l in Lq], "-s", color=C["ink"], lw=1.2, ms=2.8)
         ax.set_title(label, loc="left", fontsize=7.5)
         ax.set_xticks(L)
         ax.set_xlim(-nl * 0.05, nl * 0.8)
@@ -182,8 +191,9 @@ def fig_timing():
     axes[0].set_ylabel("rate kept\n(vs no knockout)")
     h = [plt.Line2D([], [], color=C["correct"], marker="o", ms=3, lw=1.2, label="accuracy, correct entry hidden from question"),
          plt.Line2D([], [], color=C["stale"], marker="o", ms=3, mfc="white", ls="--", lw=1.2,
-                    label="stale answers, queried entry hidden from question")]
-    fig.legend(handles=h, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.12))
+                    label="stale answers, queried entry hidden from question"),
+         plt.Line2D([], [], color=C["ink"], marker="s", ms=2.8, lw=1.2, label="accuracy, swap steps hidden from question")]
+    fig.legend(handles=h, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.12), fontsize=6.3)
     save(fig, "fig_timing")
 
 
@@ -221,8 +231,164 @@ def fig_written():
     save(fig, "fig_written")
 
 
+def _grid_boot(df_base, df_ko, col="capture", seed=1, n=4000):
+    """Paired grid bootstrap of rate(base) - rate(knockout) over the base grids."""
+    gr = np.array(sorted(df_base.grid.unique()))
+    W = np.vstack([np.ones(len(gr)), np.random.default_rng(seed).multinomial(len(gr), [1 / len(gr)] * len(gr), n)])
+    rate = lambda df: (W @ df.groupby("grid")[col].sum().reindex(gr, fill_value=0).to_numpy()) / (
+        W @ df.groupby("grid").size().reindex(gr, fill_value=0).to_numpy())
+    return rate(df_base) - rate(df_ko)
+
+
+def fig_heads(model="internvl3.5-8b", title="InternVL3.5-8B"):
+    """Lookup heads: the same heads read text lines and image patches, and knocking them out works across modalities."""
+    hs = json.load(open(f"results/{model}/p3e_head_scores.json"))
+    T, I = np.array(hs["L_txt_labelled"]["lookup"]), np.array(hs["A_img_grid"]["lookup"])
+    nl, nh = T.shape
+    tt, ti = set(np.argsort(-T, axis=None)[:16]), set(np.argsort(-I, axis=None)[:16])
+    shared = tt & ti
+    fig = plt.figure(figsize=(COL2, 2.15))
+    gs = fig.add_gridspec(1, 6, width_ratios=[0.85, 0.85, 0.05, 0.3, 1.0, 1.15], wspace=0.55)
+    vmax = max(T.max(), I.max())
+    for j, (M, name) in enumerate(((T, "labelled text"), (I, "image"))):
+        ax = fig.add_subplot(gs[j])
+        im = ax.imshow(M, aspect="auto", cmap="Blues", vmin=0, vmax=vmax, origin="upper", interpolation="nearest")
+        for x in shared:
+            l, h = divmod(int(x), nh)
+            ax.plot(h, l, "o", ms=3.4, mfc="none", mec=C["stale"], mew=0.8)
+        ax.set_title(f"({'ab'[j]}) {name}", loc="left")
+        ax.set_xlabel("head")
+        if j == 0:
+            ax.set_ylabel("layer")
+        ax.set_xticks([0, nh // 2, nh - 1])
+        ax.set_yticks([0, nl // 2, nl - 1])
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+    cb = fig.colorbar(im, cax=fig.add_subplot(gs[2]))
+    cb.set_label("attention", fontsize=6.2, labelpad=1)
+    cb.ax.tick_params(labelsize=6)
+    ax = fig.add_subplot(gs[4])
+    ax.scatter(T.ravel(), I.ravel(), s=3, color=C["muted"], alpha=0.5, lw=0)
+    sh = np.array(sorted(shared))
+    ax.scatter(T.ravel()[sh], I.ravel()[sh], s=9, color=C["stale"], lw=0, label="top-16 in both")
+    from scipy.stats import spearmanr
+    rho = spearmanr(T.ravel(), I.ravel()).correlation
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlabel("head score, labelled text")
+    ax.set_ylabel("head score, image")
+    ax.set_title(f"(c) ρ = {rho:.2f}", loc="left")
+    ax.legend(labels=[f"top-16 in both ({len(shared)}/16)"], handles=[ax.collections[1]], loc="lower right",
+              frameon=False, handletextpad=0.2, fontsize=5.8)
+    # (d) dose-response of the head-specific knockout
+    meta = pd.read_json(f"results/{model}/p3e_items.jsonl", lines=True)
+    ko = load(f"results/{model}/p3e_knockout.jsonl")
+    tr = load(f"results/{model}/p3e_transfer.jsonl")
+    ax = fig.add_subplot(gs[5])
+    for cond, mk in (("L_txt_labelled", "o"), ("A_img_grid", "s")):
+        base = meta[(meta.cond == cond) & (meta.split == "eval") & (meta.family == "noncancel3")]
+        k_ = ko[(ko.cond == cond) & (ko.family == "noncancel3")]
+        t_ = tr[(tr.cond == cond) & (tr.family == "noncancel3")]
+        ks = sorted(k_.k.dropna().unique())
+        allv = _grid_boot(base, k_[k_.kind == "all"])[0]
+        ax.axhline(allv, color=C[cond], lw=0.6, ls=(0, (3, 2)))
+        for kind, df, colour, ls in (("top", k_, C[cond], "-"), ("rand", k_, C["muted"], ":"), ("transfer", t_, C[cond], "--")):
+            kk = sorted(df[df.kind == kind].k.unique()) if kind == "transfer" else ks
+            v = [_grid_boot(base, df[(df.kind == kind) & (df.k == k)]) for k in kk]
+            e = [x[0] for x in v]
+            lo = [np.percentile(x[1:], 2.5) for x in v]
+            hi = [np.percentile(x[1:], 97.5) for x in v]
+            ax.errorbar(kk, e, yerr=[np.subtract(e, lo), np.subtract(hi, e)], color=colour, ls=ls, marker=mk, ms=3,
+                        lw=1.0, capsize=1.5, elinewidth=0.6, mfc=colour if kind != "transfer" else "white")
+    ax.set_xscale("log", base=2)
+    ax.set_xticks([4, 16, 64], ["4", "16", "64"])
+    ax.set_xlabel("heads knocked out (k)")
+    ax.set_ylabel("stale answers removed", labelpad=1)
+    ax.set_title("(d) head knockout", loc="left")
+    ax.grid(axis="y", color="#eeeeee", lw=0.5)
+    h = [plt.Line2D([], [], color=C["ink"], ls="-", lw=1, label="own top heads"),
+         plt.Line2D([], [], color=C["ink"], ls="--", lw=1, marker="o", mfc="white", ms=3, label="other modality's heads"),
+         plt.Line2D([], [], color=C["muted"], ls=":", lw=1, label="random heads"),
+         plt.Line2D([], [], color=C["ink"], ls=(0, (3, 2)), lw=0.6, label="all heads"),
+         plt.Line2D([], [], color=C["L_txt_labelled"], marker="o", ls="", ms=3, label="labelled text"),
+         plt.Line2D([], [], color=C["A_img_grid"], marker="s", ls="", ms=3, label="image")]
+    ax.legend(handles=h, loc="center left", frameon=False, fontsize=5.6, handlelength=1.8, bbox_to_anchor=(-0.02, 0.6))
+    fig.suptitle(title, x=0.02, ha="left", fontsize=8.5, y=1.04)
+    save(fig, f"fig_heads_{model.split('-')[0].replace('.', '')}")
+
+
+def fig_mechanism():
+    """Overview: the given state is read at question time; the swap steps only choose which original entry to read."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+    d = p3c("internvl3.5-8b", "p3c_knockout")
+    x = d[(d.cond == "L_txt_labelled") & (d.family == "noncancel3")]
+    t = x.groupby(["cell", "route", "layer"])[["correct", "capture"]].mean()
+    none, qko, tko = t.loc[("none", "none", -1)], t.loc[("source", "readout", 0)], t.loc[("target", "readout", 0)]
+    f = load("results/internvl3.5-8b/p3f_pointer.jsonl")
+    f = f[(f.cond == "L_txt_labelled") & (f.family == "noncancel3")]
+    f["layer"] = f.layer.fillna(-1).astype(int)
+    sko = f[(f.keyset == "steps") & (f.layer == 0)][["correct", "capture"]].mean()
+    hs = json.load(open("results/internvl3.5-8b/p3e_head_scores.json"))
+    from scipy.stats import spearmanr
+    rho = spearmanr(np.ravel(hs["L_txt_labelled"]["lookup"]), np.ravel(hs["A_img_grid"]["lookup"])).correlation
+
+    fig = plt.figure(figsize=(COL2, 2.0))
+    gsm = fig.add_gridspec(1, 2, width_ratios=[2.6, 1.0], wspace=0.2)
+    ax = fig.add_subplot(gsm[0])
+    ax.set_xlim(0, 78)
+    ax.set_ylim(0, 40)
+    ax.axis("off")
+    names = ["red", "yellow", "blue", "black", "pink", "brown", "purple", "green", "orange"]
+    cols = {"red": "#d7263d", "yellow": "#f2c80f", "blue": "#2f6fdb", "black": "#1d1d1f", "pink": "#f28ab2",
+            "brown": "#8b5a2b", "purple": "#7b3fbf", "green": "#2e9e44", "orange": "#f08a24"}
+    y0, w = 27, 2.9
+    for i_, n in enumerate(names):
+        ax.add_patch(Rectangle((1 + i_ * w, y0), w - 0.4, 4.0, color=cols[n], ec="white", lw=0.5))
+    for k_, colour in ((1, C["stale"]), (7, C["correct"])):
+        ax.add_patch(Rectangle((1 + k_ * w - 0.35, y0 - 0.35), w + 0.3, 4.7, fill=False, ec=colour, lw=1.2))
+    ax.text(14, y0 + 8.2, "given state (text lines or image patches)", ha="center", fontsize=6.4)
+    ax.text(1 + 1 * w + 1.2, y0 + 4.9, "queried", ha="center", fontsize=5.4, color=C["stale"])
+    ax.text(1 + 7 * w + 1.2, y0 + 4.9, "source", ha="center", fontsize=5.4, color=C["correct"])
+    ax.add_patch(FancyBboxPatch((31, y0), 19, 4.0, boxstyle="round,pad=0.3", fc="#f2f2f2", ec="#bdbdbd", lw=0.6))
+    ax.text(40.5, y0 + 2.0, "TL⇄TM, TM⇄BM, TL⇄BM", ha="center", va="center", fontsize=6.0)
+    ax.text(40.5, y0 + 8.2, "swap steps", ha="center", fontsize=6.4)
+    ax.add_patch(FancyBboxPatch((56, y0), 19, 4.0, boxstyle="round,pad=0.3", fc="#f2f2f2", ec="#bdbdbd", lw=0.6))
+    ax.text(65.5, y0 + 2.0, "colour now at top-middle?", ha="center", va="center", fontsize=6.0)
+    ax.text(65.5, y0 + 8.2, "question", ha="center", fontsize=6.4)
+
+    def arc(x1, x2, colour, rad, lw=1.3, ls="-"):
+        ax.add_patch(FancyArrowPatch((x1, y0 - 0.5), (x2, y0 - 0.5), connectionstyle=f"arc3,rad={rad}",
+                                     arrowstyle="-|>", mutation_scale=7, color=colour, lw=lw, ls=ls))
+    arc(1 + 1 * w + 1.2, 61, C["stale"], 0.22)
+    arc(1 + 7 * w + 1.2, 64, C["correct"], 0.25)
+    arc(40.5, 69, C["ink"], 0.55, lw=1.0, ls="--")
+    ax.text(1, 10.5, f"stage 1 (layers ~¼–½, solid): the question fetches entries of the ORIGINAL state through lookup\n"
+            f"heads shared by text and image (ρ = {rho:.2f}; the other modality's heads work as well as the own)",
+            fontsize=5.7, ha="left", va="center", color=C["ink"])
+    ax.text(1, 3.4, "stage 2 (layers ~½–¾, dashed): the swap steps decide which entry wins; without them the\n"
+            "queried cell's own entry wins: a stale answer", fontsize=5.7, ha="left", va="center", color=C["ink"])
+    bx = fig.add_subplot(gsm[1])
+    rows = [("nothing", none), ("queried entry", qko), ("correct entry", tko), ("swap steps", sko)]
+    for i_, (lab, v) in enumerate(rows):
+        bx.barh(i_ - 0.18, v["correct"], height=0.34, color=C["correct"])
+        bx.barh(i_ + 0.18, v["capture"], height=0.34, color=C["stale"])
+        bx.text(v["correct"] + 0.02, i_ - 0.18, f"{v['correct']:.2f}", va="center", fontsize=5.4)
+        bx.text(v["capture"] + 0.02, i_ + 0.18, f"{v['capture']:.2f}", va="center", fontsize=5.4)
+    bx.set_yticks(range(len(rows)), [r[0] for r in rows], fontsize=5.8)
+    bx.set_ylim(len(rows) - 0.45, -0.55)
+    bx.set_xlim(0, 1.18)
+    bx.set_xticks([0, 0.5, 1])
+    bx.tick_params(axis="x", labelsize=6)
+    bx.set_title("hidden from the question:", loc="left", fontsize=6.2)
+    bx.set_xlabel("InternVL · labelled text · 3 swaps", fontsize=5.8)
+    bx.legend(handles=[Rectangle((0, 0), 1, 1, color=C["correct"]), Rectangle((0, 0), 1, 1, color=C["stale"])],
+              labels=["correct", "stale"], loc="center right", frameon=False, fontsize=5.6, handlelength=0.8,
+              bbox_to_anchor=(1.03, 0.64))
+    save(fig, "fig_mechanism")
+
+
 FIGS = {"signflip": fig_signflip, "operations": fig_operations, "knockout": fig_knockout, "timing": fig_timing,
-        "written": fig_written}
+        "written": fig_written, "heads": fig_heads, "mechanism": fig_mechanism}
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for n in (sys.argv[1:] or FIGS):
