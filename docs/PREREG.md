@@ -323,7 +323,7 @@ with layer-matched random heads (CI > 0) and is at least half of that with the a
 r_transfer − ½ r_own > 0) → the same heads causally carry the stale lookup over text lines and image patches.
 Analysis: `analysis/analyse_phase2.py p3e`, dry-run on smoke data (pilot grids 0–3).
 
-## Amendment 15 (Sat 3 Oct 2026, 23:29 IST, before any of its data): stated vs traced updates (P8, repaints)
+## Amendment 15 (Sat 3 Oct 2026, 23:29 IST = commit 77ff8a6, before any of its data): stated vs traced updates (P8, repaints)
 **Why:** the mechanism work says a stale answer is the question-time lookup landing on the queried cell's own original
 entry when the move information does not redirect it (P3f: without the steps, 99% stale). That predicts stale answers
 should be rare when the new value is **stated** in a step rather than **traced** through moves. It also addresses the

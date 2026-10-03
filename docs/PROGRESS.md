@@ -40,6 +40,36 @@ mechanism results; optional InternVL 4B / 14B size check. Dropped before data: P
 
 ## Sat 3 Oct 2026
 
+### ~23:30 IST: the lookup at head level, and where the move information comes in (Amendments 13–15) [Observed + Plan]
+**Starting point (P3c secondary contrasts, free):** hiding the *correct* entry from the question drops accuracy to about
+0 in every model and arm, while hiding it from the swap steps costs little; correct and stale values are fetched in the
+same layers. So the answer is read at question time from the **original** state (text or image), at an address set by
+the move information. Text-only precedent: Oh & Demberg 2026 (swaps applied as a remapping at answer retrieval), Tang et
+al. 2026, Prakash et al. 2024 (value-fetcher heads); VLM binding by spatial index: Assouel et al. 2025.
+
+**InternVL (registered):**
+- **Shared lookup heads across modalities.** Per-head attention to the queried + source entries correlates ρ = 0.85
+  between labelled text and image; 11 of the two top-16 sets are shared (chance 0.22, p ≈ 1e-19). **Causal transfer
+  (Amendment 14, primary passes both ways):** hiding the queried entry in the 64 heads chosen on text removes image
+  stale answers by +0.253 [+0.213, +0.290] (image's own heads +0.217; random −0.007); image-chosen heads in the text arm
+  +0.283 (own +0.310; random −0.010).
+- **Distributed but specific:** top-16 heads remove 0.15 of the 0.76 stale reduction (primary: not shown); top-64
+  remove 0.31 (text) / 0.22 (image); random heads remove nothing at any k.
+- **Attention balance predicts the answer:** AUC 0.64 [0.59, 0.69] in text (primary passes), but 0.37 in the image arm.
+- **Without the swap steps (P3f):** stale 0.99 (text) / 0.88 (image); the move information is still needed after layer
+  18 (stale 0.94 when hidden from ℓ ≥ 18), while the original entries are fetched by layer 18.
+
+**Qwen2.5-VL-7B (registered):** without the steps stale 0.99, move information needed until ℓ ≥ 14 of 28; top-64 heads
+(8%) remove 0.44 of 0.72 stale (> half; random nothing); attention-balance AUC 0.43 (not shown; this claim is dropped).
+
+**Reading (inferred from the timing):** the question first fetches entries of the original state through heads shared
+by text and image (layers ~¼–½), then the move information from the steps decides which entry wins (~½–¾); when it
+fails, the queried cell's own entry wins.
+
+**Running:** Gemma P3e/P3f and transfer; **P8 (Amendment 15)**: repaints vs swaps on fresh grids 280–339, four models.
+**Figures:** `figures/` now has `fig_mechanism` (overview), `fig_heads_internvl35`, and `fig_timing` with the
+move-information curve.
+
 ### ~22:30 IST: P5′ on the 7B and Gemma (Amendment 12) [Observed, pre-registered + exploratory]
 `results/{qwen2.5-vl-7b,gemma3-27b-4bit}/p5b_cot_labelled.jsonl`, same 40 + 40 items as InternVL; silent = each model's
 P1 answers. Labelled text, `noncancel3`, silent → written reasoning:
