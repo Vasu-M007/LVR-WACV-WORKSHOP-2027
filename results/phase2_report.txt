@@ -275,6 +275,20 @@ P2: state format x codebook format (code mode, grids 160-219)
 P5: CoT vs silent on the same items (code mode, grids 160-219)
 ====================================================================================================
 
+## internvl3.5-8b [p5b_cot_labelled: A vs L_txt_labelled]: 240 paired items, CoT parsed 1.000
+                               correct_cot  correct_silent  capture_cot  capture_silent
+    family     cond                                                                    
+    minimal    A_img_grid            0.775           0.450        0.125           0.388
+               L_txt_labelled        0.925           0.512        0.075           0.450
+    noncancel3 A_img_grid            0.575           0.300        0.200           0.500
+               L_txt_labelled        0.850           0.125        0.150           0.850
+  minimal+noncancel3  silent A-L                     +0.056 [-0.075, +0.194]
+  minimal+noncancel3  CoT A-L                        -0.212 [-0.325, -0.100]
+  minimal+noncancel3  silent gap - CoT gap           +0.269 [+0.100, +0.438]
+  noncancel3          silent A-L                     +0.175 [+0.000, +0.350]
+  noncancel3          CoT A-L                        -0.275 [-0.450, -0.100]
+  noncancel3          PRIMARY silent gap - CoT gap   +0.450 [+0.250, +0.650]
+
 ====================================================================================================
 P6: robustness (code mode, grids 160-219, pooled)
 ====================================================================================================
