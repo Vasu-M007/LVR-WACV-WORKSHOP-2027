@@ -347,7 +347,7 @@ queried cell; `neutral` (similar length) does not. Models as in P8, same prefill
 Secondary: accuracy gain; the image arm; `minimal`; the unprefaced P8 items as a third reference.
 Analysis `analysis/analyse_phase2.py p9`.
 
-## Amendment 17 (Sun 4 Oct 2026, ~02:05 IST, before any of its data): where the queried cell is named (P9b)
+## Amendment 17 (Sun 4 Oct 2026, 01:49 IST = commit 5a19ed0, before any of its data): where the queried cell is named (P9b)
 **Correction to Amendment 16:** its design says both prefaces come "before the state". That holds in the text arm only.
 In every chat template the image comes first, so in the image arm the preface came **after** the state (the image) and
 before the steps. The registered primary (text arm) is unaffected; the image-arm secondary was confounded with position.

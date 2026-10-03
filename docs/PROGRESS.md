@@ -40,7 +40,7 @@ replication if the pilot passes; story freeze Tue 6 Oct. Dropped before data: P2
 
 ## Sun 4 Oct 2026
 
-### ~02:05 IST: P9 ask-first; position follow-up registered (Amendment 17) [Observed, pre-registered + Decision]
+### ~01:50 IST: P9 ask-first; position follow-up registered (Amendment 17) [Observed, pre-registered + Decision]
 **P9 (Amendment 16) primary passes in all four models:** naming the queried cell before the text state reduces stale
 answers (neutral − query_first, `noncancel3`): 32B +0.303 [+0.263, +0.347], InternVL +0.442 [+0.398, +0.483], 7B +0.047
 [+0.015, +0.077], Gemma +0.270 [+0.232, +0.310]; accuracy rises in all four.
