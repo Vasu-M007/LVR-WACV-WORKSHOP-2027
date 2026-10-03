@@ -90,6 +90,63 @@ rules: prefill by `choose_prefix.py` on pilot grids 0–19; admitted if image or
 prefill; confirmatory grids 100–159; colour mode A/B/H/E/G and code mode A/B/G/H/E. InternVL results remain reported
 (described as "InternViT + Qwen3 LLM"). The H1 rule ("CI > 0 in the 32B and in at least one other model") is unchanged.
 
+## Amendment 5 (Sat 3 Oct 2026, ~13:35 IST): phase-2 experiments, registered and pushed BEFORE any of their data exist
+Motivation: INDEPENDENT_REVIEW.md. Verifiability: this commit precedes every run below (check git log vs explog.jsonl).
+Fresh grids **160–219** have never been used. Prefills by `choose_prefix.py` (32B / InternVL / Gemma "Answer: \*\*",
+7B "Answer:"). Statistics as before (grid-clustered bootstrap, 4,000 resamples; Holm within each experiment and model).
+"Pooled" = `minimal` + `noncancel3`. Chance = 0.111.
+
+**P1: best-case text baseline (positional indexing).** Grids 160–219; conditions A (image), B (row list), L (one line
+per cell, "top-left: red", reading order), L2 (same lines, fixed shuffled order); colour and code modes; all six families;
+32B, InternVL, 7B (and Gemma-27B if admitted).
+- **P1a (primary, per model, code mode):** Δ_L = A − L and Δ_B = A − B, pooled, same grids. "Indexing does **not**
+  explain the composition deficit" if Δ_L's CI > 0 **and** Δ_L ≥ 0.5 × Δ_B. "Indexing explains it" if Δ_L's CI includes 0
+  or Δ_L < 0. Otherwise "partially explained".
+- **P1b:** the same rule in colour mode (the plain image advantage).
+- **P1c:** L2 − L, pooled, both modes (two-sided, descriptive).
+- **P1d:** fresh-grid replication of H1 (colour A − B) and H9a (code A − B): CI > 0.
+
+**G27: Gemma-3-27B-it** (NF4 language model; vision tower and projector kept in bf16). Prefill rule and competence rule
+(u = 1 accuracy ≥ 0.40, image or text, colour mode) on pilot grids 0–19 exactly as for the other models. If admitted:
+P1 on grids 160–219, then grids 100–159 with the PREREG conditions (A/B/H/E/G, colour + code); H1–H6 and H9 are
+evaluated as for the other models (for Gemma, H9 is a pre-registered replication).
+
+**P3: mechanism of the composition failure (32B, code mode, grids 160–219, pooled families).**
+- (a) Answer-position masking as in H8 (layers ≥ ℓ, ℓ ∈ {0, 16, 32, 40, 48, 56} of 64): *state* mask = the row-list
+  tokens (B) or the image tokens (A); *control* = an equal number of instruction / header tokens (N = B's state size).
+  **Primary:** arm B, ℓ = 32: source-code rate(control) − source-code rate(state), CI > 0. Guard: if B's accuracy under
+  the state mask is ≤ 0.15 the result is worded "late access to the state is necessary for answering", not
+  "capture comes from late re-reading". Arm A is secondary.
+- (b) Linear probes at the answer position, every layer, unmasked passes for A, B, L: multinomial logistic regression
+  (standardised features; L2 strength from {0.01, 0.1, 1} by 5-fold CV on train grids 160–199; test grids 200–219).
+  Targets: the **updated** colour (the answer's colour) and the **source** colour (the queried cell's original colour).
+  The probe layer is chosen on training data only. **Primary:** on test items whose answer is the *source* code, is the
+  updated colour decodable (accuracy above the 97.5th percentile of a label-shuffled probe), for B and for A?
+  Pre-stated reading: decodable → "computed but not used"; not decodable → "the update is not computed".
+
+**P4: inert-step wording (H6).** Grids 100–159, the confirmatory `noop3` sequences, A and B, colour mode, 32B and
+InternVL, with NOOP text W1 "Do nothing in this step." and W2 "Take a short pause." (W0, the original wording, is the
+existing data). **Primary (32B):** [A − B](noop3, W1) − [A − B](minimal), CI > 0 → H6 is reported as wording-robust;
+otherwise H6 is reported as specific to the "keep the tiles where they are" wording.
+
+**P2: state format × codebook format.** Grids 160–219, code mode, readback + `minimal` + `noncancel3`, 32B and InternVL.
+State {A image, L labelled text} × codebook {word list (as in P1), legend image (a second image: one row per colour,
+a swatch and its code letter, in the same random order as the word codebook)}. **Primary:** the interaction on pooled
+accuracy, [L_legend − L_words] − [A_legend − A_words]; a lexical-copying account predicts > 0. Secondary: composition
+shortfall per cell (using each cell's own zero-swap readback), source-code rates.
+
+**P5: CoT off-ceiling.** InternVL, code mode, grids 160–219, 40 paired items each from `minimal` and `noncancel3`
+(seed `cot5-<family>`), arms A and B, greedy, ≤ 1,200 new tokens, parser = last "Answer: <letter>". **Primary:** (silent
+A − B) − (CoT A − B) on the same 80 items, item bootstrap, CI > 0 → the deficit is specific to silent computation.
+
+**P6: robustness.** Grids 160–219, code mode, pooled, A vs B, 32B and InternVL: (i) paraphrased instruction and
+question; (ii) the grid drawn misaligned with the 28-px patches (7-px offset on a 490-px canvas); (iii) digit codes 1–9.
+Holds if, per variant, A − B keeps its sign with CI > 0 and ≥ 50% of the P1 A − B estimate.
+
+**P7: content other than colour.** Grids 160–219, code mode, pooled, 32B and InternVL: nine black shapes (circle,
+square, triangle, star, heart, cross, diamond, moon, arrow) drawn (A_shape) vs named in rows (B_shape) and labelled
+(L_shape). **Primary:** A_shape − B_shape and A_shape − L_shape, CI > 0.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
