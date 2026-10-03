@@ -282,3 +282,23 @@ P6: robustness (code mode, grids 160-219, pooled)
 ====================================================================================================
 P7: shapes instead of colours (code mode, grids 160-219)
 ====================================================================================================
+
+## qwen2.5-vl-32b-4bit
+            capture                     correct                    
+    family  minimal noncancel3 readback minimal noncancel3 readback
+    cond                                                           
+    A_shape   0.053      0.402    1.000   0.837      0.292    1.000
+    B_shape   0.385      0.520    0.961   0.433      0.118    0.961
+    L_shape   0.088      0.560    1.000   0.907      0.238    1.000
+  PRIMARY A_shape - B_shape +0.288 [+0.258, +0.317]  *
+  PRIMARY A_shape - L_shape -0.008 [-0.041, +0.023]
+
+## internvl3.5-8b
+            capture                     correct                    
+    family  minimal noncancel3 readback minimal noncancel3 readback
+    cond                                                           
+    A_shape   0.407      0.393    0.924   0.377      0.198    0.924
+    B_shape   0.388      0.492    0.922   0.287      0.102    0.922
+    L_shape   0.370      0.665    1.000   0.607      0.148    1.000
+  PRIMARY A_shape - B_shape +0.093 [+0.062, +0.125]  *
+  PRIMARY A_shape - L_shape -0.090 [-0.123, -0.060]  *
