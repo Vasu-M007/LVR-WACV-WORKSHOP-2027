@@ -174,7 +174,7 @@ def fig_photo(tag=""):
     hidden from the question (from layer 0). Solid = registered (32B); dashed = exploratory (pilot rule)."""
     from gridsim.objects import grid_objects, render as render_objects
     fig = plt.figure(figsize=(COL2, 1.9))
-    gs = fig.add_gridspec(1, 5, width_ratios=[0.78, 0.42, 1.0, 0.85, 0.85], wspace=0.5)
+    gs = fig.add_gridspec(1, 5, width_ratios=[1.0, 0.3, 1.0, 0.85, 0.85], wspace=0.5)
     ax = fig.add_subplot(gs[0])
     names, paths = grid_objects(400)
     ax.imshow(render_objects(paths, "qwen2.5-vl"))
@@ -191,6 +191,8 @@ def fig_photo(tag=""):
         col = col[(col["mode"] == "code") & (col.cond == "A_img_grid")]
         ph = load(f)
         ph = ph[ph.cond == "A_img_grid"]
+        if (ph.family == "noncancel3").sum() < 600:
+            continue   # still running
         for j, (d, mfc, lab) in enumerate(((col, C["A_img_grid"], "colour"), (ph, "white", "photo"))):
             e, lo, hi = ci(Boot(d).rate("A_img_grid", ["noncancel3"], "capture"))
             y = i + (j - 0.5) * 0.3
@@ -205,7 +207,8 @@ def fig_photo(tag=""):
     ax.set_title("(b) colour vs photo", loc="left")
     ax.legend(loc="upper right", frameon=False, fontsize=6, handletextpad=0.1, borderaxespad=0.1)
     ax.grid(axis="x", color="#eeeeee", lw=0.5)
-    kms = [(m, n) for m, n in MODELS if os.path.exists(f"results/{m}/p10_knockout{tag}.jsonl")]
+    kms = [(m, n) for m, n in MODELS if os.path.exists(f"results/{m}/p10_knockout{tag}.jsonl")
+           and load(f"results/{m}/p10_knockout{tag}.jsonl").pipe(lambda k: (k.cond == "A_img_grid").sum() >= 9600)]
     runs = [("none|-1", "none"), ("source|0", "queried"), ("target|0", "correct"), ("steps|0", "steps")]
     marks = {"qwen2.5-vl-32b-4bit": "o", "gemma3-27b-4bit": "s", "internvl3.5-8b": "^"}
     for p_, (key, title) in enumerate((("capture", "(c) stale"), ("correct", "(d) accuracy"))):
@@ -219,7 +222,7 @@ def fig_photo(tag=""):
             reg = m == "qwen2.5-vl-32b-4bit"
             ax.plot(range(len(runs)), v, ls="-" if reg else (0, (3, 2)), marker=marks.get(m, "o"), ms=3.4, lw=1.0,
                     color=C["stale"] if key == "capture" else C["correct"], mfc="white" if not reg else None,
-                    label=name.split("-")[0].replace("Qwen2.5", "Qwen-32B").replace("InternVL3.5", "InternVL"))
+                    label=name.split("-")[0].replace("Qwen2.5", "Qwen-32B (reg.)").replace("InternVL3.5", "InternVL"))
         ax.set_xticks(range(len(runs)), [r[1] for r in runs], fontsize=6, rotation=35, ha="right")
         ax.set_ylim(0, 1)
         ax.set_title(title, loc="left")

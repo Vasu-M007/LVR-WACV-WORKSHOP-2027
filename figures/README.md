@@ -22,6 +22,7 @@ correct answers = green, stale answers = red.
 | `fig_mechanism` | Overview: task, the two-stage question-time lookup, and the knockout outcomes (InternVL) | `p3c_knockout.jsonl`, `p3f_pointer.jsonl` |
 | `fig_paint` | Stale answers after 3 swaps vs 3 repaints (one of the queried cell), same number of operations, 4 models, both formats, 95% grid-bootstrap intervals | `p8_paint.jsonl` |
 | `fig_order` | Stale answers removed by naming the queried cell early, before vs after the state, text and image arms, 4 models (P9 + P9b) | `p9_query_first.jsonl`, `p9b_position.jsonl` |
+| `fig_photo` | Photo tiles (P10): an example grid; stale answers with colour vs photo tiles per model; stale share and accuracy on photo grids with the queried photo, the correct photo or the swap steps hidden from the question (32B registered, InternVL and Gemma exploratory) | `p10_behaviour.jsonl`, `p10_knockout.jsonl`, `p1_labelled.jsonl` |
 | `fig_written` | Silent vs written reasoning on the same items, 3 models; Gemma's written-grid override | `p5b_cot_labelled.jsonl`, `results/cot_written_grid.json` |
 
 `make_tables.py` writes `table_summary.tex` (all models at a glance) from the same result files.
