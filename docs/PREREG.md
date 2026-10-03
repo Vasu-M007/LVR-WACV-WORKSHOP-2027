@@ -282,6 +282,35 @@ Prompted by an external review. Each proposal was checked against existing data 
   contrast. **Guard:** if < 90% of CoT outputs parse, no conclusion for that model and arm.
   (Applied to InternVL's existing P5′ data for reference: +0.700 [+0.525, +0.850].)
 
+## Amendment 13 (Sat 3 Oct 2026, 22:51 IST, before any of its data): the lookup at head level (P3e) and the move information (P3f)
+**Why** (from P3c secondary contrasts, all models and arms): hiding the *source* cell's entry (the correct colour) from
+the question alone drops accuracy to about 0 (InternVL labelled, 1 swap: 0.55 → 0.01; Gemma image: 0.68 → 0.13), while
+hiding it from the swap steps costs little (0.55 → 0.39); and the correct and the stale value are fetched in the same
+layers (InternVL code: hiding either entry stops mattering between layers 9 and 18). Working account: at question time
+the model reads the answer from the **original** state, at an address set by the move information (source cell →
+correct, queried cell → stale). Related: Prakash et al. 2024 (position-transmitter and value-fetcher heads, static
+entity tracking, text), Assouel et al. 2025 (spatial indexing for binding in VLMs), Tang et al. 2026, Oh & Demberg 2026.
+**P3e** (`experiments/mechanism/p3e_heads.py`; design in its docstring). Code mode, the P3c items (grids 220–279),
+heads chosen on grids 220–249 and tested on 250–279, k ∈ {4, 16, 64}. Models: InternVL3.5-8B (L, A; primary), Gemma-3-27B
+(L, A), Qwen2.5-VL-7B (L only, prefill `Answer:`).
+- **Primary 1 (per model, L arm): where the lookup heads look predicts the answer.** Lookup heads = top 16 by mean
+  attention from the readout positions to the queried + source entries (selection grids). On evaluation items answered
+  correctly or stale, AUC of Δ = Σ(attention to source − attention to queried) over those heads, correct vs stale;
+  95% grid-bootstrap lower bound > 0.5 → the stale answer is the lookup addressing the queried cell. Image arm secondary.
+- **Primary 2 (per model, L arm, `noncancel3`, k = 16): a small set of heads carries the stale lookup** if hiding the
+  queried entry in only the top-16 heads (ranked by attention to the queried entry, selection grids) removes at least
+  half of the stale answers that hiding it in all heads removes (CI of r_top − ½ r_all > 0) and more than 16 random heads
+  matched layer by layer (CI > 0). Otherwise reported as distributed.
+- **Secondary (InternVL, Gemma): shared cross-modal heads.** Spearman correlation of per-head lookup scores between the
+  text and image arms; overlap of the two top-16 sets vs hypergeometric chance.
+**P3f** (`experiments/mechanism/p3f_pointer.py`). The readout positions are hidden from all swap-step tokens, or (control)
+from the instruction sentence, at layer fractions {0, ¼, ½, ¾}; same items; InternVL (L, A), Gemma (L, A), 7B (L).
+- **Primary (per model, L arm; image secondary):** at ℓ = 0, pooled families, stale(steps hidden) − stale(instruction
+  hidden) CI > 0 and acc(instruction) − acc(steps) CI > 0 → without the move information the lookup lands on the queried
+  cell's own original value. Exploratory: the layer from which hiding the steps stops mattering, against P3c's lookup timing.
+Analyses: `analysis/analyse_phase2.py p3e p3f`, committed with this amendment and dry-run on smoke data. Smoke tests
+used pilot grids 0–3, which no analysis uses.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

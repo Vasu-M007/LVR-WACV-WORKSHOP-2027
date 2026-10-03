@@ -13,7 +13,7 @@ MODELS = ["qwen2.5-vl-32b-4bit", "internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-
 P = ["minimal", "noncancel3"]
 out = io.StringIO()
 log = lambda *a: print(*a, file=out, flush=True)
-want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p4", "p5", "p6", "p7"}
+want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7"}
 
 
 def load(path):
@@ -222,6 +222,128 @@ if "p3c" in want:
             log(f"  REPLICATION H10c capture(L) - capture(A), noncancel3: {fmt(cap)} | accuracy(L, noncancel3) "
                 f"{accL[0]:.3f}, upper 95% bound {np.percentile(accL[1:], 95):.3f} vs chance 1/9 -> "
                 f"{'below chance' if np.percentile(accL[1:], 95) < 1 / 9 else 'not shown below chance'}")
+
+# ------------------------------------------------------------------ P3e (lookup heads, amendment 13)
+if "p3e" in want:
+    log("\n" + "=" * 100 + "\nP3e: lookup heads (code mode; heads chosen on grids 220-249, tested on 250-279)\n" + "=" * 100)
+    SETS = ["q", "src", "ctl", "state", "steps"]
+
+    def auc(pos, neg):
+        if len(pos) == 0 or len(neg) == 0:
+            return float("nan")
+        allv = np.concatenate([pos, neg])
+        ranks = pd.Series(allv).rank().to_numpy()
+        return (ranks[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg))
+
+    for m in MODELS:
+        if not os.path.exists(f"results/{m}/p3e_items.jsonl"):
+            continue
+        meta = pd.read_json(f"results/{m}/p3e_items.jsonl", lines=True)
+        ko = load(f"results/{m}/p3e_knockout.jsonl")
+        log(f"\n## {m}")
+        scores = {}
+        for cond in sorted(meta.cond.unique()):
+            A = np.load(f"results/{m}/p3e_attention_{cond}.npy").astype(np.float32)   # items x layers x heads x sets
+            mc = meta[meta.cond == cond]
+            sel, ev = mc[mc.split == "sel"], mc[mc.split == "eval"]
+            look = (A[sel.row, :, :, 0] + A[sel.row, :, :, 1]).mean(0)                # lookup score per (layer, head)
+            scores[cond] = (A[mc.row, :, :, 0] + A[mc.row, :, :, 1]).mean(0)
+            top = np.argsort(-look, axis=None)[:16]
+            tl = [divmod(int(x), A.shape[2]) for x in top]
+            delta = sum(A[ev.row, l, h, 1] - A[ev.row, l, h, 0] for l, h in tl)          # source minus queried, top-16 heads
+            ev = ev.assign(delta=delta)
+            ok = ev[ev.correct | ev.capture]
+            grids = np.array(sorted(ok.grid.unique()))
+            rng = np.random.default_rng(0)
+            boots = []
+            for _ in range(2000):
+                gs = rng.choice(grids, len(grids))
+                z = pd.concat([ok[ok.grid == g] for g in gs])
+                boots.append(auc(z[z.correct].delta.to_numpy(), z[z.capture].delta.to_numpy()))
+            a0 = auc(ok[ok.correct].delta.to_numpy(), ok[ok.capture].delta.to_numpy())
+            lo_, hi_ = np.nanpercentile(boots, [2.5, 97.5])
+            tag = "PRIMARY " if cond == "L_txt_labelled" else ""
+            log(f"  {cond}: lookup heads (top 16 by attention to the queried + source entries, selection grids): {tl[:8]} ...")
+            log(f"    {tag}pointer index (source - queried attention, top-16 heads) predicts correct vs stale answer: AUC "
+                f"{a0:.3f} [{lo_:.3f}, {hi_:.3f}] (n correct {int(ok.correct.sum())}, stale {int(ok.capture.sum())}) -> "
+                f"{'where the lookup heads look predicts the answer' if lo_ > 0.5 else 'not shown'}")
+            for fam in ("minimal", "noncancel3"):
+                z = ok[ok.family == fam]
+                log(f"      {fam:10s} AUC {auc(z[z.correct].delta.to_numpy(), z[z.capture].delta.to_numpy()):.3f}")
+            if ko is not None:
+                k = ko[ko.cond == cond]
+                base = ev
+                for fam_set, name in ((["noncancel3"], "noncancel3"), (["minimal", "noncancel3"], "pooled")):
+                    b0 = base[base.family.isin(fam_set)]
+                    gr = np.array(sorted(b0.grid.unique()))
+                    def rates(df):
+                        g = df.groupby("grid")[["capture", "correct"]].agg(["sum", "count"])
+                        return g
+                    def boot_red(kind, kk):
+                        x = k[(k.kind == kind) & (k.k.fillna(-1) == kk) & k.family.isin(fam_set)]
+                        cap0 = b0.groupby("grid").capture.agg(["sum", "count"]).reindex(gr)
+                        cap1 = x.groupby("grid").capture.agg(["sum", "count"]).reindex(gr)
+                        acc0 = b0.groupby("grid").correct.agg(["sum", "count"]).reindex(gr)
+                        acc1 = x.groupby("grid").correct.agg(["sum", "count"]).reindex(gr)
+                        W = np.vstack([np.ones(len(gr)), np.random.default_rng(1).multinomial(len(gr), [1 / len(gr)] * len(gr), 4000)])
+                        red = W @ cap0["sum"].to_numpy() / (W @ cap0["count"].to_numpy()) - W @ cap1["sum"].to_numpy() / (W @ cap1["count"].to_numpy())
+                        dacc = W @ acc1["sum"].to_numpy() / (W @ acc1["count"].to_numpy()) - W @ acc0["sum"].to_numpy() / (W @ acc0["count"].to_numpy())
+                        return red, dacc
+                    r_all, a_all = boot_red("all", -1)
+                    log(f"    knockout of the queried entry from the readout, {name}: all heads: stale reduction {fmt(r_all)} | accuracy change {fmt(a_all)}")
+                    for kk in sorted(k.k.dropna().unique()):
+                        r_top, a_top = boot_red("top", kk)
+                        r_rnd, a_rnd = boot_red("rand", kk)
+                        prim = "  <- PRIMARY" if (kk == 16 and name == "noncancel3" and cond == "L_txt_labelled") else ""
+                        share = r_top - 0.5 * r_all
+                        verdict = ""
+                        if prim:
+                            verdict = (" => a small set of heads carries the stale lookup" if ci(share)[1] > 0 and ci(r_top - r_rnd)[1] > 0
+                                       else " => not shown")
+                        log(f"      k={int(kk):3d}: top heads: stale reduction {r_top[0]:+.3f} (acc {a_top[0]:+.3f}) | random heads: stale reduction {r_rnd[0]:+.3f} "
+                            f"(acc {a_rnd[0]:+.3f}) | top - random {fmt(r_top - r_rnd)} | top - half of all {fmt(share)}{prim}{verdict}")
+        if {"L_txt_labelled", "A_img_grid"} <= set(scores):
+            from scipy.stats import hypergeom, spearmanr
+            a_, b_ = scores["L_txt_labelled"].ravel(), scores["A_img_grid"].ravel()
+            rho = spearmanr(a_, b_).correlation
+            t1, t2 = set(np.argsort(-a_)[:16]), set(np.argsort(-b_)[:16])
+            ov = len(t1 & t2)
+            p = hypergeom.sf(ov - 1, len(a_), 16, 16)
+            log(f"  cross-modal: Spearman rho of head lookup scores, text vs image arm {rho:.3f}; top-16 overlap {ov} "
+                f"(chance {16 * 16 / len(a_):.2f}, hypergeometric p {p:.2g}); shared heads "
+                f"{[divmod(int(x), scores['A_img_grid'].shape[1]) for x in sorted(t1 & t2)]}")
+
+# ------------------------------------------------------------------ P3f (move information to the question, amendment 13)
+if "p3f" in want:
+    log("\n" + "=" * 100 + "\nP3f: the question without the swap steps (code mode, grids 220-279)\n" + "=" * 100)
+    for m in MODELS:
+        d = load(f"results/{m}/p3f_pointer.jsonl")
+        if d is None:
+            continue
+        d["layer"] = d.layer.fillna(-1).astype(int)
+        d["cm"] = d.keyset + "@" + d.layer.astype(str)
+        layers = sorted(int(v) for v in d.layer[d.layer >= 0].unique())
+        if (d.groupby("cond").cm.nunique() != 1 + 2 * len(layers)).any():
+            log(f"\n## {m}: run incomplete, skipped")
+            continue
+        log(f"\n## {m}  (layers {layers})")
+        for cond in sorted(d.cond.unique()):
+            x = d[d.cond == cond]
+            B = Boot(x.assign(cond=x.cm))
+            for fams, name in ((["minimal", "noncancel3"], "pooled"), (["noncancel3"], "noncancel3"), (["minimal"], "minimal")):
+                r = lambda cm, col="correct": B.rate(cm, fams, col)
+                l0 = layers[0]
+                dst = r(f"steps@{l0}", "capture") - r(f"instruction@{l0}", "capture")
+                dac = r(f"instruction@{l0}") - r(f"steps@{l0}")
+                tag = "  <- PRIMARY" if name == "pooled" else ""
+                verdict = (" => without the steps, the lookup lands on the queried cell's original value"
+                           if tag and ci(dst)[1] > 0 and ci(dac)[1] > 0 else (" => not shown" if tag else ""))
+                log(f"  {cond[:5]} {name:10s}: none acc {r('none@-1')[0]:.3f} stale {r('none@-1', 'capture')[0]:.3f} | steps hidden "
+                    f"from l>={l0}: acc {r(f'steps@{l0}')[0]:.3f} stale {r(f'steps@{l0}', 'capture')[0]:.3f} | stale(steps) - "
+                    f"stale(instruction) {fmt(dst)} | acc(instruction) - acc(steps) {fmt(dac)}{tag}{verdict}")
+                if name == "pooled":
+                    log("      by layer (steps hidden from l>=): " + " | ".join(
+                        f"l>={l}: acc {r(f'steps@{l}')[0]:.2f} stale {r(f'steps@{l}', 'capture')[0]:.2f}" for l in layers))
 
 # ------------------------------------------------------------------ P2 (state format x codebook format)
 if "p2" in want:
