@@ -10,8 +10,8 @@ Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice m
 reports regenerate byte-identically). Old → new file names: [README.md](README.md#old-file-names--new-locations-prereg-and-older-progress-entries-use-the-old-names).
 Older entries below use the old file names.
 
-GPU queue: P9 ask-first (Amendment 16), four models; P8 and the mechanism runs (P3c, P3e, P3f, transfer) are done for
-all planned models. Next: analyse P9, then freeze the story (Tue 6 Oct). Dropped before data: P2, P4, P6, Gemma on grids 100–159
+GPU queue: P9b position (Amendment 17), four models. Next: photo-grid pilot (practice grids), then a registered photo
+replication if the pilot passes; story freeze Tue 6 Oct. Dropped before data: P2, P4, P6, Gemma on grids 100–159
 (Amendment 6), the first Amendment 10 draft, the 7B image arm and Gemma colour mode (Amendment 11). On hold: P3a.
 
 ---
@@ -39,6 +39,20 @@ all planned models. Next: analyse P9, then freeze the story (Tue 6 Oct). Dropped
 ---
 
 ## Sun 4 Oct 2026
+
+### ~02:05 IST: P9 ask-first; position follow-up registered (Amendment 17) [Observed, pre-registered + Decision]
+**P9 (Amendment 16) primary passes in all four models:** naming the queried cell before the text state reduces stale
+answers (neutral − query_first, `noncancel3`): 32B +0.303 [+0.263, +0.347], InternVL +0.442 [+0.398, +0.483], 7B +0.047
+[+0.015, +0.077], Gemma +0.270 [+0.232, +0.310]; accuracy rises in all four.
+- **Image arm (secondary) is mixed:** InternVL −0.082 and the 7B −0.285 (more stale answers; the 7B with one swap:
+  0.44 → 0.80), Gemma null, the 32B +0.198 with one swap only.
+- **Confound found:** the image comes first in every chat template, so in the image arm the cell was named *after* the
+  state; in the text arm, before it. Amendment 17 (P9b) adds the other position in each arm.
+
+**Gap review (decision):** a photo version of the task (Imagenette objects in the same cells) is planned behind a
+recognition pilot on practice grids; a fifth model (Pixtral-12B) was considered and dropped (no new insight; Gemma
+already replicates the core non-Qwen); latent-visual-reasoning checkpoints (LVR-7B, Monet-7B) rejected: their latent
+mode needs custom decoding, and our silent scoring would not engage it; MET-Bench has no public data.
 
 ### ~01:20 IST: P8 repaint vs swap: stale answers are specific to traced (moved) updates [Observed, pre-registered]
 Amendment 15; fresh grids 280–339; code mode; the same number of operation sentences (3), the same net change of the

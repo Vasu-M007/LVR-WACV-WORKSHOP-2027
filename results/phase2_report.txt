@@ -667,6 +667,26 @@ P8: stated (repaint) vs traced (swap) updates (code mode, fresh grids 280-339)
 P9: question known before the swaps (code mode, grids 280-339)
 ====================================================================================================
 
+## qwen2.5-vl-32b-4bit
+                                           correct  capture
+    cond                       family                      
+    A_img_grid|neutral         minimal       0.617    0.297
+                               noncancel3    0.213    0.463
+    A_img_grid|none            minimal       0.653    0.242
+                               noncancel3    0.207    0.442
+    A_img_grid|query_first     minimal       0.783    0.098
+                               noncancel3    0.273    0.448
+    L_txt_labelled|neutral     minimal       0.880    0.112
+                               noncancel3    0.243    0.512
+    L_txt_labelled|none        minimal       0.758    0.220
+                               noncancel3    0.223    0.520
+    L_txt_labelled|query_first minimal       0.948    0.052
+                               noncancel3    0.483    0.208
+  A_img noncancel3: stale(neutral) - stale(question first) +0.015 [-0.022, +0.053] | accuracy gain +0.060 [+0.028, +0.093]  *
+  A_img minimal   : stale(neutral) - stale(question first) +0.198 [+0.165, +0.232]  * | accuracy gain +0.167 [+0.130, +0.203]  *
+  L_txt noncancel3: stale(neutral) - stale(question first) +0.303 [+0.263, +0.347]  * | accuracy gain +0.240 [+0.205, +0.278]  *  <- PRIMARY => knowing the question first reduces stale answers
+  L_txt minimal   : stale(neutral) - stale(question first) +0.060 [+0.037, +0.082]  * | accuracy gain +0.068 [+0.045, +0.092]  *
+
 ## internvl3.5-8b
                                            correct  capture
     cond                       family                      
@@ -686,3 +706,47 @@ P9: question known before the swaps (code mode, grids 280-339)
   A_img minimal   : stale(neutral) - stale(question first) -0.213 [-0.250, -0.177]  * | accuracy gain -0.192 [-0.225, -0.158]  *
   L_txt noncancel3: stale(neutral) - stale(question first) +0.442 [+0.398, +0.483]  * | accuracy gain +0.277 [+0.238, +0.315]  *  <- PRIMARY => knowing the question first reduces stale answers
   L_txt minimal   : stale(neutral) - stale(question first) +0.242 [+0.212, +0.272]  * | accuracy gain +0.250 [+0.220, +0.282]  *
+
+## qwen2.5-vl-7b
+                                           correct  capture
+    cond                       family                      
+    A_img_grid|neutral         minimal       0.173    0.437
+                               noncancel3    0.070    0.460
+    A_img_grid|none            minimal       0.218    0.430
+                               noncancel3    0.065    0.560
+    A_img_grid|query_first     minimal       0.060    0.802
+                               noncancel3    0.065    0.745
+    L_txt_labelled|neutral     minimal       0.253    0.535
+                               noncancel3    0.010    0.927
+    L_txt_labelled|none        minimal       0.393    0.408
+                               noncancel3    0.038    0.833
+    L_txt_labelled|query_first minimal       0.337    0.340
+                               noncancel3    0.038    0.880
+  A_img noncancel3: stale(neutral) - stale(question first) -0.285 [-0.328, -0.243]  * | accuracy gain -0.005 [-0.027, +0.017]
+  A_img minimal   : stale(neutral) - stale(question first) -0.365 [-0.410, -0.318]  * | accuracy gain -0.113 [-0.140, -0.087]  *
+  L_txt noncancel3: stale(neutral) - stale(question first) +0.047 [+0.015, +0.077]  * | accuracy gain +0.028 [+0.015, +0.043]  *  <- PRIMARY => knowing the question first reduces stale answers
+  L_txt minimal   : stale(neutral) - stale(question first) +0.195 [+0.148, +0.240]  * | accuracy gain +0.083 [+0.038, +0.128]  *
+
+## gemma3-27b-4bit
+                                           correct  capture
+    cond                       family                      
+    A_img_grid|neutral         minimal       0.563    0.262
+                               noncancel3    0.140    0.610
+    A_img_grid|none            minimal       0.675    0.145
+                               noncancel3    0.145    0.560
+    A_img_grid|query_first     minimal       0.537    0.298
+                               noncancel3    0.128    0.647
+    L_txt_labelled|neutral     minimal       0.913    0.080
+                               noncancel3    0.305    0.398
+    L_txt_labelled|none        minimal       0.930    0.048
+                               noncancel3    0.315    0.422
+    L_txt_labelled|query_first minimal       0.997    0.000
+                               noncancel3    0.485    0.128
+  A_img noncancel3: stale(neutral) - stale(question first) -0.037 [-0.080, +0.005] | accuracy gain -0.012 [-0.033, +0.012]
+  A_img minimal   : stale(neutral) - stale(question first) -0.037 [-0.070, -0.007]  * | accuracy gain -0.027 [-0.060, +0.007]
+  L_txt noncancel3: stale(neutral) - stale(question first) +0.270 [+0.232, +0.310]  * | accuracy gain +0.180 [+0.140, +0.218]  *  <- PRIMARY => knowing the question first reduces stale answers
+  L_txt minimal   : stale(neutral) - stale(question first) +0.080 [+0.057, +0.105]  * | accuracy gain +0.083 [+0.060, +0.108]  *
+
+====================================================================================================
+P9b: naming the queried cell before vs after the state (code mode, grids 280-339)
+====================================================================================================

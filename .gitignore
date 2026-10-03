@@ -17,3 +17,4 @@ logs/
 gemma_token
 *token*
 !**/*tokens*.py
+data/objects/

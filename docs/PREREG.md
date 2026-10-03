@@ -347,6 +347,26 @@ queried cell; `neutral` (similar length) does not. Models as in P8, same prefill
 Secondary: accuracy gain; the image arm; `minimal`; the unprefaced P8 items as a third reference.
 Analysis `analysis/analyse_phase2.py p9`.
 
+## Amendment 17 (Sun 4 Oct 2026, ~02:05 IST, before any of its data): where the queried cell is named (P9b)
+**Correction to Amendment 16:** its design says both prefaces come "before the state". That holds in the text arm only.
+In every chat template the image comes first, so in the image arm the preface came **after** the state (the image) and
+before the steps. The registered primary (text arm) is unaffected; the image-arm secondary was confounded with position.
+**What P9 showed (all four models):** naming the cell before the text state reduces stale answers (primary passes in all
+four: +0.303, +0.442, +0.047, +0.270); naming it after the image raises them in InternVL (−0.082) and the 7B (−0.285),
+is null in Gemma, and helps the 32B only with one swap.
+**Two accounts.** *Position (anchoring):* naming the cell while its original entry is already in context lets the
+preface fetch the original value early, which then competes at the question; naming it before the state lets the
+steps be read with the cell in mind. *Format:* text benefits and images do not, wherever the cell is named.
+**Design** (`experiments/phase2/p9b_position.py`): the P9 items, prefaces and prefills, at the other position in each
+arm: text arm, the preface between the state lines and the operations instruction (after the state); image arm, the
+preface as text before the image (before the state; `Scorer.chat_text` with a (lead, text) prompt, rendering checked
+for all three chat templates). Four models, grids 280–339, `minimal` + `noncancel3`, code mode.
+**Primary (per model, text arm, `noncancel3`):** benefit(before) − benefit(after) > 0, where benefit(position) =
+stale(neutral) − stale(query_first) at that position (grid bootstrap, paired items). Position predicts > 0; format
+predicts ≈ 0. **Secondary:** the same contrast in the image arm (position predicts > 0; format predicts ≈ 0 with both
+benefits ≤ 0); the sign of the text arm's after-state benefit (< 0 = anchoring); accuracy; `minimal`.
+Analysis `analysis/analyse_phase2.py p9b`.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
