@@ -242,6 +242,22 @@ if "p3e" in want:
         meta = pd.read_json(f"results/{m}/p3e_items.jsonl", lines=True)
         ko = load(f"results/{m}/p3e_knockout.jsonl")
         log(f"\n## {m}")
+        if (meta.split == "eval").sum() == 0:   # selection only (the 32B, amendment 19): head overlap across formats
+            from scipy.stats import spearmanr
+            sc_ = {}
+            for cond in sorted(meta.cond.unique()):
+                A = np.load(f"results/{m}/p3e_attention_{cond}.npy").astype(np.float32)
+                mc = meta[meta.cond == cond]
+                sc_[cond] = (A[mc.row, :, :, 0] + A[mc.row, :, :, 1]).mean(0)
+            if len(sc_) == 2:
+                T, I = sc_["L_txt_labelled"], sc_["A_img_grid"]
+                ov = len(set(np.argsort(-T, axis=None)[:16]) & set(np.argsort(-I, axis=None)[:16]))
+                log(f"  selection grids only (amendment 19): Spearman rho of head lookup scores, text vs image "
+                    f"{spearmanr(T.ravel(), I.ravel()).correlation:.3f}; top-16 overlap {ov} of 16 "
+                    f"({T.size} heads; chance {16 * 16 / T.size:.2f})")
+                json.dump({c: {"lookup": np.round(v, 5).tolist()} for c, v in sc_.items()},
+                          open(f"results/{m}/p3e_head_scores.json", "w"))
+            continue
         scores = {}
         for cond in sorted(meta.cond.unique()):
             A = np.load(f"results/{m}/p3e_attention_{cond}.npy").astype(np.float32)   # items x layers x heads x sets

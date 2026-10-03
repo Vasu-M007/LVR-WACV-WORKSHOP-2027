@@ -400,6 +400,20 @@ top-64 heads − random > 0, and with the colour text arm's top-64 heads − ran
 modalities); the text arm; `minimal`; stale growth with swaps; per-class breakdown (no single object class drives P10a).
 Analysis `analysis/analyse_phase2.py p10`.
 
+## Amendment 19 (Sun 4 Oct 2026, ~04:55 IST, before any of its data): colour-selected heads on photos in the registered model (P10h)
+**Why:** the cross-modal head result (P3e and its transfer) is the paper's most novel claim. Its extension to photos
+(the P10 head runs) is exploratory in Gemma and InternVL, which the pilot rules excluded; in Gemma, the colour image-arm
+top-64 heads remove +0.335 of the +0.377 all-heads effect on photos and the colour text-arm heads +0.238 (random 0.000).
+The 32B passed the pilot but has no head lists. **Design:** (1) P3e phases 1–2 on the 32B, colour grids 220–249 only
+(`experiments/mechanism/p3e_heads.py --grids 220-249 --sel-max 249 --ks 16 64`; code mode; `minimal` + `noncancel3`;
+arms L and A): attention from the readout to each cell's entry, top-k heads by attention to the queried entry, and
+layer-matched random heads; (2) the P10 head runs on the 32B's photo grids 400–459 (image arm; queried photo hidden from
+the readout from layer 0 in the colour image-arm top-64 heads, their random heads, or the colour text-arm top-64 heads).
+**Primary (32B, image arm, `noncancel3`; both parts must pass):** stale reduction with the colour image-arm top-64 heads
+− with random-64 > 0, **and** with the colour text-arm top-64 heads − random-64 > 0 (grid bootstrap).
+**Secondary:** Spearman ρ and top-16 overlap of text vs image head lookup scores on the colour selection grids; the
+pooled families; the share of the all-heads effect. Analyses `analysis/analyse_phase2.py p3e p10`.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
