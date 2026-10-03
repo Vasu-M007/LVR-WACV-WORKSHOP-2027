@@ -179,6 +179,38 @@ P3a: answer-position masking, code mode (32B, grids 160-219)
 ====================================================================================================
 
 ====================================================================================================
+P3a': single-cell masking (internvl3.5-8b, code mode, grids 160-219)
+====================================================================================================
+  L_txt_labelled / noncancel3: none acc 0.060 capture 0.817
+    l>= 0 positive control acc(ctl)-acc(tgt) +0.005 [-0.002, +0.012] | capture(ctl)-capture(src) +0.013 [+0.003, +0.025]  * | acc(src)-acc(ctl) +0.007 [+0.000, +0.015]
+    l>= 9 positive control acc(ctl)-acc(tgt) +0.005 [-0.002, +0.012] | capture(ctl)-capture(src) +0.020 [+0.010, +0.032]  * | acc(src)-acc(ctl) +0.007 [+0.000, +0.015]
+    l>=18 positive control acc(ctl)-acc(tgt) -0.003 [-0.008, +0.000] | capture(ctl)-capture(src) +0.008 [-0.002, +0.020] | acc(src)-acc(ctl) +0.010 [+0.003, +0.018]  *  <- PRIMARY
+    l>=24 positive control acc(ctl)-acc(tgt) +0.003 [-0.003, +0.010] | capture(ctl)-capture(src) +0.003 [-0.007, +0.013] | acc(src)-acc(ctl) +0.003 [-0.003, +0.010]
+    l>=30 positive control acc(ctl)-acc(tgt) +0.002 [+0.000, +0.005] | capture(ctl)-capture(src) -0.003 [-0.010, +0.003] | acc(src)-acc(ctl) -0.002 [-0.005, +0.000]
+  L_txt_labelled / minimal: none acc 0.557 capture 0.427
+    l>= 0 positive control acc(ctl)-acc(tgt) -0.002 [-0.010, +0.007] | capture(ctl)-capture(src) +0.045 [+0.030, +0.062]  * | acc(src)-acc(ctl) +0.040 [+0.025, +0.057]  *
+    l>= 9 positive control acc(ctl)-acc(tgt) +0.000 [-0.007, +0.007] | capture(ctl)-capture(src) +0.048 [+0.032, +0.065]  * | acc(src)-acc(ctl) +0.037 [+0.022, +0.053]  *
+    l>=18 positive control acc(ctl)-acc(tgt) +0.000 [-0.008, +0.008] | capture(ctl)-capture(src) +0.045 [+0.028, +0.063]  * | acc(src)-acc(ctl) +0.037 [+0.020, +0.055]  *
+    l>=24 positive control acc(ctl)-acc(tgt) +0.005 [+0.000, +0.012] | capture(ctl)-capture(src) +0.010 [+0.002, +0.020]  * | acc(src)-acc(ctl) +0.005 [-0.002, +0.012]
+    l>=30 positive control acc(ctl)-acc(tgt) +0.000 [-0.007, +0.007] | capture(ctl)-capture(src) +0.002 [-0.005, +0.008] | acc(src)-acc(ctl) +0.000 [-0.007, +0.007]
+  A_img_grid / noncancel3: none acc 0.213 capture 0.383
+    l>= 0 positive control acc(ctl)-acc(tgt) -0.002 [-0.012, +0.008] | capture(ctl)-capture(src) -0.003 [-0.012, +0.005] | acc(src)-acc(ctl) -0.003 [-0.013, +0.005]
+    l>= 9 positive control acc(ctl)-acc(tgt) +0.002 [-0.005, +0.008] | capture(ctl)-capture(src) -0.007 [-0.013, -0.002]  * | acc(src)-acc(ctl) -0.003 [-0.010, +0.003]
+    l>=18 positive control acc(ctl)-acc(tgt) -0.012 [-0.020, -0.005]  * | capture(ctl)-capture(src) +0.000 [-0.010, +0.010] | acc(src)-acc(ctl) -0.002 [-0.008, +0.003]
+    l>=24 positive control acc(ctl)-acc(tgt) +0.000 [-0.005, +0.005] | capture(ctl)-capture(src) +0.007 [-0.002, +0.015] | acc(src)-acc(ctl) +0.000 [-0.008, +0.007]
+    l>=30 positive control acc(ctl)-acc(tgt) -0.008 [-0.017, -0.002]  * | capture(ctl)-capture(src) -0.003 [-0.010, +0.003] | acc(src)-acc(ctl) +0.000 [-0.007, +0.007]
+  A_img_grid / minimal: none acc 0.420 capture 0.375
+    l>= 0 positive control acc(ctl)-acc(tgt) -0.003 [-0.013, +0.007] | capture(ctl)-capture(src) +0.000 [-0.010, +0.010] | acc(src)-acc(ctl) +0.005 [-0.003, +0.013]
+    l>= 9 positive control acc(ctl)-acc(tgt) -0.010 [-0.020, -0.002]  * | capture(ctl)-capture(src) +0.005 [-0.005, +0.015] | acc(src)-acc(ctl) +0.010 [+0.003, +0.018]  *
+    l>=18 positive control acc(ctl)-acc(tgt) -0.012 [-0.023, +0.000] | capture(ctl)-capture(src) +0.000 [-0.008, +0.008] | acc(src)-acc(ctl) +0.005 [-0.003, +0.013]
+    l>=24 positive control acc(ctl)-acc(tgt) -0.002 [-0.010, +0.005] | capture(ctl)-capture(src) -0.008 [-0.017, -0.002]  * | acc(src)-acc(ctl) -0.002 [-0.008, +0.003]
+    l>=30 positive control acc(ctl)-acc(tgt) -0.002 [-0.008, +0.003] | capture(ctl)-capture(src) -0.003 [-0.008, +0.000] | acc(src)-acc(ctl) +0.000 [-0.005, +0.005]
+
+====================================================================================================
+P3c: attention knockout (code mode, fresh grids 220-279)
+====================================================================================================
+
+====================================================================================================
 P2: state format x codebook format (code mode, grids 160-219)
 ====================================================================================================
 

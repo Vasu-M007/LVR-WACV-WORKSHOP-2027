@@ -3,17 +3,17 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 3 Oct ~16:40 IST)
+## Now running (updated 3 Oct ~17:10 IST)
 
 **Repository restructured** (3 Oct): library in `gridsim/`, scripts in `experiments/` and `analysis/`, the GPU queue in
 `jobs/`, documents in `docs/` (this file). Behaviour unchanged (identical prompt/image hashes; `verify_claims.py` 53/53;
 reports regenerate byte-identically). Old → new file names: [README.md](README.md#old-file-names--new-locations-prereg-and-older-progress-entries-use-the-old-names).
 Older entries below use the old file names.
 
-Gemma-3-27B P1 finished 16:24 IST (entry below). GPU queue (`jobs/queue/`, run by `jobs/runner.sh`): **P3b hidden
-states, 32B** (running) → P3b InternVL → P3a′ single-cell masking (InternVL) → P7 shapes (32B, InternVL) → P5′
-chain-of-thought (InternVL).
-Dropped before data: P2, P4, P6, Gemma on grids 100–159 (Amendment 6). On hold: P3a (Amendment 8).
+GPU queue (`jobs/queue/`, run by `jobs/runner.sh`): P3a′ (finishing) → **P3c attention knockout, InternVL** (Amendment
+10; the deciding mechanism test) → P7 shapes (32B, InternVL) → P5′ chain-of-thought (InternVL). CPU: P3b probes (32B,
+then InternVL). Gate after P3c: if its positive control passes, P3c runs on Gemma-27B and the 7B (Sunday).
+Dropped before data: P2, P4, P6, Gemma on grids 100–159 (Amendment 6), the first Amendment 10 draft. On hold: P3a.
 
 ---
 
@@ -40,6 +40,38 @@ Dropped before data: P2, P4, P6, Gemma on grids 100–159 (Amendment 6). On hold
 ---
 
 ## Sat 3 Oct 2026
+
+### ~17:10 IST: P3a′ fails its positive control; P3c registered (Amendment 10) [Observed + Decision]
+**P3a′, labelled-text arm** (`results/internvl3.5-8b/p3_line_mask.jsonl`, grids 160–219, code mode). Hiding ONE cell's
+line from the answer position changes nothing, even for the line holding the correct colour:
+
+| Mask at ℓ ≥ 0 | 1 swap: accuracy / capture | 3 swaps: accuracy / capture |
+|---|---|---|
+| none | 0.557 / 0.427 | 0.060 / 0.817 |
+| source (queried cell's line) | 0.590 / 0.385 | 0.065 / 0.805 |
+| target (correct colour's line) | 0.552 / 0.428 | 0.053 / 0.820 |
+| control (untouched cell) | 0.550 / 0.430 | 0.058 / 0.818 |
+
+The positive control fails, so per Amendment 8 **no mechanistic conclusion** is drawn. Cell information reaches the
+answer through earlier tokens (most likely the question), as Zhang et al. (CVPR 2025) report for VQA.
+
+**Validity checks behind the next step (all on existing data):**
+- Capture is not a scoring artefact: median option mass is 0.95–1.00 in every model, condition and depth.
+- Capture does not grow with how many times the answer tile moved (InternVL labelled, `noncancel3`+`5`: 0.86 / 0.88 /
+  0.92 for 1 / 2 / 3 moves), unlike same-key proactive interference (Wang & Sun 2025, arXiv 2506.08184).
+- The `noop3` rise in capture holds even when the real swap is the last step (not recency), but the no-op sentence
+  ("Keep all the tiles exactly where they are.") may be read as cancelling the swap, so inert-step claims stay descriptive.
+
+**P3b probes, 32B (CPU, in progress):** image arm, on stale answers the updated colour is decodable at 0.281 vs a
+shuffled-label 97.5th percentile of 0.167 ("computed but not used"); row-list arm 0.152 vs 0.154 (not decodable).
+Caveat: decodable is not the same as used; the probe could read the colour of a cell named in a swap.
+
+**Decision:** the earlier Amendment 10 draft (separate replication, image + labelled redundancy, coordinate keys, no-op
+wording control) was rejected before any data. **P3c attention knockout** was registered instead (PREREG Amendment 10,
+commit 5bdeb30): hide one cell (source / target / control) from every later token, only the swap steps, or only the
+question, at layers ≥ 0 / 9 / 18 / 27, on fresh grids 220–279. If removing the stale colour lets the correct one surface
+(above 1/8 among the other answers), the model computes the update and the given label overrides it; if not, the
+label is a fallback when the update fails. Its unmasked pass doubles as a confirmatory replication of the collapse.
 
 ### ~16:40 IST: Gemma-3-27B P1, the confirmatory test of H10 [Observed, pre-registered]
 `results/gemma3-27b-4bit/p1_labelled.jsonl` (35,520 passes, prefill `Answer: **`, grids 160–219). Its data did not

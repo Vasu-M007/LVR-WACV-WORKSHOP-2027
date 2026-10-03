@@ -202,7 +202,7 @@ models read far better (InternVL 1-swap colour: labelled 0.737 vs row list 0.405
 To apply it, the Gemma-27B pilot gains a labelled-text arm (grids 0–19, colour mode). Gemma-27B's P1 run proceeds if
 either rule passes; only the hypotheses whose rule passed are evaluated for it.
 
-## Amendment 10 (Sat 3 Oct 2026, ~17:20 IST, before any of its data): P3c attention knockout
+## Amendment 10 (Sat 3 Oct 2026, 17:06 IST = commit 5bdeb30, before any of its data): P3c attention knockout
 **Why.** P3a′'s labelled-text arm failed its positive control: hiding the target cell's line from the answer position
 left accuracy unchanged at every layer (1 swap: 0.557 unmasked vs 0.552 masked at ℓ ≥ 0), so cell information reaches
 the answer through earlier positions (as Zhang et al., CVPR 2025, report for VQA). Per Amendment 8 no mechanistic

@@ -28,7 +28,8 @@ records the exact command used for each result. Hypothesis IDs refer to [../docs
 | Script | What it does | Output | Status |
 |---|---|---|---|
 | `h8_mask.py` | **H8**: block the answer position from the whole state (row list or image tokens) at layers ≥ ℓ, vs an equal-size block on instruction tokens. `--mode code --exp p3_mask` gives P3a | `h8_mask.jsonl` (7B) | H8 done (guarded); P3a on hold (replaced by P3a′, Amendment 8) |
-| `p3_line_mask.py` | **P3a′**: block only ONE cell from the answer position (InternVL): the queried cell's line/patches (*source*), the cell holding the correct colour (*target*, positive control), or an untouched cell (*control*). Tests whether labelled-text capture is late re-reading of the given label. `--limit 8` = smoke test | `p3_line_mask.jsonl` | Queued |
+| `p3_line_mask.py` | **P3a′**: block only ONE cell from the answer position (InternVL): the queried cell's line/patches (*source*), the cell holding the correct colour (*target*, positive control), or an untouched cell (*control*). Tests whether labelled-text capture is late re-reading of the given label. `--limit 8` = smoke test | `p3_line_mask.jsonl` | Done: positive control failed, no conclusion (Amendment 10) |
+| `p3c_knockout.py` | **P3c** (Amendment 10): attention knockout. Hide ONE cell (source / target / control) from a route of later tokens (all / swap steps / question + answer) at layers ≥ ℓ; fresh grids 220–279; saves all option scores. Asks whether the model computes the update underneath the stale answer. `--limit 8` = smoke test | `p3c_knockout.jsonl` | Queued (InternVL); Gemma + 7B if the gate passes |
 | `p3_probe_dump.py` | **P3b**: answer-position hidden states at every layer for A, B, L (code mode, grids 160–219), for linear probes (`analysis/p3_probe.py`) | `p3_hidden_<cond>.npy` (float16, not in git), `p3_hidden_meta.jsonl` | Queued (32B, InternVL) |
 
 ## phase2/: further phase-2 experiments (Amendments 5–9)

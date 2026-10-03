@@ -29,7 +29,7 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
 | Phase 1: confirmatory swap experiments (grids 100–159; Qwen2.5-VL-32B, -7B, InternVL3.5-8B) | Done |
 | Phase 2: P1 labelled-text baseline (fresh grids 160–219; 32B, InternVL, 7B) | Done |
 | Phase 2: Gemma-3-27B (non-Qwen language model) | Done (3 Oct): P1 replicates; H10 only partly holds (see finding 3) |
-| Phase 2: mechanism (P3a′ masking, P3b probes), P7 shapes, P5′ chain-of-thought | Queued on the GPU (see [jobs/](jobs/)) |
+| Phase 2: mechanism (P3a′ masking done: no conclusion; P3c knockout queued; P3b probes running), P7 shapes, P5′ chain-of-thought | Running / queued (see [jobs/](jobs/)) |
 | Writing | Not started; claims are frozen only after the queued experiments |
 
 ## 3. Findings so far (observed; full tables in [docs/PROGRESS.md](docs/PROGRESS.md))
@@ -94,7 +94,8 @@ explog.jsonl         compute log: one line per GPU run (model, passes, runtime, 
 | P1 | Is the image advantage a text-indexing artefact? | `experiments/swaps/swap_confirm.py --exp p1_labelled` | `p1_labelled.jsonl` | Am. 5 | Yes, in all 4 models |
 | H10 | Depth × text format (labelled text) | P1 data | `p1_labelled.jsonl` | Am. 7, 9 | Gemma: H10a holds, H10b/c reverse; model-specific |
 | G27 | Gemma-3-27B: competence + P1 | `swap_pilot.py`, `swap_confirm.py` | `results/gemma3-27b-4bit/` | Am. 5, 9 | Done; P1 replicates |
-| P3a′ | Is labelled-text capture late re-reading of the queried line? | `experiments/mechanism/p3_line_mask.py` | `p3_line_mask.jsonl` | Am. 8 | Queued |
+| P3a′ | Is labelled-text capture late re-reading of the queried line? | `experiments/mechanism/p3_line_mask.py` | `p3_line_mask.jsonl` | Am. 8 | Positive control failed: no conclusion |
+| P3c | Attention knockout: is the update computed under the stale answer, and which route carries the stale colour? | `experiments/mechanism/p3c_knockout.py` | `p3c_knockout.jsonl` | Am. 10 | Queued (InternVL) |
 | P3b | Is the updated colour decodable when the model copies? | `experiments/mechanism/p3_probe_dump.py` + `analysis/p3_probe.py` | `p3_hidden_*.npy` (not in git), `p3_probe.txt` | Am. 5, 7 | Queued |
 | P5′ | Does chain-of-thought rescue labelled text at depth? | `experiments/phase2/p5_cot.py` | `p5b_cot_labelled.jsonl` | Am. 7 | Queued |
 | P7 | Do the effects hold for shapes instead of colours? | `experiments/phase2/p7_shapes.py` | `p7_shapes.jsonl` | Am. 5 | Queued |
