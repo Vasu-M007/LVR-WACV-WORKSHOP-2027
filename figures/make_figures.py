@@ -141,7 +141,7 @@ def fig_paint():
 def fig_order():
     """P9 + P9b: change in stale answers from naming the queried cell early, before vs after the state, per model."""
     pos9 = {"L_txt_labelled": "before", "A_img_grid": "after"}
-    fig, axes = plt.subplots(1, 2, figsize=(COL2 * 0.62, 1.85), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL2 * 0.62, 1.85), sharey=True, sharex=True)
     for ax, cond in zip(axes, ("L_txt_labelled", "A_img_grid")):
         for i, (m, name) in enumerate(MODELS):
             if not (os.path.exists(f"results/{m}/p9_query_first.jsonl") and os.path.exists(f"results/{m}/p9b_position.jsonl")):
@@ -158,8 +158,8 @@ def fig_order():
                 ax.plot(e, y, "o", ms=4, color=C[cond], mfc=mfc, mew=0.9, zorder=3)
         ax.axvline(0, color=C["ink"], lw=0.6, ls=(0, (3, 2)))
         ax.set_title(f"{FMT[cond]}, 3 swaps", loc="left")
-        ax.set_xlabel("stale answers removed by naming the cell")
         ax.grid(axis="x", color="#eeeeee", lw=0.5)
+    fig.supxlabel("stale answers removed by naming the queried cell early (neutral − named)", fontsize=7.5, y=-0.04)
     axes[0].set_yticks(range(len(MODELS)), [n for _, n in MODELS])
     axes[0].set_ylim(len(MODELS) - 0.4, -0.6)
     h = [plt.Line2D([], [], color=C["ink"], marker="o", ls="", ms=4, label="named before the state"),

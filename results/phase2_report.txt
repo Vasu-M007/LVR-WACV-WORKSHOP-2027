@@ -750,3 +750,167 @@ P9: question known before the swaps (code mode, grids 280-339)
 ====================================================================================================
 P9b: naming the queried cell before vs after the state (code mode, grids 280-339)
 ====================================================================================================
+
+## qwen2.5-vl-32b-4bit
+                                                  correct  capture
+    cond                              family                      
+    A_img_grid|after|neutral          minimal       0.617    0.297
+                                      noncancel3    0.213    0.463
+    A_img_grid|after|query_first      minimal       0.783    0.098
+                                      noncancel3    0.273    0.448
+    A_img_grid|before|neutral         minimal       0.570    0.317
+                                      noncancel3    0.167    0.528
+    A_img_grid|before|query_first     minimal       0.798    0.092
+                                      noncancel3    0.282    0.302
+    L_txt_labelled|after|neutral      minimal       0.810    0.177
+                                      noncancel3    0.222    0.545
+    L_txt_labelled|after|query_first  minimal       0.877    0.095
+                                      noncancel3    0.393    0.302
+    L_txt_labelled|before|neutral     minimal       0.880    0.112
+                                      noncancel3    0.243    0.512
+    L_txt_labelled|before|query_first minimal       0.948    0.052
+                                      noncancel3    0.483    0.208
+  L_txt noncancel3: stale reduction from naming the cell, before the state +0.303 [+0.263, +0.347]  * | after the state +0.243 [+0.202, +0.287]  *
+                    accuracy gain, before +0.240 [+0.205, +0.278]  * | after +0.172 [+0.138, +0.205]  *
+                    before - after +0.060 [+0.022, +0.098]  *  <- PRIMARY => where the cell is named matters: before the state helps more
+  L_txt minimal   : stale reduction from naming the cell, before the state +0.060 [+0.037, +0.082]  * | after the state +0.082 [+0.052, +0.113]  *
+                    accuracy gain, before +0.068 [+0.045, +0.092]  * | after +0.067 [+0.035, +0.098]  *
+                    before - after -0.022 [-0.053, +0.010]
+  A_img noncancel3: stale reduction from naming the cell, before the state +0.227 [+0.188, +0.267]  * | after the state +0.015 [-0.022, +0.053]
+                    accuracy gain, before +0.115 [+0.083, +0.148]  * | after +0.060 [+0.028, +0.093]  *
+                    before - after +0.212 [+0.165, +0.262]  *
+  A_img minimal   : stale reduction from naming the cell, before the state +0.225 [+0.190, +0.258]  * | after the state +0.198 [+0.165, +0.232]  *
+                    accuracy gain, before +0.228 [+0.195, +0.262]  * | after +0.167 [+0.130, +0.203]  *
+                    before - after +0.027 [-0.007, +0.062]
+
+## internvl3.5-8b
+                                                  correct  capture
+    cond                              family                      
+    A_img_grid|after|neutral          minimal       0.472    0.357
+                                      noncancel3    0.253    0.352
+    A_img_grid|after|query_first      minimal       0.280    0.570
+                                      noncancel3    0.223    0.433
+    A_img_grid|before|neutral         minimal       0.482    0.322
+                                      noncancel3    0.235    0.333
+    A_img_grid|before|query_first     minimal       0.378    0.373
+                                      noncancel3    0.257    0.323
+    L_txt_labelled|after|neutral      minimal       0.590    0.400
+                                      noncancel3    0.080    0.770
+    L_txt_labelled|after|query_first  minimal       0.467    0.520
+                                      noncancel3    0.210    0.648
+    L_txt_labelled|before|neutral     minimal       0.623    0.363
+                                      noncancel3    0.157    0.682
+    L_txt_labelled|before|query_first minimal       0.873    0.122
+                                      noncancel3    0.433    0.240
+  L_txt noncancel3: stale reduction from naming the cell, before the state +0.442 [+0.398, +0.483]  * | after the state +0.122 [+0.085, +0.158]  *
+                    accuracy gain, before +0.277 [+0.238, +0.315]  * | after +0.130 [+0.105, +0.157]  *
+                    before - after +0.320 [+0.263, +0.377]  *  <- PRIMARY => where the cell is named matters: before the state helps more
+  L_txt minimal   : stale reduction from naming the cell, before the state +0.242 [+0.212, +0.272]  * | after the state -0.120 [-0.155, -0.085]  *
+                    accuracy gain, before +0.250 [+0.220, +0.282]  * | after -0.123 [-0.158, -0.090]  *
+                    before - after +0.362 [+0.312, +0.412]  *
+  A_img noncancel3: stale reduction from naming the cell, before the state +0.010 [-0.023, +0.040] | after the state -0.082 [-0.117, -0.045]  *
+                    accuracy gain, before +0.022 [-0.005, +0.048] | after -0.030 [-0.060, +0.000]
+                    before - after +0.092 [+0.053, +0.130]  *
+  A_img minimal   : stale reduction from naming the cell, before the state -0.052 [-0.083, -0.020]  * | after the state -0.213 [-0.250, -0.177]  *
+                    accuracy gain, before -0.103 [-0.137, -0.070]  * | after -0.192 [-0.225, -0.158]  *
+                    before - after +0.162 [+0.120, +0.203]  *
+
+## qwen2.5-vl-7b
+                                                  correct  capture
+    cond                              family                      
+    A_img_grid|after|neutral          minimal       0.173    0.437
+                                      noncancel3    0.070    0.460
+    A_img_grid|after|query_first      minimal       0.060    0.802
+                                      noncancel3    0.065    0.745
+    A_img_grid|before|neutral         minimal       0.183    0.450
+                                      noncancel3    0.077    0.440
+    A_img_grid|before|query_first     minimal       0.177    0.385
+                                      noncancel3    0.092    0.408
+    L_txt_labelled|after|neutral      minimal       0.087    0.808
+                                      noncancel3    0.008    0.945
+    L_txt_labelled|after|query_first  minimal       0.087    0.833
+                                      noncancel3    0.025    0.928
+    L_txt_labelled|before|neutral     minimal       0.253    0.535
+                                      noncancel3    0.010    0.927
+    L_txt_labelled|before|query_first minimal       0.337    0.340
+                                      noncancel3    0.038    0.880
+  L_txt noncancel3: stale reduction from naming the cell, before the state +0.047 [+0.015, +0.077]  * | after the state +0.017 [-0.003, +0.038]
+                    accuracy gain, before +0.028 [+0.015, +0.043]  * | after +0.017 [+0.005, +0.030]  *
+                    before - after +0.030 [-0.003, +0.062]  <- PRIMARY => not shown
+  L_txt minimal   : stale reduction from naming the cell, before the state +0.195 [+0.148, +0.240]  * | after the state -0.025 [-0.052, +0.003]
+                    accuracy gain, before +0.083 [+0.038, +0.128]  * | after +0.000 [-0.023, +0.023]
+                    before - after +0.220 [+0.167, +0.272]  *
+  A_img noncancel3: stale reduction from naming the cell, before the state +0.032 [-0.005, +0.068] | after the state -0.285 [-0.328, -0.243]  *
+                    accuracy gain, before +0.015 [-0.005, +0.035] | after -0.005 [-0.027, +0.017]
+                    before - after +0.317 [+0.270, +0.363]  *
+  A_img minimal   : stale reduction from naming the cell, before the state +0.065 [+0.028, +0.100]  * | after the state -0.365 [-0.410, -0.318]  *
+                    accuracy gain, before -0.007 [-0.042, +0.030] | after -0.113 [-0.140, -0.087]  *
+                    before - after +0.430 [+0.375, +0.485]  *
+
+## gemma3-27b-4bit
+                                                  correct  capture
+    cond                              family                      
+    A_img_grid|after|neutral          minimal       0.563    0.262
+                                      noncancel3    0.140    0.610
+    A_img_grid|after|query_first      minimal       0.537    0.298
+                                      noncancel3    0.128    0.647
+    A_img_grid|before|neutral         minimal       0.577    0.248
+                                      noncancel3    0.143    0.625
+    A_img_grid|before|query_first     minimal       0.697    0.138
+                                      noncancel3    0.162    0.563
+    L_txt_labelled|after|neutral      minimal       0.940    0.052
+                                      noncancel3    0.345    0.317
+    L_txt_labelled|after|query_first  minimal       0.903    0.085
+                                      noncancel3    0.338    0.380
+    L_txt_labelled|before|neutral     minimal       0.913    0.080
+                                      noncancel3    0.305    0.398
+    L_txt_labelled|before|query_first minimal       0.997    0.000
+                                      noncancel3    0.485    0.128
+  L_txt noncancel3: stale reduction from naming the cell, before the state +0.270 [+0.232, +0.310]  * | after the state -0.063 [-0.100, -0.030]  *
+                    accuracy gain, before +0.180 [+0.140, +0.218]  * | after -0.007 [-0.045, +0.028]
+                    before - after +0.333 [+0.287, +0.380]  *  <- PRIMARY => where the cell is named matters: before the state helps more
+  L_txt minimal   : stale reduction from naming the cell, before the state +0.080 [+0.057, +0.105]  * | after the state -0.033 [-0.060, -0.005]  *
+                    accuracy gain, before +0.083 [+0.060, +0.108]  * | after -0.037 [-0.067, -0.007]  *
+                    before - after +0.113 [+0.082, +0.147]  *
+  A_img noncancel3: stale reduction from naming the cell, before the state +0.062 [+0.025, +0.102]  * | after the state -0.037 [-0.080, +0.005]
+                    accuracy gain, before +0.018 [-0.007, +0.043] | after -0.012 [-0.033, +0.012]
+                    before - after +0.098 [+0.062, +0.138]  *
+  A_img minimal   : stale reduction from naming the cell, before the state +0.110 [+0.075, +0.147]  * | after the state -0.037 [-0.070, -0.007]  *
+                    accuracy gain, before +0.120 [+0.080, +0.162]  * | after -0.027 [-0.060, +0.007]
+                    before - after +0.147 [+0.105, +0.190]  *
+
+====================================================================================================
+P10: natural photos of objects in the tiles (code mode)
+====================================================================================================
+
+## internvl3.5-8b (pilot, practice grids 900-919 (not registered))
+                               correct  capture
+    cond           family                      
+    A_img_grid     minimal       0.465    0.270
+                   noncancel3    0.220    0.345
+                   readback      0.844    0.844
+    L_txt_labelled minimal       0.615    0.375
+                   noncancel3    0.155    0.695
+                   readback      1.000    1.000
+  A_img: readback 0.844 | noncancel3 acc 0.220 | stale(noncancel3) +0.345 [+0.275, +0.415]  * vs chance 0.111 | pilot go: recognition FAIL, range ok
+         stale(noncancel3) - stale(minimal) +0.075 [-0.005, +0.160]
+  L_txt: readback 1.000 | noncancel3 acc 0.155 | stale(noncancel3) +0.695 [+0.640, +0.755]  * vs chance 0.111
+         stale(noncancel3) - stale(minimal) +0.320 [+0.255, +0.390]  *
+  image noncancel3 stale share by the queried cell's original object: chainsaw 0.21, dog 0.21, horn 0.26, church 0.29, parachute 0.29, fish 0.31, golf ball 0.33, truck 0.45, gas pump 0.46, cassette player 0.55
+  image readback accuracy by object: horn 0.65, gas pump 0.78, chainsaw 0.79, golf ball 0.80, truck 0.84, church 0.88, cassette player 0.90, fish 0.94, parachute 0.94, dog 0.95
+
+## qwen2.5-vl-7b (pilot, practice grids 900-919 (not registered))
+                               correct  capture
+    cond           family                      
+    A_img_grid     minimal       0.100    0.650
+                   noncancel3    0.040    0.730
+                   readback      0.922    0.922
+    L_txt_labelled minimal       0.275    0.450
+                   noncancel3    0.010    0.885
+                   readback      1.000    1.000
+  A_img: readback 0.922 | noncancel3 acc 0.040 | stale(noncancel3) +0.730 [+0.650, +0.805]  * vs chance 0.111 | pilot go: recognition ok, range FAIL
+         stale(noncancel3) - stale(minimal) +0.080 [+0.010, +0.150]  *
+  L_txt: readback 1.000 | noncancel3 acc 0.010 | stale(noncancel3) +0.885 [+0.810, +0.950]  * vs chance 0.111
+         stale(noncancel3) - stale(minimal) +0.435 [+0.355, +0.515]  *
+  image noncancel3 stale share by the queried cell's original object: fish 0.54, dog 0.57, church 0.71, gas pump 0.73, golf ball 0.73, truck 0.75, horn 0.79, chainsaw 0.79, cassette player 0.82, parachute 0.88
+  image readback accuracy by object: chainsaw 0.84, dog 0.84, truck 0.84, church 0.88, fish 0.94, gas pump 0.94, horn 0.95, cassette player 1.00, golf ball 1.00, parachute 1.00

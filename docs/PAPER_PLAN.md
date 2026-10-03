@@ -18,7 +18,8 @@ cell's own entry wins **[reg]**. (4) Writing out the reasoning removes
 most stale answers in two models; in Gemma the model writes the correct grid and still answers with the original
 colour **[reg + expl]**. (5) With the number of operations fixed, stated updates (repaints) leave almost no stale
 answers (≤ 0.06 in 7 of 8 model × format cells): the failure is specific to updates that must be traced **[reg]**.
-[P9 pending] whether knowing the question first helps.
+(6) Naming the queried cell before the state reduces stale answers; naming it once the
+state is in context anchors the original value (more stale answers in 3 models) **[reg]**.
 
 ## Contributions (three, as the external review advised)
 1. **The modality gap depends on text addressability.** Controlled comparison, 4 models, 2 answer modes, shapes.

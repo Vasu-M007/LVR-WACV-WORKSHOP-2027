@@ -40,6 +40,21 @@ replication if the pilot passes; story freeze Tue 6 Oct. Dropped before data: P2
 
 ## Sun 4 Oct 2026
 
+### ~02:30 IST: P9b: where the queried cell is named matters; naming it after the state anchors the stale value [Observed, pre-registered]
+Amendment 17. benefit = stale(neutral) − stale(query_first) at a position; primary = benefit(before the state) −
+benefit(after), text arm, `noncancel3`. **Passes in 3 of 4 models:** 32B +0.060 [+0.022, +0.098], InternVL +0.320
+[+0.263, +0.377], Gemma +0.333 [+0.287, +0.380]; 7B +0.030 [−0.003, +0.062] (not shown; its text arm is at 0.93 stale
+with the neutral preface, little room).
+- **Image arm (secondary), all four:** before − after +0.212, +0.092, +0.317, +0.098 (`noncancel3`); `minimal` +0.027
+  (n.s.), +0.162, +0.430, +0.147.
+- **Anchoring:** naming the cell after the state *raises* stale answers in InternVL (text `minimal` −0.120; image
+  −0.082 / −0.213), the 7B (image −0.285 / −0.365) and Gemma (text −0.063; image `minimal` −0.037).
+- **Format residue:** named before the state, images gain less than text, except the 32B (+0.227).
+- **Precedent:** Abhinandan et al. 2026 (static VQA): echoing the question around the image helps; our image-arm
+  "before" condition is such an echo and gives at most small gains for state tracking (InternVL +0.010, 7B +0.032,
+  Gemma +0.062, 32B +0.227).
+- Figure: `fig_order`.
+
 ### ~02:30 IST: P10 photo-grid pilot: go/no-go rules, written before any pilot data [Plan]
 `gridsim/objects.py`: Imagenette photos (10 classes, 9 per grid, seeded per grid) in the colour grid's exact tile geometry;
 object codebook over the grid's 9 objects (chance 1/9); `experiments/phase2/p10_objects.py`. Pilot: practice grids
