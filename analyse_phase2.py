@@ -120,6 +120,32 @@ if "p3" in want:
         if os.path.exists(f"results/{m}/p3_probe.txt"):
             log("  P3b probes:\n" + open(f"results/{m}/p3_probe.txt").read())
 
+# ------------------------------------------------------------------ P3a' (queried-line masking, InternVL)
+if "p3" in want:
+    for m in MODELS:
+        d = load(f"results/{m}/p3_line_mask.jsonl")
+        if d is None:
+            continue
+        log("\n" + "=" * 100 + f"\nP3a': single-cell masking ({m}, code mode, grids 160-219)\n" + "=" * 100)
+        d["layer"] = d.layer.fillna(-1).astype(int)
+        layers = sorted(d.layer[d.layer >= 0].unique())
+        for cond in ("L_txt_labelled", "A_img_grid"):
+            for fam in ("noncancel3", "minimal"):
+                x = d[(d.cond == cond) & (d.family == fam)]
+                if x.empty:
+                    continue
+                x = x.assign(cond=x["mask"] + "@" + x.layer.astype(str), family="all")
+                B = Boot(x)
+                rate = lambda cm, col: B.rate(cm, ["all"], col)
+                log(f"  {cond} / {fam}: none acc {rate('none@-1', 'correct')[0]:.3f} capture {rate('none@-1', 'capture')[0]:.3f}")
+                for l in layers:
+                    pos = rate(f"control@{l}", "correct") - rate(f"target@{l}", "correct")
+                    cap = rate(f"control@{l}", "capture") - rate(f"source@{l}", "capture")
+                    acc = rate(f"source@{l}", "correct") - rate(f"control@{l}", "correct")
+                    prim = "  <- PRIMARY" if cond == "L_txt_labelled" and fam == "noncancel3" and l == 18 else ""
+                    log(f"    l>={l:2d} positive control acc(ctl)-acc(tgt) {fmt(pos)} | capture(ctl)-capture(src) {fmt(cap)} | "
+                        f"acc(src)-acc(ctl) {fmt(acc)}{prim}")
+
 # ------------------------------------------------------------------ P2 (state format x codebook format)
 if "p2" in want:
     log("\n" + "=" * 100 + "\nP2: state format x codebook format (code mode, grids 160-219)\n" + "=" * 100)

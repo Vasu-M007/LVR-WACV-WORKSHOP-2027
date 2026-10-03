@@ -176,6 +176,24 @@ accumulate. Image − L, change from `minimal` to `noncancel3` (code): 32B +0.11
   depth cost is specific to silent computation. Secondary: CoT capture rates for L and A.
 - **P3b extension:** the hidden-state dump and probes are also run on InternVL (same procedure as the 32B).
 
+## Amendment 8 (Sat 3 Oct 2026, ~15:15 IST): P3a replaced by P3a' (queried-line masking), before any of its data
+**Reason** (user approved): P3a masks the whole state of the row list, which P1 identified as an indexing artefact,
+and has no labelled-text arm; whole-state masks also remove the correct colour, so a capture drop is uninterpretable
+(H8's guard fired for that reason). P3a is kept on hold, not run.
+**P3a'** (`p3_line_mask.py`): InternVL3.5-8B (36 text layers), code mode, grids 160–219, `minimal` + `noncancel3`,
+arms L (labelled text) and A (image). At text layers ≥ ℓ, ℓ ∈ {0, 9, 18, 24, 30}, the answer position is blocked from
+ONE cell's tokens: **source** = the queried cell (its labelled line, or its 16 patch tokens; holds the original colour),
+**target** = the cell the answer tile came from (holds the correct colour; positive control), **control** = an
+untouched cell (in no swap; same token count as the source line where possible); plus an unmasked pass.
+- **Positive control (per arm, ℓ = 18, pooled families):** accuracy(control) − accuracy(target), CI > 0. If it fails for
+  an arm, no mechanistic conclusion is drawn for that arm at that layer.
+- **Primary (L arm, `noncancel3`, ℓ = 18):** capture(control) − capture(source), CI > 0, **and** accuracy(source) −
+  accuracy(control) with CI lower bound > −0.05 → "labelled-text capture at depth is late re-reading of the queried
+  cell's given label". Capture drop with an accuracy loss → "late access to that line is necessary for any answer".
+  No capture drop → "capture is not carried by late reads of that line".
+- **Secondary:** the same contrasts for `minimal`, for the image arm, and across the layer sweep (exploratory).
+- Statistics: grid-clustered bootstrap, 4,000 resamples.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
