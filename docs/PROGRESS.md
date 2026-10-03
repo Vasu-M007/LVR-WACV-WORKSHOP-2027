@@ -3,15 +3,15 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 3 Oct ~21:30 IST)
+## Now running (updated 4 Oct ~00:45 IST)
 
 **Repository restructured** (3 Oct): library in `gridsim/`, scripts in `experiments/` and `analysis/`, the GPU queue in
 `jobs/`, documents in `docs/` (this file). Behaviour unchanged (identical prompt/image hashes; `verify_claims.py` 53/53;
 reports regenerate byte-identically). Old → new file names: [README.md](README.md#old-file-names--new-locations-prereg-and-older-progress-entries-use-the-old-names).
 Older entries below use the old file names.
 
-GPU queue: **empty** (all of Saturday's registered runs are done). Next (Sun 4 Oct): decide the story with the full
-mechanism results; optional InternVL 4B / 14B size check. Dropped before data: P2, P4, P6, Gemma on grids 100–159
+GPU queue: P8 repaint vs swap (Amendment 15), then P9 ask-first (Amendment 16), four models each; mechanism runs
+(P3c, P3e, P3f, transfer) are done for all planned models. Next: analyse P8/P9, then freeze the story (Tue 6 Oct). Dropped before data: P2, P4, P6, Gemma on grids 100–159
 (Amendment 6), the first Amendment 10 draft, the 7B image arm and Gemma colour mode (Amendment 11). On hold: P3a.
 
 ---
@@ -37,6 +37,32 @@ mechanism results; optional InternVL 4B / 14B size check. Dropped before data: P
 | Submission | Target Fri 9 Oct 18:00 (hard deadline Sun 11 Oct 17:29:59) |
 
 ---
+
+## Sun 4 Oct 2026
+
+### ~00:45 IST: Gemma P3e/P3f and transfer: the two-stage lookup holds outside the Qwen family [Observed, pre-registered]
+**Gemma-3-27B, P3f (Amendment 13, primary passes in both arms):** without the swap steps the question answers with the
+queried cell's original colour: stale 1.000 (text) / 0.842 (image), accuracy 0.000 / 0.022; stale(steps) −
+stale(instruction) +0.723 [+0.699, +0.747] (text), +0.427 [+0.392, +0.464] (image). The steps are still needed until
+ℓ ≥ 31 of 62 (text stale 1.00 when hidden from ℓ ≥ 16, 0.51 from ℓ ≥ 31).
+- **Same relative timing in all three models:** the move information must reach the question until about half depth
+  (InternVL 18/36, 7B 14/28, Gemma 31/62), later than the entries themselves (`fig_timing`, black vs green/red curves).
+
+**Gemma P3e (Amendment 13):** text and image use the same heads: ρ = 0.90, top-16 overlap 11 (p 4e-22). Attention
+balance predicts the answer in both arms (AUC 0.695 text, primary passes; 0.692 image). Head knockout: image top-64
+remove 0.487 of 0.517 (nearly all; random −0.007); text top-16 remove 0.020 (primary: not shown) and top-64 only 0.077
+of 0.453; Gemma's text lookup is spread over many more heads.
+
+**Gemma transfer (Amendment 14, secondary):** text-chosen heads remove image stale answers as well as the image's own
+heads at k = 16 (+0.257 vs +0.253; − random +0.333 [+0.277, +0.393]) and most of it at k = 64 (+0.390 vs +0.487);
+image-chosen heads in the text arm +0.113 at k = 64 (own +0.077; − random +0.157 [+0.113, +0.207]); k = 16 null in
+both directions for text, as for its own heads. **Causal cross-modal transfer now holds in two families (InternVL,
+Gemma).**
+
+**Figures:** `fig_timing` adds Gemma's steps curve; `fig_heads_gemma3` added; head figures re-laid out (legend below,
+one tick per decade). `table_summary.tex` regenerated.
+
+**Running:** P8 repaint vs swap (Amendment 15), then P9 ask-first (Amendment 16), four models each.
 
 ## Sat 3 Oct 2026
 

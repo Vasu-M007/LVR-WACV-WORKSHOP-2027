@@ -17,5 +17,9 @@ correct answers = green, stale answers = red.
 | `fig_signflip` | Image − text accuracy against row-list text (always positive) and against labelled text (zero or negative), 4 models, both answer modes, 95% grid-bootstrap intervals | `results/*/p1_labelled.jsonl` |
 | `fig_operations` | Accuracy and stale answers against the number of swaps (same net change), per model and state format | `p1_labelled.jsonl` |
 | `fig_knockout` | Hiding one entry of the given state from one route (3 swaps, from layer 0): the queried entry hidden from the question removes stale answers; hidden from the swap steps it does nothing; hiding the correct entry from the question removes correct answers | `p3c_knockout*.jsonl` |
-| `fig_timing` | From which layer hiding an entry from the question stops mattering: correct and stale values are fetched in the same layers | `p3c_knockout.jsonl` |
+| `fig_timing` | From which layer hiding an entry from the question stops mattering: correct and stale values are fetched in the same layers; the swap steps (black) are still needed later, in all three models and both formats | `p3c_knockout.jsonl`, `p3f_pointer.jsonl` |
+| `fig_heads_internvl35`, `fig_heads_gemma3` (`heads`, `heads_gemma`) | Per-head attention of the question to the queried + source entries, text vs image (shared heads circled); ρ across heads; head-specific knockout with own, other-modality and random heads | `p3e_head_scores.json`, `p3e_knockout.jsonl`, `p3e_transfer.jsonl` |
+| `fig_mechanism` | Overview: task, the two-stage question-time lookup, and the knockout outcomes (InternVL) | `p3c_knockout.jsonl`, `p3f_pointer.jsonl` |
 | `fig_written` | Silent vs written reasoning on the same items, 3 models; Gemma's written-grid override | `p5b_cot_labelled.jsonl`, `results/cot_written_grid.json` |
+
+`make_tables.py` writes `table_summary.tex` (all models at a glance) from the same result files.

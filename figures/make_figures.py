@@ -169,6 +169,7 @@ def fig_timing():
         x = d[(d.cond == cond) & d.route.isin(["readout", "none"])]
         t = x.groupby(["cell", "layer"])[["correct", "capture"]].mean()
         L = sorted(x.layer[x.layer >= 0].unique())
+        ticks = set(L)
         acc = [t.loc[("target", l), "correct"] / t.loc[("none", -1), "correct"] for l in L]
         st = [t.loc[("source", l), "capture"] / t.loc[("none", -1), "capture"] for l in L]
         ax.plot(L, acc, "-o", color=C["correct"], lw=1.2, ms=3)
@@ -182,8 +183,9 @@ def fig_timing():
             Lq = sorted(q.layer[q.layer >= 0].unique())
             if len(Lq) and ("none", -1) in tq.index:
                 ax.plot(Lq, [tq[("steps", l)] / tq[("none", -1)] for l in Lq], "-s", color=C["ink"], lw=1.2, ms=2.8)
+                ticks |= set(Lq)
         ax.set_title(label, loc="left", fontsize=7.5)
-        ax.set_xticks(L)
+        ax.set_xticks(sorted(ticks))
         ax.set_xlim(-nl * 0.05, nl * 0.8)
         ax.set_xlabel(f"from layer (of {nl})")
         ax.set_ylim(-0.04, 1.15)
@@ -248,7 +250,7 @@ def fig_heads(model="internvl3.5-8b", title="InternVL3.5-8B"):
     tt, ti = set(np.argsort(-T, axis=None)[:16]), set(np.argsort(-I, axis=None)[:16])
     shared = tt & ti
     fig = plt.figure(figsize=(COL2, 2.15))
-    gs = fig.add_gridspec(1, 6, width_ratios=[0.85, 0.85, 0.05, 0.3, 1.0, 1.15], wspace=0.55)
+    gs = fig.add_gridspec(1, 7, width_ratios=[0.85, 0.85, 0.05, 0.3, 1.0, 0.22, 1.15], wspace=0.55)
     vmax = max(T.max(), I.max())
     for j, (M, name) in enumerate(((T, "labelled text"), (I, "image"))):
         ax = fig.add_subplot(gs[j])
@@ -275,6 +277,10 @@ def fig_heads(model="internvl3.5-8b", title="InternVL3.5-8B"):
     rho = spearmanr(T.ravel(), I.ravel()).correlation
     ax.set_xscale("log")
     ax.set_yscale("log")
+    for a in (ax.xaxis, ax.yaxis):   # one label per decade, whatever the range
+        a.set_major_locator(matplotlib.ticker.LogLocator(base=10, numticks=12))
+        a.set_minor_locator(matplotlib.ticker.NullLocator())
+    ax.tick_params(labelsize=6)
     ax.set_xlabel("head score, labelled text")
     ax.set_ylabel("head score, image")
     ax.set_title(f"(c) ρ = {rho:.2f}", loc="left")
@@ -284,7 +290,7 @@ def fig_heads(model="internvl3.5-8b", title="InternVL3.5-8B"):
     meta = pd.read_json(f"results/{model}/p3e_items.jsonl", lines=True)
     ko = load(f"results/{model}/p3e_knockout.jsonl")
     tr = load(f"results/{model}/p3e_transfer.jsonl")
-    ax = fig.add_subplot(gs[5])
+    ax = fig.add_subplot(gs[6])
     for cond, mk in (("L_txt_labelled", "o"), ("A_img_grid", "s")):
         base = meta[(meta.cond == cond) & (meta.split == "eval") & (meta.family == "noncancel3")]
         k_ = ko[(ko.cond == cond) & (ko.family == "noncancel3")]
@@ -312,7 +318,8 @@ def fig_heads(model="internvl3.5-8b", title="InternVL3.5-8B"):
          plt.Line2D([], [], color=C["ink"], ls=(0, (3, 2)), lw=0.6, label="all heads"),
          plt.Line2D([], [], color=C["L_txt_labelled"], marker="o", ls="", ms=3, label="labelled text"),
          plt.Line2D([], [], color=C["A_img_grid"], marker="s", ls="", ms=3, label="image")]
-    ax.legend(handles=h, loc="center left", frameon=False, fontsize=5.6, handlelength=1.8, bbox_to_anchor=(-0.02, 0.6))
+    fig.legend(handles=h, loc="upper center", ncol=6, frameon=False, fontsize=6, handlelength=1.8,
+               bbox_to_anchor=(0.5, -0.05))
     fig.suptitle(title, x=0.02, ha="left", fontsize=8.5, y=1.04)
     save(fig, f"fig_heads_{model.split('-')[0].replace('.', '')}")
 
@@ -388,7 +395,8 @@ def fig_mechanism():
 
 
 FIGS = {"signflip": fig_signflip, "operations": fig_operations, "knockout": fig_knockout, "timing": fig_timing,
-        "written": fig_written, "heads": fig_heads, "mechanism": fig_mechanism}
+        "written": fig_written, "heads": fig_heads, "heads_gemma": lambda: fig_heads("gemma3-27b-4bit", "Gemma-3-27B"),
+        "mechanism": fig_mechanism}
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for n in (sys.argv[1:] or FIGS):
