@@ -34,6 +34,26 @@ P7 shapes → Gemma-27B P1 → P5 → P4 → P6 → P2 → Gemma-27B confirmator
 
 ## Sat 3 Oct 2026
 
+### ~15:10 IST: P1 on InternVL and the 7B; the depth crossover (H10, discovered) [Observed]
+`results/{internvl3.5-8b,qwen2.5-vl-7b}/p1_labelled.jsonl` (35,520 passes each). Full tables: `results/phase2_report.txt`.
+
+| | 32B | InternVL | 7B |
+|---|---|---|---|
+| P1a code: image − labelled | −0.072 [−0.100, −0.042] | +0.010 [−0.016, +0.036] | −0.057 [−0.082, −0.032] |
+| P1b colour: image − labelled | −0.062 [−0.086, −0.036] | −0.188 [−0.220, −0.157] | −0.109 [−0.136, −0.085] |
+| Registered verdict | indexing explains it | indexing explains it | indexing explains it |
+| H10 code: change of (image − labelled) at 3 / 5 swaps vs 1 swap | +0.113 / +0.105 | +0.287 / +0.227 | +0.143 / +0.178 |
+| H10 colour: same | +0.053 (n.s.) / +0.017 (n.s.) | +0.332 / +0.373 | +0.262 / +0.285 |
+| Labelled-text source-colour answers, code, 1 / 3 / 5 swaps | 0.21 / 0.49 / 0.49 | 0.43 / 0.82 / 0.92 | 0.40 / 0.80 / 0.87 |
+
+- **Indexing explains the image advantage in all three models.** Labelled text beats or equals the image.
+- **The read-vs-update crossover holds in all three:** labelled text leads at 1 swap but loses ground as genuine silent
+  updates accumulate; in InternVL and the 7B it falls below chance (code: InternVL 0.060 / 0.025; 7B 0.032 / 0.012 at
+  3 / 5 swaps), with most answers being the original colour. The image degrades without this copying.
+- Status: discovery for 32B and InternVL; registered before analysis (not before generation) for the 7B (Amendment 7);
+  Gemma-27B is the clean pre-registered test (pilot running). Caveat: the 7B image is near chance at depth too.
+- Shuffled labels (L2 − L): +0.048 (32B), −0.045 (InternVL), +0.049 (7B), code mode: model-specific.
+
 ### ~14:25 IST: P1 on the 32B (fresh grids 160–219): the image advantage is a text-indexing artefact [Observed, pre-registered]
 `results/qwen2.5-vl-32b-4bit/p1_labelled.jsonl` (35,520 passes). Conditions A image, B row list, L labelled lines
 (`middle-right: black`), L2 labelled lines in shuffled order. PREREG amendment 5 (pushed before the data).
