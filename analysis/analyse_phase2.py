@@ -14,7 +14,7 @@ MODELS = ["qwen2.5-vl-32b-4bit", "internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-
 P = ["minimal", "noncancel3"]
 out = io.StringIO()
 log = lambda *a: print(*a, file=out, flush=True)
-want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7", "p8"}
+want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7", "p8", "p9"}
 
 
 def load(path):
@@ -501,6 +501,32 @@ if "p8" in want:
         if {"L_txt_labelled", "A_img_grid"} <= set(d.cond):
             vis = B.rate("A_img_grid", ["paint1", "paint3_other"], "capture") - B.rate("L_txt_labelled", ["paint1", "paint3_other"], "capture")
             log(f"  image - labelled, stale answers under repaints (paint1 + paint3_other): {fmt(vis)}")
+
+# ------------------------------------------------------------------ P9 (question known before the swaps, amendment 16)
+if "p9" in want:
+    log("\n" + "=" * 100 + "\nP9: question known before the swaps (code mode, grids 280-339)\n" + "=" * 100)
+    for m in MODELS:
+        d = load(f"results/{m}/p9_query_first.jsonl")
+        base = load(f"results/{m}/p8_paint.jsonl")
+        if d is None:
+            continue
+        frames = [d.assign(cond=d.cond + "|" + d.variant)]
+        if base is not None:
+            b = base[base.family.isin(["minimal", "noncancel3"])].copy()
+            frames.append(b.assign(cond=b.cond + "|none"))
+        x = pd.concat(frames, ignore_index=True)
+        log(f"\n## {m}")
+        t = x.groupby(["cond", "family"])[["correct", "capture"]].mean().round(3)
+        log("\n".join("    " + l for l in t.to_string().splitlines()))
+        B = Boot(x)
+        for cond in sorted(d.cond.unique()):
+            for fam in (["noncancel3"], ["minimal"]):
+                ds = B.rate(f"{cond}|neutral", fam, "capture") - B.rate(f"{cond}|query_first", fam, "capture")
+                da = B.rate(f"{cond}|query_first", fam) - B.rate(f"{cond}|neutral", fam)
+                tag = "  <- PRIMARY" if (cond == "L_txt_labelled" and fam == ["noncancel3"]) else ""
+                verdict = ((" => knowing the question first reduces stale answers" if ci(ds)[1] > 0 else " => not shown")
+                           if tag else "")
+                log(f"  {cond[:5]} {fam[0]:10s}: stale(neutral) - stale(question first) {fmt(ds)} | accuracy gain {fmt(da)}{tag}{verdict}")
 
 report = out.getvalue()
 open("results/phase2_report.txt", "w").write(report)

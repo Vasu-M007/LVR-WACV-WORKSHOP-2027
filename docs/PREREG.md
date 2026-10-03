@@ -336,6 +336,17 @@ specific to updates that must be traced. **Secondary:** the image arm; in `paint
 colour vs an earlier repaint (proactive-interference pattern); image − labelled stale rate under repaints.
 Analysis `analysis/analyse_phase2.py p8`, dry-run on synthetic data; model smoke tests use pilot grids 0–1.
 
+## Amendment 16 (Sat 3 Oct 2026, 23:31 IST, before any of its data): question known before the swaps (P9)
+**Why:** P3f shows the move information is still needed at the question in late layers, after the original entries are
+fetched, and that without it the queried cell's own entry wins. If knowing the queried cell while reading the swaps lets
+the steps be processed relative to it, stale answers should fall. Text LMs aggregate when the query appears (Tang et al.
+2026), so the outcome is open. **Design** (`experiments/phase2/p9_query_first.py`): the P8 swap items (grids 280–339,
+`minimal` + `noncancel3`, code mode, arms L and A) with one of two prefaces before the state: `query_first` names the
+queried cell; `neutral` (similar length) does not. Models as in P8, same prefills.
+**Primary (per model, L arm, `noncancel3`):** stale(neutral) − stale(query_first) > 0 (grid bootstrap CI).
+Secondary: accuracy gain; the image arm; `minimal`; the unprefaced P8 items as a third reference.
+Analysis `analysis/analyse_phase2.py p9`.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
