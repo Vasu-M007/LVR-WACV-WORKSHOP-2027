@@ -3,13 +3,10 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 2 Oct 23:35 IST)
+## Now running (updated 3 Oct 14:30 IST)
 
-**Nothing is running. All work is stopped** (user: stop after the Gemma-27B download; GPU off at 2 a.m.).
-- Step 5: Gemma-3-12B **failed the competence rule** (u = 1: 0.29 / 0.25 and 0.29 / 0.30); not admitted.
-- Gemma-3-27B-it downloaded (54.9 GB); Gemma-3-12B deleted (24.4 GB freed); 68 GB free.
-- **Read first tomorrow: [INDEPENDENT_REVIEW.md](INDEPENDENT_REVIEW.md)** (every number re-computed, 53/53 PASS; to-dos
-  checked against the code; decisions needed). Background: [REVIEW3_DEEP.md](REVIEW3_DEEP.md), [AUDIT.md](AUDIT.md).
+Job runner (`logs/runner.sh`, jobs in `logs/jobs/`): P1 on InternVL → 7B, then Gemma-27B pilot → P3 masking + dump →
+P7 shapes → Gemma-27B P1 → P5 → P4 → P6 → P2 → Gemma-27B confirmatory. Reordered after the P1 32B result (nothing dropped).
 
 ---
 
@@ -34,6 +31,39 @@ Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice m
 | Submission | Target Fri 9 Oct 18:00 (hard deadline Sun 11 Oct 17:29:59) |
 
 ---
+
+## Sat 3 Oct 2026
+
+### ~14:25 IST: P1 on the 32B (fresh grids 160–219): the image advantage is a text-indexing artefact [Observed, pre-registered]
+`results/qwen2.5-vl-32b-4bit/p1_labelled.jsonl` (35,520 passes). Conditions A image, B row list, L labelled lines
+(`middle-right: black`), L2 labelled lines in shuffled order. PREREG amendment 5 (pushed before the data).
+
+| Code mode | 1 swap | noop3 | chain2 | 3 swaps | 5 swaps |
+|---|---|---|---|---|---|
+| A image | 0.632 | 0.330 | 0.419 | 0.207 | 0.135 |
+| B row list | 0.307 | 0.100 | 0.224 | 0.108 | 0.108 |
+| L labelled | **0.760** | 0.455 | 0.396 | 0.222 | 0.158 |
+| L2 labelled, shuffled | **0.863** | 0.527 | 0.394 | 0.215 | 0.175 |
+
+| Colour mode | 1 swap | noop3 | chain2 | 3 swaps | 5 swaps |
+|---|---|---|---|---|---|
+| A image | 0.867 | 0.583 | 0.518 | 0.365 | 0.233 |
+| B row list | 0.760 | 0.358 | 0.451 | 0.277 | 0.208 |
+| L labelled | **0.955** | **0.792** | 0.532 | 0.400 | 0.305 |
+| L2 labelled, shuffled | **0.977** | **0.870** | 0.557 | 0.458 | 0.290 |
+
+- **P1a (primary, code):** A − L **−0.072 [−0.100, −0.042]**; A − B +0.212 [+0.185, +0.238] → by the registered rule,
+  **indexing explains the composition deficit**. Labelled text beats the image.
+- **P1b (colour):** A − L **−0.062 [−0.086, −0.036]**; A − B +0.098 [+0.073, +0.123] → **indexing explains it**.
+- **P1c:** L2 − L +0.048 (code), +0.040 (colour), both CIs > 0: shuffled line order *helps*.
+- **P1d:** A − B replicates on fresh grids (colour +0.098, code +0.212).
+- The inert-step effect (H6) is also a row-list failure: noop3 colour L 0.792 vs B 0.358.
+- **Depth (original question) against the best text format:** image − L at 1 swap −0.088 (colour) / −0.128 (code);
+  change at 3 swaps +0.053 (n.s.) / **+0.113 [+0.058, +0.168]**; at 5 swaps +0.017 (n.s.) / **+0.105 [+0.057, +0.155]**.
+  The image gains ground with depth: **no visual depth tax against any text format**. Against the row list the gap
+  shrinks at depth while both approach chance (floor compression).
+- [Interpretation] At 32B, "images are tracked better than text" is a property of the row-list serialisation. The
+  format of the text state (indexable by label vs by position) matters more than image vs text.
 
 ## Fri 2 Oct 2026
 
