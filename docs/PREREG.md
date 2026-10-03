@@ -323,6 +323,19 @@ with layer-matched random heads (CI > 0) and is at least half of that with the a
 r_transfer − ½ r_own > 0) → the same heads causally carry the stale lookup over text lines and image patches.
 Analysis: `analysis/analyse_phase2.py p3e`, dry-run on smoke data (pilot grids 0–3).
 
+## Amendment 15 (Sat 3 Oct 2026, 23:29 IST, before any of its data): stated vs traced updates (P8, repaints)
+**Why:** the mechanism work says a stale answer is the question-time lookup landing on the queried cell's own original
+entry when the move information does not redirect it (P3f: without the steps, 99% stale). That predicts stale answers
+should be rare when the new value is **stated** in a step rather than **traced** through moves. It also addresses the
+single-operation limitation. **Design** (`experiments/phase2/p8_paint.py`, docstring): fresh grids 280–339, code
+mode, arms L and A; paint families `paint1`, `paint3_other` (queried cell repainted once among three repaints),
+`paint3_same` (queried cell repainted three times), and the swap families `minimal` and `noncancel3` on the same grids
+as the matched reference. Models: Qwen2.5-VL-32B, InternVL3.5-8B, Qwen2.5-VL-7B, Gemma-3-27B (each with its P1 prefill).
+**Primary (per model, L arm):** stale(`noncancel3`) − stale(`paint3_other`) > 0 (grid bootstrap, CI) → stale answers are
+specific to updates that must be traced. **Secondary:** the image arm; in `paint3_same`, errors that are the original
+colour vs an earlier repaint (proactive-interference pattern); image − labelled stale rate under repaints.
+Analysis `analysis/analyse_phase2.py p8`, dry-run on synthetic data; model smoke tests use pilot grids 0–1.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

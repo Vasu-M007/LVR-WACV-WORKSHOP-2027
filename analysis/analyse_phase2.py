@@ -14,7 +14,7 @@ MODELS = ["qwen2.5-vl-32b-4bit", "internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-
 P = ["minimal", "noncancel3"]
 out = io.StringIO()
 log = lambda *a: print(*a, file=out, flush=True)
-want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7"}
+want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7", "p8"}
 
 
 def load(path):
@@ -474,6 +474,33 @@ if "p7" in want:
         B = Boot(x)
         for c in ("B_shape", "L_shape"):
             log(f"  PRIMARY A_shape - {c} {fmt(B.rate('A_shape', P) - B.rate(c, P))}")
+
+# ------------------------------------------------------------------ P8 (repainted vs moved tiles, amendment 15)
+if "p8" in want:
+    log("\n" + "=" * 100 + "\nP8: stated (repaint) vs traced (swap) updates (code mode, fresh grids 280-339)\n" + "=" * 100)
+    for m in MODELS:
+        d = load(f"results/{m}/p8_paint.jsonl")
+        if d is None:
+            continue
+        d["intermediate"] = d.intermediate.astype(bool)
+        log(f"\n## {m}")
+        fams = ["minimal", "noncancel3", "paint1", "paint3_other", "paint3_same"]
+        t = d.groupby(["cond", "family"])[["correct", "capture", "intermediate"]].mean().round(3)
+        log("\n".join("    " + l for l in t.to_string().splitlines()))
+        B = Boot(d)
+        for cond in sorted(d.cond.unique()):
+            diff = B.rate(cond, ["noncancel3"], "capture") - B.rate(cond, ["paint3_other"], "capture")
+            tag = "  <- PRIMARY" if cond == "L_txt_labelled" else ""
+            verdict = ((" => stale answers are specific to traced (moved) updates" if ci(diff)[1] > 0 else " => not shown")
+                       if tag else "")
+            log(f"  {cond[:5]}: stale(3 swaps) - stale(3 repaints, one of the queried cell) {fmt(diff)}{tag}{verdict}")
+            z = d[(d.cond == cond) & (d.family == "paint3_same") & ~d.correct]
+            if len(z):
+                log(f"        3 repaints of the queried cell: errors = original colour {z.capture.mean():.2f}, an earlier "
+                    f"repaint {z.intermediate.mean():.2f} (n errors {len(z)})")
+        if {"L_txt_labelled", "A_img_grid"} <= set(d.cond):
+            vis = B.rate("A_img_grid", ["paint1", "paint3_other"], "capture") - B.rate("L_txt_labelled", ["paint1", "paint3_other"], "capture")
+            log(f"  image - labelled, stale answers under repaints (paint1 + paint3_other): {fmt(vis)}")
 
 report = out.getvalue()
 open("results/phase2_report.txt", "w").write(report)
