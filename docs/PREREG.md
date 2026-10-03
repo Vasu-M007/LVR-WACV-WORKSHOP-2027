@@ -240,6 +240,27 @@ completely; the image arm is therefore secondary.
 - **Extension:** if InternVL's L-arm gate passes, the same design runs on Gemma-3-27B (little labelled-text capture) and
   Qwen2.5-VL-7B (strong capture). For Gemma's cost, its layer fractions may be cut to {0, ½}, decided before its data.
 
+## Amendment 11 (Sat 3 Oct 2026, ~19:00 IST, before any of its data): P3c extension, validated scope
+InternVL's L-arm gate passed (+0.306 [+0.282, +0.329]), which triggers the registered extension. Each run below was
+checked against the P1 data (labelled-text and image accuracy at 1 and 3 swaps, stale rate at 3 swaps) and kept only if
+it can change a claim:
+- **Gemma-3-27B, code mode, arms L and A, layer fractions {0, ½} = layers {0, 31} of 62** (cost; allowed by Amendment
+  10). The only non-Qwen model; competent (L 0.95 at 1 swap) and stale at depth (L 0.44, A 0.57 at 3 swaps), with more
+  stale answers from the image than from text.
+- **Qwen2.5-VL-7B, code mode, L arm only, layers {0, 7, 14, 21}, prefill `Answer:`** (its P1 prefill). The A arm is
+  dropped: image accuracy 0.23 at 1 swap and 0.05 at 3 swaps leaves nothing above chance to surface.
+- **New, colour mode** (answer with the colour word; no codebook, so the readout route is the question alone): L arm,
+  layer fractions {0, ¼, ½, ¾}, on **Qwen2.5-VL-7B** (L 0.80 at 1 swap, stale 0.69 at 3 swaps; prefill `Answer:`) and
+  **InternVL3.5-8B** (L 0.74, stale 0.29; prefill `Answer: **`). Tests whether the override depends on the code-mode
+  lookup. Gemma is not run in colour mode (labelled-text stale rate 0.05: nothing to remove).
+- **Not run:** the 32B (moderate stale rate, high cost); the 7B image arm (above).
+**Analysis:** the Amendment 10 rules (gate, primary Δacc and U vs 1/8, routes, layers), per model and answer mode,
+`analysis/analyse_phase2.py p3c` (extended to colour-mode files and reduced designs before any of these data). The
+fresh-grid replication line applies where both arms exist (Gemma). **Cross-model rule:** the mechanism is reported as
+general if, in at least 2 of the 3 code-mode models whose gate passes (InternVL, Gemma, 7B), the primary verdict is
+"computed but overridden" **and** the readout-route knockout at ℓ = 0 removes at least half of the all-route drop in
+stale answers (capture(control) − capture(source), CI > 0). Otherwise it is reported as model-specific.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

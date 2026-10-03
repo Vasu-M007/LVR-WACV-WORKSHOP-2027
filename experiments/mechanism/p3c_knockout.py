@@ -14,8 +14,11 @@ Plus one unmasked pass, which on these fresh grids (220-279) also replicates the
 Every pass saves all nine option log-probabilities, so the analysis can ask what the model prefers once the stale
 colour is excluded.
 
-Usage: python experiments/mechanism/p3c_knockout.py --model internvl3.5-8b [--limit 8]
-Writes results/<model>/p3c_knockout.jsonl (or p3c_knockout_smoke.jsonl with --limit)."""
+Amendment 11 adds --mode colour (answer with the colour word, no codebook; the readout route is then the question
+alone) and --conds (which arms to run).
+
+Usage: python experiments/mechanism/p3c_knockout.py --model internvl3.5-8b [--mode colour] [--conds L_txt_labelled] [--limit 8]
+Writes results/<model>/p3c_knockout[_colour].jsonl (or ..._smoke.jsonl with --limit)."""
 import argparse
 import json
 import math
@@ -38,6 +41,8 @@ ap.add_argument("--grids", default="220-279")
 ap.add_argument("--fracs", nargs="+", type=float, default=[0, 0.25, 0.5, 0.75], help="layer l as a fraction of depth")
 ap.add_argument("--bs", type=int, default=16)
 ap.add_argument("--limit", type=int, default=0, help="smoke test: items per arm")
+ap.add_argument("--mode", choices=["code", "colour"], default="code")
+ap.add_argument("--conds", nargs="+", default=["L_txt_labelled", "A_img_grid"])
 a = ap.parse_args()
 
 lo, hi = map(int, a.grids.split("-"))
@@ -47,7 +52,7 @@ n_layers = sc.model.config.text_config.num_hidden_layers
 LAYERS = sorted({int(round(f * n_layers)) for f in a.fracs})
 SIDE = int(round(math.sqrt(sc.img_tokens)))
 assert SIDE * SIDE == sc.img_tokens, sc.img_tokens
-out = f"results/{a.model}/p3c_knockout{'_smoke' if a.limit else ''}.jsonl"
+out = f"results/{a.model}/p3c_knockout{'_colour' if a.mode == 'colour' else ''}{'_smoke' if a.limit else ''}.jsonl"
 done = {json.loads(l)["id"] for l in open(out)} if os.path.exists(out) and not a.limit else set()
 
 
@@ -73,7 +78,7 @@ def build(cond):
     for g in range(lo, hi + 1):
         names = grid_colours(g)
         image, text = S.make_input(cond, names, family=sc.family)
-        cb, order = make_codebook(random.Random(f"code-{g}"))
+        cb, order = make_codebook(random.Random(f"code-{g}")) if a.mode == "code" else (None, None)
         rng = random.Random(f"swap-{g}")
         for net in rng.sample(PAIRS, 5):
             for f, (seq, fil) in families(net, rng).items():
@@ -88,7 +93,8 @@ def build(cond):
                                       untouched=[k for k in range(9) if k not in involved],
                                       target=names[final[q]], orig=names[q], hops=hops(seq, q), image=image,
                                       prompt=prompt(cond, seq, q, image is not None, text, fil, cb, order),
-                                      key=("p3c", cond, tuple(names)), opts={cb[c]: c for c in COLOURS}))
+                                      key=("p3c", cond, tuple(names)),
+                                      opts={cb[c]: c for c in COLOURS} if cb else {c: c for c in COLOURS}))
     if a.limit:   # smoke test: a few items of each family
         return ([it for it in items if it["family"] == "minimal"][:a.limit // 2] +
                 [it for it in items if it["family"] == "noncancel3"][:a.limit - a.limit // 2])
@@ -139,14 +145,14 @@ def pick_control(it, sizes):
     return min(cand, key=lambda k: abs(sizes[k] - sizes[it["q"]]))
 
 
-items = {c: build(c) for c in ("L_txt_labelled", "A_img_grid")}
+items = {c: build(c) for c in a.conds}
 runs = [("none", None, None)] + [(cell, route, l) for l in LAYERS for route in ("all", "steps", "readout")
                                  for cell in ("source", "target", "control")]
-print(f"{a.model}: {n_layers} text layers, knockout layers {LAYERS}, image side {SIDE}, "
-      f"{len(items['L_txt_labelled'])} items per arm, {len(runs)} passes per arm", flush=True)
+print(f"{a.model} ({a.mode} mode): {n_layers} text layers, knockout layers {LAYERS}, image side {SIDE}, "
+      f"{len(next(iter(items.values())))} items per arm, {len(runs)} passes per arm, arms {a.conds}", flush=True)
 t0 = time.time()
 with open(out, "a") as fh:
-    for cond in ("L_txt_labelled", "A_img_grid"):
+    for cond in a.conds:
         for cell_name, route, layer in runs:
             tag = f"{cell_name}|{route}|{layer}"
             todo = [it for it in items[cond] if f"{cond}|{tag}|{it['grid']}|{it['family']}|{it['seq']}|{it['q']}" not in done]

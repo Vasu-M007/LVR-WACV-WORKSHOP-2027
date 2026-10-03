@@ -207,10 +207,10 @@ P3a': single-cell masking (internvl3.5-8b, code mode, grids 160-219)
     l>=30 positive control acc(ctl)-acc(tgt) -0.002 [-0.008, +0.003] | capture(ctl)-capture(src) -0.003 [-0.008, +0.000] | acc(src)-acc(ctl) +0.000 [-0.005, +0.005]
 
 ====================================================================================================
-P3c: attention knockout (code mode, fresh grids 220-279)
+P3c: attention knockout (fresh grids 220-279; amendments 10-11)
 ====================================================================================================
 
-## internvl3.5-8b  (88800 passes; knockout layers [0, 9, 18, 27])
+## internvl3.5-8b, code mode  (88800 passes; knockout layers [0, 9, 18, 27]; routes ['all', 'steps', 'readout'])
   L_txt_labelled: unmasked accuracy minimal 0.550, noncancel3 0.068; capture 0.428 / 0.803; non-stale answers correct (noncancel3) +0.347 [+0.252, +0.452]  *
   GATE positive control, acc(control) - acc(target), route all, l>=0: +0.306 [+0.282, +0.329]  * -> PASS
     noncancel3 l>= 0 all    : acc(src) - acc(ctl) +0.218 [+0.180, +0.260]  * | cap(ctl) - cap(src) +0.745 [+0.708, +0.778]  * | non-stale correct under src knockout 0.329 [0.287, 0.372]  <- PRIMARY => computed but overridden

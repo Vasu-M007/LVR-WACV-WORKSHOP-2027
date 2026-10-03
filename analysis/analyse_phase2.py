@@ -164,9 +164,9 @@ if "p3" in want:
 
 # ------------------------------------------------------------------ P3c (attention knockout, amendment 10)
 if "p3c" in want:
-    log("\n" + "=" * 100 + "\nP3c: attention knockout (code mode, fresh grids 220-279)\n" + "=" * 100)
-    for m in MODELS:
-        d = load(f"results/{m}/p3c_knockout.jsonl")
+    log("\n" + "=" * 100 + "\nP3c: attention knockout (fresh grids 220-279; amendments 10-11)\n" + "=" * 100)
+    for m, mode in [(m, mode) for m in MODELS for mode in ("code", "colour")]:
+        d = load(f"results/{m}/p3c_knockout{'_colour' if mode == 'colour' else ''}.jsonl")
         if d is None:
             continue
         d["layer"] = d.layer.fillna(-1).astype(int)
@@ -174,7 +174,8 @@ if "p3c" in want:
         d["cm"] = d.cell + "|" + d.route + "@" + d.layer.astype(str)
         layers = sorted(int(v) for v in d.layer[d.layer >= 0].unique())
         l0 = layers[0]
-        log(f"\n## {m}  ({len(d)} passes; knockout layers {layers})")
+        routes = [x for x in ("all", "steps", "readout") if x in set(d.route)]
+        log(f"\n## {m}, {mode} mode  ({len(d)} passes; knockout layers {layers}; routes {routes})")
         for cond in ("L_txt_labelled", "A_img_grid"):
             x = d[d.cond == cond]
             if x.empty:
@@ -192,7 +193,7 @@ if "p3c" in want:
             log(f"  GATE positive control, acc(control) - acc(target), route all, l>={l0}: {fmt(pos)} -> {'PASS' if ok else 'FAIL: no conclusion for this arm'}")
             for fam in (NC, ["minimal"]):
                 for l in layers:
-                    for route in ("all", "steps", "readout"):
+                    for route in routes:
                         dacc = r(f"source|{route}@{l}", fam) - r(f"control|{route}@{l}", fam)
                         dcap = r(f"control|{route}@{l}", fam, "capture") - r(f"source|{route}@{l}", fam, "capture")
                         us = u(f"source|{route}@{l}", fam)
