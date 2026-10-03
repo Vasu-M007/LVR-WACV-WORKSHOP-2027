@@ -40,6 +40,19 @@ replication if the pilot passes; story freeze Tue 6 Oct. Dropped before data: P2
 
 ## Sun 4 Oct 2026
 
+### ~05:10 IST: P10 InternVL and 7B (exploratory); photo test complete in all four models [Observed, exploratory]
+Excluded from the registered test by the pilot rules (InternVL recognition 0.848 here, 0.844 in the pilot; the 7B
+below-chance accuracy); identical design and analysis.
+- **InternVL:** image-arm stale at 3 swaps 0.333 (accuracy 0.207). Queried photo hidden: stale −0.152 [0.117, 0.188],
+  accuracy +0.037; correct photo hidden: accuracy −0.087; untouched photo +0.017 (n.s.). Steps hidden: stale 0.833
+  (pooled; − instruction +0.505), still needed from half depth (+0.205). Photo entries fetched by half depth (queried
+  photo from ℓ ≥ 18: +0.043). **Colour-chosen heads transfer weakly here:** image-arm top-64 +0.045 vs random +0.015
+  (difference +0.030 [+0.010, +0.052]), text-arm top-64 +0.053, of the all-heads +0.152 (Gemma: 0.335 of 0.377).
+- **7B:** image-arm stale 0.748 (accuracy 0.035); labelled object names 0.873; behaviour only.
+- **Summary across the four models (photos, image arm, 3 swaps):** stale 0.29 (32B), 0.33 (InternVL), 0.75 (7B), 0.63
+  (Gemma), all far above 1/9. The two-stage signature (queried photo hidden → fewer stale answers; steps hidden → mostly
+  stale; photo entries fetched by half depth while the steps are still needed) holds in all three knockout models.
+
 ### ~04:50 IST: P10 Gemma (exploratory): colour-selected lookup heads carry the stale lookup for photos [Observed, exploratory]
 Excluded from the registered test by the pilot range rule (accuracy below chance because stale answers dominate);
 identical design and analysis. Image readback 0.857; image-arm stale at 3 swaps 0.625 (accuracy 0.072).
