@@ -14,7 +14,7 @@ MODELS = ["qwen2.5-vl-32b-4bit", "internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-
 P = ["minimal", "noncancel3"]
 out = io.StringIO()
 log = lambda *a: print(*a, file=out, flush=True)
-want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7", "p8", "p9", "p9b"}
+want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7", "p8", "p9", "p9b", "p10"}
 
 
 def load(path):
@@ -560,6 +560,47 @@ if "p9b" in want:
                     f" | after the state {fmt(ben['after'])}")
                 log(f"  {'':5s} {'':10s}  accuracy gain, before {fmt(acc['before'])} | after {fmt(acc['after'])}")
                 log(f"  {'':5s} {'':10s}  before - after {fmt(inter)}{tag}{verdict}")
+
+# ------------------------------------------------------------------ P10 (photos of objects in the tiles, amendment 18)
+if "p10" in want:
+    log("\n" + "=" * 100 + "\nP10: natural photos of objects in the tiles (code mode)\n" + "=" * 100)
+    for tag, title in (("_pilot", "pilot, practice grids 900-919 (not registered)"), ("", "registered, grids 400-459")):
+        for m in MODELS:
+            d = load(f"results/{m}/p10_behaviour{tag}.jsonl")
+            if d is None or d.groupby(["cond", "family"]).size().pipe(lambda n: len(n) < 6 or n[n.index.get_level_values(1) != "readback"].nunique() > 1):
+                continue   # missing or still running
+            log(f"\n## {m} ({title})")
+            t = d.groupby(["cond", "family"])[["correct", "capture"]].mean().round(3)
+            log("\n".join("    " + l for l in t.to_string().splitlines()))
+            B = Boot(d)
+            for cond in ("A_img_grid", "L_txt_labelled"):
+                rb = ci(B.rate(cond, ["readback"]))
+                st = B.rate(cond, ["noncancel3"], "capture")
+                ac = ci(B.rate(cond, ["noncancel3"]))
+                tag_ = "  <- PRIMARY" if cond == "A_img_grid" and not tag else ""
+                verdict = ((" => stale answers occur with photo states" if ci(st)[1] > 1 / 9 else " => not shown") if tag_ else "")
+                go = (f" | pilot go: recognition {'ok' if rb[0] >= 0.85 else 'FAIL'}, range {'ok' if 1 / 9 < ac[0] < 0.9 else 'FAIL'}"
+                      if tag and cond == "A_img_grid" else "")
+                log(f"  {cond[:5]}: readback {rb[0]:.3f} | noncancel3 acc {ac[0]:.3f} | stale(noncancel3) {fmt(st)} vs chance 0.111"
+                    f"{tag_}{verdict}{go}")
+                log(f"  {'':5s}  stale(noncancel3) - stale(minimal) {fmt(st - B.rate(cond, ['minimal'], 'capture'))}")
+            k = load(f"results/{m}/p10_knockout{tag}.jsonl")
+            if k is None or k.groupby(["cond", "cell", "family"]).size().pipe(lambda n: len(n) < 16 or n.nunique() > 1):
+                continue
+            k = k.assign(cond=k.cond + "|" + k.cell)
+            K = Boot(k)
+            for cond in ("A_img_grid", "L_txt_labelled"):
+                for fam in (["noncancel3"], ["minimal"]):
+                    ds = K.rate(f"{cond}|none", fam, "capture") - K.rate(f"{cond}|source", fam, "capture")
+                    dt = K.rate(f"{cond}|none", fam) - K.rate(f"{cond}|target", fam)
+                    dc = K.rate(f"{cond}|none", fam, "capture") - K.rate(f"{cond}|control", fam, "capture")
+                    da = K.rate(f"{cond}|source", fam) - K.rate(f"{cond}|none", fam)
+                    prim = cond == "A_img_grid" and fam == ["noncancel3"] and not tag
+                    verdict = ((" => the question reads the original photo state" if ci(ds)[1] > 0 and ci(dt)[1] > 0 else " => not shown")
+                               if prim else "")
+                    log(f"  {cond[:5]} {fam[0]:10s} knockout (readout, layer 0): queried tile hidden: stale reduction {fmt(ds)},"
+                        f" accuracy change {fmt(da)} | correct tile hidden: accuracy drop {fmt(dt)} | control tile hidden: stale"
+                        f" reduction {fmt(dc)}{'  <- PRIMARY (both)' if prim else ''}{verdict}")
 
 report = out.getvalue()
 open("results/phase2_report.txt", "w").write(report)
