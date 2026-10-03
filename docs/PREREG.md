@@ -400,7 +400,7 @@ top-64 heads − random > 0, and with the colour text arm's top-64 heads − ran
 modalities); the text arm; `minimal`; stale growth with swaps; per-class breakdown (no single object class drives P10a).
 Analysis `analysis/analyse_phase2.py p10`.
 
-## Amendment 19 (Sun 4 Oct 2026, ~04:55 IST, before any of its data): colour-selected heads on photos in the registered model (P10h)
+## Amendment 19 (Sun 4 Oct 2026, 04:50 IST = commit 84b86e7, before any of its data): colour-selected heads on photos in the registered model (P10h)
 **Why:** the cross-modal head result (P3e and its transfer) is the paper's most novel claim. Its extension to photos
 (the P10 head runs) is exploratory in Gemma and InternVL, which the pilot rules excluded; in Gemma, the colour image-arm
 top-64 heads remove +0.335 of the +0.377 all-heads effect on photos and the colour text-arm heads +0.238 (random 0.000).
