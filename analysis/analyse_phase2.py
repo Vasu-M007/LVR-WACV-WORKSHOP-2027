@@ -302,6 +302,30 @@ if "p3e" in want:
                                        else " => not shown")
                         log(f"      k={int(kk):3d}: top heads: stale reduction {r_top[0]:+.3f} (acc {a_top[0]:+.3f}) | random heads: stale reduction {r_rnd[0]:+.3f} "
                             f"(acc {a_rnd[0]:+.3f}) | top - random {fmt(r_top - r_rnd)} | top - half of all {fmt(share)}{prim}{verdict}")
+        tr = load(f"results/{m}/p3e_transfer.jsonl")
+        if tr is not None and ko is not None:
+            log("  cross-modal transfer (amendment 14): hide the queried entry from the readout in the OTHER arm's top heads")
+            for cond in sorted(tr.cond.unique()):
+                ev = meta[(meta.cond == cond) & (meta.split == "eval") & (meta.family == "noncancel3")]
+                gr = np.array(sorted(ev.grid.unique()))
+                W = np.vstack([np.ones(len(gr)), np.random.default_rng(1).multinomial(len(gr), [1 / len(gr)] * len(gr), 4000)])
+                rate = lambda df, col: (W @ df.groupby("grid")[col].sum().reindex(gr, fill_value=0).to_numpy()) / (
+                    W @ df.groupby("grid").size().reindex(gr, fill_value=0).to_numpy())
+                base = rate(ev, "capture")
+                kk_ = ko[(ko.cond == cond) & (ko.family == "noncancel3")]
+                tt = tr[(tr.cond == cond) & (tr.family == "noncancel3")]
+                for k in sorted(tt.k.unique()):
+                    r_tr = base - rate(tt[tt.k == k], "capture")
+                    r_own = base - rate(kk_[(kk_.kind == "top") & (kk_.k == k)], "capture")
+                    r_rnd = base - rate(kk_[(kk_.kind == "rand") & (kk_.k == k)], "capture")
+                    prim = "  <- PRIMARY" if (k == 64 and m == "internvl3.5-8b") else ""
+                    verdict = ""
+                    if prim:
+                        verdict = (" => shared heads, causally" if ci(r_tr - r_rnd)[1] > 0 and ci(r_tr - 0.5 * r_own)[1] > 0
+                                   else " => not shown")
+                    log(f"    {cond[:5]} noncancel3, k={int(k)}: stale reduction with the other arm's heads {fmt(r_tr)} | own heads "
+                        f"{r_own[0]:+.3f} | random {r_rnd[0]:+.3f} | transferred - random {fmt(r_tr - r_rnd)} | transferred - "
+                        f"half of own {fmt(r_tr - 0.5 * r_own)}{prim}{verdict}")
         if {"L_txt_labelled", "A_img_grid"} <= set(scores):
             from scipy.stats import hypergeom, spearmanr
             a_, b_ = scores["L_txt_labelled"].ravel(), scores["A_img_grid"].ravel()

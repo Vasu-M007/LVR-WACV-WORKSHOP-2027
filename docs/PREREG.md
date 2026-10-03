@@ -282,7 +282,7 @@ Prompted by an external review. Each proposal was checked against existing data 
   contrast. **Guard:** if < 90% of CoT outputs parse, no conclusion for that model and arm.
   (Applied to InternVL's existing P5′ data for reference: +0.700 [+0.525, +0.850].)
 
-## Amendment 13 (Sat 3 Oct 2026, 22:51 IST, before any of its data): the lookup at head level (P3e) and the move information (P3f)
+## Amendment 13 (Sat 3 Oct 2026, 22:52 IST = commit f07379a, before any of its data): the lookup at head level (P3e) and the move information (P3f)
 **Why** (from P3c secondary contrasts, all models and arms): hiding the *source* cell's entry (the correct colour) from
 the question alone drops accuracy to about 0 (InternVL labelled, 1 swap: 0.55 → 0.01; Gemma image: 0.68 → 0.13), while
 hiding it from the swap steps costs little (0.55 → 0.39); and the correct and the stale value are fetched in the same
@@ -310,6 +310,18 @@ from the instruction sentence, at layer fractions {0, ¼, ½, ¾}; same items; I
   cell's own original value. Exploratory: the layer from which hiding the steps stops mattering, against P3c's lookup timing.
 Analyses: `analysis/analyse_phase2.py p3e p3f`, committed with this amendment and dry-run on smoke data. Smoke tests
 used pilot grids 0–3, which no analysis uses.
+
+## Amendment 14 (Sat 3 Oct 2026, 23:04 IST, before any of its data): are the shared heads causally shared? (P3e-transfer)
+**Why:** P3e (InternVL) found that the heads attending from the question to the queried and source entries are largely
+the same for labelled text and for the image (per-head scores: Spearman ρ 0.85; 11 of the two top-16 sets shared,
+chance 0.22). That is correlational, and attention balance is a weak signal in the image arm (pointer AUC 0.37), so
+sharing is tested causally. **Design** (`experiments/mechanism/p3e_transfer.py`): the heads P3e selected on one arm
+(selection grids, ranked by attention to the queried entry) are used to hide the queried entry from the readout in the
+**other** arm (evaluation grids 250–279), k ∈ {16, 64}; InternVL3.5-8B (primary) and Gemma-3-27B (secondary).
+**Primary (InternVL, `noncancel3`, k = 64, each direction):** stale reduction with the other arm's heads exceeds that
+with layer-matched random heads (CI > 0) and is at least half of that with the arm's own top heads (CI of
+r_transfer − ½ r_own > 0) → the same heads causally carry the stale lookup over text lines and image patches.
+Analysis: `analysis/analyse_phase2.py p3e`, dry-run on smoke data (pilot grids 0–3).
 
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
