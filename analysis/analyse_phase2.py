@@ -564,9 +564,17 @@ if "p9b" in want:
 # ------------------------------------------------------------------ P10 (photos of objects in the tiles, amendment 18)
 if "p10" in want:
     log("\n" + "=" * 100 + "\nP10: natural photos of objects in the tiles (code mode)\n" + "=" * 100)
-    for tag, title in (("_pilot", "pilot, practice grids 900-919 (not registered)"), ("", "registered, grids 400-459")):
+    P10_REG = {"qwen2.5-vl-32b-4bit"}   # passed the pilot rules (amendment 18); the others are exploratory
+    P10_WHY = {"internvl3.5-8b": "pilot recognition 0.844 < 0.85", "qwen2.5-vl-7b": "pilot accuracy 0.040 < 1/9",
+               "gemma3-27b-4bit": "pilot accuracy 0.050 < 1/9"}
+    for tag0, title0 in (("_pilot", "pilot, practice grids 900-919 (not registered)"), ("", "grids 400-459")):
         for m in MODELS:
-            d = load(f"results/{m}/p10_behaviour{tag}.jsonl")
+            tag = tag0
+            reg = not tag0 and m in P10_REG
+            title = title0 if tag0 else f"{title0}, " + ("REGISTERED" if reg else f"EXPLORATORY: excluded by the pilot rule ({P10_WHY.get(m)})")
+            tag = tag0 if (tag0 or reg) else "_x"   # "_x": exploratory, not registered (no PRIMARY tags)
+            path_tag = tag0
+            d = load(f"results/{m}/p10_behaviour{path_tag}.jsonl")
             if d is None or d.groupby(["cond", "family"]).size().pipe(lambda n: len(n) < 6 or n[n.index.get_level_values(1) != "readback"].nunique() > 1):
                 continue   # missing or still running
             log(f"\n## {m} ({title})")
@@ -580,7 +588,7 @@ if "p10" in want:
                 tag_ = "  <- PRIMARY" if cond == "A_img_grid" and not tag else ""
                 verdict = ((" => stale answers occur with photo states" if ci(st)[1] > 1 / 9 else " => not shown") if tag_ else "")
                 go = (f" | pilot go: recognition {'ok' if rb[0] >= 0.85 else 'FAIL'}, range {'ok' if 1 / 9 < ac[0] < 0.9 else 'FAIL'}"
-                      if tag and cond == "A_img_grid" else "")
+                      if tag == "_pilot" and cond == "A_img_grid" else "")
                 log(f"  {cond[:5]}: readback {rb[0]:.3f} | noncancel3 acc {ac[0]:.3f} | stale(noncancel3) {fmt(st)} vs chance 0.111"
                     f"{tag_}{verdict}{go}")
                 log(f"  {'':5s}  stale(noncancel3) - stale(minimal) {fmt(st - B.rate(cond, ['minimal'], 'capture'))}")
@@ -591,12 +599,13 @@ if "p10" in want:
             rbz = d[(d.cond == "A_img_grid") & (d.family == "readback")]
             log("  image readback accuracy by object: " + ", ".join(
                 f"{o} {v:.2f}" for o, v in rbz.groupby("target").correct.mean().sort_values().items()))
-            k = load(f"results/{m}/p10_knockout{tag}.jsonl")
+            k = load(f"results/{m}/p10_knockout{path_tag}.jsonl")
             if k is None:
                 continue
             k["layer"] = k.layer.fillna(-1).astype(int)
             k = k.assign(run=k.cell + "|" + k.layer.astype(str))
-            if k.groupby(["cond", "run", "family"]).size().nunique() > 1 or k.run.nunique() < 13:
+            has_heads = k.cell.isin(["img64", "rand64", "txt64"]).any()
+            if k.groupby(["cond", "run", "family"]).size().nunique() > 1 or k.run.nunique() < (13 if has_heads else 10):
                 continue   # still running
             half = int(k[(k.cell == "steps") & (k.layer > 0)].layer.iloc[0])
             k = k.assign(cond=k.cond + "|" + k.run)
@@ -636,6 +645,8 @@ if "p10" in want:
                         f" (difference {fmt(s0 - sh)}) | correct tile: from 0 {fmt(t0)} vs from {half} {fmt(th)}")
                     log(f"  {'':5s} {'':10s} steps hidden from l>={half}: stale(steps) - stale(instruction) {fmt(vh)}"
                         f"  (move information still needed at half depth if > 0)")
+                    if not has_heads:
+                        continue
                     none = R(cond, "none|-1", fam, "capture")
                     hd = {h: none - R(cond, f"{h}|0", fam, "capture") for h in ("img64", "rand64", "txt64")}
                     log(f"  {'':5s} {'':10s} heads chosen on COLOUR grids, queried tile hidden: image-arm top-64 {fmt(hd['img64'])}"

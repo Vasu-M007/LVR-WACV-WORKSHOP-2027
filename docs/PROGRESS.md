@@ -40,6 +40,15 @@ replication if the pilot passes; story freeze Tue 6 Oct. Dropped before data: P2
 
 ## Sun 4 Oct 2026
 
+### ~02:55 IST: P10 pilot outcome and decision; Amendment 18 registered [Observed (pilot) + Decision]
+Pilot, practice grids 900–919 (image readback / image `noncancel3` accuracy / stale): 32B 0.956 / 0.365 / 0.305;
+InternVL 0.844 / 0.220 / 0.345; 7B 0.922 / 0.040 / 0.730; Gemma 0.856 / 0.050 / 0.660. Stale answers with photos are
+far above chance (1/9) in all four. By the rules written before the pilot, only the 32B passes (InternVL misses
+recognition by 0.006; the 7B and Gemma fall below chance accuracy, because stale answers dominate). **Rules kept as
+written:** registered photo test = the 32B (behaviour + knockout battery); InternVL, Gemma and the 7B run the identical
+design as **exploratory**. The range rule was mis-specified (it treats the effect itself as a floor); stated in
+Amendment 18, not changed. Weakest classes for recognition: horn (InternVL 0.65), chainsaw (Gemma 0.74), gas pump.
+
 ### ~02:30 IST: P9b: where the queried cell is named matters; naming it after the state anchors the stale value [Observed, pre-registered]
 Amendment 17. benefit = stale(neutral) − stale(query_first) at a position; primary = benefit(before the state) −
 benefit(after), text arm, `noncancel3`. **Passes in 3 of 4 models:** 32B +0.060 [+0.022, +0.098], InternVL +0.320

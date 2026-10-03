@@ -367,6 +367,39 @@ predicts ≈ 0. **Secondary:** the same contrast in the image arm (position pred
 benefits ≤ 0); the sign of the text arm's after-state benefit (< 0 = anchoring); accuracy; `minimal`.
 Analysis `analysis/analyse_phase2.py p9b`.
 
+## Amendment 18 (Sun 4 Oct 2026, ~02:55 IST, before any of its data): natural photos of objects in the tiles (P10)
+**Why:** every result so far uses tiles of uniform colour. A reviewer can ask whether the question-time lookup of the
+original state is specific to a trivial visual feature. P10 replaces each colour with a natural photo of an object
+(Imagenette, 10 ImageNet classes, 9 per grid; `gridsim/objects.py`), in exactly the colour grid's tile geometry, with
+an object codebook over the grid's 9 objects (chance 1/9). **Pilot** (practice grids 900–919, rules written before the
+pilot, `docs/PROGRESS.md` 4 Oct ~02:30): per model, image-arm readback / image-arm noncancel3 accuracy / stale: 32B 0.956 / 0.365 / 0.305 (**passes**);
+InternVL 0.844 / 0.220 / 0.345 (fails recognition by 0.006); 7B 0.922 / 0.040 / 0.730 and Gemma 0.856 / 0.050 / 0.660
+(fail the range rule: accuracy below 1/9). The stop rule (two or more recognition failures) is not met. **Decision:
+the rules are kept as written.** The registered photo test covers the 32B only, which therefore also gets the knockout
+battery (tiles, steps; no head runs: the 32B has no colour-grid head lists). The range rule was meant to exclude floor
+effects, but in the 7B and Gemma accuracy is below chance because stale answers dominate, i.e. the effect under study;
+we say so and do not change the rule after the pilot. InternVL, Gemma and the 7B run with the identical design and
+analysis, labelled **exploratory** (excluded by the pilot rule); their predictions are the same as below.
+**Design** (`experiments/phase2/p10_objects.py`, fresh grids 400–459, code mode, `minimal` + `noncancel3`, arms A =
+photo grid, L = labelled object names): *behaviour* (+ readback of all 9 cells) in the four models; *knockout* in
+the 32B (registered) and in InternVL and Gemma (exploratory): the readout positions hidden from (i) one tile
+(queried / correct / control) from text layer 0 and from half depth; (ii) the swap steps or the instruction sentence
+(control) from layer 0 and from half depth; (iii) the queried tile in the top-64 heads selected on the COLOUR grids'
+image arm, their layer-matched random heads, or the colour text arm's top-64 heads (from layer 0). Text arm: no
+knockout, the three tiles and the steps/instruction at layer 0.
+**Primaries.**
+- P10a (32B, image arm, `noncancel3`): stale share > 1/9 (grid-bootstrap lower bound).
+- P10b (32B; image arm, `noncancel3`; both parts must pass): hiding the queried tile from the question
+  reduces stale answers, stale(none) − stale(source, ℓ ≥ 0) > 0, **and** hiding the correct tile reduces accuracy,
+  acc(none) − acc(target, ℓ ≥ 0) > 0.
+- P10c (32B; image arm, `minimal` + `noncancel3` pooled): without the swap steps the answer is the original
+  object, stale(steps, ℓ ≥ 0) − stale(instruction, ℓ ≥ 0) > 0.
+**Secondary.** Two-stage timing at half depth: stale(steps, ℓ ≥ ½) − stale(instruction, ℓ ≥ ½) > 0 while the
+source-tile effect from ½ is smaller than from 0; colour-selected heads (InternVL, Gemma, exploratory): stale reduction with the colour image arm's
+top-64 heads − random > 0, and with the colour text arm's top-64 heads − random > 0 (transfer across stimuli and
+modalities); the text arm; `minimal`; stale growth with swaps; per-class breakdown (no single object class drives P10a).
+Analysis `analysis/analyse_phase2.py p10`.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
