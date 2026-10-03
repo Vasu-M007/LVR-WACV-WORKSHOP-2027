@@ -18,3 +18,8 @@ d = pd.read_json(f, lines=True); d = d[(d.family == 'minimal') & (d['mode'] == '
 print(int(d.groupby('cond').correct.mean()[['A_img_grid', 'B_txt_rows']].max() >= 0.40))")
 echo "== G27 competence: $OK, prefix '$P' $(date -u)"
 echo "ALLDONE $(date -u)"
+# Amendment 9: labelled-text pilot arm (grids 0-19, colour) under the chosen prefill, for the H10 competence rule
+echo "== G27 pilot, labelled-text arm (prefix '$P') $(date -u)"
+$PY swap_confirm.py --model $M --prefix "$P" --grids 0-19 --exp pilot_L --conds L_txt_labelled --modes colour 2>&1 | filt
+echo "EXIT ${PIPESTATUS[0]} $(date -u)"
+echo "ALLDONE2 $(date -u)"

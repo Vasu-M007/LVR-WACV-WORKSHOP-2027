@@ -194,6 +194,14 @@ untouched cell (in no swap; same token count as the source line where possible);
 - **Secondary:** the same contrasts for `minimal`, for the image arm, and across the layer sweep (exploratory).
 - Statistics: grid-clustered bootstrap, 4,000 resamples.
 
+## Amendment 9 (Sat 3 Oct 2026, ~15:25 IST, before any Gemma-27B data): competence rule for H10
+The original competence rule (1-swap colour accuracy ≥ 0.40 from the image **or the row list**) was designed for the
+image-vs-row-list hypotheses and **continues to govern H1–H9**. H10 compares the image with **labelled text**, which
+models read far better (InternVL 1-swap colour: labelled 0.737 vs row list 0.405). **For H10, a model is admitted if its
+1-swap colour accuracy from the image or from labelled text is ≥ 0.40** on pilot grids 0–19 under its chosen prefill.
+To apply it, the Gemma-27B pilot gains a labelled-text arm (grids 0–19, colour mode). Gemma-27B's P1 run proceeds if
+either rule passes; only the hypotheses whose rule passed are evaluated for it.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
