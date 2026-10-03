@@ -29,7 +29,9 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
 | Phase 1: confirmatory swap experiments (grids 100–159; Qwen2.5-VL-32B, -7B, InternVL3.5-8B) | Done |
 | Phase 2: P1 labelled-text baseline (fresh grids 160–219; 32B, InternVL, 7B) | Done |
 | Phase 2: Gemma-3-27B (non-Qwen language model) | Done (3 Oct): P1 replicates; H10 only partly holds (see finding 3) |
-| Phase 2: mechanism (P3a′ masking done: no conclusion; P3c knockout queued; P3b probes running), P7 shapes, P5′ chain-of-thought | Running / queued (see [jobs/](jobs/)) |
+| Phase 2: mechanism, InternVL (P3a′: no conclusion; **P3c knockout: computed but overridden**; P3b probes done) | Done (3 Oct) |
+| Phase 2: P7 shapes (32B, InternVL), P5′ chain-of-thought (InternVL) | Done (3 Oct): both as registered |
+| Phase 2: P3c extension (Gemma-27B, 7B; colour mode for InternVL and 7B; Amendment 11) | Running (see [jobs/](jobs/)) |
 | Writing | Not started; claims are frozen only after the queued experiments |
 
 ## 3. Findings so far (observed; full tables in [docs/PROGRESS.md](docs/PROGRESS.md))
@@ -64,8 +66,19 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
    above-chance accuracy kept from 1 to 3 swaps) shows the image holding up better only in InternVL (+0.444); the 32B
    is even (+0.013) and Gemma favours labelled text (−0.143). So the absolute-difference test mostly reflects labelled
    text starting near ceiling; the genuine collapse is specific to InternVL and the 7B.
-4. **What did not hold:** the pre-registered "pixel channel" account (H3), a general "inert steps hurt text" effect (H6
-   is a row-list effect), and any claim that chain-of-thought dissociates the modalities (H7 hit ceiling).
+4. **Why labelled text collapses: the answer was there** (P3c, pre-registered, InternVL, fresh grids 220–279). Hiding
+   the queried cell's given line ("top-middle: yellow") from the **question tokens only** raises 3-swap accuracy from
+   0.068 to 0.352 and cuts stale answers from 0.80 to 0.02; hiding it from the swap steps changes nothing. Positive
+   control (hide the cell holding the correct colour): accuracy → 0.000. Among non-stale answers 0.33 are correct
+   (chance 1/8): the model computes the update, and the question's name lookup of the given label overrides it, between
+   layers 9 and 18 of 36. The image arm shows the same route, more weakly (0.225 → 0.323). The fresh-grid replication of
+   the collapse is confirmatory (labelled 0.068, upper bound 0.085 < 1/9). Probes agree (32B image and labelled text,
+   InternVL labelled text: updated colour decodable on stale answers; row lists: not).
+5. **Silent-specific and not about colour words.** P5′ (InternVL): writing out the reasoning lifts labelled text at
+   3 swaps from 0.125 to 0.850 (stale 0.85 → 0.15); registered contrast +0.45 [+0.25, +0.65]. P7 (shapes instead of
+   colours): the image beats row-list text (+0.29 32B, +0.09 InternVL) but not labelled text (−0.01, −0.09).
+6. **What did not hold:** the pre-registered "pixel channel" account (H3), a general "inert steps hurt text" effect (H6
+   is a row-list effect), any claim that chain-of-thought dissociates the modalities (H7 hit ceiling), and P3a′ (answer-position masking; positive control failed).
 
 ## 4. Repository map
 
@@ -95,10 +108,10 @@ explog.jsonl         compute log: one line per GPU run (model, passes, runtime, 
 | H10 | Depth × text format (labelled text) | P1 data | `p1_labelled.jsonl` | Am. 7, 9 | Gemma: H10a holds, H10b/c reverse; model-specific |
 | G27 | Gemma-3-27B: competence + P1 | `swap_pilot.py`, `swap_confirm.py` | `results/gemma3-27b-4bit/` | Am. 5, 9 | Done; P1 replicates |
 | P3a′ | Is labelled-text capture late re-reading of the queried line? | `experiments/mechanism/p3_line_mask.py` | `p3_line_mask.jsonl` | Am. 8 | Positive control failed: no conclusion |
-| P3c | Attention knockout: is the update computed under the stale answer, and which route carries the stale colour? | `experiments/mechanism/p3c_knockout.py` | `p3c_knockout.jsonl` | Am. 10 | Queued (InternVL) |
-| P3b | Is the updated colour decodable when the model copies? | `experiments/mechanism/p3_probe_dump.py` + `analysis/p3_probe.py` | `p3_hidden_*.npy` (not in git), `p3_probe.txt` | Am. 5, 7 | Queued |
-| P5′ | Does chain-of-thought rescue labelled text at depth? | `experiments/phase2/p5_cot.py` | `p5b_cot_labelled.jsonl` | Am. 7 | Queued |
-| P7 | Do the effects hold for shapes instead of colours? | `experiments/phase2/p7_shapes.py` | `p7_shapes.jsonl` | Am. 5 | Queued |
+| P3c | Attention knockout: is the update computed under the stale answer, and which route carries the stale colour? | `experiments/mechanism/p3c_knockout.py` | `p3c_knockout[_colour].jsonl` | Am. 10, 11 | InternVL: computed but overridden (question route); extension running |
+| P3b | Is the updated colour decodable when the model copies? | `experiments/mechanism/p3_probe_dump.py` + `analysis/p3_probe.py` | `p3_hidden_*.npy` (not in git), `p3_probe.txt` | Am. 5, 7 | Done: decodable on stale answers for image + labelled (32B), labelled (InternVL); not row lists |
+| P5′ | Does chain-of-thought rescue labelled text at depth? | `experiments/phase2/p5_cot.py` | `p5b_cot_labelled.jsonl` | Am. 7 | Yes: +0.45 [+0.25, +0.65] |
+| P7 | Do the effects hold for shapes instead of colours? | `experiments/phase2/p7_shapes.py` | `p7_shapes.jsonl` | Am. 5 | Done: image > row list, not > labelled (as with colours) |
 | P2, P4, P6 | Legend 2×2, inert wording, robustness of image − row list | `experiments/phase2/` | n/a | Am. 5 | **Dropped** before data (Am. 6: premises false after P1) |
 
 ## 6. Reproduce

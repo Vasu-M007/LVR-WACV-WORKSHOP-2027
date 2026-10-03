@@ -3,17 +3,16 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 3 Oct ~17:10 IST)
+## Now running (updated 3 Oct ~19:05 IST)
 
 **Repository restructured** (3 Oct): library in `gridsim/`, scripts in `experiments/` and `analysis/`, the GPU queue in
 `jobs/`, documents in `docs/` (this file). Behaviour unchanged (identical prompt/image hashes; `verify_claims.py` 53/53;
 reports regenerate byte-identically). Old → new file names: [README.md](README.md#old-file-names--new-locations-prereg-and-older-progress-entries-use-the-old-names).
 Older entries below use the old file names.
 
-GPU queue (`jobs/queue/`, run by `jobs/runner.sh`): P3a′ (finishing) → **P3c attention knockout, InternVL** (Amendment
-10; the deciding mechanism test) → P7 shapes (32B, InternVL) → P5′ chain-of-thought (InternVL). CPU: P3b probes (32B,
-then InternVL). Gate after P3c: if its positive control passes, P3c runs on Gemma-27B and the 7B (Sunday).
-Dropped before data: P2, P4, P6, Gemma on grids 100–159 (Amendment 6), the first Amendment 10 draft. On hold: P3a.
+GPU queue (`jobs/queue/`, run by `jobs/runner.sh`): **P3c extension** (Amendment 11): InternVL colour mode → 7B
+code mode → 7B colour mode → Gemma-27B code mode (L + A). Done today: P3a′ (no conclusion), P3c InternVL, P3b probes,
+P7, P5′. Dropped before data: P2, P4, P6, Gemma on grids 100–159 (Amendment 6), the first Amendment 10 draft. On hold: P3a.
 
 ---
 
@@ -40,6 +39,48 @@ Dropped before data: P2, P4, P6, Gemma on grids 100–159 (Amendment 6), the fir
 ---
 
 ## Sat 3 Oct 2026
+
+### ~18:55 IST: P3c extension registered (Amendment 11) and running [Decision]
+InternVL's gate passed, which triggers the extension. Each run was checked against the P1 data and kept only if it can
+change a claim: **Gemma-27B** code mode, L + A, layers {0, 31} (only non-Qwen model; stale at depth from both formats);
+**7B** code mode, L only (its image arm is near chance: 0.23 at 1 swap, 0.05 at 3), prefill `Answer:`; **colour mode**,
+L only, for the **7B** (stale 0.69) and **InternVL** (stale 0.29), to test that the override does not depend on the
+codebook. Dropped: the 32B (cost), Gemma colour mode (stale 0.05). Cross-model rule fixed in advance: "general" if ≥ 2
+of the 3 code-mode models give "computed but overridden" with the question route carrying it.
+
+### ~18:40 IST: P7 shapes and P5′ chain-of-thought [Observed, pre-registered]
+- **P7** (`results/{qwen2.5-vl-32b-4bit,internvl3.5-8b}/p7_shapes.jsonl`, nine black shapes, code mode): image − row
+  list +0.288 [+0.258, +0.317] (32B), +0.093 [+0.062, +0.125] (InternVL); image − labelled −0.008 [−0.041, +0.023],
+  −0.090 [−0.123, −0.060]. The registered "image beats both" holds only against row lists, exactly as with colours.
+  Labelled-shape stale answers at 3 swaps: 32B 0.56, InternVL 0.67 (image 0.40, 0.39).
+- **P5′** (`results/internvl3.5-8b/p5b_cot_labelled.jsonl`, 40 paired items per family): with written reasoning,
+  labelled text at 3 swaps goes from 0.125 (silent) to 0.850, stale answers 0.85 → 0.15; image 0.300 → 0.575.
+  **Primary** (silent [A − L]) − (CoT [A − L]) on `noncancel3`: **+0.450 [+0.250, +0.650]** → the labelled-text depth
+  collapse is specific to silent computation.
+- **P3b, InternVL:** updated colour decodable on stale answers for labelled text (0.207 vs shuffled 0.157), not for
+  the image (0.133 vs 0.158) or row list (0.118 vs 0.155).
+
+### ~18:15 IST: P3c attention knockout, InternVL: computed but overridden [Observed, pre-registered]
+`results/internvl3.5-8b/p3c_knockout.jsonl` (fresh grids 220–279, code mode). 3 swaps (`noncancel3`), knockout from layer 0:
+
+| Labelled text | Accuracy | Stale answers |
+|---|---|---|
+| no knockout | 0.068 | 0.803 |
+| queried cell hidden from the swap steps | 0.062 | 0.782 |
+| queried cell hidden from the question (+ codebook, prefill, answer) | **0.352** | **0.023** |
+| queried cell hidden from everything after it | 0.328 | 0.002 |
+| cell holding the correct colour hidden from everything (positive control) | 0.000 | 0.837 |
+
+- **Gate** passes in both arms (L +0.306 [+0.282, +0.329]; A +0.280). **Primary** (L): acc(source) − acc(control)
+  +0.218 [+0.180, +0.260]; share of non-stale answers that are correct 0.329 [0.287, 0.372] > 1/8 → **computed but
+  overridden**. The question route carries it (+0.288; stale −0.798); the steps route does not (−0.002).
+- **Timing:** hiding the line from the question from layer 0 / 9 / 18 / 27 gives accuracy 0.352 / 0.305 / 0.095 / 0.067:
+  the question fetches the old label between layers 9 and 18 of 36.
+- **Image arm** (secondary): same route, smaller (accuracy 0.225 → 0.323; stale 0.395 → 0.017 under the question
+  knockout).
+- **Replication (confirmatory):** capture(L) − capture(A) +0.408 [+0.365, +0.453]; labelled accuracy 0.068, upper 95%
+  bound 0.085 < 1/9.
+- Exploratory: on stale-answer items the correct colour is the model's next choice 0.355 of the time (chance 1/8).
 
 ### ~17:10 IST: P3a′ fails its positive control; P3c registered (Amendment 10) [Observed + Decision]
 **P3a′, labelled-text arm** (`results/internvl3.5-8b/p3_line_mask.jsonl`, grids 160–219, code mode). Hiding ONE cell's

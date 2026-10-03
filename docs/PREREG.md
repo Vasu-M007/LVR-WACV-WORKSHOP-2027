@@ -240,7 +240,7 @@ completely; the image arm is therefore secondary.
 - **Extension:** if InternVL's L-arm gate passes, the same design runs on Gemma-3-27B (little labelled-text capture) and
   Qwen2.5-VL-7B (strong capture). For Gemma's cost, its layer fractions may be cut to {0, ½}, decided before its data.
 
-## Amendment 11 (Sat 3 Oct 2026, ~19:00 IST, before any of its data): P3c extension, validated scope
+## Amendment 11 (Sat 3 Oct 2026, 18:55 IST = commit 81ff268, before any of its data): P3c extension, validated scope
 InternVL's L-arm gate passed (+0.306 [+0.282, +0.329]), which triggers the registered extension. Each run below was
 checked against the P1 data (labelled-text and image accuracy at 1 and 3 swaps, stale rate at 3 swaps) and kept only if
 it can change a claim:
