@@ -84,9 +84,13 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
    for row lists). **Addressability** (the question naming the same key as the state line) amplifies stale answers only
    in some models (InternVL, 7B); it is not necessary (images are fetched stale through the question too) and not
    sufficient (Gemma's labelled text is less stale than its image).
-5. **Silent-specific and not about colour words.** P5′ (InternVL): writing out the reasoning lifts labelled text at
-   3 swaps from 0.125 to 0.850 (stale 0.85 → 0.15); registered contrast +0.45 [+0.25, +0.65]. P7 (shapes instead of
-   colours): the image beats row-list text (+0.29 32B, +0.09 InternVL) but not labelled text (−0.01, −0.09).
+5. **Written reasoning helps two models, and exposes the override in the third** (P5′, Amendments 7 and 12; same 40 + 40
+   items per model). Stale answers at 3 swaps (labelled text), silent → written: InternVL 0.85 → 0.15 (registered
+   +0.70 [+0.53, +0.85]); 7B 0.85 → 0.35 (+0.50 [+0.33, +0.65]); Gemma 0.43 → 0.23 (+0.20 [+0.00, +0.40], no reduction
+   shown). Exploratory: in 21 of Gemma's 22 stale written answers, its own written final grid shows the **correct**
+   value at the queried cell, so the original value is retrieved at the answer step even after a correct explicit
+   update (InternVL 2 of 9, 7B 5 of 28). **Not about colour words** (P7, shapes): the image beats row-list text (+0.29
+   32B, +0.09 InternVL) but not labelled text (−0.01, −0.09).
 6. **What did not hold:** the pre-registered "pixel channel" account (H3), a general "inert steps hurt text" effect (H6
    is a row-list effect), any claim that chain-of-thought dissociates the modalities (H7 hit ceiling), and P3a′ (answer-position masking; positive control failed).
 
@@ -120,7 +124,7 @@ explog.jsonl         compute log: one line per GPU run (model, passes, runtime, 
 | P3a′ | Is labelled-text capture late re-reading of the queried line? | `experiments/mechanism/p3_line_mask.py` | `p3_line_mask.jsonl` | Am. 8 | Positive control failed: no conclusion |
 | P3c | Attention knockout: is the update computed under the stale answer, and which route carries the stale colour? | `experiments/mechanism/p3c_knockout.py` | `p3c_knockout[_colour].jsonl` | Am. 10, 11 | Computed but overridden via the question route (InternVL, 7B); Gemma: question route yes, all-route primary no |
 | P3b | Is the updated colour decodable when the model copies? | `experiments/mechanism/p3_probe_dump.py` + `analysis/p3_probe.py` | `p3_hidden_*.npy` (not in git), `p3_probe.txt` | Am. 5, 7 | Done: decodable on stale answers for image + labelled (32B), labelled (InternVL); not row lists |
-| P5′ | Does chain-of-thought rescue labelled text after many operations? | `experiments/phase2/p5_cot.py` | `p5b_cot_labelled.jsonl` | Am. 7 | Yes: +0.45 [+0.25, +0.65] |
+| P5′ | Does chain-of-thought rescue labelled text after many operations? | `experiments/phase2/p5_cot.py` | `p5b_cot_labelled.jsonl` | Am. 7, 12 | InternVL, 7B: yes; Gemma: no (writes the right grid, answers the original value) |
 | P7 | Do the effects hold for shapes instead of colours? | `experiments/phase2/p7_shapes.py` | `p7_shapes.jsonl` | Am. 5 | Done: image > row list, not > labelled (as with colours) |
 | P2, P4, P6 | Legend 2×2, inert wording, robustness of image − row list | `experiments/phase2/` | n/a | Am. 5 | **Dropped** before data (Am. 6: premises false after P1) |
 

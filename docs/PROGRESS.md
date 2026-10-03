@@ -40,6 +40,25 @@ mechanism results; optional InternVL 4B / 14B size check. Dropped before data: P
 
 ## Sat 3 Oct 2026
 
+### ~22:30 IST: P5′ on the 7B and Gemma (Amendment 12) [Observed, pre-registered + exploratory]
+`results/{qwen2.5-vl-7b,gemma3-27b-4bit}/p5b_cot_labelled.jsonl`, same 40 + 40 items as InternVL; silent = each model's
+P1 answers. Labelled text, `noncancel3`, silent → written reasoning:
+
+| Model | Accuracy | Stale answers | Primary: stale silent − stale CoT | Parsed |
+|---|---|---|---|---|
+| InternVL (reference) | 0.125 → 0.850 | 0.85 → 0.15 | +0.700 [+0.525, +0.850] | 1.00 |
+| 7B | 0.000 → 0.400 | 0.85 → 0.35 | **+0.500 [+0.325, +0.650]** | 0.95 |
+| Gemma | 0.400 → 0.575 | 0.43 → 0.23 | **+0.200 [+0.000, +0.400]: no reduction shown** | 1.00 |
+
+Image arm: 7B +0.400 [+0.225, +0.575]; Gemma +0.175 [−0.025, +0.375]. With written reasoning Gemma gets *worse* on one
+swap (labelled 0.962 → 0.625; stale 0.025 → 0.325).
+- **Exploratory (`analysis/cot_written_grid.py`):** in 21 of Gemma's 22 stale written answers its own final written grid
+  shows the correct value at the queried cell; it then answers with the cell's original value (e.g. it writes
+  bottom-right = K, then "bottom-right is black, which has the code V"). InternVL 2 of 9, 7B 5 of 28.
+- **Claim update:** "stale answers are specific to silent computation" holds for InternVL and the 7B, not for Gemma.
+  Gemma shows the same override explicitly: retrieval of the original value at the answer step can beat a correct,
+  written update.
+
 ### ~22:15 IST: external review checked claim by claim; Amendment 12 [Decision]
 An external reviewer's assessment (≈7.5/10, "submit with disciplined claims") was checked against our data and sources.
 - **Correct and adopted:** all cited literature exists as described (Tang et al. ICML 2026; MET-Bench ICML 2026;
