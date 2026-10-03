@@ -267,6 +267,37 @@ P3c: attention knockout (fresh grids 220-279; amendments 10-11)
   (exploratory) capture items, noncancel3: correct colour is the next choice in 0.198 (n=237; chance 1/8)
   REPLICATION H10c capture(L) - capture(A), noncancel3: +0.408 [+0.365, +0.453]  * | accuracy(L, noncancel3) 0.068, upper 95% bound 0.085 vs chance 1/9 -> below chance
 
+## internvl3.5-8b, colour mode  (44400 passes; knockout layers [0, 9, 18, 27]; routes ['all', 'steps', 'readout'])
+  L_txt_labelled: unmasked accuracy minimal 0.787, noncancel3 0.285; capture 0.147 / 0.285; non-stale answers correct (noncancel3) +0.399 [+0.345, +0.449]  *
+  GATE positive control, acc(control) - acc(target), route all, l>=0: +0.545 [+0.521, +0.568]  * -> PASS
+    noncancel3 l>= 0 all    : acc(src) - acc(ctl) +0.078 [+0.043, +0.113]  * | cap(ctl) - cap(src) +0.260 [+0.228, +0.290]  * | non-stale correct under src knockout 0.370 [0.332, 0.410]  <- PRIMARY => computed but overridden
+    noncancel3 l>= 0 steps  : acc(src) - acc(ctl) -0.052 [-0.078, -0.025]  * | cap(ctl) - cap(src) -0.060 [-0.088, -0.032]  * | non-stale correct under src knockout 0.345 [0.302, 0.388]
+    noncancel3 l>= 0 readout: acc(src) - acc(ctl) +0.115 [+0.085, +0.145]  * | cap(ctl) - cap(src) +0.287 [+0.253, +0.320]  * | non-stale correct under src knockout 0.408 [0.367, 0.448]
+    noncancel3 l>= 9 all    : acc(src) - acc(ctl) +0.078 [+0.047, +0.110]  * | cap(ctl) - cap(src) +0.292 [+0.257, +0.325]  * | non-stale correct under src knockout 0.362 [0.323, 0.402]
+    noncancel3 l>= 9 steps  : acc(src) - acc(ctl) -0.050 [-0.077, -0.023]  * | cap(ctl) - cap(src) -0.057 [-0.085, -0.027]  * | non-stale correct under src knockout 0.338 [0.294, 0.385]
+    noncancel3 l>= 9 readout: acc(src) - acc(ctl) +0.125 [+0.093, +0.158]  * | cap(ctl) - cap(src) +0.285 [+0.252, +0.318]  * | non-stale correct under src knockout 0.412 [0.368, 0.453]
+    noncancel3 l>=18 all    : acc(src) - acc(ctl) +0.125 [+0.093, +0.157]  * | cap(ctl) - cap(src) +0.295 [+0.260, +0.330]  * | non-stale correct under src knockout 0.413 [0.368, 0.458]
+    noncancel3 l>=18 steps  : acc(src) - acc(ctl) -0.015 [-0.033, +0.003] | cap(ctl) - cap(src) -0.017 [-0.033, +0.003] | non-stale correct under src knockout 0.388 [0.342, 0.435]
+    noncancel3 l>=18 readout: acc(src) - acc(ctl) +0.122 [+0.090, +0.153]  * | cap(ctl) - cap(src) +0.288 [+0.255, +0.322]  * | non-stale correct under src knockout 0.417 [0.375, 0.458]
+    noncancel3 l>=27 all    : acc(src) - acc(ctl) +0.100 [+0.068, +0.132]  * | cap(ctl) - cap(src) +0.288 [+0.252, +0.323]  * | non-stale correct under src knockout 0.390 [0.347, 0.434]
+    noncancel3 l>=27 steps  : acc(src) - acc(ctl) +0.002 [-0.005, +0.008] | cap(ctl) - cap(src) -0.002 [-0.007, +0.003] | non-stale correct under src knockout 0.399 [0.346, 0.448]
+    noncancel3 l>=27 readout: acc(src) - acc(ctl) +0.093 [+0.062, +0.125]  * | cap(ctl) - cap(src) +0.285 [+0.250, +0.318]  * | non-stale correct under src knockout 0.390 [0.346, 0.434]
+    minimal    l>= 0 all    : acc(src) - acc(ctl) +0.092 [+0.057, +0.128]  * | cap(ctl) - cap(src) +0.168 [+0.140, +0.198]  * | non-stale correct under src knockout 0.890 [0.868, 0.912]
+    minimal    l>= 0 steps  : acc(src) - acc(ctl) -0.090 [-0.122, -0.058]  * | cap(ctl) - cap(src) -0.093 [-0.120, -0.067]  * | non-stale correct under src knockout 0.916 [0.891, 0.939]
+    minimal    l>= 0 readout: acc(src) - acc(ctl) +0.112 [+0.083, +0.142]  * | cap(ctl) - cap(src) +0.165 [+0.135, +0.198]  * | non-stale correct under src knockout 0.897 [0.873, 0.918]
+    minimal    l>= 9 all    : acc(src) - acc(ctl) +0.108 [+0.078, +0.140]  * | cap(ctl) - cap(src) +0.160 [+0.135, +0.187]  * | non-stale correct under src knockout 0.901 [0.879, 0.921]
+    minimal    l>= 9 steps  : acc(src) - acc(ctl) -0.060 [-0.085, -0.035]  * | cap(ctl) - cap(src) -0.070 [-0.093, -0.050]  * | non-stale correct under src knockout 0.923 [0.899, 0.944]
+    minimal    l>= 9 readout: acc(src) - acc(ctl) +0.108 [+0.077, +0.140]  * | cap(ctl) - cap(src) +0.167 [+0.137, +0.200]  * | non-stale correct under src knockout 0.893 [0.868, 0.917]
+    minimal    l>=18 all    : acc(src) - acc(ctl) +0.140 [+0.107, +0.175]  * | cap(ctl) - cap(src) +0.162 [+0.132, +0.195]  * | non-stale correct under src knockout 0.925 [0.902, 0.947]
+    minimal    l>=18 steps  : acc(src) - acc(ctl) +0.010 [-0.008, +0.028] | cap(ctl) - cap(src) +0.007 [-0.012, +0.025] | non-stale correct under src knockout 0.924 [0.898, 0.946]
+    minimal    l>=18 readout: acc(src) - acc(ctl) +0.113 [+0.085, +0.143]  * | cap(ctl) - cap(src) +0.165 [+0.137, +0.197]  * | non-stale correct under src knockout 0.900 [0.877, 0.923]
+    minimal    l>=27 all    : acc(src) - acc(ctl) +0.088 [+0.058, +0.118]  * | cap(ctl) - cap(src) +0.128 [+0.100, +0.160]  * | non-stale correct under src knockout 0.908 [0.882, 0.932]
+    minimal    l>=27 steps  : acc(src) - acc(ctl) +0.003 [+0.000, +0.008] | cap(ctl) - cap(src) +0.000 [-0.005, +0.005] | non-stale correct under src knockout 0.924 [0.898, 0.946]
+    minimal    l>=27 readout: acc(src) - acc(ctl) +0.088 [+0.058, +0.118]  * | cap(ctl) - cap(src) +0.127 [+0.098, +0.157]  * | non-stale correct under src knockout 0.910 [0.884, 0.933]
+  (exploratory) capture items, noncancel3: correct colour is the next choice in 0.392 (n=171; chance 1/8)
+
+## qwen2.5-vl-7b, code mode: run incomplete (2220 rows), skipped
+
 ====================================================================================================
 P2: state format x codebook format (code mode, grids 160-219)
 ====================================================================================================

@@ -173,6 +173,10 @@ if "p3c" in want:
         d["route"] = d.route.fillna("none")
         d["cm"] = d.cell + "|" + d.route + "@" + d.layer.astype(str)
         layers = sorted(int(v) for v in d.layer[d.layer >= 0].unique())
+        per_arm = d.groupby("cond").cm.nunique()
+        if not layers or (per_arm != 1 + 3 * len(set(d.route) - {"none"}) * len(layers)).any():
+            log(f"\n## {m}, {mode} mode: run incomplete ({len(d)} rows), skipped")
+            continue
         l0 = layers[0]
         routes = [x for x in ("all", "steps", "readout") if x in set(d.route)]
         log(f"\n## {m}, {mode} mode  ({len(d)} passes; knockout layers {layers}; routes {routes})")
