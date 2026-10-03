@@ -1,0 +1,206 @@
+"""Phase-2 analyses (PREREG amendment 5), each applying its pre-registered decision rule. Sections run only when their
+data exist. Writes results/phase2_report.txt. Usage: python analyse_phase2.py [p1 p2 p3 p4 p5 p6 p7]"""
+import io
+import os
+import sys
+
+import numpy as np
+import pandas as pd
+
+from analyse_swap import Boot
+
+MODELS = ["qwen2.5-vl-32b-4bit", "internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-4bit"]
+P = ["minimal", "noncancel3"]
+out = io.StringIO()
+log = lambda *a: print(*a, file=out, flush=True)
+want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p4", "p5", "p6", "p7"}
+
+
+def load(path):
+    if not os.path.exists(path):
+        return None
+    d = pd.read_json(path, lines=True)
+    d["correct"], d["capture"] = d.correct.astype(bool), d.capture.astype(bool)
+    return d
+
+
+def ci(v):
+    lo, hi = np.percentile(v[1:], [2.5, 97.5])
+    return v[0], lo, hi
+
+
+def fmt(v):
+    e, lo, hi = ci(v)
+    return f"{e:+.3f} [{lo:+.3f}, {hi:+.3f}]" + ("  *" if lo > 0 or hi < 0 else "")
+
+
+# ------------------------------------------------------------------ P1
+if "p1" in want:
+    log("=" * 100 + "\nP1: labelled-text baseline (fresh grids 160-219)\n" + "=" * 100)
+    for m in MODELS:
+        d = load(f"results/{m}/p1_labelled.jsonl")
+        if d is None:
+            continue
+        log(f"\n## {m}  ({len(d)} items; conds {sorted(d.cond.unique())})")
+        for mode in ("code", "colour"):
+            x = d[d["mode"] == mode]
+            if x.cond.nunique() < 2:
+                continue
+            fams = [f for f in ["readback", "minimal", "filler3", "noop3", "chain2", "noncancel3", "noncancel5"] if f in set(x.family)]
+            t = x.pivot_table(index="cond", columns="family", values="correct", aggfunc="mean")[fams]
+            log(f"  {mode} accuracy:\n" + "\n".join("    " + l for l in t.round(3).to_string().splitlines()))
+            B = Boot(x)
+            have = set(x.cond)
+            r = lambda c1, c2: B.rate(c1, P) - B.rate(c2, P)
+            if {"A_img_grid", "B_txt_rows", "L_txt_labelled"} <= have:
+                dL, dB = r("A_img_grid", "L_txt_labelled"), r("A_img_grid", "B_txt_rows")
+                eL, loL, _ = ci(dL)
+                verdict = ("indexing does NOT explain it" if loL > 0 and eL >= 0.5 * dB[0] else
+                           "indexing EXPLAINS it" if (loL <= 0 <= ci(dL)[2]) or eL < 0 else "PARTIALLY explained")
+                tag = "P1a" if mode == "code" else "P1b"
+                log(f"  {tag}: A - L {fmt(dL)} | A - B {fmt(dB)} | ratio {eL / dB[0] if dB[0] else float('nan'):.2f} -> {verdict}")
+                log(f"       L - B {fmt(r('L_txt_labelled', 'B_txt_rows'))}")
+            if {"L_txt_labelled", "L2_txt_labelled_shuf"} <= have:
+                log(f"  P1c: L2 - L {fmt(r('L2_txt_labelled_shuf', 'L_txt_labelled'))}")
+            # row-position profile (minimal + filler3): does labelling remove the position effect?
+            y = x[x.family.isin(["minimal", "filler3"])].assign(col=lambda z: z.q % 3)
+            prof = y.pivot_table(index="cond", columns="col", values="correct", aggfunc="mean").round(3)
+            log("  accuracy by position of the queried cell in its row (0 = first):\n" + "\n".join("    " + l for l in prof.to_string().splitlines()))
+            if mode == "code":
+                ce = lambda c: B.rate(c, P, "cap_err", "err")
+                log("  capture | error: " + "  ".join(f"{c[:6]} {ce(c)[0]:.3f}" for c in sorted(have)))
+
+# ------------------------------------------------------------------ P4
+if "p4" in want:
+    log("\n" + "=" * 100 + "\nP4: inert-step wording (grids 100-159)\n" + "=" * 100)
+    for m in MODELS:
+        w = load(f"results/{m}/p4_wording.jsonl")
+        c = load(f"results/{m}/swap_confirm.jsonl")
+        if w is None or c is None:
+            continue
+        c = c[(c["mode"] == "colour") & c.cond.isin(["A_img_grid", "B_txt_rows"]) & c.family.isin(["minimal", "noop3"])]
+        base = c[c.family == "minimal"].assign(family="minimal")
+        w0 = c[c.family == "noop3"].assign(family="noop3_W0")
+        ws = [w[w.wording == k].assign(family=f"noop3_{k}") for k in ("W1", "W2")]
+        x = pd.concat([base, w0] + ws, ignore_index=True)
+        B = Boot(x)
+        gap = lambda f: B.rate("A_img_grid", [f]) - B.rate("B_txt_rows", [f])
+        log(f"\n## {m}")
+        t = x.pivot_table(index="cond", columns="family", values=["correct", "capture"], aggfunc="mean").round(3)
+        log("\n".join("    " + l for l in t.to_string().splitlines()))
+        for k in ("W0", "W1", "W2"):
+            log(f"  H6 with {k}: [A-B](noop3_{k}) - [A-B](minimal) {fmt(gap(f'noop3_{k}') - gap('minimal'))}"
+                + ("   <- PRIMARY (32B)" if k == "W1" and m.startswith("qwen2.5-vl-32b") else ""))
+
+# ------------------------------------------------------------------ P3a (masking, code mode)
+if "p3" in want:
+    log("\n" + "=" * 100 + "\nP3a: answer-position masking, code mode (32B, grids 160-219)\n" + "=" * 100)
+    for m in MODELS:
+        d = load(f"results/{m}/p3_mask.jsonl")
+        if d is None:
+            continue
+        d["layer"] = d.layer.fillna(-1).astype(int)
+        d["cm"] = d["mask"] + "@" + d.layer.astype(str)
+        layers = sorted(d.layer[d.layer >= 0].unique())
+        order = ["none@-1"] + [f"{k}@{l}" for l in layers for k in ("state", "control")]
+        for v in ("correct", "capture"):
+            t = d.pivot_table(index="cond", columns="cm", values=v, aggfunc="mean")
+            log(f"  {v} (capture = source-code answer):\n" + "\n".join("    " + l for l in t[[c for c in order if c in t]].round(3).to_string().splitlines()))
+        x = d.assign(cond=d.cond + "|" + d.cm, family="pooled")
+        B = Boot(x)
+        rate = lambda c, cm, col: B.rate(f"{c}|{cm}", ["pooled"], col)
+        for c in ("B_txt_rows", "A_img_grid"):
+            for l in layers:
+                cap = rate(c, f"control@{l}", "capture") - rate(c, f"state@{l}", "capture")
+                acc_state = rate(c, f"state@{l}", "correct")[0]
+                tag = "  <- PRIMARY" if c == "B_txt_rows" and l == 32 else ""
+                guard = "  GUARD (state-mask accuracy <= 0.15): wording = access necessary" if c == "B_txt_rows" and l == 32 and acc_state <= 0.15 else ""
+                log(f"  {c[:5]} l>={l:2d}: source-code(control) - source-code(state) {fmt(cap)}; acc state {acc_state:.3f} / "
+                    f"control {rate(c, f'control@{l}', 'correct')[0]:.3f} / none {rate(c, 'none@-1', 'correct')[0]:.3f}{tag}{guard}")
+        if os.path.exists(f"results/{m}/p3_probe.txt"):
+            log("  P3b probes:\n" + open(f"results/{m}/p3_probe.txt").read())
+
+# ------------------------------------------------------------------ P2 (state format x codebook format)
+if "p2" in want:
+    log("\n" + "=" * 100 + "\nP2: state format x codebook format (code mode, grids 160-219)\n" + "=" * 100)
+    for m in MODELS:
+        leg, p1 = load(f"results/{m}/p2_legend.jsonl"), load(f"results/{m}/p1_labelled.jsonl")
+        if leg is None or p1 is None:
+            continue
+        w = p1[(p1["mode"] == "code") & p1.cond.isin(["A_img_grid", "L_txt_labelled"]) & p1.family.isin(["readback"] + P)]
+        w = w.assign(cond=w.cond.map({"A_img_grid": "A_words", "L_txt_labelled": "L_words"}))
+        x = pd.concat([w, leg], ignore_index=True)
+        t = x.pivot_table(index="cond", columns="family", values=["correct", "capture"], aggfunc="mean").round(3)
+        log(f"\n## {m}\n" + "\n".join("    " + l for l in t.to_string().splitlines()))
+        B = Boot(x)
+        r = lambda c: B.rate(c, P)
+        inter = (r("L_legend") - r("L_words")) - (r("A_legend") - r("A_words"))
+        log(f"  PRIMARY interaction [L_legend - L_words] - [A_legend - A_words] {fmt(inter)}  (lexical copying predicts > 0)")
+        log(f"  L_legend - L_words {fmt(r('L_legend') - r('L_words'))};  A_legend - A_words {fmt(r('A_legend') - r('A_words'))}")
+        for c in ("A_words", "L_words", "A_legend", "L_legend"):
+            rb = x[(x.cond == c) & (x.family == "readback")].correct.mean()
+            mn = x[(x.cond == c) & (x.family == "minimal")].correct.mean()
+            log(f"    {c:9s} readback {rb:.3f}  minimal {mn:.3f}")
+
+# ------------------------------------------------------------------ P5 (CoT)
+if "p5" in want:
+    log("\n" + "=" * 100 + "\nP5: CoT vs silent on the same items (code mode, grids 160-219)\n" + "=" * 100)
+    for m in MODELS:
+        c, s = load(f"results/{m}/p5_cot.jsonl"), load(f"results/{m}/p1_labelled.jsonl")
+        if c is None or s is None:
+            continue
+        s = s[s["mode"] == "code"]
+        key = lambda z: z.grid.astype(str) + "|" + z.q.astype(str) + "|" + z.seq.astype(str) + "|" + z.cond
+        c["k"], s["k"] = key(c), key(s)
+        mm = c.merge(s[["k", "correct"]], on="k", suffixes=("_cot", "_silent"))
+        log(f"\n## {m}: {len(mm)} paired items, CoT parsed {c.parsed.mean():.3f}")
+        log("\n".join("    " + l for l in mm.groupby("cond")[["correct_cot", "correct_silent"]].mean().round(3).to_string().splitlines()))
+        mm["item"] = mm.grid.astype(str) + "|" + mm.q.astype(str) + "|" + mm.seq.astype(str)
+        w = mm.pivot_table(index="item", columns="cond", values=["correct_cot", "correct_silent"]).astype(float).dropna()
+        g_s = (w[("correct_silent", "A_img_grid")] - w[("correct_silent", "B_txt_rows")]).to_numpy()
+        g_c = (w[("correct_cot", "A_img_grid")] - w[("correct_cot", "B_txt_rows")]).to_numpy()
+        idx = np.random.default_rng(0).integers(0, len(w), (4000, len(w)))
+        for name, v in (("silent A-B", g_s), ("CoT A-B", g_c), ("PRIMARY silent gap - CoT gap", g_s - g_c)):
+            b = v[idx].mean(1)
+            log(f"  {name:30s} {v.mean():+.3f} [{np.percentile(b, 2.5):+.3f}, {np.percentile(b, 97.5):+.3f}]")
+
+# ------------------------------------------------------------------ P6 (robustness)
+if "p6" in want:
+    log("\n" + "=" * 100 + "\nP6: robustness (code mode, grids 160-219, pooled)\n" + "=" * 100)
+    for m in MODELS:
+        r6, p1 = load(f"results/{m}/p6_robust.jsonl"), load(f"results/{m}/p1_labelled.jsonl")
+        if r6 is None or p1 is None:
+            continue
+        p1c = p1[(p1["mode"] == "code") & p1.family.isin(P)]
+        Bp = Boot(p1c[p1c.cond.isin(["A_img_grid", "B_txt_rows"])])
+        ref = (Bp.rate("A_img_grid", P) - Bp.rate("B_txt_rows", P))
+        log(f"\n## {m}: reference P1 A - B {fmt(ref)}")
+        for v in ("para", "misalign", "digits"):
+            x = r6[r6.variant == v]
+            if x.empty:
+                continue
+            if v == "misalign":   # text arm unchanged: use P1's B
+                x = pd.concat([x, p1c[p1c.cond == "B_txt_rows"]], ignore_index=True)
+            B = Boot(x)
+            dv = B.rate("A_img_grid", P) - B.rate("B_txt_rows", P)
+            e, lo, _ = ci(dv)
+            ok = lo > 0 and e >= 0.5 * ref[0]
+            log(f"  {v:9s} A {x[x.cond == 'A_img_grid'].correct.mean():.3f} B {x[x.cond == 'B_txt_rows'].correct.mean():.3f} "
+                f"A - B {fmt(dv)}  ({e / ref[0]:.0%} of reference) -> {'HOLDS' if ok else 'FAILS'}")
+
+# ------------------------------------------------------------------ P7 (shapes)
+if "p7" in want:
+    log("\n" + "=" * 100 + "\nP7: shapes instead of colours (code mode, grids 160-219)\n" + "=" * 100)
+    for m in MODELS:
+        x = load(f"results/{m}/p7_shapes.jsonl")
+        if x is None:
+            continue
+        t = x.pivot_table(index="cond", columns="family", values=["correct", "capture"], aggfunc="mean").round(3)
+        log(f"\n## {m}\n" + "\n".join("    " + l for l in t.to_string().splitlines()))
+        B = Boot(x)
+        for c in ("B_shape", "L_shape"):
+            log(f"  PRIMARY A_shape - {c} {fmt(B.rate('A_shape', P) - B.rate(c, P))}")
+
+report = out.getvalue()
+open("results/phase2_report.txt", "w").write(report)
+print(report)

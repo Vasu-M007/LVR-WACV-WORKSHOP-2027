@@ -6,7 +6,9 @@ For each item, the answer (last) position is blocked from attending to
 at text-decoder layers >= l, for every l in --layers; plus one unmasked pass. Primary (Amendment 2): text arm (B),
 l = --primary, capture(control) - capture(state) pooled over minimal + noop3 + noncancel3, cluster bootstrap over grids.
 
-Usage: python h8_mask.py --model qwen2.5-vl-7b --prefix "Answer:" --grids 100-159"""
+Usage: python h8_mask.py --model qwen2.5-vl-7b --prefix "Answer:" --grids 100-159
+P3a (amendment 5): python h8_mask.py --model qwen2.5-vl-32b-4bit --prefix "Answer: **" --grids 160-219 --mode code \
+    --families minimal noncancel3 --layers 0 16 32 40 48 56 --primary 32 --exp p3_mask"""
 import argparse
 import json
 import os
@@ -16,7 +18,7 @@ import time
 import torch
 
 import attnmask
-from gridcore import COLOURS, GridSpace
+from gridcore import COLOURS, GridSpace, make_codebook
 from harness import Scorer
 from items import grid_colours
 from swapcore import PAIRS, apply, families, head, hops, prompt
@@ -33,13 +35,15 @@ ap.add_argument("--layers", nargs="+", type=int, default=[0, 7, 14, 18, 21, 24])
 ap.add_argument("--primary", type=int, default=14)
 ap.add_argument("--bs", type=int, default=16)
 ap.add_argument("--limit", type=int, default=0, help="debug: items per condition")
+ap.add_argument("--mode", default="colour", choices=["colour", "code"], help="answer mode (code = shared codebook)")
+ap.add_argument("--exp", default="h8_mask", help="output file name")
 a = ap.parse_args()
 
 lo, hi = map(int, a.grids.split("-"))
 S = GridSpace(3)
 sc = Scorer(a.model, answer_prefix=a.prefix)
 img_tok = "<|image_pad|>"
-out = f"results/{a.model}/h8_mask.jsonl"
+out = f"results/{a.model}/{a.exp}.jsonl"
 os.makedirs(os.path.dirname(out), exist_ok=True)
 done = {json.loads(l)["id"] for l in open(out)} if os.path.exists(out) else set()
 
@@ -49,6 +53,8 @@ def build(cond):
     for g in range(lo, hi + 1):
         names = grid_colours(g)
         image, text = S.make_input(cond, names, family=sc.family)
+        cb, order = make_codebook(random.Random(f"code-{g}")) if a.mode == "code" else (None, None)
+        opts = {c: c for c in COLOURS} if a.mode == "colour" else {cb[c]: c for c in COLOURS}
         rng = random.Random(f"swap-{g}")
         for net in rng.sample(PAIRS, 5):
             for f, (seq, fil) in families(net, rng).items():
@@ -59,8 +65,8 @@ def build(cond):
                     if final[q] != q:
                         items.append(dict(cond=cond, grid=g, family=f, seq=seq, q=q, target=names[final[q]],
                                           orig=names[q], hops=hops(seq, q), image=image, state_text=text,
-                                          prompt=prompt(cond, seq, q, image is not None, text, fil),
-                                          key=("h8", cond, tuple(names))))
+                                          prompt=prompt(cond, seq, q, image is not None, text, fil, cb, order),
+                                          key=("h8", cond, tuple(names)), opts=opts))
     return items[:a.limit] if a.limit else items
 
 
@@ -109,14 +115,14 @@ with open(out, "a") as fh:
                         attnmask.set_block(layer, rows)
 
                 res, _ = sc.score_pairs([(it["image"], it["prompt"]) for it in ch], [it["key"] for it in ch],
-                                        [{c: c for c in COLOURS}] * len(ch), [it["target"] for it in ch],
+                                        [it["opts"] for it in ch], [it["target"] for it in ch],
                                         list(range(len(ch))), pre_forward=pre)
                 assert mname == "none" or attnmask.CTRL.calls > 0, "masking hook was never called"
                 attnmask.clear()
                 for it, (state, pool, _), r in zip(ch, pos, res):
                     fh.write(json.dumps(dict(
                         id=f"{cond}|{mname}|{layer}|{it['grid']}|{it['family']}|{it['seq']}|{it['q']}", cond=cond,
-                        mask=mname, layer=layer, grid=it["grid"], family=it["family"], q=it["q"], hops=it["hops"],
+                        mask=mname, layer=layer, mode=a.mode, grid=it["grid"], family=it["family"], q=it["q"], hops=it["hops"],
                         target=it["target"], orig=it["orig"], pred=r["pred"], correct=r["correct"],
                         capture=r["pred"] == it["orig"], option_mass=r["option_mass"], n_state=len(state),
                         n_masked=len(state) if mname == "state" else (n_text_state[it["grid"]] if mname == "control" else 0),

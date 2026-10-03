@@ -5,8 +5,8 @@ per-item set of key positions (e.g. the source-state tokens). Every other positi
 so information the state tokens passed to other positions earlier can still reach the answer: the test removes only the
 answer position's own late, direct access to the given state.
 
-Implemented by wrapping the "sdpa" attention function: only modules of class Qwen2_5_VLAttention (text decoder)
-with layer_idx >= CTRL.layer are affected."""
+Implemented by wrapping the "sdpa" attention function: only text-decoder attention modules (TEXT_ATTN) with
+layer_idx >= CTRL.layer are affected."""
 import torch
 from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
 
@@ -18,6 +18,8 @@ class _Ctrl:
 
 
 CTRL = _Ctrl()
+# text-decoder attention classes (Qwen2.5-VL; InternVL3.5's Qwen3 LLM; Gemma-3); vision-tower classes are never touched
+TEXT_ATTN = {"Qwen2_5_VLAttention", "Qwen3Attention", "Gemma3Attention"}
 _orig_sdpa = ALL_ATTENTION_FUNCTIONS["sdpa"]
 
 
@@ -39,7 +41,7 @@ def _block(attention_mask, query, key):
 
 
 def _masked_sdpa(module, query, key, value, attention_mask, **kw):
-    if (CTRL.positions is not None and type(module).__name__ == "Qwen2_5_VLAttention"
+    if (CTRL.positions is not None and type(module).__name__ in TEXT_ATTN
             and module.layer_idx >= CTRL.layer):
         attention_mask = _block(attention_mask, query, key)
         CTRL.calls += 1

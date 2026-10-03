@@ -18,7 +18,10 @@ def image_key(item):
 MODEL_IDS = {"qwen2.5-vl-7b": "Qwen/Qwen2.5-VL-7B-Instruct", "qwen2.5-vl-3b": "Qwen/Qwen2.5-VL-3B-Instruct",
              "qwen3-vl-8b": "Qwen/Qwen3-VL-8B-Instruct",
              "qwen2.5-vl-32b-4bit": "Qwen/Qwen2.5-VL-32B-Instruct",   # *-4bit: NF4 language model, bf16 vision
-             "internvl3.5-8b": "OpenGVLab/InternVL3_5-8B-HF", "gemma3-12b": "google/gemma-3-12b-it"}
+             "internvl3.5-8b": "OpenGVLab/InternVL3_5-8B-HF", "gemma3-12b": "google/gemma-3-12b-it",
+             "gemma3-27b-4bit": "google/gemma-3-27b-it"}
+# modules kept in bf16 when the language model is loaded in 4-bit (vision encoder, projector, output head)
+SKIP_4BIT = {"gemma3": ["vision_tower", "multi_modal_projector", "lm_head"]}
 
 
 class Scorer:
@@ -30,16 +33,17 @@ class Scorer:
         self.processor = AutoProcessor.from_pretrained(mid)
         self.tok = self.processor.tokenizer
         self.tok.padding_side = "left"
+        family = ("qwen3-vl" if model.startswith("qwen3") else "internvl" if model.startswith("internvl")
+                  else "gemma3" if model.startswith("gemma3") else "qwen2.5-vl")
         quant = None
         if model.endswith("-4bit"):
             from transformers import BitsAndBytesConfig
             quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16,
-                                       llm_int8_skip_modules=["visual", "lm_head"])
+                                       llm_int8_skip_modules=SKIP_4BIT.get(family, ["visual", "lm_head"]))
         self.model = AutoModelForImageTextToText.from_pretrained(mid, dtype=torch.bfloat16, attn_implementation=attn,
                                                                  device_map=device, quantization_config=quant).eval()
         self.device = device
-        self.family = ("qwen3-vl" if model.startswith("qwen3") else "internvl" if model.startswith("internvl")
-                       else "gemma3" if model.startswith("gemma3") else "qwen2.5-vl")
+        self.family = family
         if self.family == "internvl":   # one 448-px tile per image (no dynamic tiling): 256 visual tokens
             self.image_pad_id, self.img_tokens, self.proc_kw = self.processor.image_token_id, 256, {"crop_to_patches": False}
         elif self.family == "gemma3":   # one 896-px SigLIP view (pan-and-scan off): 256 soft image tokens
