@@ -31,7 +31,7 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
 | Phase 2: Gemma-3-27B (non-Qwen language model) | Done (3 Oct): P1 replicates; H10 only partly holds (see finding 3) |
 | Phase 2: mechanism, InternVL (P3a′: no conclusion; **P3c knockout: computed but overridden**; P3b probes done) | Done (3 Oct) |
 | Phase 2: P7 shapes (32B, InternVL), P5′ chain-of-thought (InternVL) | Done (3 Oct): both as registered |
-| Phase 2: P3c extension (Gemma-27B, 7B; colour mode for InternVL and 7B; Amendment 11) | Running (see [jobs/](jobs/)) |
+| Phase 2: P3c extension (Gemma-27B, 7B; colour mode for InternVL and 7B; Amendment 11) | Done (3 Oct): question route delivers the stale answer in all 3 models; registered rule met in 2 of 3 (Gemma's update uses the queried line) |
 | Writing | Not started; claims are frozen only after the queued experiments |
 
 ## 3. Findings so far (observed; full tables in [docs/PROGRESS.md](docs/PROGRESS.md))
@@ -71,7 +71,7 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
    0.068 to 0.352 and cuts stale answers from 0.80 to 0.02; hiding it from the swap steps changes nothing. Positive
    control (hide the cell holding the correct colour): accuracy → 0.000. Among non-stale answers 0.33 are correct
    (chance 1/8): the model computes the update, and the question's name lookup of the given label overrides it, between
-   layers 9 and 18 of 36. The image arm shows the same route, more weakly (0.225 → 0.323). The fresh-grid replication of
+   layers 9 and 18 of 36. The image arm shows the same route, more weakly (0.225 → 0.323). **Extension (Amendment 11):** the same question-route effect holds without the codebook (InternVL and 7B, colour mode), in the 7B (0.053 → 0.177), and in Gemma for both labelled text (stale 0.48 → 0.003) and the image (0.58 → 0.04). Gemma's registered all-route test fails because its update computation reads the queried cell's own line; the cross-model rule (2 of 3) is met. The fresh-grid replication of
    the collapse is confirmatory (labelled 0.068, upper bound 0.085 < 1/9). Probes agree (32B image and labelled text,
    InternVL labelled text: updated colour decodable on stale answers; row lists: not).
 5. **Silent-specific and not about colour words.** P5′ (InternVL): writing out the reasoning lifts labelled text at
@@ -108,7 +108,7 @@ explog.jsonl         compute log: one line per GPU run (model, passes, runtime, 
 | H10 | Depth × text format (labelled text) | P1 data | `p1_labelled.jsonl` | Am. 7, 9 | Gemma: H10a holds, H10b/c reverse; model-specific |
 | G27 | Gemma-3-27B: competence + P1 | `swap_pilot.py`, `swap_confirm.py` | `results/gemma3-27b-4bit/` | Am. 5, 9 | Done; P1 replicates |
 | P3a′ | Is labelled-text capture late re-reading of the queried line? | `experiments/mechanism/p3_line_mask.py` | `p3_line_mask.jsonl` | Am. 8 | Positive control failed: no conclusion |
-| P3c | Attention knockout: is the update computed under the stale answer, and which route carries the stale colour? | `experiments/mechanism/p3c_knockout.py` | `p3c_knockout[_colour].jsonl` | Am. 10, 11 | InternVL: computed but overridden (question route); extension running |
+| P3c | Attention knockout: is the update computed under the stale answer, and which route carries the stale colour? | `experiments/mechanism/p3c_knockout.py` | `p3c_knockout[_colour].jsonl` | Am. 10, 11 | Computed but overridden via the question route (InternVL, 7B); Gemma: question route yes, all-route primary no |
 | P3b | Is the updated colour decodable when the model copies? | `experiments/mechanism/p3_probe_dump.py` + `analysis/p3_probe.py` | `p3_hidden_*.npy` (not in git), `p3_probe.txt` | Am. 5, 7 | Done: decodable on stale answers for image + labelled (32B), labelled (InternVL); not row lists |
 | P5′ | Does chain-of-thought rescue labelled text at depth? | `experiments/phase2/p5_cot.py` | `p5b_cot_labelled.jsonl` | Am. 7 | Yes: +0.45 [+0.25, +0.65] |
 | P7 | Do the effects hold for shapes instead of colours? | `experiments/phase2/p7_shapes.py` | `p7_shapes.jsonl` | Am. 5 | Done: image > row list, not > labelled (as with colours) |

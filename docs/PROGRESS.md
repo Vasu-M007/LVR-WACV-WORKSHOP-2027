@@ -3,16 +3,16 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 3 Oct ~19:00 IST)
+## Now running (updated 3 Oct ~21:30 IST)
 
 **Repository restructured** (3 Oct): library in `gridsim/`, scripts in `experiments/` and `analysis/`, the GPU queue in
 `jobs/`, documents in `docs/` (this file). Behaviour unchanged (identical prompt/image hashes; `verify_claims.py` 53/53;
 reports regenerate byte-identically). Old → new file names: [README.md](README.md#old-file-names--new-locations-prereg-and-older-progress-entries-use-the-old-names).
 Older entries below use the old file names.
 
-GPU queue (`jobs/queue/`, run by `jobs/runner.sh`): **P3c extension** (Amendment 11): InternVL colour mode → 7B
-code mode → 7B colour mode → Gemma-27B code mode (L + A). Done today: P3a′ (no conclusion), P3c InternVL, P3b probes,
-P7, P5′. Dropped before data: P2, P4, P6, Gemma on grids 100–159 (Amendment 6), the first Amendment 10 draft. On hold: P3a.
+GPU queue: **empty** (all of Saturday's registered runs are done). Next (Sun 4 Oct): decide the story with the full
+mechanism results; optional InternVL 4B / 14B size check. Dropped before data: P2, P4, P6, Gemma on grids 100–159
+(Amendment 6), the first Amendment 10 draft, the 7B image arm and Gemma colour mode (Amendment 11). On hold: P3a.
 
 ---
 
@@ -39,6 +39,37 @@ P7, P5′. Dropped before data: P2, P4, P6, Gemma on grids 100–159 (Amendment 
 ---
 
 ## Sat 3 Oct 2026
+
+### ~21:25 IST: P3c extension done: the question route delivers the stale answer in every model [Observed, pre-registered]
+`results/{internvl3.5-8b,qwen2.5-vl-7b,gemma3-27b-4bit}/p3c_knockout[_colour].jsonl` (fresh grids 220–279). 3 swaps
+(`noncancel3`), knockout from layer 0; accuracy / stale answers:
+
+| Model, mode, arm | No knockout | Hidden from the question | Hidden from the swap steps | Hidden from all later tokens | Gate | Registered primary (all route) |
+|---|---|---|---|---|---|---|
+| InternVL, code, labelled | 0.068 / 0.803 | **0.352 / 0.023** | 0.062 / 0.782 | 0.328 / 0.002 | pass | computed but overridden |
+| InternVL, colour, labelled | 0.285 / 0.285 | **0.408 / 0.000** | 0.220 / 0.362 | 0.370 / 0.000 | pass | computed but overridden |
+| 7B, code, labelled | 0.053 / 0.823 | **0.177 / 0.070** | 0.040 / 0.838 | 0.178 / 0.013 | pass | computed but overridden |
+| 7B, colour, labelled | 0.070 / 0.715 | **0.168 / 0.000** | 0.055 / 0.773 | 0.162 / 0.000 | pass | computed but overridden (U lower bound 0.132) |
+| Gemma, code, labelled | 0.283 / 0.480 | **0.372 / 0.003** | 0.162 / 0.665 | 0.213 / 0.000 | pass | **not computed** (Δacc −0.083) |
+| Gemma, code, image | 0.133 / 0.577 | **0.242 / 0.042** | 0.137 / 0.567 | 0.238 / 0.140 | pass | (secondary) computed but overridden |
+
+- **Cross-model rule (Amendment 11):** "computed but overridden" with the question route carrying it in InternVL and
+  the 7B, not in Gemma → **2 of 3 → reported as general**, with Gemma's exception stated.
+- **Why Gemma's registered primary fails:** in Gemma, hiding the queried cell's own line from the **swap steps** lowers
+  accuracy (0.283 → 0.162) and raises stale answers (0.48 → 0.67): its update computation reads that line. The
+  all-route knockout therefore removes the stale value **and** disrupts the computation. The question-route knockout
+  alone (secondary) gives the same pattern as the other models: stale 0.48 → 0.003, accuracy +0.105 [+0.072, +0.140]
+  vs control, non-stale answers correct 0.373 (chance 1/8). Reading: the stale answer is delivered by the question in
+  all three models; whether the update is computed without the queried cell's own line differs (InternVL and the 7B:
+  yes; Gemma: no).
+- **Gemma's image arm** matches InternVL: the question route carries the stale answer (0.577 → 0.042) and accuracy
+  rises (0.133 → 0.242); the steps route does nothing.
+- **Timing:** at half depth (Gemma layer 31 of 62) no route matters any more: the question fetches the old label in
+  the first half of the network in every model (InternVL code: layers 9–18 of 36; 7B code: spread over 7–21 of 28).
+  In colour mode the question-route knockout still works late (InternVL ℓ ≥ 27, 7B ℓ ≥ 21): when the answer is the
+  colour word itself it is copied late; when it must be translated to a code it is fetched earlier.
+- Gemma's fresh-grid H10c line (−0.097) matches its P1 result: Gemma's labelled text gives fewer stale answers than its
+  image.
 
 ### ~18:55 IST: P3c extension registered (Amendment 11) and running [Decision]
 InternVL's gate passed, which triggers the extension. Each run was checked against the P1 data and kept only if it can
