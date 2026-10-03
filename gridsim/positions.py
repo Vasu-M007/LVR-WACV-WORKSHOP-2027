@@ -53,7 +53,8 @@ def build(sc, space, cond, grids, fams=("minimal", "noncancel3"), mode="code"):
 def char_spans(it):
     p = it["prompt"]
     s0 = p.index("\n1. ") + 1
-    r0 = p.index("Color codes:") if "Color codes:" in p else p.index("After all the operations")
+    mark = next((m for m in ("Color codes:", "Object codes:") if m in p), "After all the operations")   # objects: P10
+    r0 = p.index(mark)
     a0 = p.index("Apply the following operations")
     spans = {"steps": (s0, r0), "readout": (r0, len(p)), "instruction": (a0, s0 - 1)}
     if it["cond"] == "L_txt_labelled":

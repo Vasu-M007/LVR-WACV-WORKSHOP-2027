@@ -40,6 +40,15 @@ replication if the pilot passes; story freeze Tue 6 Oct. Dropped before data: P2
 
 ## Sun 4 Oct 2026
 
+### ~02:30 IST: P10 photo-grid pilot: go/no-go rules, written before any pilot data [Plan]
+`gridsim/objects.py`: Imagenette photos (10 classes, 9 per grid, seeded per grid) in the colour grid's exact tile geometry;
+object codebook over the grid's 9 objects (chance 1/9); `experiments/phase2/p10_objects.py`. Pilot: practice grids
+900–919 (never used before), behaviour stage (readback + minimal + noncancel3, arms A and L), all four models; knockout
+smoke on InternVL and Gemma. **Go/no-go, per model:** (1) recognition: image-arm readback accuracy ≥ 0.85; (2) range:
+image-arm `noncancel3` accuracy above 1/9 and below 0.90. A model failing (1) or (2) is left out of the registered photo
+test; if two or more fail (1), the photo test is stopped and reported, not tuned. Registered test (if go): fresh grids
+400–459, Amendment 18.
+
 ### ~01:50 IST: P9 ask-first; position follow-up registered (Amendment 17) [Observed, pre-registered + Decision]
 **P9 (Amendment 16) primary passes in all four models:** naming the queried cell before the text state reduces stale
 answers (neutral − query_first, `noncancel3`): 32B +0.303 [+0.263, +0.347], InternVL +0.442 [+0.398, +0.483], 7B +0.047
