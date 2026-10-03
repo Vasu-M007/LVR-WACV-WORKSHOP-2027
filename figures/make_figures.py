@@ -137,6 +137,36 @@ def fig_paint():
                columnspacing=0.9, bbox_to_anchor=(0.55, 1.07))
     save(fig, "fig_paint")
 
+
+def fig_order():
+    """P9 + P9b: change in stale answers from naming the queried cell early, before vs after the state, per model."""
+    pos9 = {"L_txt_labelled": "before", "A_img_grid": "after"}
+    fig, axes = plt.subplots(1, 2, figsize=(COL2 * 0.62, 1.85), sharey=True)
+    for ax, cond in zip(axes, ("L_txt_labelled", "A_img_grid")):
+        for i, (m, name) in enumerate(MODELS):
+            if not (os.path.exists(f"results/{m}/p9_query_first.jsonl") and os.path.exists(f"results/{m}/p9b_position.jsonl")):
+                continue
+            d9, d9b = load(f"results/{m}/p9_query_first.jsonl"), load(f"results/{m}/p9b_position.jsonl")
+            x = pd.concat([d9.assign(position=d9.cond.map(pos9)), d9b], ignore_index=True)
+            x = x.assign(cond=x.cond + "|" + x.position + "|" + x.variant)
+            B = Boot(x)
+            for j, (pos, mfc) in enumerate((("before", C[cond]), ("after", "white"))):
+                v = B.rate(f"{cond}|{pos}|neutral", ["noncancel3"], "capture") - B.rate(f"{cond}|{pos}|query_first", ["noncancel3"], "capture")
+                e, lo, hi = ci(v)
+                y = i + (j - 0.5) * 0.32
+                ax.plot([lo, hi], [y, y], color=C[cond], lw=1.2, alpha=0.5, solid_capstyle="round")
+                ax.plot(e, y, "o", ms=4, color=C[cond], mfc=mfc, mew=0.9, zorder=3)
+        ax.axvline(0, color=C["ink"], lw=0.6, ls=(0, (3, 2)))
+        ax.set_title(f"{FMT[cond]}, 3 swaps", loc="left")
+        ax.set_xlabel("stale answers removed by naming the cell")
+        ax.grid(axis="x", color="#eeeeee", lw=0.5)
+    axes[0].set_yticks(range(len(MODELS)), [n for _, n in MODELS])
+    axes[0].set_ylim(len(MODELS) - 0.4, -0.6)
+    h = [plt.Line2D([], [], color=C["ink"], marker="o", ls="", ms=4, label="named before the state"),
+         plt.Line2D([], [], color=C["ink"], marker="o", ls="", ms=4, mfc="white", label="named after the state")]
+    fig.legend(handles=h, loc="upper center", ncol=2, frameon=False, fontsize=6.5, bbox_to_anchor=(0.6, 1.08))
+    save(fig, "fig_order")
+
 P3C = [("internvl3.5-8b", "p3c_knockout", "L_txt_labelled", "InternVL · labelled"),
        ("internvl3.5-8b", "p3c_knockout_colour", "L_txt_labelled", "InternVL · labelled · colour"),
        ("qwen2.5-vl-7b", "p3c_knockout", "L_txt_labelled", "Qwen-7B · labelled"),
@@ -426,7 +456,7 @@ def fig_mechanism():
 
 FIGS = {"signflip": fig_signflip, "operations": fig_operations, "knockout": fig_knockout, "timing": fig_timing,
         "written": fig_written, "heads": fig_heads, "heads_gemma": lambda: fig_heads("gemma3-27b-4bit", "Gemma-3-27B"),
-        "paint": fig_paint, "mechanism": fig_mechanism}
+        "paint": fig_paint, "order": fig_order, "mechanism": fig_mechanism}
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for n in (sys.argv[1:] or FIGS):

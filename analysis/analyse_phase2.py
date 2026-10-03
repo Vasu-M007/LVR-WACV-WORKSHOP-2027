@@ -584,23 +584,64 @@ if "p10" in want:
                 log(f"  {cond[:5]}: readback {rb[0]:.3f} | noncancel3 acc {ac[0]:.3f} | stale(noncancel3) {fmt(st)} vs chance 0.111"
                     f"{tag_}{verdict}{go}")
                 log(f"  {'':5s}  stale(noncancel3) - stale(minimal) {fmt(st - B.rate(cond, ['minimal'], 'capture'))}")
+            # per-class breakdown of the image-arm stale share (no single object class should drive P10a)
+            z = d[(d.cond == "A_img_grid") & (d.family == "noncancel3")]
+            log("  image noncancel3 stale share by the queried cell's original object: " + ", ".join(
+                f"{o} {v:.2f}" for o, v in z.groupby("orig").capture.mean().sort_values().items()))
+            rbz = d[(d.cond == "A_img_grid") & (d.family == "readback")]
+            log("  image readback accuracy by object: " + ", ".join(
+                f"{o} {v:.2f}" for o, v in rbz.groupby("target").correct.mean().sort_values().items()))
             k = load(f"results/{m}/p10_knockout{tag}.jsonl")
-            if k is None or k.groupby(["cond", "cell", "family"]).size().pipe(lambda n: len(n) < 16 or n.nunique() > 1):
+            if k is None:
                 continue
-            k = k.assign(cond=k.cond + "|" + k.cell)
+            k["layer"] = k.layer.fillna(-1).astype(int)
+            k = k.assign(run=k.cell + "|" + k.layer.astype(str))
+            if k.groupby(["cond", "run", "family"]).size().nunique() > 1 or k.run.nunique() < 13:
+                continue   # still running
+            half = int(k[(k.cell == "steps") & (k.layer > 0)].layer.iloc[0])
+            k = k.assign(cond=k.cond + "|" + k.run)
             K = Boot(k)
+            R = lambda cond, run, fam, key="correct": K.rate(f"{cond}|{run}", fam, key)
+            log(f"  knockout (readout positions; half depth = layer {half})")
             for cond in ("A_img_grid", "L_txt_labelled"):
                 for fam in (["noncancel3"], ["minimal"]):
-                    ds = K.rate(f"{cond}|none", fam, "capture") - K.rate(f"{cond}|source", fam, "capture")
-                    dt = K.rate(f"{cond}|none", fam) - K.rate(f"{cond}|target", fam)
-                    dc = K.rate(f"{cond}|none", fam, "capture") - K.rate(f"{cond}|control", fam, "capture")
-                    da = K.rate(f"{cond}|source", fam) - K.rate(f"{cond}|none", fam)
+                    ds = R(cond, "none|-1", fam, "capture") - R(cond, "source|0", fam, "capture")
+                    dt = R(cond, "none|-1", fam) - R(cond, "target|0", fam)
+                    dc = R(cond, "none|-1", fam, "capture") - R(cond, "control|0", fam, "capture")
+                    da = R(cond, "source|0", fam) - R(cond, "none|-1", fam)
                     prim = cond == "A_img_grid" and fam == ["noncancel3"] and not tag
-                    verdict = ((" => the question reads the original photo state" if ci(ds)[1] > 0 and ci(dt)[1] > 0 else " => not shown")
-                               if prim else "")
-                    log(f"  {cond[:5]} {fam[0]:10s} knockout (readout, layer 0): queried tile hidden: stale reduction {fmt(ds)},"
-                        f" accuracy change {fmt(da)} | correct tile hidden: accuracy drop {fmt(dt)} | control tile hidden: stale"
-                        f" reduction {fmt(dc)}{'  <- PRIMARY (both)' if prim else ''}{verdict}")
+                    verdict = ((" => the question reads the original photo state" if ci(ds)[1] > 0 and ci(dt)[1] > 0
+                                else " => not shown") if prim else "")
+                    log(f"  {cond[:5]} {fam[0]:10s} tiles from l>=0: queried hidden: stale reduction {fmt(ds)}, accuracy change"
+                        f" {fmt(da)} | correct hidden: accuracy drop {fmt(dt)} | control hidden: stale reduction {fmt(dc)}"
+                        f"{'  <- PRIMARY P10b (both)' if prim else ''}{verdict}")
+                both = ["minimal", "noncancel3"]
+                sv = R(cond, "steps|0", both, "capture") - R(cond, "instruction|0", both, "capture")
+                prim = cond == "A_img_grid" and not tag
+                verdict = ((" => without the steps the answer is the original object" if ci(sv)[1] > 0 else " => not shown")
+                           if prim else "")
+                log(f"  {cond[:5]} pooled     steps hidden from l>=0: stale {ci(R(cond, 'steps|0', both, 'capture'))[0]:.3f},"
+                    f" acc {ci(R(cond, 'steps|0', both))[0]:.3f} | stale(steps) - stale(instruction) {fmt(sv)}"
+                    f"{'  <- PRIMARY P10c' if prim else ''}{verdict}")
+                if cond != "A_img_grid":
+                    continue
+                for fam in (["noncancel3"], both):
+                    s0 = R(cond, "none|-1", fam, "capture") - R(cond, "source|0", fam, "capture")
+                    sh = R(cond, "none|-1", fam, "capture") - R(cond, f"source|{half}", fam, "capture")
+                    t0 = R(cond, "none|-1", fam) - R(cond, "target|0", fam)
+                    th = R(cond, "none|-1", fam) - R(cond, f"target|{half}", fam)
+                    vh = R(cond, f"steps|{half}", fam, "capture") - R(cond, f"instruction|{half}", fam, "capture")
+                    lab = "pooled    " if len(fam) == 2 else fam[0]
+                    log(f"  {cond[:5]} {lab:10s} timing: queried tile hidden from l>=0 {fmt(s0)} vs from l>={half} {fmt(sh)}"
+                        f" (difference {fmt(s0 - sh)}) | correct tile: from 0 {fmt(t0)} vs from {half} {fmt(th)}")
+                    log(f"  {'':5s} {'':10s} steps hidden from l>={half}: stale(steps) - stale(instruction) {fmt(vh)}"
+                        f"  (move information still needed at half depth if > 0)")
+                    none = R(cond, "none|-1", fam, "capture")
+                    hd = {h: none - R(cond, f"{h}|0", fam, "capture") for h in ("img64", "rand64", "txt64")}
+                    log(f"  {'':5s} {'':10s} heads chosen on COLOUR grids, queried tile hidden: image-arm top-64 {fmt(hd['img64'])}"
+                        f" | text-arm top-64 {fmt(hd['txt64'])} | random-64 {fmt(hd['rand64'])}")
+                    log(f"  {'':5s} {'':10s}   image top-64 - random {fmt(hd['img64'] - hd['rand64'])} | text top-64 - random"
+                        f" {fmt(hd['txt64'] - hd['rand64'])} | all heads {fmt(s0)}")
 
 report = out.getvalue()
 open("results/phase2_report.txt", "w").write(report)
