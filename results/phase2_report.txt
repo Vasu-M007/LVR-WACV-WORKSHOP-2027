@@ -408,6 +408,8 @@ P5: CoT vs silent on the same items (code mode, grids 160-219)
   noncancel3          silent A-L                     +0.175 [+0.000, +0.350]
   noncancel3          CoT A-L                        -0.275 [-0.450, -0.100]
   noncancel3          PRIMARY silent gap - CoT gap   +0.450 [+0.250, +0.650]
+  noncancel3 L_txt PRIMARY (Am. 12) stale silent - stale CoT +0.700 [+0.525, +0.850] (parsed 1.00) -> stale answers fall with written reasoning
+  noncancel3 A_img stale silent - stale CoT +0.300 [+0.100, +0.500] (parsed 1.00) -> stale answers fall with written reasoning
 
 ====================================================================================================
 P6: robustness (code mode, grids 160-219, pooled)

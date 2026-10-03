@@ -261,6 +261,27 @@ general if, in at least 2 of the 3 code-mode models whose gate passes (InternVL,
 "computed but overridden" **and** the readout-route knockout at ℓ = 0 removes at least half of the all-route drop in
 stale answers (capture(control) − capture(source), CI > 0). Otherwise it is reported as model-specific.
 
+## Amendment 12 (Sat 3 Oct 2026, 22:12 IST, before any of its data): chain-of-thought on the 7B and Gemma; alias test rejected
+Prompted by an external review. Each proposal was checked against existing data before deciding.
+- **Rejected before data: the query-alias ("addressability") test** (state keyed `K7: yellow`, question by cell name).
+  The general question it asks is already answered: literal question-state overlap is not necessary for stale
+  retrieval (the question-route knockout removes image stale answers, which have no word key: Gemma 0.58 → 0.04,
+  InternVL 0.40 → 0.02) and not sufficient (Gemma's labelled text gives fewer stale answers among errors at 3 swaps
+  than its image or row list: 0.66 vs 0.70 / 0.76 in code mode, 0.12 vs 0.48 / 0.28 in colour mode). The remaining
+  question (does overlap amplify stale answers in InternVL and the 7B?) cannot be cleanly isolated, because removing
+  the question's key also removes its match to the swap lines. Addressability is therefore reported as a model-specific
+  amplifier, not as the explanation. **Rejected: the inverse query** ("where is green now?"): the colour is also a
+  literal key in the state line, so both accounts predict stale answers.
+- **Run: P5′ on Qwen2.5-VL-7B and Gemma-3-27B**, the same design and items as InternVL's P5′ (code mode, grids
+  160–219, 40 paired items each from `minimal` and `noncancel3`, seed `cot5-<family>`, arms A and L, greedy, ≤ 1,200
+  new tokens; silent comparison = each model's P1 answers on the same items). Why both: the 7B is the second model
+  whose labelled text collapses below chance (silent, these items: accuracy 0.00, stale 0.85); Gemma is the non-Qwen
+  family (stale 0.42 in both arms). InternVL is not re-run.
+- **Primary (per model, labelled arm, `noncancel3`):** stale(silent) − stale(CoT) on the same items, item bootstrap
+  (4,000), CI > 0 → "stale answers fall with written reasoning". Secondary: the image arm; the original P5′ gap
+  contrast. **Guard:** if < 90% of CoT outputs parse, no conclusion for that model and arm.
+  (Applied to InternVL's existing P5′ data for reference: +0.700 [+0.525, +0.850].)
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

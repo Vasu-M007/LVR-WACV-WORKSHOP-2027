@@ -270,6 +270,20 @@ if "p5" in want:
             for name, v in ((f"silent A-{T[:1]}", g_s), (f"CoT A-{T[:1]}", g_c), (f"{prim}silent gap - CoT gap", g_s - g_c)):
                 b = v[idx].mean(1)
                 log(f"  {'+'.join(fs):19s} {name:30s} {v.mean():+.3f} [{np.percentile(b, 2.5):+.3f}, {np.percentile(b, 97.5):+.3f}]")
+        if T == "L_txt_labelled":
+            # Amendment 12: on the same noncancel3 items, do stale answers fall when the model writes its reasoning?
+            # Primary for the 7B and Gemma (labelled arm); image arm secondary. Guard: >= 90% of CoT outputs parse.
+            for cond in ("L_txt_labelled", "A_img_grid"):
+                z = mm[(mm.family == "noncancel3") & (mm.cond == cond)]
+                pr = c[(c.family == "noncancel3") & (c.cond == cond)].parsed.mean()
+                v = (z.capture_silent.astype(float) - z.capture_cot.astype(float)).to_numpy()
+                b = v[np.random.default_rng(0).integers(0, len(v), (4000, len(v)))].mean(1)
+                lo_, hi_ = np.percentile(b, [2.5, 97.5])
+                tag = "PRIMARY (Am. 12) " if cond == "L_txt_labelled" else ""
+                verdict = ("parse rate < 0.90: no conclusion" if pr < 0.9 else
+                           "stale answers fall with written reasoning" if lo_ > 0 else "no reduction shown")
+                log(f"  noncancel3 {cond[:5]} {tag}stale silent - stale CoT {v.mean():+.3f} [{lo_:+.3f}, {hi_:+.3f}] "
+                    f"(parsed {pr:.2f}) -> {verdict}")
 
 # ------------------------------------------------------------------ P6 (robustness)
 if "p6" in want:
