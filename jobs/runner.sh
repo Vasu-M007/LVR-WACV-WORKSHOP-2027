@@ -5,7 +5,7 @@
 cd /home/vasu/Desktop/lvr
 mkdir -p logs jobs/done
 # hand-over from the pre-refactor runner: wait for any job it started to finish
-while pgrep -f "logs/jobs/done/" > /dev/null; do sleep 20; done
+while pgrep -f "^bash logs/jobs/done/" > /dev/null; do sleep 20; done
 while true; do
   next=$(ls jobs/queue/[0-9]*.sh 2>/dev/null | sort | head -1)
   if [ -z "$next" ]; then [ -f jobs/STOP ] && break; sleep 30; continue; fi
