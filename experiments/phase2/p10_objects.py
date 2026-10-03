@@ -1,10 +1,14 @@
 """P10: the swap task with natural photos of objects in the tiles (gridsim/objects.py).
 
 --stage behaviour   readback (all 9 cells), minimal, noncancel3; arms A (photo grid) and L (labelled object names).
---stage knockout    P3c's readout route at layer 0: the readout positions (codebook, question, chat tail, prefill,
-                    answer) are hidden from one tile's tokens (its patch tokens, or its labelled line): source = the
-                    queried cell (holds the ORIGINAL object), target = the cell whose tile ends at the queried cell (holds
-                    the correct object), control = an untouched cell; plus no knockout. minimal + noncancel3.
+--stage knockout    the readout positions (codebook, question, chat tail, prefill, answer) are hidden from a key set,
+                    in all heads from text layer l >= 0 or l >= half depth, or in 64 chosen heads from layer 0:
+                    tiles (P3c): source = the queried cell (ORIGINAL object), target = the cell whose tile ends at the
+                      queried cell (correct object), control = an untouched cell;
+                    steps (P3f): all numbered swap-step tokens; instruction = the operations instruction (control);
+                    heads (P3e): the queried tile, in the top-64 heads selected on the COLOUR grids (p3e_heads.json,
+                      image arm "img64" and text arm "txt64") or the image arm's layer-matched random heads ("rand64").
+                    Image arm: all 13 runs; text arm: none + tiles and steps at layer 0. minimal + noncancel3.
 Code mode only (object names are multi-token). --tag separates the practice-grid pilot from the registered run.
 
 Usage: python experiments/phase2/p10_objects.py --model internvl3.5-8b --stage behaviour --grids 900-919 --tag pilot
@@ -40,16 +44,34 @@ done = {json.loads(l)["id"] for l in open(out)} if os.path.exists(out) and not a
 items = {c: build(sc, c, range(lo, hi + 1), readback=a.stage == "behaviour") for c in a.conds}
 if a.limit:
     items = {c: v[:a.limit] + [x for x in v if x["family"] == "noncancel3"][:a.limit] for c, v in items.items()}
+CELL_TOK = cell_tokens(image_side(sc)) if a.stage == "knockout" else None
+HALF = sc.model.config.text_config.num_hidden_layers // 2
+
+
+def runs_for(cond):
+    if a.stage == "behaviour":
+        return [("none", None)]
+    base = [("none", None), ("source", 0), ("target", 0), ("control", 0), ("steps", 0), ("instruction", 0)]
+    if cond == "L_txt_labelled":
+        return base
+    return base + [("source", HALF), ("target", HALF), ("steps", HALF), ("instruction", HALF),
+                   ("img64", 0), ("rand64", 0), ("txt64", 0)]
+
+
+HEADS = {}
 if a.stage == "knockout":
-    CELL_TOK = cell_tokens(image_side(sc))
-    runs = [("none", None)] + [(cell, 0) for cell in ("source", "target", "control")]
-else:
-    runs = [("none", None)]
+    sel = json.load(open(f"results/{a.model}/p3e_heads.json"))
+    for name, (arm, kind) in {"img64": ("A_img_grid", "top"), "rand64": ("A_img_grid", "rand"),
+                              "txt64": ("L_txt_labelled", "top")}.items():
+        by_layer = {}
+        for l, h in sel[arm]["64"][kind]:
+            by_layer.setdefault(l, []).append(h)
+        HEADS[name] = {l: torch.tensor(v, dtype=torch.long, device="cuda") for l, v in by_layer.items()}
 print(f"{a.model} {a.stage}: grids {a.grids}; " + ", ".join(f"{c} {len(v)} items" for c, v in items.items()), flush=True)
 t0 = time.time()
 with open(out, "a") as fh:
     for cond in a.conds:
-        for cell_name, layer in runs:
+        for cell_name, layer in runs_for(cond):
             tag = f"{cell_name}|{layer}"
             todo = [it for it in items[cond] if f"{cond}|{tag}|{it['grid']}|{it['family']}|{it['seq']}|{it['q']}" not in done]
             for i in range(0, len(todo), a.bs):
@@ -66,18 +88,21 @@ with open(out, "a") as fh:
                         if cell_name == "none":
                             info.append((ctl, 0))
                             continue
-                        key = cells[{"source": it["q"], "target": it["src"], "control": ctl}[cell_name]]
+                        if cell_name in ("steps", "instruction"):
+                            key = pos[cell_name]
+                        else:   # a tile; the head runs hide the queried tile
+                            key = cells[{"source": it["q"], "target": it["src"], "control": ctl}.get(cell_name, it["q"])]
                         qry = [p for p in pos["readout"] if p > max(key)]
                         info.append((ctl, len(key)))
                         pairs.append((torch.tensor(qry, dtype=torch.long, device=dev), torch.tensor(key, dtype=torch.long, device=dev)))
                         if a.limit and b == 0:
                             dec = lambda ps: repr(sc.tok.decode([ids_b[p] for p in ps]))
-                            print(f"  smoke {cond[:5]} {tag}: key {dec(key) if cond[0] == 'L' else str(len(key)) + ' patch tokens'}"
+                            print(f"  smoke {cond[:5]} {tag}: key {dec(key) if cond[0] == 'L' or cell_name in ('steps', 'instruction') else str(len(key)) + ' patch tokens'}"
                                   f" | {len(qry)} readout positions, first {dec(qry[:6])}, last {dec(qry[-3:])}", flush=True)
                     if cell_name == "none":
                         interventions.clear()
                     else:
-                        interventions.set_knockout(layer, pairs)
+                        interventions.set_knockout(layer, pairs, heads=HEADS.get(cell_name))
 
                 if a.limit and i == 0:
                     print(f"  smoke {cond[:5]} {tag}:\n" + sc.chat_text(ch[0]["prompt"], ch[0]["image"] is not None)[-700:], flush=True)
