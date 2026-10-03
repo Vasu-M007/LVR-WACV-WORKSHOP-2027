@@ -40,6 +40,25 @@ mechanism results; optional InternVL 4B / 14B size check. Dropped before data: P
 
 ## Sat 3 Oct 2026
 
+### ~22:15 IST: external review checked claim by claim; Amendment 12 [Decision]
+An external reviewer's assessment (≈7.5/10, "submit with disciplined claims") was checked against our data and sources.
+- **Correct and adopted:** all cited literature exists as described (Tang et al. ICML 2026; MET-Bench ICML 2026;
+  Kaduri et al. CVPR 2025; Reason Through the Latent!, Sep 2026; NoLiMa ICML 2025); our numbers were quoted correctly.
+  Wording changes: "computed but overridden" is described as "information sufficient for the correct answer is present;
+  a stale source-state route wins at the question" (no claim of a complete updated grid); "depth" → number of
+  operations; the title drops "not modality" (working title: *From State Update to Stale Lookup: Diagnosing Silent
+  State Tracking in Vision-Language Models*); pre-registration is described as internal (git, not an external registry).
+- **Already satisfied:** the bootstrap is paired by grid (one shared set of resampling weights for every condition).
+- **Not adopted:** "query-state addressability" as the paper's central explanation. Stale share among errors at
+  3 swaps is highest for labelled text in only 3 of 8 model × mode cells (InternVL code; 7B code and colour); Gemma
+  reverses it, and images are fetched stale through the question with no word key. Reported as a model-specific
+  amplifier. The proposed alias test was rejected before data (Amendment 12) as answered by existing data and
+  confounded; the inverse-query test was rejected as non-discriminating.
+- **Missed by the review, now cited:** Oh & Demberg (2026), a causal "retrieval-conditioned rebinding" circuit in
+  text LMs: the closest mechanistic precedent; our failure is that retrieval returning the original value.
+- **Run (Amendment 12):** P5′ chain-of-thought on the 7B and Gemma (same items as InternVL), because the
+  silent-only claim rested on one model. Primary: stale(silent) − stale(CoT), labelled arm, `noncancel3`.
+
 ### ~21:25 IST: P3c extension done: the question route delivers the stale answer in every model [Observed, pre-registered]
 `results/{internvl3.5-8b,qwen2.5-vl-7b,gemma3-27b-4bit}/p3c_knockout[_colour].jsonl` (fresh grids 220–279). 3 swaps
 (`noncancel3`), knockout from layer 0; accuracy / stale answers:

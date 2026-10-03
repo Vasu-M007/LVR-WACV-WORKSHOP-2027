@@ -6,7 +6,8 @@ Multimodal Thought* workshop @ WACV 2027 ([CFP](https://chenliu-1996.github.io/L
 
 > **New here? Read in this order:** this README → [docs/README.md](docs/README.md) (all documents, notation, file
 > map) → [docs/PROGRESS.md](docs/PROGRESS.md) (dated lab notebook, newest first) → [docs/PREREG.md](docs/PREREG.md)
-> (pre-registration and every amendment).
+> (pre-registration and every amendment; an internal registration: plans and analysis code committed to git before
+> the data, not an external registry).
 
 ---
 
@@ -29,7 +30,7 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
 | Phase 1: confirmatory swap experiments (grids 100–159; Qwen2.5-VL-32B, -7B, InternVL3.5-8B) | Done |
 | Phase 2: P1 labelled-text baseline (fresh grids 160–219; 32B, InternVL, 7B) | Done |
 | Phase 2: Gemma-3-27B (non-Qwen language model) | Done (3 Oct): P1 replicates; H10 only partly holds (see finding 3) |
-| Phase 2: mechanism, InternVL (P3a′: no conclusion; **P3c knockout: computed but overridden**; P3b probes done) | Done (3 Oct) |
+| Phase 2: mechanism, InternVL (P3a′: no conclusion; **P3c knockout: stale source-state route at the question**; P3b probes done) | Done (3 Oct) |
 | Phase 2: P7 shapes (32B, InternVL), P5′ chain-of-thought (InternVL) | Done (3 Oct): both as registered |
 | Phase 2: P3c extension (Gemma-27B, 7B; colour mode for InternVL and 7B; Amendment 11) | Done (3 Oct): question route delivers the stale answer in all 3 models; registered rule met in 2 of 3 (Gemma's update uses the queried line) |
 | Writing | Not started; claims are frozen only after the queued experiments |
@@ -66,14 +67,23 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
    above-chance accuracy kept from 1 to 3 swaps) shows the image holding up better only in InternVL (+0.444); the 32B
    is even (+0.013) and Gemma favours labelled text (−0.143). So the absolute-difference test mostly reflects labelled
    text starting near ceiling; the genuine collapse is specific to InternVL and the 7B.
-4. **Why labelled text collapses: the answer was there** (P3c, pre-registered, InternVL, fresh grids 220–279). Hiding
-   the queried cell's given line ("top-middle: yellow") from the **question tokens only** raises 3-swap accuracy from
-   0.068 to 0.352 and cuts stale answers from 0.80 to 0.02; hiding it from the swap steps changes nothing. Positive
-   control (hide the cell holding the correct colour): accuracy → 0.000. Among non-stale answers 0.33 are correct
-   (chance 1/8): the model computes the update, and the question's name lookup of the given label overrides it, between
-   layers 9 and 18 of 36. The image arm shows the same route, more weakly (0.225 → 0.323). **Extension (Amendment 11):** the same question-route effect holds without the codebook (InternVL and 7B, colour mode), in the 7B (0.053 → 0.177), and in Gemma for both labelled text (stale 0.48 → 0.003) and the image (0.58 → 0.04). Gemma's registered all-route test fails because its update computation reads the queried cell's own line; the cross-model rule (2 of 3) is met. The fresh-grid replication of
-   the collapse is confirmatory (labelled 0.068, upper bound 0.085 < 1/9). Probes agree (32B image and labelled text,
-   InternVL labelled text: updated colour decodable on stale answers; row lists: not).
+4. **Why stale answers win: a question-time route to the original state** (P3c, InternVL, fresh grids 220–279; registered
+   before data). Hiding the queried cell's given line ("top-middle: yellow") from the **question tokens only** raises
+   3-swap accuracy from 0.068 to 0.352 and cuts stale answers from 0.80 to 0.02; hiding it from the swap steps changes
+   nothing. Positive control (hide the cell holding the correct colour): accuracy → 0.000. Among the remaining non-stale
+   answers 0.33 are correct (chance 1/8). What this supports: information sufficient for the correct answer is present,
+   and a causally accessible stale source-state route, used by the question between layers 9 and 18 of 36, wins the
+   competition at the answer. It does not show that a complete updated grid is built and then overwritten (models can
+   aggregate state at the query; Tang et al., ICML 2026). The image arm shows the same route, more weakly (0.225 →
+   0.323). **Extension (Amendment 11):** registered result also in the 7B (0.053 → 0.177) and without the codebook
+   (InternVL and 7B, colour mode). In Gemma, hiding the line from the question alone has the same effect (secondary
+   analysis: labelled stale 0.48 → 0.003, accuracy +0.105; image 0.58 → 0.04), but its registered test (hide from all
+   later tokens) fails because Gemma's swap processing also reads the queried line; the cross-model rule (2 of 3) is
+   met. The fresh-grid replication of the collapse is confirmatory (labelled 0.068, upper bound 0.085 < 1/9). Probes
+   agree (updated colour decodable on stale answers for 32B image and labelled text and InternVL labelled text; not
+   for row lists). **Addressability** (the question naming the same key as the state line) amplifies stale answers only
+   in some models (InternVL, 7B); it is not necessary (images are fetched stale through the question too) and not
+   sufficient (Gemma's labelled text is less stale than its image).
 5. **Silent-specific and not about colour words.** P5′ (InternVL): writing out the reasoning lifts labelled text at
    3 swaps from 0.125 to 0.850 (stale 0.85 → 0.15); registered contrast +0.45 [+0.25, +0.65]. P7 (shapes instead of
    colours): the image beats row-list text (+0.29 32B, +0.09 InternVL) but not labelled text (−0.01, −0.09).
@@ -110,7 +120,7 @@ explog.jsonl         compute log: one line per GPU run (model, passes, runtime, 
 | P3a′ | Is labelled-text capture late re-reading of the queried line? | `experiments/mechanism/p3_line_mask.py` | `p3_line_mask.jsonl` | Am. 8 | Positive control failed: no conclusion |
 | P3c | Attention knockout: is the update computed under the stale answer, and which route carries the stale colour? | `experiments/mechanism/p3c_knockout.py` | `p3c_knockout[_colour].jsonl` | Am. 10, 11 | Computed but overridden via the question route (InternVL, 7B); Gemma: question route yes, all-route primary no |
 | P3b | Is the updated colour decodable when the model copies? | `experiments/mechanism/p3_probe_dump.py` + `analysis/p3_probe.py` | `p3_hidden_*.npy` (not in git), `p3_probe.txt` | Am. 5, 7 | Done: decodable on stale answers for image + labelled (32B), labelled (InternVL); not row lists |
-| P5′ | Does chain-of-thought rescue labelled text at depth? | `experiments/phase2/p5_cot.py` | `p5b_cot_labelled.jsonl` | Am. 7 | Yes: +0.45 [+0.25, +0.65] |
+| P5′ | Does chain-of-thought rescue labelled text after many operations? | `experiments/phase2/p5_cot.py` | `p5b_cot_labelled.jsonl` | Am. 7 | Yes: +0.45 [+0.25, +0.65] |
 | P7 | Do the effects hold for shapes instead of colours? | `experiments/phase2/p7_shapes.py` | `p7_shapes.jsonl` | Am. 5 | Done: image > row list, not > labelled (as with colours) |
 | P2, P4, P6 | Legend 2×2, inert wording, robustness of image − row list | `experiments/phase2/` | n/a | Am. 5 | **Dropped** before data (Am. 6: premises false after P1) |
 
