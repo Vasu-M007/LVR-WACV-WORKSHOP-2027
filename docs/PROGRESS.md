@@ -3,7 +3,7 @@
 All times are IST (UTC+5:30). Newest entries first. Each experiment entry links to its results file and compute-log line.
 Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice made at a checkpoint · **[Plan]** is not yet run.
 
-## Now running (updated 3 Oct ~19:05 IST)
+## Now running (updated 3 Oct ~19:00 IST)
 
 **Repository restructured** (3 Oct): library in `gridsim/`, scripts in `experiments/` and `analysis/`, the GPU queue in
 `jobs/`, documents in `docs/` (this file). Behaviour unchanged (identical prompt/image hashes; `verify_claims.py` 53/53;
