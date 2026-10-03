@@ -202,6 +202,44 @@ models read far better (InternVL 1-swap colour: labelled 0.737 vs row list 0.405
 To apply it, the Gemma-27B pilot gains a labelled-text arm (grids 0–19, colour mode). Gemma-27B's P1 run proceeds if
 either rule passes; only the hypotheses whose rule passed are evaluated for it.
 
+## Amendment 10 (Sat 3 Oct 2026, ~17:20 IST, before any of its data): P3c attention knockout
+**Why.** P3a′'s labelled-text arm failed its positive control: hiding the target cell's line from the answer position
+left accuracy unchanged at every layer (1 swap: 0.557 unmasked vs 0.552 masked at ℓ ≥ 0), so cell information reaches
+the answer through earlier positions (as Zhang et al., CVPR 2025, report for VQA). Per Amendment 8 no mechanistic
+conclusion is drawn from P3a′. An earlier draft of this amendment (a separate fresh-grid replication, image + labelled
+redundancy, coordinate-keyed labels, a no-op wording control) was rejected before any data: its outcomes were either
+predictable or confounded. Because the no-op step reads "Keep all the tiles exactly where they are.", which may be
+read as cancelling the swap, claims about inert steps (`noop3`) are descriptive only; capture claims rest on the
+real-swap families.
+**Design** (`experiments/mechanism/p3c_knockout.py`). InternVL3.5-8B (36 text layers), code mode, **fresh grids
+220–279**, families `minimal` + `noncancel3` (600 items each), arms L (labelled text) and A (image). At text layers ≥ ℓ,
+ℓ ∈ {0, 9, 18, 27} (fractions 0, ¼, ½, ¾ of depth), one cell's tokens are hidden from a route of later query positions:
+- cells: **source** = the queried cell q (its line, or its 16 patch tokens; holds the original colour, which is never
+  the correct answer because final[q] ≠ q); **target** = the cell whose tile ends at q (holds the correct colour;
+  positive control); **control** = an untouched cell (same token count as the source line where possible);
+- routes: **all** = every later position; **steps** = the numbered swap steps; **readout** = the codebook and question,
+  the chat tail, the prefill and the answer position;
+- plus one unmasked pass. All nine option log-probabilities are saved.
+Token positions are found by tokenising the prompt with offsets and right-aligning it to each batch row, asserted token
+by token (checked on CPU for InternVL, Gemma-3 and Qwen2.5-VL batches before this amendment). In the image arm the
+vision encoder mixes patches before the language model, so hiding 16 patch tokens may not remove a cell's colour
+completely; the image arm is therefore secondary.
+**Analysis** (`analysis/analyse_phase2.py p3c`, committed with this amendment; grid-clustered bootstrap, 4,000 resamples):
+- **Replication (confirmatory for InternVL; unmasked pass, fresh grids):** capture(L) − capture(A) in `noncancel3`,
+  CI > 0 (H10c); and accuracy(L, `noncancel3`) with upper 95% bound < 1/9 (below chance).
+- **Gate (per arm):** acc(control) − acc(target), route all, ℓ = 0, pooled families, CI > 0. If it fails, no
+  conclusion is drawn for that arm.
+- **Primary (L arm, `noncancel3`, route all, ℓ = 0):** Δacc = acc(source) − acc(control), and U = correct /
+  (n − capture) under the source knockout (the share of non-stale answers that are correct; chance 1/8). Δacc CI > 0
+  **and** U lower bound > 1/8 → **"computed but overridden"**: the given label suppresses an update the model has
+  computed. Otherwise → **"not computed"**: the stale label is a fallback when the update fails.
+- **Secondary:** the steps and readout routes at ℓ = 0 (the route whose knockout reproduces the all-route capture drop
+  carries the stale colour); the same contrasts in `minimal`; the image arm.
+- **Exploratory:** the layer sweep; in the unmasked pass, on capture items, how often the correct colour is the
+  model's next choice once the stale colour is excluded (chance 1/8).
+- **Extension:** if InternVL's L-arm gate passes, the same design runs on Gemma-3-27B (little labelled-text capture) and
+  Qwen2.5-VL-7B (strong capture). For Gemma's cost, its layer fractions may be cut to {0, ½}, decided before its data.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

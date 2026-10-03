@@ -13,7 +13,7 @@ MODELS = ["qwen2.5-vl-32b-4bit", "internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-
 P = ["minimal", "noncancel3"]
 out = io.StringIO()
 log = lambda *a: print(*a, file=out, flush=True)
-want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p4", "p5", "p6", "p7"}
+want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p4", "p5", "p6", "p7"}
 
 
 def load(path):
@@ -161,6 +161,62 @@ if "p3" in want:
                     prim = "  <- PRIMARY" if cond == "L_txt_labelled" and fam == "noncancel3" and l == 18 else ""
                     log(f"    l>={l:2d} positive control acc(ctl)-acc(tgt) {fmt(pos)} | capture(ctl)-capture(src) {fmt(cap)} | "
                         f"acc(src)-acc(ctl) {fmt(acc)}{prim}")
+
+# ------------------------------------------------------------------ P3c (attention knockout, amendment 10)
+if "p3c" in want:
+    log("\n" + "=" * 100 + "\nP3c: attention knockout (code mode, fresh grids 220-279)\n" + "=" * 100)
+    for m in MODELS:
+        d = load(f"results/{m}/p3c_knockout.jsonl")
+        if d is None:
+            continue
+        d["layer"] = d.layer.fillna(-1).astype(int)
+        d["route"] = d.route.fillna("none")
+        d["cm"] = d.cell + "|" + d.route + "@" + d.layer.astype(str)
+        layers = sorted(int(v) for v in d.layer[d.layer >= 0].unique())
+        l0 = layers[0]
+        log(f"\n## {m}  ({len(d)} passes; knockout layers {layers})")
+        for cond in ("L_txt_labelled", "A_img_grid"):
+            x = d[d.cond == cond]
+            if x.empty:
+                continue
+            B = Boot(x.assign(cond=x.cm))
+            r = lambda cm, fams, col="correct": B.rate(cm, fams, col)
+            # share of non-stale answers that are correct (chance 1/8): correct / (n - capture), ratio of sums
+            u = lambda cm, fams: B.tot(cm, fams, "correct") / np.maximum(B.tot(cm, fams, "n") - B.tot(cm, fams, "capture"), 1e-9)
+            NC, ALL = ["noncancel3"], ["minimal", "noncancel3"]
+            log(f"  {cond}: unmasked accuracy minimal {r('none|none@-1', ['minimal'])[0]:.3f}, noncancel3 "
+                f"{r('none|none@-1', NC)[0]:.3f}; capture {r('none|none@-1', ['minimal'], 'capture')[0]:.3f} / "
+                f"{r('none|none@-1', NC, 'capture')[0]:.3f}; non-stale answers correct (noncancel3) {fmt(u('none|none@-1', NC))}")
+            pos = r(f"control|all@{l0}", ALL) - r(f"target|all@{l0}", ALL)
+            ok = ci(pos)[1] > 0
+            log(f"  GATE positive control, acc(control) - acc(target), route all, l>={l0}: {fmt(pos)} -> {'PASS' if ok else 'FAIL: no conclusion for this arm'}")
+            for fam in (NC, ["minimal"]):
+                for l in layers:
+                    for route in ("all", "steps", "readout"):
+                        dacc = r(f"source|{route}@{l}", fam) - r(f"control|{route}@{l}", fam)
+                        dcap = r(f"control|{route}@{l}", fam, "capture") - r(f"source|{route}@{l}", fam, "capture")
+                        us = u(f"source|{route}@{l}", fam)
+                        tag = "  <- PRIMARY" if cond == "L_txt_labelled" and fam == NC and l == l0 and route == "all" else ""
+                        verdict = ""
+                        if tag:
+                            verdict = (" => computed but overridden" if ci(dacc)[1] > 0 and ci(us)[1] > 1 / 8 else
+                                       " => not computed (stale label is a fallback)") if ok else " => gate failed"
+                        log(f"    {fam[0]:10s} l>={l:2d} {route:7s}: acc(src) - acc(ctl) {fmt(dacc)} | cap(ctl) - cap(src) "
+                            f"{fmt(dcap)} | non-stale correct under src knockout {us[0]:.3f} [{ci(us)[1]:.3f}, {ci(us)[2]:.3f}]{tag}{verdict}")
+            # exploratory: in the unmasked pass, on capture items, is the correct colour the model's next choice?
+            z = x[(x.cm == "none|none@-1") & x.capture & (x.family == "noncancel3")]
+            if len(z):
+                nxt = z.apply(lambda w: max((c for c in w.scores if c != w.orig), key=w.scores.get) == w.target, axis=1)
+                log(f"  (exploratory) capture items, noncancel3: correct colour is the next choice in {nxt.mean():.3f} (n={len(z)}; chance 1/8)")
+        # confirmatory replication on fresh grids (unmasked pass): the labelled-text collapse (H10c; accuracy below chance)
+        u0 = d[d.cm == "none|none@-1"]
+        if set(u0.cond) >= {"L_txt_labelled", "A_img_grid"}:
+            B = Boot(u0)
+            cap = B.rate("L_txt_labelled", ["noncancel3"], "capture") - B.rate("A_img_grid", ["noncancel3"], "capture")
+            accL = B.rate("L_txt_labelled", ["noncancel3"])
+            log(f"  REPLICATION H10c capture(L) - capture(A), noncancel3: {fmt(cap)} | accuracy(L, noncancel3) "
+                f"{accL[0]:.3f}, upper 95% bound {np.percentile(accL[1:], 95):.3f} vs chance 1/9 -> "
+                f"{'below chance' if np.percentile(accL[1:], 95) < 1 / 9 else 'not shown below chance'}")
 
 # ------------------------------------------------------------------ P2 (state format x codebook format)
 if "p2" in want:

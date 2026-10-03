@@ -1,9 +1,12 @@
-"""Answer-position attention blocking for the H8 causal test (PREREG.md).
+"""Attention blocking for the causal tests (PREREG.md: H8, P3a', P3c).
 
 At text-decoder layers >= CTRL.layer, the LAST query position (the answer position) is prevented from attending to a
 per-item set of key positions (e.g. the source-state tokens). Every other position, and the vision tower, is untouched,
 so information the state tokens passed to other positions earlier can still reach the answer: the test removes only the
 answer position's own late, direct access to the given state.
+
+P3c (attention knockout) generalises this: set_knockout() hides, per batch row, a set of KEY positions (one cell's
+tokens) from an arbitrary set of QUERY positions (e.g. every later token, only the swap steps, or only the question).
 
 Implemented by wrapping the "sdpa" attention function: only text-decoder attention modules (TEXT_ATTN) with
 layer_idx >= CTRL.layer are affected."""
@@ -14,6 +17,7 @@ from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
 class _Ctrl:
     layer = 10 ** 9   # no blocking by default
     positions = None  # list (per batch row) of LongTensors of key positions to hide from the last query position
+    pairs = None      # P3c: list (per batch row) of (query LongTensor, key LongTensor): keys hidden from those queries
     calls = 0         # number of attention calls that were modified (sanity check)
 
 
@@ -31,17 +35,18 @@ def _block(attention_mask, query, key):
         m = m.clone()
     else:
         m = attention_mask.clone()
-    for row, pos in enumerate(CTRL.positions):
+    val = False if m.dtype == torch.bool else torch.finfo(m.dtype).min   # bool mask, or additive float mask
+    for row, pos in enumerate(CTRL.positions or []):
         if len(pos):
-            if m.dtype == torch.bool:
-                m[row, :, -1, pos] = False
-            else:   # additive float mask
-                m[row, :, -1, pos] = torch.finfo(m.dtype).min
+            m[row, :, -1, pos] = val
+    for row, (qp, kp) in enumerate(CTRL.pairs or []):
+        if len(qp) and len(kp):
+            m[row][:, qp[:, None], kp[None, :]] = val   # m[row] is a view, so this writes into m
     return m
 
 
 def _masked_sdpa(module, query, key, value, attention_mask, **kw):
-    if (CTRL.positions is not None and type(module).__name__ in TEXT_ATTN
+    if ((CTRL.positions is not None or CTRL.pairs is not None) and type(module).__name__ in TEXT_ATTN
             and module.layer_idx >= CTRL.layer):
         attention_mask = _block(attention_mask, query, key)
         CTRL.calls += 1
@@ -52,11 +57,16 @@ ALL_ATTENTION_FUNCTIONS["sdpa"] = _masked_sdpa
 
 
 def set_block(layer, positions):
-    CTRL.layer, CTRL.positions, CTRL.calls = layer, positions, 0
+    CTRL.layer, CTRL.positions, CTRL.pairs, CTRL.calls = layer, positions, None, 0
+
+
+def set_knockout(layer, pairs):
+    """pairs: per batch row, (query positions, key positions) in the padded sequence."""
+    CTRL.layer, CTRL.positions, CTRL.pairs, CTRL.calls = layer, None, pairs, 0
 
 
 def clear():
-    CTRL.layer, CTRL.positions = 10 ** 9, None
+    CTRL.layer, CTRL.positions, CTRL.pairs = 10 ** 9, None, None
 
 
 def spans(tok, chat_text, n_image_tokens, image_token, pieces):

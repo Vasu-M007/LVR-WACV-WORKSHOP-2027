@@ -22,6 +22,11 @@ class Boot:
         self.w = rng.multinomial(len(self.grids), [1 / len(self.grids)] * len(self.grids), size=n_boot).astype(float)
         self.w = np.vstack([np.ones(len(self.grids)), self.w])   # row 0 = the observed sample
 
+    def tot(self, cond, fams, key):
+        """Bootstrap vector of the summed count `key` over families `fams` of condition `cond`."""
+        k = ["correct", "capture", "err", "cap_err", "n"]
+        return sum(self.w @ self.sums[(cond, f)][k.index(key)] for f in fams)
+
     def rate(self, cond, fams, num="correct", den="n"):
         k = ["correct", "capture", "err", "cap_err", "n"]
         tot = lambda key: sum(self.w @ self.sums[(cond, f)][k.index(key)] for f in fams)
