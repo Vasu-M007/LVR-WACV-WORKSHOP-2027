@@ -32,6 +32,12 @@ paper adds; it is the sentence to defend in review. Grouped as in the paper.
 | Li et al. (EMNLP 2026; arXiv 2605.27243) | Multimodal retrieval heads: sparse (4–10% of heads carry half the retrieval mass), causally important, partly shared across modalities (Qwen3-VL-8B, long context) | Checked in the full text (4 Oct): text–image overlap of top-5% heads 0.18–0.64 (mean 0.51); their masking uses heads pooled over all tasks, **no cross-modal causal test**, no state updates. We find the same profile for the heads that deliver **stale** state (InternVL, 7B, Gemma), and show by cross-modal knockout transfer that heads chosen on text work on images and vice versa (InternVL both ways; Gemma image arm at k = 16, 64, text arm at k = 64) |
 | Kim et al. (arXiv 2509.17588) | A distinct subset of heads carries image-to-text information flow | Complementary |
 
+## 3b. Prompt order in VLMs
+
+| Work | What it shows | Differs |
+|---|---|---|
+| Abhinandan, Galeotti, Ramanan, Gare (eXCV workshop @ ECCV 2026; arXiv 2607.15565), "Ask Twice, Look Twice" | Static VQA: question-first prompting underperforms image-first ("question-first paradox"); the question before the image steers perception, but the answer reads the question only when it follows the image (attention knockout); echoing the question on both sides of the image fixes it; five open VLMs | Our P9b image arm "before" is an echo (the cell named before the image, the question still at the end): it does not help state tracking in InternVL. Our addition is update-specific: naming the cell after the state is in context **anchors the original value** (more stale answers), predicted by the question-time lookup |
+
 ## 4. Latent vs explicit reasoning, stale evidence
 
 | Work | What it shows | Differs |
