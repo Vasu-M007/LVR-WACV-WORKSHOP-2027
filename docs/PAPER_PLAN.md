@@ -16,8 +16,9 @@ image, through attention heads shared by both formats (causal transfer in Intern
 decide which entry is read, and they are needed until about half depth in all three models; without them the queried
 cell's own entry wins **[reg]**. (4) Writing out the reasoning removes
 most stale answers in two models; in Gemma the model writes the correct grid and still answers with the original
-colour **[reg + expl]**. (5) [P8/P9 pending] whether stated updates avoid the failure, and whether knowing the
-question first helps.
+colour **[reg + expl]**. (5) With the number of operations fixed, stated updates (repaints) leave almost no stale
+answers (≤ 0.06 in 7 of 8 model × format cells): the failure is specific to updates that must be traced **[reg]**.
+[P9 pending] whether knowing the question first helps.
 
 ## Contributions (three, as the external review advised)
 1. **The modality gap depends on text addressability.** Controlled comparison, 4 models, 2 answer modes, shapes.
@@ -34,7 +35,8 @@ question first helps.
 | Fig 4 | `fig_knockout` | question route carries the stale value; correct value also read there | 5.1 |
 | Fig 5 | `fig_timing` | entries fetched first, move information later | 5.2 |
 | Fig 6 | `fig_heads_internvl35` (+ `fig_heads_gemma3` in the supplement or as a second row) | shared lookup heads, causal transfer in two families | 5.3 |
-| Fig 7 | `fig_written` | silent vs written; Gemma's override | 6 |
+| Fig 7 | `fig_paint` (column) | stated vs traced updates, same number of operations | 4.3 |
+| Fig 8 | `fig_written` | silent vs written; Gemma's override | 6 |
 | Tab 1 | `table_summary.tex` | all models at a glance | 4 |
 
 Supplement: probes (P3b), P3a′ (failed positive control), attention-balance AUCs (1 of 3 models), all amendments,
@@ -45,6 +47,6 @@ dropped experiments, the second head figure, prompts, item counts, compute.
 (1.6 p) · 5 Mechanism (2.2 p) · 6 Written reasoning (0.6 p) · 7 Discussion and limits (0.6 p) · 8 Conclusion (0.2 p).
 
 ## Limitations to state up front
-One synthetic task family (two operation types if P8 is included); three of four language models are Qwen-family;
+One synthetic task family with two operation types (swaps, repaints); three of four language models are Qwen-family;
 two large models run in 4-bit; attention weights are a weak address signal (1 of 3 models); the written-grid
 override rests on 22 Gemma cases; registration is internal (git timestamps), not an external registry.

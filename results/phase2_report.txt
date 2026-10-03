@@ -587,6 +587,25 @@ P7: shapes instead of colours (code mode, grids 160-219)
 P8: stated (repaint) vs traced (swap) updates (code mode, fresh grids 280-339)
 ====================================================================================================
 
+## qwen2.5-vl-32b-4bit
+                                 correct  capture  intermediate
+    cond           family                                      
+    A_img_grid     minimal         0.653    0.242         0.000
+                   noncancel3      0.207    0.442         0.000
+                   paint1          1.000    0.000         0.000
+                   paint3_other    1.000    0.000         0.000
+                   paint3_same     0.993    0.003         0.003
+    L_txt_labelled minimal         0.758    0.220         0.000
+                   noncancel3      0.223    0.520         0.000
+                   paint1          0.997    0.000         0.000
+                   paint3_other    0.977    0.020         0.000
+                   paint3_same     0.993    0.003         0.000
+  A_img: stale(3 swaps) - stale(3 repaints, one of the queried cell) +0.442 [+0.408, +0.477]  *
+        3 repaints of the queried cell: errors = original colour 0.50, an earlier repaint 0.50 (n errors 2)
+  L_txt: stale(3 swaps) - stale(3 repaints, one of the queried cell) +0.500 [+0.455, +0.545]  *  <- PRIMARY => stale answers are specific to traced (moved) updates
+        3 repaints of the queried cell: errors = original colour 0.50, an earlier repaint 0.00 (n errors 2)
+  image - labelled, stale answers under repaints (paint1 + paint3_other): -0.010 [-0.020, -0.002]  *
+
 ## internvl3.5-8b
                                  correct  capture  intermediate
     cond           family                                      
@@ -609,8 +628,8 @@ P8: stated (repaint) vs traced (swap) updates (code mode, fresh grids 280-339)
 ## qwen2.5-vl-7b
                                  correct  capture  intermediate
     cond           family                                      
-    A_img_grid     minimal         0.195    0.390         0.000
-                   noncancel3      0.066    0.520         0.000
+    A_img_grid     minimal         0.218    0.430         0.000
+                   noncancel3      0.065    0.560         0.000
                    paint1          0.997    0.003         0.000
                    paint3_other    0.973    0.017         0.000
                    paint3_same     0.837    0.013         0.147
@@ -619,12 +638,51 @@ P8: stated (repaint) vs traced (swap) updates (code mode, fresh grids 280-339)
                    paint1          0.923    0.073         0.000
                    paint3_other    0.787    0.193         0.000
                    paint3_same     0.750    0.093         0.147
-  A_img: stale(3 swaps) - stale(3 repaints, one of the queried cell) +0.504 [+0.433, +0.575]  *
+  A_img: stale(3 swaps) - stale(3 repaints, one of the queried cell) +0.543 [+0.495, +0.593]  *
         3 repaints of the queried cell: errors = original colour 0.08, an earlier repaint 0.90 (n errors 49)
   L_txt: stale(3 swaps) - stale(3 repaints, one of the queried cell) +0.640 [+0.575, +0.702]  *  <- PRIMARY => stale answers are specific to traced (moved) updates
         3 repaints of the queried cell: errors = original colour 0.37, an earlier repaint 0.59 (n errors 75)
   image - labelled, stale answers under repaints (paint1 + paint3_other): -0.123 [-0.147, -0.100]  *
 
+## gemma3-27b-4bit
+                                 correct  capture  intermediate
+    cond           family                                      
+    A_img_grid     minimal         0.675    0.145         0.000
+                   noncancel3      0.145    0.560         0.000
+                   paint1          0.920    0.077         0.000
+                   paint3_other    0.977    0.017         0.000
+                   paint3_same     0.977    0.000         0.020
+    L_txt_labelled minimal         0.930    0.048         0.000
+                   noncancel3      0.315    0.422         0.000
+                   paint1          0.957    0.043         0.000
+                   paint3_other    0.937    0.063         0.000
+                   paint3_same     0.977    0.003         0.017
+  A_img: stale(3 swaps) - stale(3 repaints, one of the queried cell) +0.543 [+0.507, +0.578]  *
+        3 repaints of the queried cell: errors = original colour 0.00, an earlier repaint 0.86 (n errors 7)
+  L_txt: stale(3 swaps) - stale(3 repaints, one of the queried cell) +0.358 [+0.313, +0.402]  *  <- PRIMARY => stale answers are specific to traced (moved) updates
+        3 repaints of the queried cell: errors = original colour 0.14, an earlier repaint 0.71 (n errors 7)
+  image - labelled, stale answers under repaints (paint1 + paint3_other): -0.007 [-0.025, +0.012]
+
 ====================================================================================================
 P9: question known before the swaps (code mode, grids 280-339)
 ====================================================================================================
+
+## internvl3.5-8b
+                                           correct  capture
+    cond                       family                      
+    A_img_grid|neutral         minimal       0.472    0.357
+                               noncancel3    0.253    0.352
+    A_img_grid|none            minimal       0.428    0.335
+                               noncancel3    0.222    0.360
+    A_img_grid|query_first     minimal       0.280    0.570
+                               noncancel3    0.223    0.433
+    L_txt_labelled|neutral     minimal       0.623    0.363
+                               noncancel3    0.157    0.682
+    L_txt_labelled|none        minimal       0.555    0.437
+                               noncancel3    0.078    0.827
+    L_txt_labelled|query_first minimal       0.873    0.122
+                               noncancel3    0.433    0.240
+  A_img noncancel3: stale(neutral) - stale(question first) -0.082 [-0.117, -0.045]  * | accuracy gain -0.030 [-0.060, +0.000]
+  A_img minimal   : stale(neutral) - stale(question first) -0.213 [-0.250, -0.177]  * | accuracy gain -0.192 [-0.225, -0.158]  *
+  L_txt noncancel3: stale(neutral) - stale(question first) +0.442 [+0.398, +0.483]  * | accuracy gain +0.277 [+0.238, +0.315]  *  <- PRIMARY => knowing the question first reduces stale answers
+  L_txt minimal   : stale(neutral) - stale(question first) +0.242 [+0.212, +0.272]  * | accuracy gain +0.250 [+0.220, +0.282]  *

@@ -10,8 +10,8 @@ Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice m
 reports regenerate byte-identically). Old → new file names: [README.md](README.md#old-file-names--new-locations-prereg-and-older-progress-entries-use-the-old-names).
 Older entries below use the old file names.
 
-GPU queue: P8 repaint vs swap (Amendment 15), then P9 ask-first (Amendment 16), four models each; mechanism runs
-(P3c, P3e, P3f, transfer) are done for all planned models. Next: analyse P8/P9, then freeze the story (Tue 6 Oct). Dropped before data: P2, P4, P6, Gemma on grids 100–159
+GPU queue: P9 ask-first (Amendment 16), four models; P8 and the mechanism runs (P3c, P3e, P3f, transfer) are done for
+all planned models. Next: analyse P9, then freeze the story (Tue 6 Oct). Dropped before data: P2, P4, P6, Gemma on grids 100–159
 (Amendment 6), the first Amendment 10 draft, the 7B image arm and Gemma colour mode (Amendment 11). On hold: P3a.
 
 ---
@@ -39,6 +39,26 @@ GPU queue: P8 repaint vs swap (Amendment 15), then P9 ask-first (Amendment 16), 
 ---
 
 ## Sun 4 Oct 2026
+
+### ~01:20 IST: P8 repaint vs swap: stale answers are specific to traced (moved) updates [Observed, pre-registered]
+Amendment 15; fresh grids 280–339; code mode; the same number of operation sentences (3), the same net change of the
+queried cell. **Primary passes in all four models** (stale(3 swaps) − stale(3 repaints, one of the queried cell), L arm):
+
+| Model | L: swaps → repaints (stale) | primary | A: swaps → repaints (stale) | repaint accuracy L / A |
+|---|---|---|---|---|
+| Qwen2.5-VL-32B | 0.52 → 0.02 | +0.500 [+0.455, +0.545] | 0.44 → 0.00 | 0.98 / 1.00 |
+| InternVL3.5-8B | 0.83 → 0.06 | +0.763 [+0.722, +0.802] | 0.36 → 0.05 | 0.92 / 0.92 |
+| Qwen2.5-VL-7B | 0.83 → 0.19 | +0.640 [+0.575, +0.702] | 0.56 → 0.02 | 0.79 / 0.97 |
+| Gemma-3-27B | 0.42 → 0.06 | +0.358 [+0.313, +0.402] | 0.56 → 0.02 | 0.94 / 0.98 |
+
+- When the new value is **stated** in the steps, models read it (accuracy 0.79–1.00); when it must be **traced** through a
+  move, they fall back to the original colour. So the failure is not the number of operations, not ignoring the steps,
+  and not the update itself; it is the address step (which original entry the queried cell now holds), the step the
+  mechanism results locate late in the network.
+- Same-cell repaints (3 repaints of the queried cell, `paint3_same`): accuracy 0.75–0.99; errors are mostly an earlier
+  repaint (proactive interference, as in PI-LLM), largest in the 7B (0.15), not the original colour.
+- Image vs labelled text under repaints: no difference in 3 models; the 7B image is better (−0.123).
+- Figure: `fig_paint`.
 
 ### ~00:45 IST: Gemma P3e/P3f and transfer: the two-stage lookup holds outside the Qwen family [Observed, pre-registered]
 **Gemma-3-27B, P3f (Amendment 13, primary passes in both arms):** without the swap steps the question answers with the

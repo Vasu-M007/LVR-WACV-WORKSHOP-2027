@@ -107,6 +107,36 @@ def fig_operations():
     save(fig, "fig_operations")
 
 
+
+def fig_paint():
+    """P8: stale answers after 3 swaps vs 3 repaints (one of the queried cell), same number of operations, fresh grids."""
+    fig, ax = plt.subplots(figsize=(COL1, 1.95))
+    for i, (m, name) in enumerate(MODELS):
+        B = Boot(load(f"results/{m}/p8_paint.jsonl"))
+        for cond, off in (("L_txt_labelled", -0.17), ("A_img_grid", 0.17)):
+            y = i + off
+            for fam, mfc in (("paint3_other", "white"), ("noncancel3", C[cond])):
+                e, lo, hi = ci(B.rate(cond, [fam], "capture"))
+                ax.plot([lo, hi], [y, y], color=C[cond], lw=1.2, solid_capstyle="round", alpha=0.45)
+                ax.plot(e, y, "o", ms=4.2, color=C[cond], mfc=mfc, mew=0.9, zorder=3)
+            a, b = B.rate(cond, ["paint3_other"], "capture")[0], B.rate(cond, ["noncancel3"], "capture")[0]
+            ax.annotate("", xy=(b - 0.025, y), xytext=(a + 0.025, y),
+                        arrowprops=dict(arrowstyle="-|>", color=C[cond], lw=0.7, mutation_scale=6, shrinkA=0, shrinkB=0))
+    ax.axvline(CHANCE, color=C["muted"], lw=0.6, ls=(0, (2, 2)))
+    ax.text(CHANCE + 0.01, -0.62, "chance", color=C["muted"], fontsize=6, va="bottom")
+    ax.set_yticks(range(len(MODELS)), [n for _, n in MODELS])
+    ax.set_ylim(3.6, -0.7)
+    ax.set_xlim(-0.02, 1.0)
+    ax.set_xlabel("stale answers (original colour of the queried cell)")
+    ax.grid(axis="x", color="#eeeeee", lw=0.5)
+    h = [plt.Line2D([], [], color=C["ink"], marker="o", ls="", ms=4, mfc="white", label="3 repaints"),
+         plt.Line2D([], [], color=C["ink"], marker="o", ls="", ms=4, label="3 swaps"),
+         plt.Line2D([], [], color=C["L_txt_labelled"], lw=1.4, label="labelled text"),
+         plt.Line2D([], [], color=C["A_img_grid"], lw=1.4, label="image")]
+    fig.legend(handles=h, loc="upper center", ncol=4, frameon=False, fontsize=6.3, handlelength=1.2,
+               columnspacing=0.9, bbox_to_anchor=(0.55, 1.07))
+    save(fig, "fig_paint")
+
 P3C = [("internvl3.5-8b", "p3c_knockout", "L_txt_labelled", "InternVL · labelled"),
        ("internvl3.5-8b", "p3c_knockout_colour", "L_txt_labelled", "InternVL · labelled · colour"),
        ("qwen2.5-vl-7b", "p3c_knockout", "L_txt_labelled", "Qwen-7B · labelled"),
@@ -396,7 +426,7 @@ def fig_mechanism():
 
 FIGS = {"signflip": fig_signflip, "operations": fig_operations, "knockout": fig_knockout, "timing": fig_timing,
         "written": fig_written, "heads": fig_heads, "heads_gemma": lambda: fig_heads("gemma3-27b-4bit", "Gemma-3-27B"),
-        "mechanism": fig_mechanism}
+        "paint": fig_paint, "mechanism": fig_mechanism}
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for n in (sys.argv[1:] or FIGS):
