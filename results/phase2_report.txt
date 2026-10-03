@@ -883,6 +883,22 @@ P9b: naming the queried cell before vs after the state (code mode, grids 280-339
 P10: natural photos of objects in the tiles (code mode)
 ====================================================================================================
 
+## qwen2.5-vl-32b-4bit (pilot, practice grids 900-919 (not registered))
+                               correct  capture
+    cond           family                      
+    A_img_grid     minimal       0.760    0.105
+                   noncancel3    0.365    0.305
+                   readback      0.956    0.956
+    L_txt_labelled minimal       0.910    0.090
+                   noncancel3    0.265    0.540
+                   readback      1.000    1.000
+  A_img: readback 0.956 | noncancel3 acc 0.365 | stale(noncancel3) +0.305 [+0.255, +0.350]  * vs chance 0.111 | pilot go: recognition ok, range ok
+         stale(noncancel3) - stale(minimal) +0.200 [+0.145, +0.255]  *
+  L_txt: readback 1.000 | noncancel3 acc 0.265 | stale(noncancel3) +0.540 [+0.480, +0.600]  * vs chance 0.111
+         stale(noncancel3) - stale(minimal) +0.450 [+0.385, +0.515]  *
+  image noncancel3 stale share by the queried cell's original object: church 0.12, golf ball 0.13, truck 0.15, dog 0.21, fish 0.23, chainsaw 0.29, cassette player 0.41, horn 0.42, gas pump 0.46, parachute 0.53
+  image readback accuracy by object: golf ball 0.87, gas pump 0.89, dog 0.89, parachute 0.94, chainsaw 0.95, church 1.00, fish 1.00, cassette player 1.00, horn 1.00, truck 1.00
+
 ## internvl3.5-8b (pilot, practice grids 900-919 (not registered))
                                correct  capture
     cond           family                      
@@ -914,3 +930,46 @@ P10: natural photos of objects in the tiles (code mode)
          stale(noncancel3) - stale(minimal) +0.435 [+0.355, +0.515]  *
   image noncancel3 stale share by the queried cell's original object: fish 0.54, dog 0.57, church 0.71, gas pump 0.73, golf ball 0.73, truck 0.75, horn 0.79, chainsaw 0.79, cassette player 0.82, parachute 0.88
   image readback accuracy by object: chainsaw 0.84, dog 0.84, truck 0.84, church 0.88, fish 0.94, gas pump 0.94, horn 0.95, cassette player 1.00, golf ball 1.00, parachute 1.00
+
+## gemma3-27b-4bit (pilot, practice grids 900-919 (not registered))
+                               correct  capture
+    cond           family                      
+    A_img_grid     minimal       0.335    0.385
+                   noncancel3    0.050    0.660
+                   readback      0.856    0.856
+    L_txt_labelled minimal       0.795    0.190
+                   noncancel3    0.295    0.485
+                   readback      1.000    1.000
+  A_img: readback 0.856 | noncancel3 acc 0.050 | stale(noncancel3) +0.660 [+0.595, +0.725]  * vs chance 0.111 | pilot go: recognition ok, range FAIL
+         stale(noncancel3) - stale(minimal) +0.275 [+0.195, +0.360]  *
+  L_txt: readback 1.000 | noncancel3 acc 0.295 | stale(noncancel3) +0.485 [+0.410, +0.560]  * vs chance 0.111
+         stale(noncancel3) - stale(minimal) +0.295 [+0.210, +0.380]  *
+  image noncancel3 stale share by the queried cell's original object: chainsaw 0.54, cassette player 0.55, horn 0.58, golf ball 0.60, fish 0.69, truck 0.70, church 0.71, gas pump 0.73, parachute 0.76, dog 0.79
+  image readback accuracy by object: chainsaw 0.74, gas pump 0.78, dog 0.79, truck 0.79, horn 0.85, fish 0.88, cassette player 0.90, golf ball 0.93, parachute 0.94, church 1.00
+
+## qwen2.5-vl-32b-4bit (grids 400-459, REGISTERED)
+                               correct  capture
+    cond           family                      
+    A_img_grid     minimal       0.788    0.085
+                   noncancel3    0.335    0.293
+                   readback      0.956    0.956
+    L_txt_labelled minimal       0.927    0.073
+                   noncancel3    0.245    0.575
+                   readback      1.000    1.000
+  A_img: readback 0.956 | noncancel3 acc 0.335 | stale(noncancel3) +0.293 [+0.265, +0.323]  * vs chance 0.111  <- PRIMARY => stale answers occur with photo states
+         stale(noncancel3) - stale(minimal) +0.208 [+0.172, +0.243]  *
+  L_txt: readback 1.000 | noncancel3 acc 0.245 | stale(noncancel3) +0.575 [+0.538, +0.610]  * vs chance 0.111
+         stale(noncancel3) - stale(minimal) +0.502 [+0.462, +0.540]  *
+  image noncancel3 stale share by the queried cell's original object: gas pump 0.21, fish 0.22, truck 0.23, golf ball 0.26, horn 0.29, dog 0.31, parachute 0.32, church 0.35, chainsaw 0.36, cassette player 0.42
+  image readback accuracy by object: chainsaw 0.88, gas pump 0.91, fish 0.92, parachute 0.96, golf ball 0.96, truck 0.97, cassette player 0.98, church 0.98, horn 0.98, dog 1.00
+  knockout (readout positions; half depth = layer 32)
+  A_img noncancel3 tiles from l>=0: queried hidden: stale reduction +0.133 [+0.107, +0.162]  *, accuracy change +0.058 [+0.035, +0.083]  * | correct hidden: accuracy drop +0.157 [+0.127, +0.188]  * | control hidden: stale reduction -0.028 [-0.045, -0.012]  *  <- PRIMARY P10b (both) => the question reads the original photo state
+  A_img minimal    tiles from l>=0: queried hidden: stale reduction +0.023 [+0.007, +0.040]  *, accuracy change +0.012 [-0.007, +0.030] | correct hidden: accuracy drop +0.280 [+0.238, +0.323]  * | control hidden: stale reduction +0.007 [-0.003, +0.017]
+  A_img pooled     steps hidden from l>=0: stale 0.772, acc 0.027 | stale(steps) - stale(instruction) +0.588 [+0.533, +0.639]  *  <- PRIMARY P10c => without the steps the answer is the original object
+  A_img noncancel3 timing: queried tile hidden from l>=0 +0.133 [+0.107, +0.162]  * vs from l>=32 +0.068 [+0.048, +0.090]  * (difference +0.065 [+0.047, +0.085]  *) | correct tile: from 0 +0.157 [+0.127, +0.188]  * vs from 32 +0.093 [+0.067, +0.122]  *
+                   steps hidden from l>=32: stale(steps) - stale(instruction) +0.458 [+0.408, +0.508]  *  (move information still needed at half depth if > 0)
+  A_img pooled     timing: queried tile hidden from l>=0 +0.078 [+0.062, +0.095]  * vs from l>=32 +0.042 [+0.028, +0.055]  * (difference +0.037 [+0.027, +0.047]  *) | correct tile: from 0 +0.218 [+0.190, +0.247]  * vs from 32 +0.120 [+0.101, +0.139]  *
+                   steps hidden from l>=32: stale(steps) - stale(instruction) +0.538 [+0.493, +0.581]  *  (move information still needed at half depth if > 0)
+  L_txt noncancel3 tiles from l>=0: queried hidden: stale reduction +0.497 [+0.453, +0.537]  *, accuracy change +0.242 [+0.203, +0.280]  * | correct hidden: accuracy drop +0.213 [+0.185, +0.243]  * | control hidden: stale reduction -0.028 [-0.050, -0.005]  *
+  L_txt minimal    tiles from l>=0: queried hidden: stale reduction +0.058 [+0.037, +0.082]  *, accuracy change +0.038 [+0.015, +0.063]  * | correct hidden: accuracy drop +0.738 [+0.698, +0.778]  * | control hidden: stale reduction -0.015 [-0.028, -0.003]  *
+  L_txt pooled     steps hidden from l>=0: stale 0.901, acc 0.014 | stale(steps) - stale(instruction) +0.716 [+0.677, +0.752]  *

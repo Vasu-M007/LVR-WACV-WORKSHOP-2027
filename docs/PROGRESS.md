@@ -40,6 +40,22 @@ replication if the pilot passes; story freeze Tue 6 Oct. Dropped before data: P2
 
 ## Sun 4 Oct 2026
 
+### ~03:40 IST: P10 registered (32B): the stale lookup holds with natural photos; all three primaries pass [Observed, pre-registered]
+Amendment 18, fresh grids 400–459, Qwen2.5-VL-32B (image readback 0.956).
+- **P10a passes:** image-arm stale share at 3 swaps 0.293 [0.265, 0.323] (chance 0.111); it grows with swaps
+  (+0.208 from 1 to 3). Labelled object names 0.575.
+- **P10b passes (both parts):** hiding the queried photo from the question cuts stale answers 0.293 → 0.160 (+0.133
+  [+0.107, +0.162]) and raises accuracy +0.058; hiding the correct photo drops accuracy 0.335 → 0.178 (+0.157 [+0.127,
+  +0.188]); hiding an untouched photo: −0.028. The photo effects are **partial** (colour InternVL text: 0.80 → 0.02):
+  object identity likely also reaches the question through other image tokens (global attention in the vision encoder).
+- **P10c passes:** without the swap steps the answer is the original object: stale 0.772, accuracy 0.027 (pooled);
+  stale(steps) − stale(instruction) +0.588 [+0.533, +0.639].
+- **Timing (secondary):** from half depth (ℓ ≥ 32 of 64) the steps are still needed (+0.458 [+0.408, +0.508]) while the
+  queried photo's effect halves (+0.068 vs +0.133): the entries are fetched before the move information arrives.
+- Text arm (object names): queried line hidden stale 0.575 → 0.078, accuracy +0.242. **First mechanism result for the
+  32B** (no colour-grid mechanism runs): the two-stage question-time lookup now holds in four models.
+- Per-class: stale 0.21 (gas pump) to 0.42 (cassette player); no class drives the effect. Weakest recognition: chainsaw 0.88.
+
 ### ~02:40 IST: P10 pilot outcome and decision; Amendment 18 registered [Observed (pilot) + Decision]
 Pilot, practice grids 900–919 (image readback / image `noncancel3` accuracy / stale): 32B 0.956 / 0.365 / 0.305;
 InternVL 0.844 / 0.220 / 0.345; 7B 0.922 / 0.040 / 0.730; Gemma 0.856 / 0.050 / 0.660. Stale answers with photos are
