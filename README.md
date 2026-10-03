@@ -22,7 +22,7 @@ named cells, and a question about one cell (answered with the colour word, or wi
 (**endpoint control**), so only the path changes. Answers are read from next-token log-probabilities over the valid
 options (**silent forced choice**). Statistics are 95% bootstrap CIs that resample grids (items are clustered by grid).
 
-## 2. Status (updated Sat 3 Oct 2026)
+## 2. Status (updated Sun 4 Oct 2026, ~03:00 IST)
 
 | Phase | State |
 |---|---|
@@ -33,7 +33,11 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
 | Phase 2: mechanism, InternVL (P3a′: no conclusion; **P3c knockout: stale source-state route at the question**; P3b probes done) | Done (3 Oct) |
 | Phase 2: P7 shapes (32B, InternVL), P5′ chain-of-thought (InternVL) | Done (3 Oct): both as registered |
 | Phase 2: P3c extension (Gemma-27B, 7B; colour mode for InternVL and 7B; Amendment 11) | Done (3 Oct): question route delivers the stale answer in all 3 models; registered rule met in 2 of 3 (Gemma's update uses the queried line) |
-| Writing | Not started; claims are frozen only after the queued experiments |
+| Phase 2: heads, timing and transfer (P3e, P3f, Amendments 13–14; InternVL, 7B, Gemma) | Done (3–4 Oct): see finding 6 |
+| Phase 2: repaint vs swap (P8, Amendment 15; four models) | Done (4 Oct): primary passes in all four (finding 7) |
+| Phase 2: ask-first and where the cell is named (P9, P9b, Amendments 16–17; four models) | Done (4 Oct): finding 8 |
+| Phase 2: natural photos of objects in the tiles (P10, Amendment 18) | Running: 32B registered, InternVL/Gemma/7B exploratory (pilot rules) |
+| Writing | Not started; story freeze Tue 6 Oct 12:00 IST |
 
 ## 3. Findings so far (observed; full tables in [docs/PROGRESS.md](docs/PROGRESS.md))
 
@@ -91,8 +95,27 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
    value at the queried cell, so the original value is retrieved at the answer step even after a correct explicit
    update (InternVL 2 of 9, 7B 5 of 28). **Not about colour words** (P7, shapes): the image beats row-list text (+0.29
    32B, +0.09 InternVL) but not labelled text (−0.01, −0.09).
-6. **What did not hold:** the pre-registered "pixel channel" account (H3), a general "inert steps hurt text" effect (H6
-   is a row-list effect), any claim that chain-of-thought dissociates the modalities (H7 hit ceiling), and P3a′ (answer-position masking; positive control failed).
+6. **The lookup: which heads, and when** (P3e/P3f, Amendments 13–14). The heads that read the queried and source
+   entries at the question are largely **the same for text and image** (Spearman ρ across heads 0.85 InternVL, 0.90
+   Gemma; 11 of the top 16 shared in both, p < 1e-18), and the sharing is **causal across modalities**: hiding the
+   queried entry in the 64 heads chosen on text removes image stale answers about as well as the image's own heads
+   (InternVL +0.253 vs +0.217; Gemma +0.257 vs +0.253 at k = 16), and vice versa (InternVL +0.283 vs +0.310); random
+   heads do nothing. With the swap steps hidden from the question, answers become the original value (stale 0.99 /
+   0.88 InternVL text / image, 0.99 7B, 1.00 / 0.84 Gemma); the steps are still needed at half depth and no longer by
+   three-quarters, after the entries are fetched. The lookup is specific but distributed (top-64 heads remove 0.2–0.5;
+   in Gemma's text arm only 0.08 of 0.45).
+7. **Stale answers are specific to traced updates** (P8, Amendment 15, fresh grids 280–339). With 3 operations and the
+   same net change, swaps leave 0.42–0.83 stale answers (labelled text) while repaints that state the new colour leave
+   0.02–0.19, with 0.79–1.00 accuracy; primary passes in all four models (+0.358 to +0.763).
+8. **Where the queried cell is named matters** (P9/P9b, Amendments 16–17). Named before the text state, it reduces stale
+   answers in all four models (+0.047 to +0.442); named after the state is in context, it helps less (primary passes in
+   3 of 4) and can **anchor the original value**: more stale answers in InternVL, the 7B and Gemma (e.g. 7B image −0.285).
+   Static-VQA precedent (Abhinandan et al. 2026) finds echoing the question around the image helps; for state tracking
+   our image "before" condition (an echo) gives at most small gains, except the 32B (+0.227).
+9. **What did not hold:** the pre-registered "pixel channel" account (H3), a general "inert steps hurt text" effect (H6
+   is a row-list effect), any claim that chain-of-thought dissociates the modalities (H7 hit ceiling), P3a′
+   (answer-position masking; positive control failed), "a few heads carry the lookup" (top-16 not enough), and
+   "attention balance predicts the answer" (1 of 3 models).
 
 ## 4. Repository map
 
