@@ -50,3 +50,18 @@ dropped experiments, the second head figure, prompts, item counts, compute.
 One synthetic task family with two operation types (swaps, repaints); three of four language models are Qwen-family;
 two large models run in 4-bit; attention weights are a weak address signal (1 of 3 models); the written-grid
 override rests on 22 Gemma cases; registration is internal (git timestamps), not an external registry.
+
+## Novelty against precedent (gap 3: what we may and may not claim)
+Text-only precedent: Oh & Demberg 2026 (original bindings kept, swaps applied as a remapping at answer retrieval), Tang
+et al. ICML 2026 (aggregation at the query), Prakash et al. 2024 (value-fetcher heads). Multimodal heads: Li et al.
+EMNLP 2026 (retrieval heads; text–image overlap of top-5% heads 0.18–0.64; masking uses pooled heads; no cross-modal
+causal test; no state updates). We say "consistent with and extends"; we never claim the retrieval-time account itself.
+
+| # | Claim we make | Evidence | Why it is not in the precedent |
+|---|---|---|---|
+| C1 | The image-vs-text gap changes **sign** with how addressable the text state is | P1, P7; 4 models, shapes | IsoBench, MET-Bench compare one text format |
+| C2 | The characteristic silent error is the queried cell's **original** value (below chance in 2 models), and it is specific to **traced** updates: stated repaints barely produce it | P1, P8 | PI-LLM: interference between successive values of one key; our same-cell repaints barely produce stale answers |
+| C3 | The question reads the **original visual state** (image patches) at answer time; without the move information the lookup defaults to the queried cell (stale 0.84–1.00), which is why that error dominates; the move information is used later (½–¾ depth) than the entries (≤ ½) | P3c, P3f; 3 models | Text only in Oh & Demberg / Tang; neither explains the identity of the error nor dates the two stages |
+| C4 | The heads that deliver the stale value are **shared** by text and image, and this is **causal across modalities**: heads chosen on one format remove stale answers in the other | P3e, transfer; InternVL both ways, Gemma | Li et al.: overlap only |
+| C5 | Where the queried cell is named matters: before the state it helps; after the state is in context it can anchor the original value | P9, P9b | prompt-order effects not tied to a mechanism in the precedent (check before claiming) |
+| C6 | (pending P10) C2–C4 hold with natural photos of objects in the tiles | P10 | — |
