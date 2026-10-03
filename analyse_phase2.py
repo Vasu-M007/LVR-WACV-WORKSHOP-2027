@@ -146,23 +146,27 @@ if "p2" in want:
 if "p5" in want:
     log("\n" + "=" * 100 + "\nP5: CoT vs silent on the same items (code mode, grids 160-219)\n" + "=" * 100)
     for m in MODELS:
-        c, s = load(f"results/{m}/p5_cot.jsonl"), load(f"results/{m}/p1_labelled.jsonl")
+      for fname, T in (("p5_cot", "B_txt_rows"), ("p5b_cot_labelled", "L_txt_labelled")):
+        c, s = load(f"results/{m}/{fname}.jsonl"), load(f"results/{m}/p1_labelled.jsonl")
         if c is None or s is None:
             continue
         s = s[s["mode"] == "code"]
         key = lambda z: z.grid.astype(str) + "|" + z.q.astype(str) + "|" + z.seq.astype(str) + "|" + z.cond
         c["k"], s["k"] = key(c), key(s)
-        mm = c.merge(s[["k", "correct"]], on="k", suffixes=("_cot", "_silent"))
-        log(f"\n## {m}: {len(mm)} paired items, CoT parsed {c.parsed.mean():.3f}")
-        log("\n".join("    " + l for l in mm.groupby("cond")[["correct_cot", "correct_silent"]].mean().round(3).to_string().splitlines()))
+        mm = c.merge(s[["k", "correct", "capture"]], on="k", suffixes=("_cot", "_silent"))
+        log(f"\n## {m} [{fname}: A vs {T}]: {len(mm)} paired items, CoT parsed {c.parsed.mean():.3f}")
+        log("\n".join("    " + l for l in mm.groupby(["family", "cond"])[["correct_cot", "correct_silent", "capture_cot", "capture_silent"]].mean().round(3).to_string().splitlines()))
         mm["item"] = mm.grid.astype(str) + "|" + mm.q.astype(str) + "|" + mm.seq.astype(str)
-        w = mm.pivot_table(index="item", columns="cond", values=["correct_cot", "correct_silent"]).astype(float).dropna()
-        g_s = (w[("correct_silent", "A_img_grid")] - w[("correct_silent", "B_txt_rows")]).to_numpy()
-        g_c = (w[("correct_cot", "A_img_grid")] - w[("correct_cot", "B_txt_rows")]).to_numpy()
-        idx = np.random.default_rng(0).integers(0, len(w), (4000, len(w)))
-        for name, v in (("silent A-B", g_s), ("CoT A-B", g_c), ("PRIMARY silent gap - CoT gap", g_s - g_c)):
-            b = v[idx].mean(1)
-            log(f"  {name:30s} {v.mean():+.3f} [{np.percentile(b, 2.5):+.3f}, {np.percentile(b, 97.5):+.3f}]")
+        fams = [["minimal", "noncancel3"]] + ([["noncancel3"]] if T == "L_txt_labelled" else [])
+        for fs in fams:
+            w = mm[mm.family.isin(fs)].pivot_table(index="item", columns="cond", values=["correct_cot", "correct_silent"]).astype(float).dropna()
+            g_s = (w[("correct_silent", "A_img_grid")] - w[("correct_silent", T)]).to_numpy()
+            g_c = (w[("correct_cot", "A_img_grid")] - w[("correct_cot", T)]).to_numpy()
+            idx = np.random.default_rng(0).integers(0, len(w), (4000, len(w)))
+            prim = "PRIMARY " if (T == "L_txt_labelled") == (fs == ["noncancel3"]) else ""
+            for name, v in ((f"silent A-{T[:1]}", g_s), (f"CoT A-{T[:1]}", g_c), (f"{prim}silent gap - CoT gap", g_s - g_c)):
+                b = v[idx].mean(1)
+                log(f"  {'+'.join(fs):19s} {name:30s} {v.mean():+.3f} [{np.percentile(b, 2.5):+.3f}, {np.percentile(b, 97.5):+.3f}]")
 
 # ------------------------------------------------------------------ P6 (robustness)
 if "p6" in want:
