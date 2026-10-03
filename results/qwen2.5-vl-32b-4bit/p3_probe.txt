@@ -1,0 +1,24 @@
+
+== qwen2.5-vl-32b-4bit A_img_grid: 1200 items (800 train / 400 test), 65 layers, d=5120
+   behaviour on test: accuracy 0.403, source-code answers 0.383
+   probe[updated colour]: best layer 49 (train CV 0.396, C=0.01); test acc all 0.410, on source-code answers 0.281 (n=153), on correct answers 0.615 (n=161)
+      CV accuracy by layer (every 4th): 0:0.08 4:0.13 8:0.12 12:0.13 16:0.12 20:0.13 24:0.14 28:0.14 32:0.13 36:0.13 40:0.13 44:0.16 48:0.33 52:0.37 56:0.35 60:0.32 64:0.30
+   PRIMARY: updated-colour probe on source-code answers 0.281 vs shuffled 97.5th pct 0.167 (null mean 0.111) -> DECODABLE -> 'computed but not used'
+   probe[source colour]: best layer 50 (train CV 0.692, C=0.01); test acc all 0.705, on source-code answers 0.804 (n=153), on correct answers 0.652 (n=161)
+      CV accuracy by layer (every 4th): 0:0.08 4:0.12 8:0.12 12:0.11 16:0.11 20:0.12 24:0.15 28:0.14 32:0.13 36:0.15 40:0.15 44:0.39 48:0.66 52:0.63 56:0.53 60:0.48 64:0.38
+
+== qwen2.5-vl-32b-4bit B_txt_rows: 1200 items (800 train / 400 test), 65 layers, d=5120
+   behaviour on test: accuracy 0.220, source-code answers 0.495
+   probe[updated colour]: best layer 49 (train CV 0.227, C=0.1); test acc all 0.207, on source-code answers 0.152 (n=198), on correct answers 0.386 (n=88)
+      CV accuracy by layer (every 4th): 0:0.08 4:0.13 8:0.13 12:0.13 16:0.14 20:0.12 24:0.14 28:0.11 32:0.11 36:0.11 40:0.12 44:0.14 48:0.17 52:0.20 56:0.17 60:0.18 64:0.15
+   PRIMARY: updated-colour probe on source-code answers 0.152 vs shuffled 97.5th pct 0.154 (null mean 0.109) -> NOT decodable -> 'update not computed'
+   probe[source colour]: best layer 50 (train CV 0.620, C=0.1); test acc all 0.652, on source-code answers 0.798 (n=198), on correct answers 0.545 (n=88)
+      CV accuracy by layer (every 4th): 0:0.08 4:0.13 8:0.13 12:0.11 16:0.14 20:0.13 24:0.14 28:0.13 32:0.12 36:0.13 40:0.14 44:0.24 48:0.56 52:0.51 56:0.37 60:0.34 64:0.31
+
+== qwen2.5-vl-32b-4bit L_txt_labelled: 1200 items (800 train / 400 test), 65 layers, d=5120
+   behaviour on test: accuracy 0.485, source-code answers 0.355
+   probe[updated colour]: best layer 50 (train CV 0.441, C=1.0); test acc all 0.448, on source-code answers 0.254 (n=142), on correct answers 0.675 (n=194)
+      CV accuracy by layer (every 4th): 0:0.08 4:0.11 8:0.13 12:0.12 16:0.12 20:0.12 24:0.13 28:0.12 32:0.11 36:0.12 40:0.13 44:0.16 48:0.31 52:0.39 56:0.37 60:0.36 64:0.32
+   PRIMARY: updated-colour probe on source-code answers 0.254 vs shuffled 97.5th pct 0.162 (null mean 0.110) -> DECODABLE -> 'computed but not used'
+   probe[source colour]: best layer 50 (train CV 0.804, C=0.01); test acc all 0.845, on source-code answers 0.937 (n=142), on correct answers 0.804 (n=194)
+      CV accuracy by layer (every 4th): 0:0.08 4:0.11 8:0.10 12:0.12 16:0.13 20:0.12 24:0.12 28:0.14 32:0.12 36:0.13 40:0.16 44:0.42 48:0.66 52:0.69 56:0.52 60:0.47 64:0.39
