@@ -14,7 +14,7 @@ MODELS = ["qwen2.5-vl-32b-4bit", "internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-
 P = ["minimal", "noncancel3"]
 out = io.StringIO()
 log = lambda *a: print(*a, file=out, flush=True)
-want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7", "p8", "p9"}
+want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7", "p8", "p9", "p9b"}
 
 
 def load(path):
@@ -508,8 +508,8 @@ if "p9" in want:
     for m in MODELS:
         d = load(f"results/{m}/p9_query_first.jsonl")
         base = load(f"results/{m}/p8_paint.jsonl")
-        if d is None:
-            continue
+        if d is None or d.groupby(["cond", "variant", "family"]).size().pipe(lambda n: len(n) < 8 or n.nunique() > 1):
+            continue   # missing or still running
         frames = [d.assign(cond=d.cond + "|" + d.variant)]
         if base is not None:
             b = base[base.family.isin(["minimal", "noncancel3"])].copy()
@@ -527,6 +527,39 @@ if "p9" in want:
                 verdict = ((" => knowing the question first reduces stale answers" if ci(ds)[1] > 0 else " => not shown")
                            if tag else "")
                 log(f"  {cond[:5]} {fam[0]:10s}: stale(neutral) - stale(question first) {fmt(ds)} | accuracy gain {fmt(da)}{tag}{verdict}")
+
+# ------------------------------------------------------------------ P9b (where the question is named, amendment 17)
+if "p9b" in want:
+    log("\n" + "=" * 100 + "\nP9b: naming the queried cell before vs after the state (code mode, grids 280-339)\n" + "=" * 100)
+    P9_POS = {"L_txt_labelled": "before", "A_img_grid": "after"}   # where P9 put the preface (the image comes first)
+    for m in MODELS:
+        d9, d9b = load(f"results/{m}/p9_query_first.jsonl"), load(f"results/{m}/p9b_position.jsonl")
+        if d9 is None or d9b is None or any(len(z.groupby(["cond", "variant", "family"]).size().unique()) != 1
+                                             or z.groupby(["cond", "variant", "family"]).ngroups < 8 for z in (d9, d9b)):
+            continue   # missing or still running
+        d9 = d9.assign(position=d9.cond.map(P9_POS))
+        x = pd.concat([d9, d9b], ignore_index=True)
+        x = x.assign(cond=x.cond + "|" + x.position + "|" + x.variant)
+        log(f"\n## {m}")
+        t = x.groupby(["cond", "family"])[["correct", "capture"]].mean().round(3)
+        log("\n".join("    " + l for l in t.to_string().splitlines()))
+        B = Boot(x)
+        for arm in ("L_txt_labelled", "A_img_grid"):
+            if not {f"{arm}|before|neutral", f"{arm}|after|neutral"} <= set(x.cond):
+                continue
+            for fam in (["noncancel3"], ["minimal"]):
+                ben = {pos: B.rate(f"{arm}|{pos}|neutral", fam, "capture") - B.rate(f"{arm}|{pos}|query_first", fam, "capture")
+                       for pos in ("before", "after")}
+                acc = {pos: B.rate(f"{arm}|{pos}|query_first", fam) - B.rate(f"{arm}|{pos}|neutral", fam)
+                       for pos in ("before", "after")}
+                inter = ben["before"] - ben["after"]
+                tag = "  <- PRIMARY" if (arm == "L_txt_labelled" and fam == ["noncancel3"]) else ""
+                verdict = ((" => where the cell is named matters: before the state helps more" if ci(inter)[1] > 0
+                            else " => not shown") if tag else "")
+                log(f"  {arm[:5]} {fam[0]:10s}: stale reduction from naming the cell, before the state {fmt(ben['before'])}"
+                    f" | after the state {fmt(ben['after'])}")
+                log(f"  {'':5s} {'':10s}  accuracy gain, before {fmt(acc['before'])} | after {fmt(acc['after'])}")
+                log(f"  {'':5s} {'':10s}  before - after {fmt(inter)}{tag}{verdict}")
 
 report = out.getvalue()
 open("results/phase2_report.txt", "w").write(report)

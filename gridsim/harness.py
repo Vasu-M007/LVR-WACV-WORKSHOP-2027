@@ -77,7 +77,10 @@ class Scorer:
         return [[im] for im in images] if self.family == "gemma3" else images
 
     def chat_text(self, prompt, has_image):
-        content = ([{"type": "image"}] if has_image else []) + [{"type": "text", "text": prompt}]
+        """prompt: the user text, or (lead, text) to place `lead` before the image (P9b); the image comes first otherwise."""
+        lead, prompt = prompt if isinstance(prompt, tuple) else (None, prompt)
+        content = ([{"type": "text", "text": lead}] if lead else []) + ([{"type": "image"}] if has_image else []) \
+            + [{"type": "text", "text": prompt}]
         text = self.processor.apply_chat_template([{"role": "user", "content": content}], tokenize=False,
                                                   add_generation_prompt=True)
         return text + self.answer_prefix if self.answer_prefix else text
