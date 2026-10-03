@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gridsim"
+version = "0.2.0"
+description = "Silent state tracking in vision-language models: the GridSim task, evaluation harness and analyses"
+requires-python = ">=3.10"
+dependencies = ["torch", "transformers>=4.57", "accelerate", "bitsandbytes", "pillow", "numpy", "pandas", "scipy",
+                "scikit-learn", "statsmodels", "joblib"]
+
+[tool.setuptools]
+packages = ["gridsim"]

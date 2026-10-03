@@ -1,195 +1,133 @@
-# The Visual Depth Tax: silent multi-step visual state tracking in MLLMs
+# Silent state tracking in vision-language models: image vs text states
 
-Working repository for an **archival 8-page paper** at the *Latent Visual Reasoning (LVR)* workshop @ WACV 2027.
+Working repository for an **archival 8-page paper** at the *Latent Visual Reasoning: Perception, Imagination, and
+Multimodal Thought* workshop @ WACV 2027 ([CFP](https://chenliu-1996.github.io/LVR-WACV2027/); deadline
+**10 Oct 2026, AoE**; WACV 2027 author kit; OpenReview).
 
-| | |
-|---|---|
-| Submission deadline | **Sun 11 Oct 2026, 17:29:59 IST** (Oct 10, 23:59:59 AoE) |
-| Internal target | Fri 9 Oct 2026, 18:00 IST |
-| Compute | 1× NVIDIA A100-SXM4-40GB (Google Cloud `a2-highgpu-1g`), bf16 |
-| Main model | Qwen2.5-VL-7B-Instruct (second model planned: Qwen3-VL-8B-Instruct) |
-| Status | See [PROGRESS.md](PROGRESS.md) for the dated log, gate decisions and every observed number |
-
-> **Evidence policy.** Every number in this repository comes from a run logged in `explog.jsonl` with its
-> `results.jsonl`. Statements are labelled as *observed*, *hypothesis*, *expected* or *interpretation*.
-> No result is reported before the run that produced it has finished.
+> **New here? Read in this order:** this README → [docs/README.md](docs/README.md) (all documents, notation, file
+> map) → [docs/PROGRESS.md](docs/PROGRESS.md) (dated lab notebook, newest first) → [docs/PREREG.md](docs/PREREG.md)
+> (pre-registration and every amendment).
 
 ---
 
-## 1. Research question
+## 1. The question in one paragraph
 
-> With the endpoint held fixed, does supplying a state as an **image** rather than as **information-matched
-> text** reduce the number of **silent** state updates a multimodal LLM can sustain? And is that loss
-> depth-limited?
+When a vision-language model must **update a state silently** (one forward pass, no chain of thought), does it matter
+whether the state is given as an **image** or as **text**, and does any difference grow with the number of updates?
+The original hypothesis was a *visual depth tax*: image-encoded states would degrade faster as silent updates
+accumulate. We test this on **GridSim**: a 3×3 grid of nine distinct colours, a sequence of tile **swaps** between
+named cells, and a question about one cell (answered with the colour word, or with a letter from a per-grid
+**codebook**, which adds one lookup step). Every history family for a given grid ends in the same final grid
+(**endpoint control**), so only the path changes. Answers are read from next-token log-probabilities over the valid
+options (**silent forced choice**). Statistics are 95% bootstrap CIs that resample grids (items are clustered by grid).
 
-Image < text gaps are already known (e.g. CrossMath, IsoBench, MET-Bench), and depth-limited state tracking
-in text-only transformers is already known. Neither is our contribution. The quantity we test is the
-**interaction** between input modality and the number of state-changing updates *u*:
+## 2. Status (updated Sat 3 Oct 2026)
 
-$$\frac{\partial}{\partial u}\big(A_{\text{text}}(u) - A_{\text{image}}(u)\big) \neq 0,$$
-
-measured with the endpoint, prompt length and answer format controlled.
-
-**Silent** means a single forward pass with a forced-choice answer read from the next-token distribution. The
-model generates no chain-of-thought, so any multi-step computation has to happen inside the layers.
-
-## 2. Task: GridSim
-
-- **State** S₀: the 9 colours (red, orange, yellow, green, blue, purple, pink, brown, black) randomly
-  permuted on a 3×3 grid, with one random permutation per grid id.
-- **Operations**: `R90` (clockwise), `R270` (counter-clockwise), `R180`, `FLR` (mirror left-right),
-  `FTB` (mirror top-bottom), and `NOOP`. All are elements of the dihedral group D4, and tiles move as wholes.
-- **Query**: the colour of one outer cell after all operations. The answer is `colours[g(h)[q]]`, where g(h) is
-  the composed net transform of history h.
-- **Net transforms** are never the identity, because ignoring the instructions would otherwise be correct.
-  **Fixed cells** (cells whose correct answer equals the visible colour: FLR fixes top-middle and
-  bottom-middle; FTB fixes middle-left and middle-right) are excluded from accuracy.
-- **Grid image**: 504×504 px with a grey background and tiles inset by 12%. Cell edges sit exactly on Qwen2.5-VL's
-  28-px merged-token boundaries, giving 18×18 = **324 visual tokens** (verified at runtime).
-
-### 2.1 Endpoint-fixed history families
-
-Every family for a given (grid, net) ends at the **same** net transform, so the correct answers are identical
-across families. Only the path changes.
-
-| Family | Clauses | Updates *u* | Example (net = R90) | Role |
-|---|---|---|---|---|
-| `minimal` | 1 | 1 | `R90` | baseline |
-| `noop3` | 3 | 1 | `NOOP, R90, NOOP` (real op at a random position) | length control for u = 3 |
-| `noncancel3` | 3 | 3 | `FTB, R270, FTB` | 3 genuine updates |
-| `noop5` | 5 | 1 | `NOOP, NOOP, NOOP, R90, NOOP` | length control for u = 5 |
-| `noncancel5` | 5 | 5 | `FTB, R270, R270, R270, FLR` | 5 genuine updates |
-| `detour_late` | 3 | 3 | `R90, FTB, FTB` | follow-up: stale-state attribution |
-| `detour_double` | 5 | 5 | `R270, R90, R180, R180, R90` | follow-up: cancelling pairs |
-
-`noncancel` sequences have no adjacent inverse pair, and their intermediate states are all distinct and never the
-identity or the target.
-
-**Token-length matching.** All six operation sentences tokenize to exactly **11 tokens** under the Qwen2.5-VL
-tokenizer, so `noopK` and `noncancelK` prompts are **identical in length** (checked in `test_gridcore.py` and
-again inside the full chat input in `check_harness.py`). The primary contrast therefore changes the number of
-state updates while holding the instruction count, prompt length, endpoint and answers fixed.
-
-### 2.2 Input conditions (how the state is supplied)
-
-| ID | Channel | Layout | Purpose |
-|---|---|---|---|
-| `A_img_grid` | pixels | grid | **main visual condition** |
-| `B_txt_rows` | tokens | row list ("Row 1: red, orange, …") | **main text condition** |
-| `D_blank_txt` | tokens + blank image | row list | controls for image tokens merely being present |
-| `E_txt_padded` | tokens | row list + neutral padding to the image token count | prompt length / number of positions |
-| `F_img_lowtok` | pixels | grid at 252 px (81 tokens) | visual-token budget |
-| `G_pix_rows` | pixels | row list rendered as an image | robustness: layout vs channel |
-| `H_txt_ascii` | tokens | ASCII grid | robustness: layout vs channel |
-| `C_img_and_txt` | both | grid + rows | redundancy (low priority) |
-
-G and H are **robustness controls**, not a causal decomposition: OCR, spatial parsing and ASCII sequence
-structure all differ.
-
-### 2.3 Answer modes
-
-- **`colour`**: "What color is the tile in the top-left cell? Answer with one word." Scored over the 9 colour
-  words (log-sum-exp of the lower-case and capitalised single-token forms).
-- **`code`** (**shared output codebook**): a per-grid random map from the 9 colours to 9 single-letter
-  codes (from `BDFGHJKLMNPQRSTVWXZ`), listed in random order in **both** modalities, e.g.
-  "Color codes: pink = T, red = K, …". The model must answer with the code.
-
-**Why the codebook.** In the text condition the colour word sits in the prompt at the queried cell's position,
-so the model can copy it. In the image condition it has to perceive the colour and name it. That asymmetry
-alone could produce an image-specific cost that looks like a depth effect. With the codebook, both modalities
-end in the same lookup (colour → code), and the answer token is never sitting at the cell position.
-
-## 3. Measurement
-
-- **Readback** (no operations): every cell's colour/code in every condition. This is a precondition that rules out
-  plain misreading.
-- **Accuracy** A_c(f): over non-fixed outer cells, for condition c and family f.
-- **Gap**: D(f) = A_text(f) − A_image(f), with paired grids.
-- **Primary estimand (length-matched interaction):**
-
-  $$\Delta D_K = D(\texttt{noncancel}K) - D(\texttt{noop}K), \quad K \in \{3, 5\}$$
-
-  This is reported per answer mode with 95% **cluster-bootstrap CIs over grids** (2,000 resamples). A GEE /
-  logistic model with grid clustering (`correct ~ modality * u + net + query`) is the secondary analysis.
-- **Readout-only null** (`gridcore.readout_null`): the image accuracy predicted if the modalities differed only in
-  readback reliability. It is kept as a formal check, not as a contribution, because it is near-trivial when readback ≈ 100%.
-  The stronger planned control is a **corrupted-text baseline**: text inputs corrupted to match the image
-  condition's observed readback confusions.
-- **Believed-state decoding**: query all 8 outer cells, then find the D4 element ĝ that best explains the answers
-  (coherent if ≥6/8 agree, the unique-decoding threshold). Classes: `target`, `original` (capture of the given
-  state), `stale@j`, `composition`, `incoherent`.
-
-## 4. Hypotheses and competing explanations
-
-| ID | Hypothesis | Falsified if |
-|---|---|---|
-| H1 | ΔD_K > 0: the image cost grows with genuine updates at matched length | CI includes 0 or ΔD ≤ 0 |
-| H2 | H1 survives the controls (blank image, padding, token budget, codebook, corrupted text) | the effect vanishes under a control |
-| H3 | The image condition shows a layer-wise **recoverability lag** in whole-state probes | no lag |
-| H4 | Adding effective depth (back-patching) rescues image failures more than text failures | rescue rates are equal |
-
-| Alternative explanation | How it is addressed |
+| Phase | State |
 |---|---|
-| Unreliable visual readout | readback ≥95%; readout null; corrupted-text baseline |
-| Copying the answer word from text | shared codebook answer mode |
-| Distance between the image and the answer / prompt length | `noopK` vs `noncancelK` at identical token length |
-| Image tokens merely being present | `D_blank_txt` |
-| Number of positions | `E_txt_padded` |
-| Visual-token density | `F_img_lowtok` |
-| Layout rather than channel | `G_pix_rows`, `H_txt_ascii` (robustness only) |
-| Reasoning suppression in generated text | silent forced choice: no generation |
+| Phase 0: rotations / flips (D4) feasibility | Done. Infeasible silently for every model (all near chance at ≥ 3 operations) |
+| Phase 1: confirmatory swap experiments (grids 100–159; Qwen2.5-VL-32B, -7B, InternVL3.5-8B) | Done |
+| Phase 2: P1 labelled-text baseline (fresh grids 160–219; 32B, InternVL, 7B) | Done |
+| Phase 2: Gemma-3-27B (non-Qwen language model) | Running: passed both competence rules; its P1 run is the clean test of H10 |
+| Phase 2: mechanism (P3a′ masking, P3b probes), P7 shapes, P5′ chain-of-thought | Queued on the GPU (see [jobs/](jobs/)) |
+| Writing | Not started; claims are frozen only after the queued experiments |
 
-**Language rules for the paper:** "recoverability", "decodability", "causal influence", "effective depth". Never
-"the model reasons verbally", and never "lost" or "formed" based on probes alone. The 3B-vs-7B comparison is
-correlational, not causal.
+## 3. Findings so far (observed; full tables in [docs/PROGRESS.md](docs/PROGRESS.md))
 
-## 5. Experiment plan and gates
+1. **No visual depth tax** (pre-registered H5). With the endpoint fixed, the image–text gap does not move against the
+   image as genuine updates are added: Qwen2.5-VL-32B +0.045 [−0.007, +0.097], InternVL3.5-8B +0.045 [−0.005, +0.090]
+   at 3 swaps (one-sided 95% bounds exclude any tax). Against labelled text (finding 3) the image *gains* ground with depth.
+2. **"Images are tracked better than text" is a text-format artefact** (P1, three models, fresh grids). The row-list
+   text format (`Row 2: yellow, brown, black`) makes the model locate the k-th word of a row; giving the same state as
+   labelled lines (`middle-right: black`) removes every image advantage. Code mode, image − text, pooled 1 and 3 swaps:
 
-| Exp | Question | Gate (stop and decide) |
-|---|---|---|
-| **E0** | Feasibility: readback, dynamic range (A/B/D × 5 families × 2 answer modes, 20 grids) | Readback ≥95%; image u = 1 accuracy ≥ chance + 30 pts; text u = 5 accuracy ≥ chance + 15 pts |
-| **E1** | Headline ΔD with CIs (~60 grids) | ΔD > 0 with the CI excluding 0 |
-| **E2** | Controls (E, F, G, H, corrupted text); hidden states saved | The effect survives the controls |
-| **E3** | Believed-state classes (from E1/E2 data) | n/a |
-| **E4** | Layer-wise whole-state probes (8 cells × 9 colours + transform id) | Lag ≥2 layers with a CI |
-| **E5** | Back-patching (same-model extra depth), image vs text failures | Selective rescue for images |
-| **E6** | Replication on Qwen3-VL-8B | Same direction |
-| E7 (optional) | An intermediate state injected as an image vs as text | Only if E1–E5 hold |
+   | Model | vs row list | vs labelled lines |
+   |---|---|---|
+   | Qwen2.5-VL-32B (4-bit) | +0.212 [+0.185, +0.238] | **−0.072 [−0.100, −0.042]** |
+   | InternVL3.5-8B | +0.153 [+0.128, +0.179] | +0.010 [−0.016, +0.036] |
+   | Qwen2.5-VL-7B | +0.079 [+0.060, +0.098] | **−0.057 [−0.082, −0.032]** |
 
-**Explicitly out of scope** (scope control for an 8-day schedule): interchange patching, a "cascade equivalence"
-claim, latent-token checkpoint audits, new training recipes.
+3. **Read-vs-update crossover** (H10; *discovered* in P1, being confirmed). Labelled text is the easiest format to
+   *read* but loses its lead as silent updates accumulate; in InternVL and the 7B it collapses below chance, with most
+   answers being the cell's *original* colour (source-state capture). Code mode, labelled text vs image:
 
-## 6. Implementation
+   | Model | 1 swap (labelled / image) | 3 swaps | 5 swaps | labelled answers = original colour, 1 → 5 swaps |
+   |---|---|---|---|---|
+   | Qwen2.5-VL-32B | 0.760 / 0.632 | 0.222 / 0.207 | 0.158 / 0.135 | 0.21 → 0.49 |
+   | InternVL3.5-8B | 0.555 / 0.422 | **0.060** / 0.213 | **0.025** / 0.118 | 0.43 → 0.92 |
+   | Qwen2.5-VL-7B | 0.357 / 0.228 | **0.032** / 0.047 | **0.012** / 0.062 | 0.40 → 0.87 |
+
+   All three models share a Qwen-family language model. Gemma-3-27B's pilot (grids 0–19, colour) shows labelled text at
+   1.00 / 0.54 / 0.35 for 1 / 3 / 5 swaps with **no collapse**, so the crossover may be model-family specific; Gemma's
+   confirmatory run decides.
+4. **What did not hold:** the pre-registered "pixel channel" account (H3), a general "inert steps hurt text" effect (H6
+   is a row-list effect), and any claim that chain-of-thought dissociates the modalities (H7 hit ceiling).
+
+## 4. Repository map
 
 ```
-gridcore.py        task: D4 ops, history families, conditions, codebook, rendering, prompts, decoding, null model
-test_gridcore.py   unit tests (python test_gridcore.py --tokenizer)
-items.py           paired item generation (same grids/histories/codebooks across conditions)
-harness.py         Qwen-VL forced-choice scorer; per-image vision-feature cache; hidden-state capture
-check_harness.py   GPU correctness checks (visual tokens, padding, greedy agreement, length matching, throughput)
-run.py             resumable experiment runner -> results/<model>/<exp>/results.jsonl, explog.jsonl
-analyse.py         readback, accuracy tables, D(f), length-matched dD with cluster-bootstrap CIs
-explog.jsonl       compute log (GPU, passes, runtime, throughput, VRAM peak, args)
-PROGRESS.md        dated log of decisions, gates and observed results
+README.md            this file
+pyproject.toml       makes `gridsim` importable (pip install -e .)
+gridsim/             core library: task, prompts, model harness, interventions, statistics   → gridsim/README.md
+experiments/         one runnable script per experiment, grouped by purpose                  → experiments/README.md
+analysis/            analyses, decision rules, robustness checks, claim verification         → analysis/README.md
+jobs/                the GPU job queue (runner + job scripts: queued / done / dropped / hold) → jobs/README.md
+results/             every result file (one row per scored item), per model                  → results/README.md
+docs/                lab notebook, pre-registration, reviews, original design                → docs/README.md
+tests/               unit tests for the task code                                            → tests/README.md
+explog.jsonl         compute log: one line per GPU run (model, passes, runtime, VRAM, args)
 ```
 
-**Harness verification** (observed on 2 Oct 2026, `check_harness.py`):
-- 324 image tokens for the 504-px grid; 81 for the 252-px grid.
-- Batched (left-padded) vs single-item scoring: max probability difference 0.02, top-option log-prob difference ≤ 0.05 (bf16 noise).
-- Greedy generation agrees with the forced-choice answer on 48/48 items.
-- Cached vision features are bit-identical to uncached ones (max probability difference 0.0). The cache raises image throughput from ~6 to ~22–26 items/s.
+## 5. Experiment index
 
-### Reproduce
+| ID | Question | Script | Results | Registered | Outcome |
+|---|---|---|---|---|---|
+| E0 | Are D4 rotations/flips trackable silently? | `experiments/d4_feasibility/run_d4.py` | `results/<model>/E0*/` | CP2 plan | No: chance at ≥ 3 ops |
+| Pilot | Swap task, controls, format check (grids 0–19) | `experiments/swaps/swap_pilot.py` | `swap_pilot*.jsonl` | n/a (pilot) | Prefill rule; hypotheses |
+| H1–H9 | Confirmatory swap contrasts (grids 100–159) | `experiments/swaps/swap_confirm.py` | `swap_confirm.jsonl` | PREREG + Am. 1–4 | See PROGRESS (2 Oct) |
+| H7 | Chain-of-thought, 5 swaps | `experiments/swaps/swap_cot_confirm.py` | `swap_cot_confirm.jsonl` | PREREG | Ceiling: inconclusive |
+| H8 | Late access to state tokens (7B) | `experiments/mechanism/h8_mask.py` | `h8_mask.jsonl` | Am. 2 | Guarded: access necessary |
+| P1 | Is the image advantage a text-indexing artefact? | `experiments/swaps/swap_confirm.py --exp p1_labelled` | `p1_labelled.jsonl` | Am. 5 | Yes, in all 3 models |
+| H10 | Depth × text format (labelled text) | P1 data | `p1_labelled.jsonl` | Am. 7, 9 | Discovery (3 models); Gemma = clean test |
+| G27 | Gemma-3-27B: competence + P1 | `swap_pilot.py`, `swap_confirm.py` | `results/gemma3-27b-4bit/` | Am. 5, 9 | Admitted; P1 running |
+| P3a′ | Is labelled-text capture late re-reading of the queried line? | `experiments/mechanism/p3_line_mask.py` | `p3_line_mask.jsonl` | Am. 8 | Queued |
+| P3b | Is the updated colour decodable when the model copies? | `experiments/mechanism/p3_probe_dump.py` + `analysis/p3_probe.py` | `p3_hidden_*.npy` (not in git), `p3_probe.txt` | Am. 5, 7 | Queued |
+| P5′ | Does chain-of-thought rescue labelled text at depth? | `experiments/phase2/p5_cot.py` | `p5b_cot_labelled.jsonl` | Am. 7 | Queued |
+| P7 | Do the effects hold for shapes instead of colours? | `experiments/phase2/p7_shapes.py` | `p7_shapes.jsonl` | Am. 5 | Queued |
+| P2, P4, P6 | Legend 2×2, inert wording, robustness of image − row list | `experiments/phase2/` | n/a | Am. 5 | **Dropped** before data (Am. 6: premises false after P1) |
+
+## 6. Reproduce
 
 ```bash
-python3 -m venv --system-site-packages .venv       # system torch 2.9.1+cu129
-.venv/bin/pip install "transformers>=4.57" accelerate qwen-vl-utils statsmodels scikit-learn pandas matplotlib scipy "jinja2>=3.1"
-.venv/bin/pip install --no-deps torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu129   # only if system torchaudio mismatches
-export HF_HOME=$PWD/hf_cache
-.venv/bin/python test_gridcore.py --tokenizer
-.venv/bin/python check_harness.py
-.venv/bin/python run.py --exp E0 --grids 0-19
-.venv/bin/python analyse.py results/qwen2.5-vl-7b/E0/results.jsonl
+python3 -m venv --system-site-packages .venv            # uses the system torch (2.9.1+cu129 on our VM)
+.venv/bin/pip install -e . "transformers>=4.57" accelerate bitsandbytes qwen-vl-utils statsmodels scikit-learn pandas scipy "jinja2>=3.1"
+export HF_HOME=$PWD/hf_cache                            # model weights; Gemma needs an HF token with licence access
+.venv/bin/python tests/test_grid.py --tokenizer          # task unit tests
+.venv/bin/python experiments/swaps/swap_confirm.py --model qwen2.5-vl-7b --prefix "Answer:" --grids 160-219 \
+    --exp p1_labelled --conds A_img_grid B_txt_rows L_txt_labelled L2_txt_labelled_shuf --modes colour code \
+    --code-conds A_img_grid B_txt_rows L_txt_labelled L2_txt_labelled_shuf
+.venv/bin/python analysis/analyse_phase2.py p1           # applies the pre-registered P1 decision rules
+.venv/bin/python analysis/verify_claims.py               # re-computes every number cited in the reviews (53/53)
 ```
+Hardware: one NVIDIA A100 40 GB. Qwen2.5-VL-32B and Gemma-3-27B run with NF4 4-bit language models (vision encoders in
+bf16); all other models run in bf16. Run scripts from the repository root (they write to `results/<model>/`).
 
-Seeds are deterministic strings: `grid-{id}` (colours), `fam-{grid}-{net}` (histories), `code-{grid}` (codebook).
+## 7. Conventions (full glossary in [docs/README.md](docs/README.md))
+
+- **Conditions:** `A` image grid · `B` row list · `L` labelled lines · `L2` labelled lines, shuffled · `H` ASCII grid ·
+  `E` row list padded to the image's token count · `G` row list rendered as an image.
+- **Families** (all end at the same grid): `minimal` 1 swap · `noncancel3` / `noncancel5` 3 / 5 genuine swaps · `noop3` 1
+  swap + 2 inert steps · `filler3` 1 swap + non-step filler · `chain2` 2 swaps (different endpoint).
+- **Answer modes:** `colour` (the colour word) · `code` (a letter from a per-grid codebook: one extra lookup).
+- **Capture** = the answer is the queried cell's *original* colour (or its code).
+- **Prefill:** the assistant turn starts with `Answer:` or `Answer: **`, chosen per model by a fixed rule so that ≥ 97%
+  of next-token probability lands on valid answers.
+
+## 8. Research integrity
+
+Hypotheses and decision rules are registered in [docs/PREREG.md](docs/PREREG.md) **before** the data they govern;
+each amendment is dated and its git commit time can be checked against the data timestamps in `explog.jsonl`. Exceptions
+are stated openly: H9 cannot be shown to precede the 32B data (it was committed after them), and H10 is a discovery in
+three models (registered before analysis only for the 7B). Pilot grids (0–19), confirmatory grids (100–159) and fresh
+phase-2 grids (160–219) never overlap. Every number cited in the review documents is re-computed by
+`analysis/verify_claims.py`.
