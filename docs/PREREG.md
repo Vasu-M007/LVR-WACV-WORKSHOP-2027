@@ -336,7 +336,7 @@ specific to updates that must be traced. **Secondary:** the image arm; in `paint
 colour vs an earlier repaint (proactive-interference pattern); image − labelled stale rate under repaints.
 Analysis `analysis/analyse_phase2.py p8`, dry-run on synthetic data; model smoke tests use pilot grids 0–1.
 
-## Amendment 16 (Sat 3 Oct 2026, 23:31 IST, before any of its data): question known before the swaps (P9)
+## Amendment 16 (Sat 3 Oct 2026, 23:31 IST = commit e5dd70c, before any of its data): question known before the swaps (P9)
 **Why:** P3f shows the move information is still needed at the question in late layers, after the original entries are
 fetched, and that without it the queried cell's own entry wins. If knowing the queried cell while reading the swaps lets
 the steps be processed relative to it, stale answers should fall. Text LMs aggregate when the query appears (Tang et al.
