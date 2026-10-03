@@ -40,7 +40,7 @@ replication if the pilot passes; story freeze Tue 6 Oct. Dropped before data: P2
 
 ## Sun 4 Oct 2026
 
-### ~02:55 IST: P10 pilot outcome and decision; Amendment 18 registered [Observed (pilot) + Decision]
+### ~02:40 IST: P10 pilot outcome and decision; Amendment 18 registered [Observed (pilot) + Decision]
 Pilot, practice grids 900–919 (image readback / image `noncancel3` accuracy / stale): 32B 0.956 / 0.365 / 0.305;
 InternVL 0.844 / 0.220 / 0.345; 7B 0.922 / 0.040 / 0.730; Gemma 0.856 / 0.050 / 0.660. Stale answers with photos are
 far above chance (1/9) in all four. By the rules written before the pilot, only the 32B passes (InternVL misses

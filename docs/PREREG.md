@@ -367,7 +367,7 @@ predicts ≈ 0. **Secondary:** the same contrast in the image arm (position pred
 benefits ≤ 0); the sign of the text arm's after-state benefit (< 0 = anchoring); accuracy; `minimal`.
 Analysis `analysis/analyse_phase2.py p9b`.
 
-## Amendment 18 (Sun 4 Oct 2026, ~02:55 IST, before any of its data): natural photos of objects in the tiles (P10)
+## Amendment 18 (Sun 4 Oct 2026, 02:42 IST = commit abb1480, before any of its data): natural photos of objects in the tiles (P10)
 **Why:** every result so far uses tiles of uniform colour. A reviewer can ask whether the question-time lookup of the
 original state is specific to a trivial visual feature. P10 replaces each colour with a natural photo of an object
 (Imagenette, 10 ImageNet classes, 9 per grid; `gridsim/objects.py`), in exactly the colour grid's tile geometry, with
