@@ -832,6 +832,7 @@ if "p12" in want:
         lo, hi = np.percentile(v[1:], [a, 100 - a])
         return f"{v[0]:+.3f} [{lo:+.3f}, {hi:+.3f}]", lo, hi
 
+    scond = lambda st, cond: cond if st != "xdiff" else {"L_txt_labelled": "A_img_grid", "A_img_grid": "L_txt_labelled"}[cond]
     for m in MECH:
         path = f"results/{m}/p12_address.jsonl"
         if not os.path.exists(path) or os.path.getsize(path) == 0:
@@ -878,7 +879,7 @@ if "p12" in want:
             bt = d[(d.stype == "none") & (d["mode"] == mode) & (d.cond == cond)]
             log(f"    no patch: minimal acc {bt[bt.family == 'minimal'].correct.mean():.3f} stale {(bt[bt.family == 'minimal'].pred == bt[bt.family == 'minimal'].orig).mean():.3f}"
                 f" | noncancel3 acc {bt[bt.family == 'noncancel3'].correct.mean():.3f} stale {(bt[bt.family == 'noncancel3'].pred == bt[bt.family == 'noncancel3'].orig).mean():.3f}"
-                f" | sources correct: " + ", ".join(f"{st} {srcs[(srcs.stype == 'source:' + st) & (srcs['mode'] == mode) & (srcs.cond == (cond if st != "xdiff" else {"L_txt_labelled": "A_img_grid", "A_img_grid": "L_txt_labelled"}[cond]))].correct.mean():.2f}"
+                f" | sources correct: " + ", ".join(f"{st} {srcs[(srcs.stype == 'source:' + st) & (srcs['mode'] == mode) & (srcs.cond == scond(st, cond))].correct.mean():.2f}"
                                                  for st in ("same", "diff", "self", "xdiff")))
             # profiles
             for fam, st in (("minimal", "diff"), ("minimal", "xdiff"), ("minimal", "self"), ("minimal", "same"), ("noncancel3", "same")):
