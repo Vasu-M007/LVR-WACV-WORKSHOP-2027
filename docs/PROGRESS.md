@@ -825,3 +825,24 @@ Adopted from the plan review and an independent external review:
 - A wait condition matched a smoke-test line, so the analysis was run once on an incomplete file (InternVL, code
   answers, labelled text, 304 of 600 groups). Nothing in the design, the decision rules or the analysis has changed
   since; the only later edit is a descriptive line (source accuracy) that ignored the source rows.
+
+## 5 Oct ~01:45 IST: P12 status and overnight queue (handoff)
+**Investigation (4–5 Oct):** literature re-audit (docs/INVESTIGATION.md, _claims.md, _experiments.md). Closest work:
+Oh & Demberg 2026 (text, one swap: original bindings kept, swap applied at retrieval) — the paper now cites it as the
+starting point and claims what it lacks: images, multi-swap failures, what the update is, why stale.
+**P12 (amendment 22, fresh grids 340–399), registered decisions so far:**
+- InternVL: H12a address passes in all 4 arms (code text/image, colour text/image); H12b own-cell → stale passes in all
+  4; H12c rescue passes in all 4; H12d cross-format passes in 3 of 4 (fails text→image with codes); H12e (colour words:
+  address before colour) passes in both arms.
+- 7B: code text: H12a/b/c pass, H12d fails. Code image (1-swap accuracy 0.22): H12a FAILS (the source's colour
+  transfers, +0.18 vs address −0.10 at 0.8 depth; correct sources only, exploratory: address leads), H12b and H12c pass.
+  Colour text: all pass (address +0.85 at 0.8 depth, then colour +0.74 at 0.9; H12d +0.50; H12e passes).
+- Registered "address shared across formats" (codes, both directions in ≥2 models) fails.
+**Queue (runner in tmux `runner`; jobs/STOP present so it exits when empty):** 96 7B (colour image arm) → 97 Gemma
+(code, text+image, ~3.5 h) → 98 report (all analyses → results/phase2_report.txt, results/p12_summary.json,
+logs/p12_decisions.txt, figures/fig_p12_*.pdf, figures/table_p12.tex) → 99 32B labelled text (amendment 23) → 99_zz
+report again. Expected end ≈ 06:50 IST. Nothing is committed automatically: after the queue, commit results/*/p12_address.jsonl,
+results/phase2_report.txt, results/p12_summary.json, figures; copy figures/fig_p12_*.pdf and table_p12.tex into paper/.
+**Paper:** restructured (main.tex): §4 stale first, format second; §5 knockouts → address (P12) → default address;
+heads/timing/photo figures moved to the supplement; Gemma numbers marked with \gem{} (red) — fill from
+logs/p12_decisions.txt and remove the \gem macro; then add P12 checks to paper/verify_paper.py (helpers p12, p12_best exist).
