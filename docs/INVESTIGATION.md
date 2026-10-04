@@ -47,5 +47,106 @@ registered model, partial), cross-format address (registered claim **fails**), r
 See `docs/INVESTIGATION_experiments.md`. Run: P12 (registered), error typology (exploratory, zero GPU).
 Not run, with reasons: alias/addressability, rendered text, a fifth architecture, more grids or heatmaps.
 
-## 4–8. Theses, reviewers, blueprint, novelty sentence, verdict
-[filled in after Gemma; drafts in the lab notebook]
+## 4. Candidate theses
+- **Conservative.** In silent multi-swap tracking the characteristic error is the queried cell's original content
+  (stale), specific to traced updates and below chance in two models; knockouts show the answer is read from the
+  original entries (text lines or image patches) through heads shared by both formats, and the swap steps enter only at
+  the question. (Extends Oh & Demberg to images and failures.)
+- **Balanced — RECOMMENDED.** Silent state tracking in VLMs is re-addressing, not updating. The question turns the swaps
+  into an address of an original cell, the answer is read from the original state through that address — lines or
+  image patches — and only then becomes the answer token; a stale answer is the read-out with the default address (the
+  queried cell itself): copying an unmoved-cell question state produces it in every arm, and a correct address repairs
+  failing 3-swap items in every arm. Scope: the address beats the colour in InternVL (both formats) and the 7B with text;
+  the 7B with images (1-swap accuracy 0.22) is the registered exception; cross-format transfer of the address is partial
+  and its registered claim fails. [GEMMA, 32B]
+- **Ambitious — NOT SUPPORTED.** A modality-independent pointer explains both the stale error and the format effect.
+  The cross-format transfer fails its registered rule, and the format link is one exploratory early-layer observation.
+
+## 5. Reviewer simulation (hostile) and the strongest evidence-based answers
+**R1 Novelty.** "Remap-at-retrieval is Oh & Demberg; options reading the image is Testa et al.; spatial IDs on object
+words is Kang et al.; shared heads is Li et al.; image-vs-text is IsoBench/MET-Bench. A colour-grid replication."
+→ None of them analyses remapping *failures* (Oh & Demberg ≈100% on one swap) or what the remap is. We show (i)
+multi-swap failures at a fixed endpoint land on the original value, below chance in two models, and not for stated
+repaints; (ii) interchange moves *which original cell to read*, not its colour or the option position, before the
+answer forms; (iii) copying an unmoved-cell question state produces stale answers and copying a correct address repairs
+3-swap failures — the causal explanation of the error that the text-only account predicts but could not test; (iv)
+the reading heads transfer causally across formats (Li et al.: correlational overlap).
+
+**R2 Mechanism.** "Knockouts are coarse and off-distribution (backup routes); residual patching of all question tokens
+replaces everything they carry; 'address' could be any correlate; effects partial; window arbitrary."
+→ Controls built in and registered: ℓ = 0 patches identical embeddings (no change in any arm); a same-cell source from
+another grid leaves accuracy unchanged in the window; the last-layer patch transfers the answer (positive control
+≥ 0.83 in every arm). 'Address' is operational and exclusive: the target answers with *its own* colour in the source's
+cell, which a transferred colour, letter or option position cannot produce; predictions are scored only where they
+differ. Window and Bonferroni fixed before data. Partial effects are expected because the target keeps reading its own
+steps after the patched layer. No circuit claim.
+
+**R3 Multimodal.** "Token-aligned colour tiles are a toy; the address is computed from text steps anyway; photos are
+one model and partial."
+→ The answer is read from image patches (patch knockouts), and the same question state dereferences into lines or
+patches (InternVL: image→text +0.28; text→image with colour words +0.23; registered cross-format claim fails, reported).
+Photos: registered in the 32B, partial; limitation. Alignment is deliberate so entries are well defined.
+
+**R4 Statistics.** "Twenty-three amendments, many tests, internal registration, an interim look."
+→ Each study has its own registered primary and rule; Holm in phase 1, Bonferroni within P12; fresh grids per block;
+every failure listed (Table S2); the interim look (half of one arm, a monitoring error) is disclosed and nothing changed;
+registration described as internal.
+
+**R5 LVR fit.** "A text-described update over a static image is not latent visual reasoning."
+→ LVR presumes a model can hold and transform a visual state internally. We show that silent VLMs do not form an
+updated scene but an address into the original one, and give the test any LVR method can apply: an updated latent state
+should make the answer independent of the original entries (knockout) and make interchange carry content, not an
+address. This connects to 2026 LVR diagnostics that find latents weakly used.
+
+## 6. Paper blueprint (implemented in paper/main.tex)
+- **Title:** From State Update to Stale Lookup: Diagnosing Silent State Tracking in Vision-Language Models (kept; it fits).
+- **Abstract:** stale error (traced only, below chance) → text-only account as starting point → knockouts: original
+  entries, shared heads → interchange: an address, before the answer → stale = default address; rescue → format sign
+  flip → internal registration.
+- **1 Intro:** setting; Oh & Demberg/Tang as the starting point and the three open questions; findings (i)–(v);
+  contributions. **2 Related work:** text state tracking; how VLMs read images (Testa, Kang, Assouel, Osaka, Wong,
+  Li); images vs text; LVR diagnostics. **3 Task and protocol.** **4 Behaviour:** 4.1 stale + repaints (+ error
+  typology, exploratory); 4.2 format sign flip. **5 Mechanism:** methods; 5.1 the answer is fetched from the original
+  entries (knockouts, code list vs question, colour words, shared heads, timing → supplement); 5.2 the address (P12);
+  5.3 stale = default address (self, rescue); 5.4 photos and query position. **6 Written reasoning.** **7 Discussion
+  and limitations.** **8 Conclusion.**
+- **Main figures:** 1 teaser (b: fetch → address → answer); prompt box; operations; Table 1; repaints; sign flip; P12.
+  **Supplement:** P12 method, registered-outcome table, colour-word profiles, knockout timing, heads, photos, all
+  amendments and failures.
+
+## 7. Novelty sentence
+Text-only work shows that language models keep the original bindings and apply a swap when the query is answered. We
+show that vision-language models do the same over visual states, and identify what the update is and why it fails:
+interchange interventions show that the question turns the swaps into an address of an original cell — transferable
+between items on different grids before the answer forms, and preceding the colour when colours are answered — and that
+the characteristic stale error is this address left at its default, the queried cell itself: copying an unmoved cell's
+question state produces it, and copying a correct address repairs failing multi-swap items. Behaviourally, multi-swap
+failures at a fixed net effect land on the original value, below chance in two of four models, but not when updates
+are stated, and whether images beat text depends on the text format.
+
+## 8. Verdict
+| | score | why |
+|---|---|---|
+| novelty | 6.5/10 | the address/default-address result and the failure analysis are new; the re-read-the-original account, option reading and head overlap are not |
+| rigor | 8/10 | registered rules per study, fresh grids, positive/negative controls, all failures reported; internal registration; one disclosed interim look |
+| LVR relevance | 6/10 | a direct diagnostic of where silent updates live; not an LVR method |
+| generality | 6/10 | four models (two families of LM), colours/shapes/photos; one synthetic task; 7B image exception; photos partial |
+| mechanistic strength | 7.5/10 | knockouts + interchange with exclusive predictions and controls; no circuit or subspace |
+| archival readiness | 7/10 | after the edits in this round and the Gemma/32B numbers |
+
+**SUBMIT AFTER TARGETED CHANGES** (the changes are in the working tree; remaining: Gemma and 32B numbers, verifier
+checks for P12, Figure 1(b) review, co-author read).
+
+## Final question: the strongest genuinely new knowledge
+For a reviewer who knows the 2025–2026 work, the new knowledge is narrow but real: in VLMs, a silent update is an
+*address* the question computes into the original scene, and the signature error of silent state tracking — answering
+with the queried cell's original content, below chance — is that address left at its default. This is shown causally
+(an unmoved cell's question state makes items stale; a correct address repairs failing ones) and holds in every arm
+tested for those two tests. Everything else — re-reading the original state, options reading the image, shared heads,
+late code binding — extends or replicates 2026 work and should be presented that way. If the paper led with the format
+sign flip or the knockouts alone, it would not be compelling; led by the address result, it is.
+
+## Claims we are NOT allowed to make
+See `docs/INVESTIGATION_claims.md` (end). Added after P12: "the address is shared across formats" (registered claim
+failed); "the question never carries the colour" (false in the 7B image arm); any claim for Gemma or the 32B before their
+P12 decisions.
