@@ -31,12 +31,16 @@
 \maketitle
 \vspace{-1.2em}
 \begin{center}
-  \includegraphics[width=\textwidth]{figs/fig_mechanism.pdf}
-  \captionof{figure}{\textbf{The two-stage question-time lookup.} Left: the question fetches entries of the original state (the
-  queried cell, holding the stale colour, and the source cell whose tile now sits at the queried cell, holding the
-  correct colour); the swap steps contribute later and decide which entry wins. Right: InternVL3.5-8B, labelled text,
-  3 swaps; accuracy and stale share when one key set is hidden from the question tokens from layer 0. Hiding the queried
-  entry removes stale answers; hiding the correct entry or the swap steps leaves only stale answers.}
+  \includegraphics[width=\textwidth]{figs/fig1_teaser.pdf}
+  \captionof{figure}{\textbf{Silent state tracking and the two-stage lookup.} (a) One test item: a $3\times3$ grid (shown
+  in the image format; the same state is also given as row-list or labelled text, or with natural photographs in the
+  tiles), three swaps, and a question about one cell, answered with a single token. The correct answer is purple, which
+  moved into the top-left (TL) cell from the top-right (TR); the typical silent answer is brown, the cell's original
+  colour. (b) Attention knockouts locate the error at the question tokens. In the first half of the network they fetch
+  entries of the original state, the stale and the correct one, through heads shared by text and image; the swap
+  information arrives between half and three-quarter depth and picks the entry. Cutting the stale entry (1) removes
+  stale answers; cutting the swap steps (2) makes nearly every answer stale (InternVL, labelled text). (c) The same
+  signature in four models and three formats (3 swaps; knockouts from layer 0; the 32B with photographs).}
   \label{fig:mechanism}
 \end{center}
 \vspace{0.6em}
@@ -270,7 +274,7 @@ position), the swap steps, or everything after the key set. Head-level variants 
 
 In InternVL with labelled text (3 swaps), hiding the queried cell's line from the question alone raises accuracy from
 0.068 to 0.352 and cuts stale answers from 0.803 to 0.023; hiding the same line from the swap steps changes nothing
-(0.062, 0.782)\reg\ (\cref{fig:mechanism}, right). The registered test passes: accuracy rises against a control
+(0.062, 0.782)\reg\ (\cref{fig:mechanism}b, c). The registered test passes: accuracy rises against a control
 knockout ($+0.218$, $[+0.180, +0.260]$), and the remaining answers are correct far above chance among the other eight
 codes (0.33 vs.\ 0.125). The question route delivers the stale answer in all three knockout models (7B: stale 0.82 to
 0.07; Gemma: 0.48 to 0.00) and with images (InternVL 0.395 to 0.017; Gemma 0.58 to 0.04)\reg. Gemma's registered

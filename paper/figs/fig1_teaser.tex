@@ -1,0 +1,163 @@
+% Figure 1 (teaser): the task, the two-stage question-time lookup, and the knockout signature across models.
+% Stimuli are the real rendered inputs of one test item (grid 280, 3 swaps, query top-left; figs/assets, gridsim renderer).
+% Numbers in (b) and (c): results/phase2_report.txt (P3c, P3f, P10; 3 swaps; knockout from layer 0).
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{times}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.misc}
+
+\definecolor{stale}{HTML}{C8414F}
+\definecolor{correct}{HTML}{1B7F5A}
+\definecolor{ink}{HTML}{222222}
+\definecolor{muted}{HTML}{7D838C}
+\definecolor{rule}{HTML}{CDD2DA}
+\definecolor{paper}{HTML}{F4F5F7}
+\definecolor{txt}{HTML}{E06A2C}
+\definecolor{img}{HTML}{2A78D6}
+\definecolor{photo}{HTML}{6B4FA0}
+\definecolor{stageA}{HTML}{FBEFF0}
+\definecolor{stageB}{HTML}{EEF0F3}
+
+\tikzset{
+  lab/.style={font=\footnotesize, inner sep=1pt},
+  small/.style={font=\scriptsize, inner sep=1pt},
+  title/.style={font=\small\bfseries, anchor=west, inner sep=0pt},
+  chip/.style={draw=#1, line width=0.7pt, rounded corners=1.5pt, fill=white, font=\scriptsize,
+               inner xsep=2.5pt, inner ysep=1.8pt, text=ink, align=center},
+  box/.style={draw=rule, line width=0.6pt, rounded corners=2pt, fill=white, inner sep=3pt, align=left,
+              font=\scriptsize},
+  ko/.style={draw=ink, fill=white, line width=0.7pt, cross out, minimum size=6pt, inner sep=0pt},
+  lead/.style={muted, line width=0.4pt},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm, >={Stealth[length=4pt,width=3.4pt]}]
+
+% ===================================================================================== (a) the task
+\node[title] at (0, 6.3) {(a) Update silently, answer one cell};
+
+% given state: rendered input with row/column names
+\node[anchor=north west, inner sep=0] (g0) at (0.35, 5.55) {\includegraphics[width=1.9cm]{assets/grid280_step0.png}};
+\foreach \c/\n in {0/L, 1/M, 2/R} \node[small, text=muted] at ($(g0.north west)+(0.317+0.633*\c, 0.13)$) {\n};
+\foreach \r/\n in {0/T, 1/M, 2/B} \node[small, text=muted] at ($(g0.north west)+(-0.15, -0.317-0.633*\r)$) {\n};
+\draw[stale, line width=1.2pt] ($(g0.north west)+(0.02,-0.02)$) rectangle ++(0.594,-0.594);
+\draw[correct, line width=1.2pt] ($(g0.north west)+(1.286,-0.02)$) rectangle ++(0.594,-0.594);
+\node[lab, anchor=north] at ($(g0.south)+(0,-0.04)$) {given state};
+
+% swap steps and question
+\node[box, anchor=north west, text width=1.85cm] (steps) at (2.55, 5.6)
+  {\textbf{swap steps}\\[1pt] 1.\ TR $\leftrightarrow$ BM\\ 2.\ TL $\leftrightarrow$ BM\\ 3.\ TR $\leftrightarrow$ BM};
+\node[box, anchor=north west, text width=1.85cm] (q) at (2.55, 4.05)
+  {\textbf{question}\\[1pt] code of the tile now in the TL cell?};
+\draw[->, muted, line width=0.6pt] ($(g0.east)+(0.05,0.35)$) -- (steps.west |- {$(g0.east)+(0,0.35)$});
+
+% the updated state (not given)
+\node[anchor=north west, inner sep=0] (g3) at (5.0, 5.42) {\includegraphics[width=1.2cm]{assets/grid280_step3.png}};
+\draw[correct, line width=0.9pt] ($(g3.north west)+(0.012,-0.012)$) rectangle ++(0.375,-0.375);
+\node[draw=muted, dashed, line width=0.5pt, fit=(g3), inner sep=1.6pt] {};
+\node[small, align=center, anchor=north, text=muted] at ($(g3.south)+(0,-0.07)$) {after the swaps\\(not shown)};
+
+% answers
+\node[chip=stale, anchor=north west] (a1) at (4.95, 3.2) {brown\enspace{\color{stale}stale}};
+\node[chip=correct, anchor=north west] (a2) at (4.95, 2.72) {purple\enspace{\color{correct}correct}};
+
+% the same state in other formats
+\node[lab, anchor=west] at (0, 2.32) {The same state as text, or as photos:};
+\node[chip=rule, anchor=north west, align=left] (rows) at (0, 2.05) {Row 1: brown, green, purple \ldots};
+\node[small, anchor=west, text=muted] at (rows.east) {\ row list};
+\node[chip=rule, anchor=north west, align=left] (labs) at (0, 1.5) {top-left: brown, top-middle: green \ldots};
+\node[small, anchor=west, text=muted] at (labs.east) {\ labelled};
+\node[anchor=north west, inner sep=0] (ph) at (0, 0.95) {\includegraphics[width=0.95cm]{assets/photo400.png}};
+\node[small, anchor=west, align=left, text width=4.6cm] at (1.1, 0.48)
+  {natural photographs (ImageNet classes) in the same tiles; answers are scored silently, chance $=1/9$};
+
+% ===================================================================================== (b) mechanism
+\begin{scope}[xshift=6.75cm]
+\node[title] at (0, 6.3) {(b) Inside the model: a two-stage lookup};
+% stage bands (layer fraction f -> y = 1.0 + 4.3 f)
+\fill[stageA] (0.45, 1.0) rectangle (4.25, 3.15);
+\fill[stageB] (0.45, 3.15) rectangle (4.25, 4.22);
+\node[small, anchor=north west, align=left, text=stale!85!ink] at (0.5, 3.12)
+  {\textbf{stage 1}: fetch original entries\\via shared text--image heads};
+\node[small, anchor=north west, align=left] at (0.5, 4.19)
+  {\textbf{stage 2}: swap information\\picks the entry};
+% depth axis
+\draw[->, muted, line width=0.6pt] (0.2, 1.0) -- (0.2, 5.45);
+\foreach \y in {1.0, 3.15, 4.22, 5.3} \draw[muted, line width=0.5pt] (0.14, \y) -- (0.26, \y);
+\node[small, text=muted, anchor=east] at (0.12, 1.0) {0};
+\node[small, text=muted, anchor=east] at (0.12, 3.15) {$\tfrac12$};
+\node[small, text=muted, anchor=east] at (0.12, 4.22) {$\tfrac34$};
+\node[small, text=muted, anchor=east] at (0.12, 5.3) {$L$};
+\node[small, text=muted, rotate=90] at (-0.25, 2.1) {layer};
+
+% input tokens
+\node[chip=stale, anchor=south] (qe) at (0.95, 0.3) {TL:\\brown};
+\node[chip=correct, anchor=south] (se) at (1.85, 0.3) {TR:\\purple};
+\node[chip=ink, anchor=south] (st) at (3.65, 0.3) {steps\\1--3};
+\node[small, text=muted] at (1.4, 0.08) {original state};
+\node[small, text=muted] at (3.65, 0.08) {swap steps};
+% question token stream
+\fill[white] (4.5, 0.3) rectangle (5.05, 5.3);
+\draw[ink, line width=0.5pt] (4.5, 0.3) rectangle (5.05, 5.3);
+\node[small, rotate=90, text=muted] at (4.775, 1.55) {question tokens};
+\node[small, text=muted] at (4.775, 0.08) {question};
+
+% stage 1: both entries are fetched
+\draw[->, stale, line width=1.15pt] (qe.north) .. controls (1.0, 2.0) and (3.2, 2.4) .. (4.5, 2.4);
+\draw[->, correct, line width=1.15pt] (se.north) .. controls (1.95, 1.6) and (3.4, 1.85) .. (4.5, 1.85);
+% stage 2: move information arrives later
+\draw[->, ink, line width=1.15pt, dash pattern=on 3pt off 2pt] (st.north) -- (3.65, 3.35) .. controls (3.65, 3.65) and (3.95, 3.75) .. (4.5, 3.75);
+
+% knockouts: numbered markers, explained in the key
+\node[ko] (k1) at (1.22, 1.75) {};
+\node[small, anchor=west, font=\scriptsize\bfseries] at ($(k1)+(0.08,0.06)$) {1};
+\node[ko] (k2) at (3.65, 1.3) {};
+\node[small, anchor=west, font=\scriptsize\bfseries] at ($(k2)+(0.08,0.06)$) {2};
+\node[small, anchor=north west, align=left] at (0.5, 5.25)
+  {\textbf{cut from the question} (InternVL):\\
+   $\times$\,\textbf{1}\, TL entry: stale $0.80\to0.02$\\
+   $\times$\,\textbf{2}\, swap steps: stale $0.80\to0.99$};
+
+% read-out
+\node[chip=stale, anchor=south east] (o1) at (4.38, 5.55) {brown\ 0.80};
+\node[chip=correct, anchor=south west] (o2) at (4.45, 5.55) {purple\ 0.07};
+\draw[->, ink, line width=0.7pt] (4.775, 5.3) -- (4.775, 5.53);
+\end{scope}
+
+% ===================================================================================== (c) evidence
+\begin{scope}[xshift=12.75cm]
+\node[title] at (0, 6.3) {(c) Same signature in every model};
+\node[small, anchor=north west, align=left] at (0, 6.0) {%
+  \textcolor{txt}{\rule[1.6pt]{9pt}{1.1pt}}~labelled text\quad
+  \textcolor{img}{\rule[1.6pt]{9pt}{1.1pt}}~image\quad
+  \textcolor{photo}{\rule[1.6pt]{9pt}{1.1pt}}~photos\\[1.5pt]
+  $\bullet$~InternVL\quad $\blacktriangle$~Qwen-7B\quad $\blacksquare$~Gemma\quad $\blacklozenge$~Qwen-32B};
+\begin{axis}[
+  width=4.95cm, height=5.25cm, at={(0.05,0.0)}, anchor=south west,
+  ymin=0, ymax=1.03, xmin=-0.22, xmax=2.22,
+  xtick={0,1,2}, xticklabels={none, {queried\\entry}, {swap\\steps}},
+  xticklabel style={font=\scriptsize, align=center},
+  ytick={0,0.25,0.5,0.75,1}, yticklabels={0,,0.5,,1}, yticklabel style={font=\scriptsize},
+  ylabel={stale share (3 swaps)}, ylabel style={font=\scriptsize, yshift=-4pt},
+  xlabel={hidden from the question}, xlabel style={font=\scriptsize, yshift=3pt},
+  axis lines=left, axis line style={muted, line width=0.5pt}, tick style={muted},
+  ymajorgrids, grid style={rule, line width=0.3pt},
+  every axis plot/.append style={line width=0.9pt, mark size=1.7pt},
+  clip=false,
+]
+\addplot[muted, dashed, line width=0.5pt, mark=none, forget plot] coordinates {(-0.22,0.111) (2.22,0.111)};
+\node[font=\tiny, text=muted, anchor=south west, inner sep=1pt] at (axis cs:1.35,0.111) {chance};
+\addplot[txt, mark=*] coordinates {(0,0.803) (1,0.023) (2,0.995)};
+\addplot[img, mark=*] coordinates {(0,0.395) (1,0.017) (2,0.888)};
+\addplot[txt, mark=triangle*, mark size=2.1pt] coordinates {(0,0.823) (1,0.070) (2,0.988)};
+\addplot[txt, mark=square*] coordinates {(0,0.480) (1,0.003) (2,1.000)};
+\addplot[img, mark=square*] coordinates {(0,0.577) (1,0.040) (2,0.842)};
+\addplot[photo, mark=diamond*, mark size=2.3pt] coordinates {(0,0.292) (1,0.158) (2,0.783)};
+\end{axis}
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
