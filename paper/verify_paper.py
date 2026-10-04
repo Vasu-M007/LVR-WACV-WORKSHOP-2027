@@ -426,7 +426,7 @@ def _peak(m, c):
     return max(a["H12a"], key=lambda l: a["profiles"][D][str(l)]["address"])
 amax = max(abs(P12[(MOD[m], "code", c)]["profiles"][SAME][str(_peak(m, c))]["acc"]) for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("GEM", L_)))
 check("P12 same-cell source accuracy change at H12a layers", "0.02", amax)
-let = [p12(m, "code", c, D, 0.9, "letter") for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("7B", A_), ("GEM", L_))]
+let = [p12(m, "code", c, D, 0.9, "letter") for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("7B", A_), ("GEM", L_), ("GEM", A_))]
 check("P12 letter at 0.9 min", "+0.70", min(let)); check("P12 letter at 0.9 max", "+0.94", max(let))
 # 7B image exception
 d7 = load("7B", "p12_address")
@@ -494,6 +494,15 @@ check("P12 rescue IVL colour image", "0.17", p12_best("IVL", "colour", A_, RES, 
 check("P12 rescue 7B colour image", "0.35", p12_best("7B", "colour", A_, RES, "acc", "H12c"))
 for m in ("IVL", "7B"):   # 'own cell' state in place from 0.4 depth, another cell's address not yet
     assert p12(m, "code", L_, SELF, 0.4, "stale") > 0.1 and abs(p12(m, "code", L_, D, 0.4, "address")) < 0.05, m
+
+check("P12 Gemma image address 0.6", "+0.15", p12("GEM", "code", A_, D, 0.6, "address"))
+check("P12 Gemma image content 0.6", "+0.22", p12("GEM", "code", A_, D, 0.6, "content"))
+check("P12 Gemma image address 0.7", "+0.17", p12("GEM", "code", A_, D, 0.7, "address"))
+check("P12 Gemma image content 0.7", "+0.17", p12("GEM", "code", A_, D, 0.7, "content"))
+check("P12 Gemma image xdiff best", "+0.27", p12_best("GEM", "code", A_, X, "address", "H12d"))
+check("P12 self Gemma code image", "+0.51", p12_best("GEM", "code", A_, SELF, "stale", "H12b"))
+check("P12 rescue Gemma code image", "0.22", p12_best("GEM", "code", A_, RES, "acc", "H12c"))
+assert all(a["H12b"] and a["H12c"] for a in P12.values()), "H12b/H12c must pass in every arm (text says 'in every arm')"
 
 # --------------------------------------------------------------------------------------------- text snippets
 for s in ["$+0.218$ $[+0.180, +0.260]$"]:

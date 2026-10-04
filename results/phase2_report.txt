@@ -1184,3 +1184,860 @@ P9c: does the after-state preface read the queried entry early? (code mode, grid
   L_txt: stale (acc) | named: none 0.380 (0.338), q hidden 0.450, ctl hidden 0.377 | neutral: none 0.317, q hidden 0.317, ctl hidden 0.320
     stale(named, ctl hidden) - stale(named, q hidden) -0.073 [-0.105, -0.042]  *  <- PRIMARY => not shown
     excess of naming after the state (replication of P9/P9b) +0.063 [+0.030, +0.100]  * | difference-in-differences vs the neutral preface -0.077 [-0.108, -0.045]  * | share of the excess removed -1.105 [-3.053, -0.424]  *
+
+====================================================================================================
+P12: does the question carry an address? Interchange at the question positions (grids 340-399)
+====================================================================================================
+
+## internvl3.5-8b  (36 layers; window W = [18, 22, 25, 29, 32]; last = 35)
+
+  [code | A_img_grid]  layer-0 check: answers unchanged in 1.000 of 3000 rows
+    no patch: minimal acc 0.430 stale 0.373 | noncancel3 acc 0.230 stale 0.367 | sources correct: same 0.42, diff 0.46, self 0.84, xdiff 0.60
+    profile diff -> minimal (n distinct = 349 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr +0.01 cont -0.01 lett +0.00 inde +0.00 | acc +0.01 stale -0.01 
+      l=14: addr +0.02 cont -0.02 lett +0.00 inde +0.01 | acc -0.01 stale -0.01 
+      l=18: addr +0.02 cont -0.01 lett -0.01 inde +0.02 | acc -0.02 stale +0.02 
+      l=22: addr +0.23 cont +0.03 lett -0.03 inde -0.02 | acc -0.31 stale +0.01 
+      l=25: addr +0.21 cont +0.01 lett +0.12 inde -0.02 | acc -0.34 stale -0.15 
+      l=29: addr +0.13 cont +0.00 lett +0.31 inde -0.04 | acc -0.34 stale -0.17 
+      l=32: addr -0.03 cont -0.01 lett +0.85 inde -0.05 | acc -0.33 stale -0.22 
+      l=35: addr -0.15 cont -0.01 lett +0.95 inde -0.03 | acc -0.31 stale -0.27
+    profile xdiff -> minimal (n distinct = 352 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr +0.05 cont -0.03 lett +0.01 inde +0.01 | acc -0.14 stale +0.10 
+      l=14: addr +0.05 cont -0.01 lett +0.01 inde -0.00 | acc -0.06 stale -0.07 
+      l=18: addr +0.06 cont -0.01 lett +0.00 inde +0.01 | acc -0.08 stale -0.03 
+      l=22: addr +0.11 cont +0.01 lett -0.00 inde +0.01 | acc -0.26 stale -0.08 
+      l=25: addr +0.06 cont -0.02 lett +0.28 inde -0.03 | acc -0.34 stale -0.20 
+      l=29: addr +0.01 cont -0.03 lett +0.41 inde -0.03 | acc -0.34 stale -0.21 
+      l=32: addr -0.04 cont -0.03 lett +0.88 inde -0.03 | acc -0.32 stale -0.25 
+      l=35: addr -0.08 cont -0.01 lett +0.95 inde -0.04 | acc -0.32 stale -0.26
+    profile self -> minimal (n distinct = 363 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr +0.02 cont -0.00 lett -0.00 inde +0.01 | acc +0.01 stale +0.00 
+      l=14: addr +0.16 cont -0.05 lett -0.01 inde -0.01 | acc -0.21 stale +0.21 
+      l=18: addr +0.34 cont -0.08 lett -0.02 inde -0.03 | acc -0.34 stale +0.42 
+      l=22: addr +0.20 cont -0.01 lett -0.02 inde -0.02 | acc -0.38 stale +0.28 
+      l=25: addr +0.01 cont -0.02 lett +0.51 inde -0.03 | acc -0.36 stale +0.05 
+      l=29: addr -0.06 cont -0.03 lett +0.66 inde -0.02 | acc -0.35 stale -0.01 
+      l=32: addr -0.13 cont -0.02 lett +0.92 inde -0.02 | acc -0.33 stale -0.12 
+      l=35: addr -0.32 cont -0.06 lett +0.95 inde +0.01 | acc -0.32 stale -0.26
+    profile same -> minimal (n distinct = 359 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr -0.01 cont +0.00 lett +0.00 inde -0.00 | acc +0.00 stale -0.00 
+      l=14: addr -0.00 cont -0.00 lett +0.00 inde -0.00 | acc +0.00 stale -0.01 
+      l=18: addr +0.02 cont -0.01 lett -0.01 inde +0.00 | acc -0.00 stale -0.01 
+      l=22: addr -0.02 cont +0.03 lett -0.01 inde +0.01 | acc +0.00 stale -0.11 
+      l=25: addr -0.14 cont +0.04 lett +0.12 inde -0.00 | acc -0.08 stale -0.16 
+      l=29: addr -0.25 cont +0.05 lett +0.31 inde -0.01 | acc -0.18 stale -0.17 
+      l=32: addr -0.37 cont +0.03 lett +0.87 inde +0.00 | acc -0.27 stale -0.21 
+      l=35: addr -0.50 cont +0.02 lett +0.96 inde +0.01 | acc -0.33 stale -0.28
+    profile same -> noncancel3 (n distinct = 359 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr -0.00 cont -0.00 lett +0.00 inde -0.01 | acc -0.01 stale -0.01 
+      l=14: addr -0.00 cont +0.01 lett +0.01 inde +0.00 | acc -0.03 stale -0.01 
+      l=18: addr -0.03 cont +0.01 lett +0.01 inde +0.01 | acc -0.04 stale -0.06 
+      l=22: addr +0.13 cont +0.00 lett -0.01 inde -0.04 | acc +0.15 stale -0.11 
+      l=25: addr +0.07 cont +0.00 lett +0.14 inde -0.03 | acc +0.10 stale -0.16 
+      l=29: addr -0.04 cont +0.01 lett +0.33 inde -0.04 | acc +0.01 stale -0.17 
+      l=32: addr -0.15 cont -0.02 lett +0.87 inde -0.03 | acc -0.07 stale -0.20 
+      l=35: addr -0.27 cont -0.03 lett +0.96 inde -0.03 | acc -0.12 stale -0.27
+    positive control (diff, last layer): largest effect +0.948 -> OK
+    H12a address (diff -> minimal; 99% intervals):
+      H12a l=18: address +0.020 [-0.015, +0.055] | address - max(others) +0.003 [-0.051, +0.051]
+      H12a l=22: address +0.235 [+0.158, +0.308] | address - max(others) +0.203 [+0.109, +0.294]  PASS
+      H12a l=25: address +0.206 [+0.113, +0.291] | address - max(others) +0.086 [-0.036, +0.194]
+      H12a l=29: address +0.132 [+0.029, +0.229] | address - max(others) -0.178 [-0.324, -0.049]
+      H12a l=32: address -0.029 [-0.124, +0.065] | address - max(others) -0.877 [-0.989, -0.772]
+    => H12a PASSES at layers [22]
+      negative control (same -> minimal) l=22: accuracy change +0.000 [-0.035, +0.035]
+    H12b self-address (self -> minimal; stale share; 99%):
+      l=18: stale change +0.423 [+0.368, +0.475] | minus same +0.428 [+0.375, +0.478]  PASS
+      l=22: stale change +0.275 [+0.208, +0.342] | minus same +0.382 [+0.320, +0.442]  PASS
+      l=25: stale change +0.053 [-0.022, +0.135] | minus same +0.217 [+0.153, +0.285]
+      l=29: stale change -0.013 [-0.083, +0.065] | minus same +0.158 [+0.100, +0.215]
+      l=32: stale change -0.120 [-0.188, -0.047] | minus same +0.092 [+0.038, +0.143]
+    => H12b PASSES at layers [18, 22]
+    H12c rescue (same -> noncancel3; accuracy; 99%):
+      l=18: accuracy change -0.043 [-0.078, -0.008] (stale change -0.055; content effect, distinct items, +0.006)
+      l=22: accuracy change +0.148 [+0.095, +0.205] (stale change -0.113; content effect, distinct items, +0.003)  PASS
+      l=25: accuracy change +0.098 [+0.040, +0.160] (stale change -0.160; content effect, distinct items, +0.003)
+      l=29: accuracy change +0.015 [-0.050, +0.075] (stale change -0.175; content effect, distinct items, +0.006)
+      l=32: accuracy change -0.073 [-0.128, -0.022] (stale change -0.197; content effect, distinct items, -0.019)
+    => H12c PASSES at layers [22]
+    H12d across formats (xdiff -> minimal; source in the other format; 99%):
+      H12d l=18: address +0.060 [+0.006, +0.115] | address - max(others) +0.045 [-0.022, +0.105]
+      H12d l=22: address +0.111 [+0.034, +0.188] | address - max(others) +0.097 [-0.014, +0.180]
+      H12d l=25: address +0.057 [-0.032, +0.148] | address - max(others) -0.227 [-0.361, -0.101]
+      H12d l=29: address +0.006 [-0.076, +0.091] | address - max(others) -0.403 [-0.527, -0.284]
+      H12d l=32: address -0.043 [-0.113, +0.028] | address - max(others) -0.926 [-1.016, -0.833]
+    => H12d fails
+    exploratory, diff with correct sources only: l=18: addr -0.01/cont -0.01 l=22: addr +0.41/cont -0.02 l=25: addr +0.48/cont -0.06 l=29: addr +0.41/cont -0.09 l=32: addr +0.18/cont -0.05
+
+  [code | L_txt_labelled]  layer-0 check: answers unchanged in 1.000 of 3000 rows
+    no patch: minimal acc 0.560 stale 0.423 | noncancel3 acc 0.082 stale 0.802 | sources correct: same 0.56, diff 0.60, self 0.98, xdiff 0.46
+    profile diff -> minimal (n distinct = 352 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr -0.02 cont +0.01 lett +0.00 inde -0.00 | acc +0.02 stale -0.02 
+      l=14: addr -0.02 cont +0.01 lett +0.00 inde +0.00 | acc +0.03 stale -0.03 
+      l=18: addr -0.02 cont +0.01 lett +0.00 inde -0.01 | acc -0.01 stale +0.00 
+      l=22: addr +0.13 cont -0.02 lett -0.00 inde -0.02 | acc -0.24 stale +0.08 
+      l=25: addr +0.26 cont -0.03 lett +0.18 inde -0.05 | acc -0.49 stale -0.14 
+      l=29: addr +0.09 cont -0.02 lett +0.34 inde -0.06 | acc -0.48 stale -0.17 
+      l=32: addr -0.07 cont -0.03 lett +0.88 inde -0.07 | acc -0.46 stale -0.26 
+      l=35: addr -0.16 cont -0.01 lett +0.96 inde -0.07 | acc -0.45 stale -0.31
+    profile xdiff -> minimal (n distinct = 349 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr -0.06 cont +0.00 lett +0.02 inde -0.02 | acc +0.27 stale -0.29 
+      l=14: addr -0.07 cont +0.00 lett +0.03 inde -0.01 | acc +0.25 stale -0.28 
+      l=18: addr -0.03 cont +0.00 lett +0.02 inde -0.02 | acc +0.12 stale -0.17 
+      l=22: addr +0.28 cont -0.03 lett +0.01 inde -0.08 | acc -0.37 stale +0.02 
+      l=25: addr +0.29 cont -0.04 lett +0.13 inde -0.07 | acc -0.46 stale -0.21 
+      l=29: addr +0.17 cont -0.02 lett +0.35 inde -0.08 | acc -0.45 stale -0.26 
+      l=32: addr +0.10 cont -0.06 lett +0.87 inde -0.09 | acc -0.46 stale -0.26 
+      l=35: addr -0.05 cont -0.04 lett +0.97 inde -0.07 | acc -0.44 stale -0.32
+    profile self -> minimal (n distinct = 365 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr -0.04 cont +0.01 lett +0.00 inde +0.00 | acc +0.04 stale -0.04 
+      l=14: addr +0.28 cont -0.05 lett -0.01 inde -0.05 | acc -0.26 stale +0.26 
+      l=18: addr +0.52 cont -0.08 lett -0.02 inde -0.07 | acc -0.48 stale +0.49 
+      l=22: addr +0.53 cont -0.08 lett -0.02 inde -0.07 | acc -0.55 stale +0.52 
+      l=25: addr +0.29 cont -0.07 lett +0.42 inde -0.08 | acc -0.52 stale +0.24 
+      l=29: addr +0.08 cont -0.05 lett +0.72 inde -0.07 | acc -0.49 stale +0.04 
+      l=32: addr -0.08 cont -0.05 lett +0.96 inde -0.07 | acc -0.48 stale -0.12 
+      l=35: addr -0.31 cont -0.02 lett +0.98 inde -0.04 | acc -0.46 stale -0.30
+    profile same -> minimal (n distinct = 363 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr +0.01 cont -0.01 lett +0.00 inde +0.00 | acc +0.01 stale -0.00 
+      l=14: addr +0.01 cont -0.00 lett +0.00 inde -0.00 | acc +0.01 stale -0.01 
+      l=18: addr +0.01 cont +0.00 lett +0.00 inde -0.00 | acc +0.01 stale -0.01 
+      l=22: addr +0.02 cont +0.01 lett -0.00 inde -0.01 | acc +0.02 stale -0.05 
+      l=25: addr -0.26 cont +0.03 lett +0.21 inde +0.02 | acc -0.10 stale -0.16 
+      l=29: addr -0.43 cont +0.06 lett +0.38 inde +0.01 | acc -0.29 stale -0.16 
+      l=32: addr -0.60 cont +0.03 lett +0.92 inde +0.02 | acc -0.40 stale -0.25 
+      l=35: addr -0.73 cont +0.02 lett +0.98 inde +0.03 | acc -0.46 stale -0.32
+    profile same -> noncancel3 (n distinct = 363 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr -0.02 cont +0.01 lett +0.00 inde -0.01 | acc +0.03 stale -0.06 
+      l=14: addr -0.03 cont +0.00 lett +0.01 inde +0.00 | acc +0.07 stale -0.22 
+      l=18: addr -0.09 cont +0.02 lett +0.02 inde +0.02 | acc +0.09 stale -0.43 
+      l=22: addr +0.08 cont -0.01 lett +0.01 inde -0.02 | acc +0.29 stale -0.55 
+      l=25: addr +0.03 cont -0.02 lett +0.23 inde -0.02 | acc +0.32 stale -0.55 
+      l=29: addr -0.14 cont -0.01 lett +0.39 inde -0.04 | acc +0.16 stale -0.56 
+      l=32: addr -0.27 cont -0.02 lett +0.91 inde -0.03 | acc +0.07 stale -0.64 
+      l=35: addr -0.37 cont -0.04 lett +0.97 inde -0.02 | acc +0.02 stale -0.69
+    positive control (diff, last layer): largest effect +0.960 -> OK
+    H12a address (diff -> minimal; 99% intervals):
+      H12a l=18: address -0.017 [-0.049, +0.016] | address - max(others) -0.028 [-0.073, +0.014]
+      H12a l=22: address +0.131 [+0.077, +0.187] | address - max(others) +0.134 [+0.067, +0.190]  PASS
+      H12a l=25: address +0.259 [+0.160, +0.364] | address - max(others) +0.080 [-0.078, +0.230]
+      H12a l=29: address +0.088 [-0.008, +0.190] | address - max(others) -0.256 [-0.407, -0.116]
+      H12a l=32: address -0.071 [-0.147, +0.014] | address - max(others) -0.949 [-1.038, -0.860]
+    => H12a PASSES at layers [22]
+      negative control (same -> minimal) l=22: accuracy change +0.018 [-0.010, +0.047]
+    H12b self-address (self -> minimal; stale share; 99%):
+      l=18: stale change +0.495 [+0.457, +0.533] | minus same +0.508 [+0.472, +0.545]  PASS
+      l=22: stale change +0.515 [+0.468, +0.560] | minus same +0.562 [+0.513, +0.612]  PASS
+      l=25: stale change +0.245 [+0.165, +0.320] | minus same +0.407 [+0.332, +0.473]  PASS
+      l=29: stale change +0.042 [-0.042, +0.123] | minus same +0.205 [+0.133, +0.267]
+      l=32: stale change -0.115 [-0.182, -0.047] | minus same +0.138 [+0.082, +0.197]
+    => H12b PASSES at layers [18, 22, 25]
+    H12c rescue (same -> noncancel3; accuracy; 99%):
+      l=18: accuracy change +0.093 [+0.058, +0.130] (stale change -0.430; content effect, distinct items, +0.025)
+      l=22: accuracy change +0.292 [+0.243, +0.337] (stale change -0.552; content effect, distinct items, -0.006)  PASS
+      l=25: accuracy change +0.320 [+0.273, +0.367] (stale change -0.553; content effect, distinct items, -0.022)  PASS
+      l=29: accuracy change +0.163 [+0.112, +0.212] (stale change -0.557; content effect, distinct items, -0.006)  PASS
+      l=32: accuracy change +0.072 [+0.027, +0.120] (stale change -0.642; content effect, distinct items, -0.025)
+    => H12c PASSES at layers [22, 25, 29]
+    H12d across formats (xdiff -> minimal; source in the other format; 99%):
+      H12d l=18: address -0.029 [-0.070, +0.012] | address - max(others) -0.052 [-0.102, -0.006]
+      H12d l=22: address +0.275 [+0.193, +0.351] | address - max(others) +0.266 [+0.180, +0.348]  PASS
+      H12d l=25: address +0.287 [+0.176, +0.389] | address - max(others) +0.155 [+0.024, +0.280]  PASS
+      H12d l=29: address +0.175 [+0.060, +0.292] | address - max(others) -0.175 [-0.329, -0.026]
+      H12d l=32: address +0.097 [-0.008, +0.199] | address - max(others) -0.771 [-0.883, -0.655]
+    => H12d PASSES at layers [22, 25]
+    exploratory, diff with correct sources only: l=18: addr +0.00/cont +0.00 l=22: addr +0.16/cont -0.01 l=25: addr +0.52/cont -0.06 l=29: addr +0.33/cont -0.07 l=32: addr +0.18/cont -0.05
+
+  [colour | A_img_grid]  layer-0 check: answers unchanged in 1.000 of 3000 rows
+    no patch: minimal acc 0.398 stale 0.432 | noncancel3 acc 0.235 stale 0.328 | sources correct: same 0.37, diff 0.40, self 0.87, xdiff 0.76
+    profile diff -> minimal (n distinct = 556 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr +0.01 cont -0.00 | acc +0.00 stale +0.00 
+      l=14: addr +0.01 cont +0.00 | acc -0.03 stale +0.01 
+      l=18: addr +0.02 cont -0.01 | acc -0.06 stale +0.04 
+      l=22: addr +0.20 cont +0.00 | acc -0.25 stale +0.06 
+      l=25: addr +0.24 cont +0.18 | acc -0.34 stale -0.15 
+      l=29: addr -0.03 cont +0.50 | acc -0.32 stale -0.24 
+      l=32: addr -0.29 cont +0.85 | acc -0.29 stale -0.33 
+      l=35: addr -0.30 cont +0.92 | acc -0.28 stale -0.33
+    profile xdiff -> minimal (n distinct = 554 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr +0.01 cont -0.01 | acc -0.05 stale +0.06 
+      l=14: addr +0.00 cont -0.02 | acc +0.01 stale -0.01 
+      l=18: addr +0.02 cont -0.01 | acc -0.03 stale +0.04 
+      l=22: addr +0.23 cont -0.03 | acc -0.23 stale -0.05 
+      l=25: addr +0.18 cont +0.39 | acc -0.31 stale -0.27 
+      l=29: addr -0.04 cont +0.68 | acc -0.28 stale -0.30 
+      l=32: addr -0.09 cont +0.79 | acc -0.27 stale -0.30 
+      l=35: addr -0.11 cont +0.86 | acc -0.27 stale -0.31
+    profile self -> minimal (n distinct = 554 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr -0.02 cont +0.00 | acc +0.02 stale -0.02 
+      l=14: addr +0.23 cont -0.04 | acc -0.22 stale +0.25 
+      l=18: addr +0.40 cont -0.07 | acc -0.37 stale +0.43 
+      l=22: addr +0.34 cont -0.03 | acc -0.35 stale +0.34 
+      l=25: addr -0.09 cont +0.49 | acc -0.33 stale -0.06 
+      l=29: addr -0.39 cont +0.84 | acc -0.28 stale -0.32 
+      l=32: addr -0.44 cont +0.90 | acc -0.28 stale -0.35 
+      l=35: addr -0.44 cont +0.92 | acc -0.28 stale -0.35
+    profile same -> minimal (n distinct = 553 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr -0.00 cont +0.00 | acc -0.01 stale +0.00 
+      l=14: addr +0.00 cont +0.00 | acc -0.01 stale +0.01 
+      l=18: addr -0.00 cont +0.01 | acc -0.01 stale +0.01 
+      l=22: addr -0.01 cont +0.01 | acc +0.03 stale -0.07 
+      l=25: addr -0.17 cont +0.19 | acc -0.04 stale -0.17 
+      l=29: addr -0.49 cont +0.56 | acc -0.19 stale -0.26 
+      l=32: addr -0.68 cont +0.85 | acc -0.27 stale -0.33 
+      l=35: addr -0.70 cont +0.93 | acc -0.28 stale -0.34
+    profile same -> noncancel3 (n distinct = 553 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr +0.01 cont +0.00 | acc -0.01 stale +0.02 
+      l=14: addr -0.02 cont +0.01 | acc +0.00 stale -0.01 
+      l=18: addr -0.03 cont +0.01 | acc -0.02 stale -0.03 
+      l=22: addr +0.17 cont +0.01 | acc +0.17 stale +0.01 
+      l=25: addr +0.10 cont +0.19 | acc +0.12 stale -0.08 
+      l=29: addr -0.22 cont +0.56 | acc -0.04 stale -0.15 
+      l=32: addr -0.40 cont +0.85 | acc -0.10 stale -0.23 
+      l=35: addr -0.43 cont +0.92 | acc -0.11 stale -0.23
+    positive control (diff, last layer): largest effect +0.915 -> OK
+    H12a address (diff -> minimal; 99% intervals):
+      H12a l=18: address +0.016 [-0.016, +0.049] | address - max(others) +0.022 [-0.023, +0.065]
+      H12a l=22: address +0.203 [+0.153, +0.252] | address - max(others) +0.200 [+0.138, +0.258]  PASS
+      H12a l=25: address +0.239 [+0.160, +0.313] | address - max(others) +0.063 [-0.066, +0.175]
+      H12a l=29: address -0.032 [-0.106, +0.041] | address - max(others) -0.532 [-0.648, -0.414]
+      H12a l=32: address -0.288 [-0.338, -0.241] | address - max(others) -1.138 [-1.209, -1.066]
+    => H12a PASSES at layers [22]
+      negative control (same -> minimal) l=22: accuracy change +0.028 [+0.003, +0.055]
+    H12b self-address (self -> minimal; stale share; 99%):
+      l=18: stale change +0.432 [+0.383, +0.482] | minus same +0.427 [+0.373, +0.478]  PASS
+      l=22: stale change +0.335 [+0.273, +0.403] | minus same +0.407 [+0.343, +0.477]  PASS
+      l=25: stale change -0.060 [-0.137, +0.020] | minus same +0.115 [+0.048, +0.185]
+      l=29: stale change -0.317 [-0.380, -0.248] | minus same -0.062 [-0.112, -0.010]
+      l=32: stale change -0.350 [-0.407, -0.287] | minus same -0.023 [-0.062, +0.017]
+    => H12b PASSES at layers [18, 22]
+    H12c rescue (same -> noncancel3; accuracy; 99%):
+      l=18: accuracy change -0.022 [-0.058, +0.017] (stale change -0.033; content effect, distinct items, +0.013)
+      l=22: accuracy change +0.170 [+0.117, +0.225] (stale change +0.012; content effect, distinct items, +0.005)  PASS
+      l=25: accuracy change +0.122 [+0.068, +0.178] (stale change -0.078; content effect, distinct items, +0.193)  PASS
+      l=29: accuracy change -0.037 [-0.097, +0.022] (stale change -0.155; content effect, distinct items, +0.564)
+      l=32: accuracy change -0.105 [-0.160, -0.048] (stale change -0.227; content effect, distinct items, +0.850)
+    => H12c PASSES at layers [22, 25]
+    H12d across formats (xdiff -> minimal; source in the other format; 99%):
+      H12d l=18: address +0.016 [-0.006, +0.036] | address - max(others) +0.025 [-0.009, +0.058]
+      H12d l=22: address +0.227 [+0.177, +0.279] | address - max(others) +0.260 [+0.184, +0.333]  PASS
+      H12d l=25: address +0.179 [+0.118, +0.233] | address - max(others) -0.211 [-0.317, -0.111]
+      H12d l=29: address -0.040 [-0.089, +0.007] | address - max(others) -0.724 [-0.819, -0.615]
+      H12d l=32: address -0.094 [-0.132, -0.059] | address - max(others) -0.881 [-0.946, -0.813]
+    => H12d PASSES at layers [22]
+    H12e (colour words): address > content at layers [22] in W; content - address at the last layer +1.218 [+1.169, +1.264] => address first, colour later
+    exploratory, diff with correct sources only: l=18: addr +0.01/cont -0.01 l=22: addr +0.33/cont -0.02 l=25: addr +0.59/cont +0.09 l=29: addr +0.24/cont +0.46 l=32: addr -0.02/cont +0.82
+
+  [colour | L_txt_labelled]  layer-0 check: answers unchanged in 1.000 of 3000 rows
+    no patch: minimal acc 0.763 stale 0.175 | noncancel3 acc 0.272 stale 0.280 | sources correct: same 0.77, diff 0.76, self 0.99, xdiff 0.40
+    profile diff -> minimal (n distinct = 554 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr +0.00 cont +0.00 | acc -0.00 stale +0.01 
+      l=14: addr -0.00 cont +0.00 | acc -0.01 stale +0.02 
+      l=18: addr +0.00 cont +0.00 | acc -0.01 stale +0.02 
+      l=22: addr +0.41 cont -0.05 | acc -0.63 stale +0.33 
+      l=25: addr +0.52 cont +0.17 | acc -0.71 stale +0.00 
+      l=29: addr +0.12 cont +0.56 | acc -0.66 stale +0.00 
+      l=32: addr -0.03 cont +0.76 | acc -0.64 stale -0.04 
+      l=35: addr -0.06 cont +0.85 | acc -0.64 stale -0.06
+    profile xdiff -> minimal (n distinct = 556 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr +0.04 cont -0.01 | acc -0.06 stale +0.05 
+      l=14: addr +0.08 cont -0.02 | acc -0.11 stale +0.10 
+      l=18: addr +0.05 cont +0.00 | acc -0.13 stale +0.13 
+      l=22: addr +0.28 cont -0.05 | acc -0.55 stale +0.34 
+      l=25: addr +0.32 cont +0.20 | acc -0.70 stale +0.06 
+      l=29: addr +0.09 cont +0.49 | acc -0.68 stale -0.00 
+      l=32: addr -0.10 cont +0.80 | acc -0.65 stale -0.07 
+      l=35: addr -0.13 cont +0.87 | acc -0.65 stale -0.07
+    profile self -> minimal (n distinct = 555 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr -0.01 cont +0.00 | acc +0.02 stale -0.01 
+      l=14: addr +0.39 cont -0.06 | acc -0.38 stale +0.38 
+      l=18: addr +0.77 cont -0.11 | acc -0.72 stale +0.78 
+      l=22: addr +0.81 cont -0.11 | acc -0.76 stale +0.82 
+      l=25: addr +0.25 cont +0.45 | acc -0.68 stale +0.30 
+      l=29: addr -0.09 cont +0.78 | acc -0.65 stale -0.01 
+      l=32: addr -0.18 cont +0.88 | acc -0.64 stale -0.10 
+      l=35: addr -0.18 cont +0.89 | acc -0.64 stale -0.10
+    profile same -> minimal (n distinct = 556 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr -0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l=14: addr -0.01 cont +0.00 | acc -0.00 stale +0.00 
+      l=18: addr +0.00 cont +0.01 | acc -0.00 stale +0.01 
+      l=22: addr +0.01 cont +0.01 | acc +0.01 stale -0.01 
+      l=25: addr -0.30 cont +0.32 | acc -0.23 stale -0.02 
+      l=29: addr -0.71 cont +0.70 | acc -0.55 stale -0.01 
+      l=32: addr -0.86 cont +0.89 | acc -0.66 stale -0.04 
+      l=35: addr -0.87 cont +0.98 | acc -0.68 stale -0.05
+    profile same -> noncancel3 (n distinct = 556 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 9: addr +0.00 cont +0.01 | acc +0.00 stale -0.02 
+      l=14: addr -0.01 cont +0.01 | acc -0.01 stale -0.04 
+      l=18: addr -0.05 cont +0.02 | acc -0.04 stale -0.12 
+      l=22: addr +0.42 cont -0.04 | acc +0.37 stale -0.05 
+      l=25: addr +0.26 cont +0.26 | acc +0.26 stale -0.13 
+      l=29: addr -0.15 cont +0.63 | acc -0.06 stale -0.12 
+      l=32: addr -0.29 cont +0.82 | acc -0.17 stale -0.14 
+      l=35: addr -0.30 cont +0.91 | acc -0.18 stale -0.15
+    positive control (diff, last layer): largest effect +0.854 -> OK
+    H12a address (diff -> minimal; 99% intervals):
+      H12a l=18: address +0.002 [-0.014, +0.018] | address - max(others) +0.002 [-0.020, +0.025]
+      H12a l=22: address +0.408 [+0.348, +0.468] | address - max(others) +0.457 [+0.375, +0.536]  PASS
+      H12a l=25: address +0.520 [+0.459, +0.587] | address - max(others) +0.347 [+0.238, +0.462]  PASS
+      H12a l=29: address +0.116 [+0.070, +0.161] | address - max(others) -0.446 [-0.539, -0.346]
+      H12a l=32: address -0.029 [-0.061, +0.002] | address - max(others) -0.785 [-0.846, -0.724]
+    => H12a PASSES at layers [22, 25]
+      negative control (same -> minimal) l=22: accuracy change +0.013 [-0.007, +0.033]
+      negative control (same -> minimal) l=25: accuracy change -0.225 [-0.262, -0.190]
+    H12b self-address (self -> minimal; stale share; 99%):
+      l=18: stale change +0.777 [+0.735, +0.818] | minus same +0.772 [+0.727, +0.817]  PASS
+      l=22: stale change +0.823 [+0.785, +0.862] | minus same +0.835 [+0.795, +0.875]  PASS
+      l=25: stale change +0.298 [+0.213, +0.377] | minus same +0.320 [+0.243, +0.395]  PASS
+      l=29: stale change -0.015 [-0.082, +0.053] | minus same -0.002 [-0.060, +0.057]
+      l=32: stale change -0.100 [-0.157, -0.043] | minus same -0.062 [-0.113, -0.012]
+    => H12b PASSES at layers [18, 22, 25]
+    H12c rescue (same -> noncancel3; accuracy; 99%):
+      l=18: accuracy change -0.038 [-0.083, +0.007] (stale change -0.117; content effect, distinct items, +0.020)
+      l=22: accuracy change +0.370 [+0.310, +0.430] (stale change -0.048; content effect, distinct items, -0.045)  PASS
+      l=25: accuracy change +0.258 [+0.195, +0.323] (stale change -0.127; content effect, distinct items, +0.257)  PASS
+      l=29: accuracy change -0.060 [-0.125, +0.002] (stale change -0.115; content effect, distinct items, +0.635)
+      l=32: accuracy change -0.170 [-0.227, -0.113] (stale change -0.142; content effect, distinct items, +0.822)
+    => H12c PASSES at layers [22, 25]
+    H12d across formats (xdiff -> minimal; source in the other format; 99%):
+      H12d l=18: address +0.049 [+0.011, +0.085] | address - max(others) +0.047 [+0.002, +0.095]
+      H12d l=22: address +0.281 [+0.220, +0.345] | address - max(others) +0.329 [+0.255, +0.403]  PASS
+      H12d l=25: address +0.317 [+0.235, +0.390] | address - max(others) +0.115 [-0.021, +0.242]
+      H12d l=29: address +0.088 [+0.023, +0.160] | address - max(others) -0.399 [-0.513, -0.286]
+      H12d l=32: address -0.104 [-0.148, -0.061] | address - max(others) -0.901 [-0.972, -0.828]
+    => H12d PASSES at layers [22]
+    H12e (colour words): address > content at layers [22, 25] in W; content - address at the last layer +0.912 [+0.879, +0.943] => address first, colour later
+    exploratory, diff with correct sources only: l=18: addr -0.00/cont +0.00 l=22: addr +0.36/cont -0.03 l=25: addr +0.60/cont +0.17 l=29: addr +0.15/cont +0.60 l=32: addr +0.00/cont +0.80
+
+## qwen2.5-vl-7b  (28 layers; window W = [14, 17, 20, 22, 25]; last = 27)
+
+  [code | A_img_grid]  layer-0 check: answers unchanged in 1.000 of 3000 rows
+    no patch: minimal acc 0.215 stale 0.438 | noncancel3 acc 0.063 stale 0.595 | sources correct: same 0.20, diff 0.22, self 0.84, xdiff 0.44
+    profile diff -> minimal (n distinct = 368 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr -0.00 cont +0.00 lett +0.00 inde +0.00 | acc -0.01 stale -0.00 
+      l=11: addr +0.01 cont -0.01 lett -0.00 inde +0.00 | acc -0.02 stale +0.01 
+      l=14: addr +0.01 cont +0.01 lett -0.01 inde -0.01 | acc -0.01 stale +0.01 
+      l=17: addr -0.01 cont +0.01 lett -0.01 inde -0.00 | acc +0.00 stale -0.01 
+      l=20: addr -0.10 cont +0.15 lett -0.03 inde +0.01 | acc -0.10 stale -0.20 
+      l=22: addr -0.10 cont +0.18 lett -0.03 inde -0.02 | acc -0.10 stale -0.23 
+      l=25: addr -0.21 cont +0.03 lett +0.70 inde -0.02 | acc -0.13 stale -0.29 
+      l=27: addr -0.26 cont +0.03 lett +0.85 inde -0.02 | acc -0.14 stale -0.30
+    profile xdiff -> minimal (n distinct = 344 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr -0.01 cont -0.00 lett +0.01 inde +0.00 | acc -0.01 stale -0.02 
+      l=11: addr -0.04 cont +0.00 lett +0.01 inde -0.01 | acc -0.01 stale -0.10 
+      l=14: addr -0.05 cont +0.02 lett +0.02 inde -0.01 | acc -0.01 stale -0.14 
+      l=17: addr +0.00 cont +0.02 lett +0.01 inde -0.01 | acc -0.02 stale -0.04 
+      l=20: addr -0.03 cont +0.07 lett -0.00 inde -0.03 | acc -0.10 stale -0.24 
+      l=22: addr -0.00 cont +0.05 lett +0.01 inde -0.04 | acc -0.12 stale -0.24 
+      l=25: addr -0.16 cont +0.01 lett +0.76 inde -0.05 | acc -0.13 stale -0.29 
+      l=27: addr -0.17 cont +0.01 lett +0.86 inde -0.06 | acc -0.12 stale -0.30
+    profile self -> minimal (n distinct = 372 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr +0.09 cont -0.03 lett -0.02 inde -0.02 | acc -0.03 stale +0.10 
+      l=11: addr +0.23 cont -0.06 lett -0.02 inde -0.01 | acc -0.11 stale +0.24 
+      l=14: addr +0.22 cont -0.06 lett -0.02 inde -0.02 | acc -0.12 stale +0.24 
+      l=17: addr +0.27 cont -0.06 lett -0.02 inde -0.02 | acc -0.17 stale +0.33 
+      l=20: addr -0.08 cont +0.20 lett -0.02 inde +0.00 | acc -0.14 stale -0.02 
+      l=22: addr -0.05 cont +0.16 lett +0.00 inde +0.01 | acc -0.14 stale +0.02 
+      l=25: addr -0.26 cont +0.05 lett +0.86 inde -0.02 | acc -0.13 stale -0.21 
+      l=27: addr -0.29 cont +0.02 lett +0.89 inde -0.01 | acc -0.12 stale -0.26
+    profile same -> minimal (n distinct = 384 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr -0.01 cont +0.00 lett +0.01 inde +0.00 | acc -0.01 stale -0.01 
+      l=11: addr +0.00 cont +0.00 lett +0.01 inde -0.01 | acc +0.00 stale -0.01 
+      l=14: addr -0.00 cont +0.00 lett +0.01 inde +0.00 | acc -0.01 stale -0.01 
+      l=17: addr -0.00 cont +0.01 lett -0.00 inde +0.01 | acc +0.01 stale -0.02 
+      l=20: addr -0.19 cont +0.15 lett -0.01 inde +0.03 | acc +0.01 stale -0.23 
+      l=22: addr -0.22 cont +0.17 lett +0.00 inde +0.02 | acc +0.01 stale -0.24 
+      l=25: addr -0.31 cont +0.02 lett +0.72 inde -0.01 | acc -0.10 stale -0.28 
+      l=27: addr -0.35 cont +0.01 lett +0.88 inde +0.01 | acc -0.11 stale -0.31
+    profile same -> noncancel3 (n distinct = 384 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr +0.01 cont -0.00 lett +0.00 inde -0.00 | acc -0.00 stale -0.01 
+      l=11: addr +0.01 cont -0.02 lett +0.00 inde +0.00 | acc +0.01 stale -0.04 
+      l=14: addr +0.01 cont -0.02 lett +0.01 inde -0.00 | acc +0.02 stale -0.05 
+      l=17: addr +0.01 cont -0.00 lett +0.00 inde -0.00 | acc +0.05 stale -0.19 
+      l=20: addr -0.11 cont +0.17 lett +0.00 inde +0.04 | acc +0.15 stale -0.39 
+      l=22: addr -0.09 cont +0.16 lett +0.01 inde +0.03 | acc +0.16 stale -0.41 
+      l=25: addr -0.17 cont +0.01 lett +0.74 inde +0.01 | acc +0.05 stale -0.44 
+      l=27: addr -0.22 cont +0.00 lett +0.89 inde +0.02 | acc +0.05 stale -0.47
+    positive control (diff, last layer): largest effect +0.851 -> OK
+    H12a address (diff -> minimal; 99% intervals):
+      H12a l=14: address +0.008 [-0.025, +0.037] | address - max(others) +0.003 [-0.045, +0.041]
+      H12a l=17: address -0.014 [-0.052, +0.025] | address - max(others) -0.024 [-0.077, +0.023]
+      H12a l=20: address -0.103 [-0.199, -0.011] | address - max(others) -0.253 [-0.402, -0.109]
+      H12a l=22: address -0.103 [-0.198, -0.006] | address - max(others) -0.280 [-0.426, -0.135]
+      H12a l=25: address -0.215 [-0.297, -0.128] | address - max(others) -0.913 [-1.042, -0.772]
+    => H12a fails
+    H12b self-address (self -> minimal; stale share; 99%):
+      l=14: stale change +0.237 [+0.192, +0.282] | minus same +0.243 [+0.195, +0.292]  PASS
+      l=17: stale change +0.330 [+0.273, +0.382] | minus same +0.347 [+0.292, +0.397]  PASS
+      l=20: stale change -0.018 [-0.077, +0.040] | minus same +0.207 [+0.150, +0.263]
+      l=22: stale change +0.018 [-0.048, +0.083] | minus same +0.260 [+0.187, +0.323]
+      l=25: stale change -0.208 [-0.268, -0.148] | minus same +0.073 [+0.023, +0.125]
+    => H12b PASSES at layers [14, 17]
+    H12c rescue (same -> noncancel3; accuracy; 99%):
+      l=14: accuracy change +0.020 [-0.003, +0.045] (stale change -0.050; content effect, distinct items, -0.018)
+      l=17: accuracy change +0.052 [+0.018, +0.083] (stale change -0.188; content effect, distinct items, -0.003)
+      l=20: accuracy change +0.147 [+0.105, +0.190] (stale change -0.392; content effect, distinct items, +0.169)  PASS
+      l=22: accuracy change +0.158 [+0.110, +0.205] (stale change -0.408; content effect, distinct items, +0.156)  PASS
+      l=25: accuracy change +0.050 [+0.008, +0.093] (stale change -0.440; content effect, distinct items, +0.005)
+    => H12c PASSES at layers [20, 22]
+    H12d across formats (xdiff -> minimal; source in the other format; 99%):
+      H12d l=14: address -0.047 [-0.109, +0.012] | address - max(others) -0.067 [-0.152, -0.006]
+      H12d l=17: address +0.000 [-0.060, +0.055] | address - max(others) -0.017 [-0.100, +0.042]
+      H12d l=20: address -0.032 [-0.120, +0.056] | address - max(others) -0.099 [-0.225, +0.022]
+      H12d l=22: address -0.003 [-0.096, +0.098] | address - max(others) -0.049 [-0.171, +0.069]
+      H12d l=25: address -0.157 [-0.229, -0.088] | address - max(others) -0.916 [-1.014, -0.808]
+    => H12d fails
+    exploratory, diff with correct sources only: l=14: addr +0.03/cont +0.01 l=17: addr +0.01/cont +0.00 l=20: addr +0.15/cont +0.05 l=22: addr +0.17/cont +0.10 l=25: addr +0.06/cont -0.01
+
+  [code | L_txt_labelled]  layer-0 check: answers unchanged in 1.000 of 3000 rows
+    no patch: minimal acc 0.437 stale 0.392 | noncancel3 acc 0.060 stale 0.827 | sources correct: same 0.44, diff 0.44, self 0.96, xdiff 0.22
+    profile diff -> minimal (n distinct = 344 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr +0.01 cont +0.01 lett +0.00 inde -0.02 | acc -0.01 stale -0.00 
+      l=11: addr +0.01 cont +0.01 lett -0.00 inde -0.02 | acc -0.01 stale +0.00 
+      l=14: addr +0.02 cont +0.00 lett -0.01 inde -0.01 | acc -0.00 stale +0.00 
+      l=17: addr +0.03 cont +0.00 lett +0.00 inde -0.01 | acc -0.02 stale +0.00 
+      l=20: addr +0.18 cont -0.00 lett -0.01 inde -0.04 | acc -0.31 stale -0.13 
+      l=22: addr +0.25 cont -0.01 lett -0.01 inde -0.06 | acc -0.37 stale -0.16 
+      l=25: addr -0.06 cont -0.01 lett +0.76 inde -0.03 | acc -0.35 stale -0.24 
+      l=27: addr -0.11 cont -0.01 lett +0.87 inde -0.04 | acc -0.34 stale -0.25
+    profile xdiff -> minimal (n distinct = 368 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr +0.05 cont -0.02 lett -0.00 inde -0.00 | acc +0.01 stale +0.07 
+      l=11: addr +0.04 cont -0.01 lett -0.00 inde -0.00 | acc +0.04 stale +0.04 
+      l=14: addr +0.06 cont -0.01 lett -0.01 inde -0.01 | acc -0.02 stale +0.09 
+      l=17: addr +0.02 cont +0.01 lett +0.00 inde +0.01 | acc -0.01 stale +0.06 
+      l=20: addr +0.01 cont +0.05 lett -0.01 inde +0.01 | acc -0.31 stale -0.14 
+      l=22: addr -0.05 cont +0.07 lett -0.01 inde +0.02 | acc -0.34 stale -0.27 
+      l=25: addr -0.15 cont -0.02 lett +0.70 inde +0.02 | acc -0.35 stale -0.25 
+      l=27: addr -0.19 cont -0.01 lett +0.86 inde +0.01 | acc -0.35 stale -0.26
+    profile self -> minimal (n distinct = 369 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr +0.07 cont +0.01 lett -0.00 inde -0.00 | acc -0.06 stale +0.09 
+      l=11: addr +0.31 cont -0.03 lett -0.01 inde -0.04 | acc -0.25 stale +0.33 
+      l=14: addr +0.29 cont -0.04 lett -0.01 inde -0.04 | acc -0.27 stale +0.32 
+      l=17: addr +0.45 cont -0.05 lett -0.02 inde -0.04 | acc -0.40 stale +0.47 
+      l=20: addr +0.34 cont -0.00 lett -0.02 inde -0.01 | acc -0.41 stale +0.38 
+      l=22: addr +0.41 cont -0.04 lett -0.02 inde -0.02 | acc -0.41 stale +0.44 
+      l=25: addr -0.03 cont -0.03 lett +0.97 inde -0.02 | acc -0.36 stale -0.04 
+      l=27: addr -0.18 cont +0.00 lett +0.97 inde -0.02 | acc -0.36 stale -0.14
+    profile same -> minimal (n distinct = 362 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr -0.01 cont +0.01 lett -0.00 inde +0.00 | acc -0.01 stale +0.00 
+      l=11: addr +0.01 cont +0.01 lett -0.00 inde +0.00 | acc +0.01 stale -0.01 
+      l=14: addr +0.01 cont +0.00 lett -0.01 inde +0.01 | acc +0.01 stale -0.01 
+      l=17: addr +0.01 cont -0.01 lett -0.00 inde +0.00 | acc +0.00 stale -0.01 
+      l=20: addr -0.06 cont +0.03 lett -0.01 inde +0.04 | acc -0.01 stale -0.14 
+      l=22: addr -0.07 cont +0.04 lett -0.00 inde +0.03 | acc -0.01 stale -0.15 
+      l=25: addr -0.37 cont +0.02 lett +0.80 inde +0.01 | acc -0.24 stale -0.22 
+      l=27: addr -0.43 cont +0.02 lett +0.89 inde +0.01 | acc -0.27 stale -0.26
+    profile same -> noncancel3 (n distinct = 362 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr -0.01 cont +0.01 lett -0.00 inde +0.01 | acc +0.00 stale -0.02 
+      l=11: addr -0.01 cont +0.00 lett -0.00 inde +0.01 | acc +0.00 stale -0.04 
+      l=14: addr -0.02 cont +0.01 lett -0.01 inde +0.00 | acc +0.01 stale -0.06 
+      l=17: addr -0.03 cont -0.00 lett +0.00 inde +0.02 | acc +0.09 stale -0.32 
+      l=20: addr +0.02 cont +0.02 lett +0.00 inde +0.01 | acc +0.30 stale -0.61 
+      l=22: addr +0.06 cont +0.02 lett -0.01 inde +0.01 | acc +0.36 stale -0.60 
+      l=25: addr -0.22 cont -0.03 lett +0.79 inde -0.01 | acc +0.13 stale -0.66 
+      l=27: addr -0.28 cont -0.02 lett +0.89 inde -0.01 | acc +0.11 stale -0.69
+    positive control (diff, last layer): largest effect +0.869 -> OK
+    H12a address (diff -> minimal; 99% intervals):
+      H12a l=14: address +0.017 [-0.009, +0.046] | address - max(others) +0.015 [-0.020, +0.050]
+      H12a l=17: address +0.035 [-0.013, +0.092] | address - max(others) +0.032 [-0.036, +0.090]
+      H12a l=20: address +0.183 [+0.094, +0.272] | address - max(others) +0.186 [+0.074, +0.285]  PASS
+      H12a l=22: address +0.253 [+0.160, +0.347] | address - max(others) +0.259 [+0.135, +0.358]  PASS
+      H12a l=25: address -0.061 [-0.134, +0.012] | address - max(others) -0.823 [-0.923, -0.720]
+    => H12a PASSES at layers [20, 22]
+      negative control (same -> minimal) l=20: accuracy change -0.013 [-0.050, +0.020]
+      negative control (same -> minimal) l=22: accuracy change -0.013 [-0.050, +0.022]
+    H12b self-address (self -> minimal; stale share; 99%):
+      l=14: stale change +0.322 [+0.263, +0.382] | minus same +0.335 [+0.278, +0.390]  PASS
+      l=17: stale change +0.470 [+0.418, +0.523] | minus same +0.483 [+0.430, +0.537]  PASS
+      l=20: stale change +0.377 [+0.312, +0.440] | minus same +0.522 [+0.465, +0.578]  PASS
+      l=22: stale change +0.437 [+0.375, +0.500] | minus same +0.592 [+0.543, +0.638]  PASS
+      l=25: stale change -0.042 [-0.113, +0.033] | minus same +0.182 [+0.117, +0.245]
+    => H12b PASSES at layers [14, 17, 20, 22]
+    H12c rescue (same -> noncancel3; accuracy; 99%):
+      l=14: accuracy change +0.010 [-0.008, +0.030] (stale change -0.063; content effect, distinct items, +0.008)
+      l=17: accuracy change +0.088 [+0.060, +0.120] (stale change -0.322; content effect, distinct items, -0.003)
+      l=20: accuracy change +0.305 [+0.250, +0.362] (stale change -0.615; content effect, distinct items, +0.022)  PASS
+      l=22: accuracy change +0.363 [+0.310, +0.418] (stale change -0.600; content effect, distinct items, +0.019)  PASS
+      l=25: accuracy change +0.132 [+0.085, +0.178] (stale change -0.660; content effect, distinct items, -0.028)  PASS
+    => H12c PASSES at layers [20, 22, 25]
+    H12d across formats (xdiff -> minimal; source in the other format; 99%):
+      H12d l=14: address +0.060 [+0.020, +0.101] | address - max(others) +0.068 [+0.016, +0.108]
+      H12d l=17: address +0.024 [-0.012, +0.063] | address - max(others) +0.014 [-0.037, +0.053]
+      H12d l=20: address +0.008 [-0.078, +0.094] | address - max(others) -0.038 [-0.155, +0.069]
+      H12d l=22: address -0.046 [-0.133, +0.035] | address - max(others) -0.120 [-0.242, -0.005]
+      H12d l=25: address -0.149 [-0.234, -0.068] | address - max(others) -0.845 [-0.966, -0.723]
+    => H12d fails
+    exploratory, diff with correct sources only: l=14: addr +0.01/cont +0.02 l=17: addr +0.01/cont +0.00 l=20: addr +0.40/cont -0.04 l=22: addr +0.53/cont -0.05 l=25: addr +0.14/cont -0.05
+
+  [colour | A_img_grid]  layer-0 check: answers unchanged in 1.000 of 3000 rows
+    no patch: minimal acc 0.548 stale 0.270 | noncancel3 acc 0.110 stale 0.367 | sources correct: same 0.55, diff 0.55, self 0.81, xdiff 0.80
+    profile diff -> minimal (n distinct = 551 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr +0.01 cont -0.00 | acc -0.01 stale +0.01 
+      l=11: addr +0.03 cont -0.01 | acc -0.04 stale +0.04 
+      l=14: addr +0.04 cont -0.00 | acc -0.06 stale +0.05 
+      l=17: addr +0.05 cont -0.02 | acc -0.08 stale +0.07 
+      l=20: addr +0.35 cont -0.03 | acc -0.39 stale +0.04 
+      l=22: addr +0.38 cont +0.00 | acc -0.47 stale -0.09 
+      l=25: addr -0.06 cont +0.61 | acc -0.43 stale -0.16 
+      l=27: addr -0.11 cont +0.73 | acc -0.43 stale -0.16
+    profile xdiff -> minimal (n distinct = 559 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr +0.01 cont -0.00 | acc -0.03 stale -0.03 
+      l=11: addr +0.03 cont -0.01 | acc -0.16 stale +0.02 
+      l=14: addr +0.03 cont -0.02 | acc -0.15 stale +0.01 
+      l=17: addr +0.04 cont -0.02 | acc -0.10 stale -0.10 
+      l=20: addr +0.30 cont -0.05 | acc -0.37 stale -0.07 
+      l=22: addr +0.41 cont -0.06 | acc -0.49 stale -0.08 
+      l=25: addr -0.01 cont +0.68 | acc -0.43 stale -0.11 
+      l=27: addr -0.05 cont +0.79 | acc -0.43 stale -0.13
+    profile self -> minimal (n distinct = 554 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr +0.16 cont -0.03 | acc -0.16 stale +0.12 
+      l=11: addr +0.35 cont -0.06 | acc -0.35 stale +0.32 
+      l=14: addr +0.35 cont -0.05 | acc -0.36 stale +0.32 
+      l=17: addr +0.49 cont -0.07 | acc -0.48 stale +0.47 
+      l=20: addr +0.44 cont +0.00 | acc -0.50 stale +0.43 
+      l=22: addr +0.38 cont +0.02 | acc -0.51 stale +0.38 
+      l=25: addr -0.22 cont +0.77 | acc -0.43 stale -0.15 
+      l=27: addr -0.27 cont +0.85 | acc -0.42 stale -0.17
+    profile same -> minimal (n distinct = 561 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr +0.00 cont +0.00 | acc -0.00 stale -0.00 
+      l=11: addr -0.01 cont +0.00 | acc +0.00 stale -0.01 
+      l=14: addr -0.00 cont +0.00 | acc +0.01 stale -0.01 
+      l=17: addr +0.00 cont +0.00 | acc -0.01 stale +0.00 
+      l=20: addr -0.06 cont +0.03 | acc -0.02 stale -0.06 
+      l=22: addr -0.17 cont +0.09 | acc -0.08 stale -0.10 
+      l=25: addr -0.63 cont +0.73 | acc -0.41 stale -0.14 
+      l=27: addr -0.66 cont +0.82 | acc -0.43 stale -0.14
+    profile same -> noncancel3 (n distinct = 561 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr -0.04 cont +0.01 | acc +0.01 stale -0.09 
+      l=11: addr -0.08 cont +0.01 | acc -0.01 stale -0.13 
+      l=14: addr -0.06 cont +0.00 | acc +0.01 stale -0.10 
+      l=17: addr -0.01 cont -0.02 | acc +0.04 stale -0.17 
+      l=20: addr +0.20 cont -0.02 | acc +0.30 stale -0.17 
+      l=22: addr +0.23 cont +0.02 | acc +0.35 stale -0.20 
+      l=25: addr -0.22 cont +0.66 | acc +0.03 stale -0.24 
+      l=27: addr -0.26 cont +0.74 | acc +0.01 stale -0.24
+    positive control (diff, last layer): largest effect +0.731 -> OK
+    H12a address (diff -> minimal; 99% intervals):
+      H12a l=14: address +0.038 [+0.015, +0.062] | address - max(others) +0.042 [+0.011, +0.072]
+      H12a l=17: address +0.047 [+0.022, +0.074] | address - max(others) +0.069 [+0.029, +0.110]
+      H12a l=20: address +0.348 [+0.293, +0.404] | address - max(others) +0.374 [+0.286, +0.458]  PASS
+      H12a l=22: address +0.383 [+0.311, +0.454] | address - max(others) +0.379 [+0.275, +0.482]  PASS
+      H12a l=25: address -0.056 [-0.107, +0.000] | address - max(others) -0.668 [-0.744, -0.580]
+    => H12a PASSES at layers [20, 22]
+      negative control (same -> minimal) l=20: accuracy change -0.023 [-0.057, +0.010]
+      negative control (same -> minimal) l=22: accuracy change -0.077 [-0.113, -0.042]
+    H12b self-address (self -> minimal; stale share; 99%):
+      l=14: stale change +0.317 [+0.265, +0.370] | minus same +0.322 [+0.265, +0.380]  PASS
+      l=17: stale change +0.475 [+0.422, +0.530] | minus same +0.473 [+0.420, +0.527]  PASS
+      l=20: stale change +0.432 [+0.368, +0.495] | minus same +0.495 [+0.438, +0.548]  PASS
+      l=22: stale change +0.377 [+0.303, +0.452] | minus same +0.477 [+0.403, +0.550]  PASS
+      l=25: stale change -0.150 [-0.205, -0.097] | minus same -0.008 [-0.057, +0.040]
+    => H12b PASSES at layers [14, 17, 20, 22]
+    H12c rescue (same -> noncancel3; accuracy; 99%):
+      l=14: accuracy change +0.012 [-0.020, +0.043] (stale change -0.097; content effect, distinct items, +0.000)
+      l=17: accuracy change +0.038 [+0.002, +0.072] (stale change -0.167; content effect, distinct items, -0.025)
+      l=20: accuracy change +0.297 [+0.243, +0.350] (stale change -0.168; content effect, distinct items, -0.020)  PASS
+      l=22: accuracy change +0.353 [+0.297, +0.410] (stale change -0.195; content effect, distinct items, +0.021)  PASS
+      l=25: accuracy change +0.032 [-0.015, +0.080] (stale change -0.240; content effect, distinct items, +0.656)
+    => H12c PASSES at layers [20, 22]
+    H12d across formats (xdiff -> minimal; source in the other format; 99%):
+      H12d l=14: address +0.030 [+0.004, +0.057] | address - max(others) +0.047 [+0.012, +0.084]
+      H12d l=17: address +0.043 [+0.011, +0.077] | address - max(others) +0.059 [+0.014, +0.102]
+      H12d l=20: address +0.302 [+0.246, +0.359] | address - max(others) +0.352 [+0.281, +0.426]  PASS
+      H12d l=22: address +0.411 [+0.349, +0.467] | address - max(others) +0.476 [+0.400, +0.553]  PASS
+      H12d l=25: address -0.005 [-0.046, +0.034] | address - max(others) -0.689 [-0.767, -0.618]
+    => H12d PASSES at layers [20, 22]
+    H12e (colour words): address > content at layers [14, 17, 20, 22] in W; content - address at the last layer +0.838 [+0.775, +0.897] => address first, colour later
+    exploratory, diff with correct sources only: l=14: addr +0.01/cont +0.01 l=17: addr +0.01/cont -0.03 l=20: addr +0.43/cont -0.05 l=22: addr +0.58/cont -0.06 l=25: addr +0.06/cont +0.61
+
+  [colour | L_txt_labelled]  layer-0 check: answers unchanged in 1.000 of 3000 rows
+    no patch: minimal acc 0.802 stale 0.140 | noncancel3 acc 0.070 stale 0.705 | sources correct: same 0.80, diff 0.80, self 0.99, xdiff 0.55
+    profile diff -> minimal (n distinct = 559 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr -0.01 cont +0.01 | acc +0.02 stale -0.01 
+      l=11: addr -0.01 cont +0.01 | acc +0.01 stale +0.00 
+      l=14: addr -0.01 cont +0.01 | acc +0.02 stale -0.01 
+      l=17: addr +0.02 cont -0.00 | acc -0.05 stale +0.06 
+      l=20: addr +0.43 cont -0.05 | acc -0.54 stale +0.12 
+      l=22: addr +0.85 cont -0.10 | acc -0.78 stale +0.00 
+      l=25: addr -0.00 cont +0.74 | acc -0.69 stale +0.03 
+      l=27: addr -0.04 cont +0.83 | acc -0.69 stale +0.00
+    profile xdiff -> minimal (n distinct = 551 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr -0.01 cont +0.00 | acc +0.07 stale -0.02 
+      l=11: addr -0.02 cont +0.01 | acc +0.09 stale -0.04 
+      l=14: addr -0.01 cont +0.01 | acc +0.06 stale -0.02 
+      l=17: addr +0.07 cont +0.02 | acc -0.14 stale +0.18 
+      l=20: addr +0.41 cont -0.01 | acc -0.58 stale +0.19 
+      l=22: addr +0.50 cont -0.02 | acc -0.75 stale +0.01 
+      l=25: addr +0.01 cont +0.63 | acc -0.69 stale -0.04 
+      l=27: addr -0.02 cont +0.75 | acc -0.69 stale -0.04
+    profile self -> minimal (n distinct = 555 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr +0.08 cont -0.01 | acc -0.10 stale +0.08 
+      l=11: addr +0.40 cont -0.05 | acc -0.41 stale +0.39 
+      l=14: addr +0.41 cont -0.04 | acc -0.43 stale +0.40 
+      l=17: addr +0.77 cont -0.10 | acc -0.76 stale +0.76 
+      l=20: addr +0.83 cont -0.10 | acc -0.80 stale +0.83 
+      l=22: addr +0.83 cont -0.10 | acc -0.80 stale +0.83 
+      l=25: addr -0.13 cont +0.87 | acc -0.68 stale -0.06 
+      l=27: addr -0.14 cont +0.88 | acc -0.68 stale -0.06
+    profile same -> minimal (n distinct = 562 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr +0.01 cont +0.00 | acc +0.01 stale +0.00 
+      l=11: addr +0.01 cont +0.00 | acc +0.01 stale -0.00 
+      l=14: addr +0.01 cont +0.00 | acc +0.01 stale -0.00 
+      l=17: addr +0.01 cont +0.00 | acc -0.00 stale +0.00 
+      l=20: addr +0.02 cont +0.01 | acc +0.01 stale -0.01 
+      l=22: addr +0.02 cont +0.01 | acc +0.00 stale -0.01 
+      l=25: addr -0.84 cont +0.84 | acc -0.68 stale +0.01 
+      l=27: addr -0.88 cont +0.94 | acc -0.71 stale -0.01
+    profile same -> noncancel3 (n distinct = 562 of 600):
+      l= 0: addr +0.00 cont +0.00 | acc +0.00 stale +0.00 
+      l= 7: addr -0.00 cont +0.00 | acc +0.01 stale -0.17 
+      l=11: addr -0.02 cont +0.00 | acc +0.02 stale -0.24 
+      l=14: addr -0.02 cont -0.00 | acc -0.00 stale -0.17 
+      l=17: addr +0.01 cont -0.01 | acc +0.09 stale -0.46 
+      l=20: addr +0.54 cont -0.05 | acc +0.56 stale -0.56 
+      l=22: addr +0.70 cont -0.07 | acc +0.73 stale -0.57 
+      l=25: addr -0.16 cont +0.77 | acc +0.04 stale -0.55 
+      l=27: addr -0.19 cont +0.85 | acc +0.02 stale -0.57
+    positive control (diff, last layer): largest effect +0.830 -> OK
+    H12a address (diff -> minimal; 99% intervals):
+      H12a l=14: address -0.014 [-0.029, -0.002] | address - max(others) -0.023 [-0.044, -0.004]
+      H12a l=17: address +0.020 [+0.000, +0.042] | address - max(others) +0.021 [-0.012, +0.056]
+      H12a l=20: address +0.428 [+0.365, +0.486] | address - max(others) +0.481 [+0.404, +0.561]  PASS
+      H12a l=22: address +0.850 [+0.801, +0.891] | address - max(others) +0.948 [+0.881, +1.013]  PASS
+      H12a l=25: address -0.004 [-0.032, +0.028] | address - max(others) -0.742 [-0.811, -0.670]
+    => H12a PASSES at layers [20, 22]
+      negative control (same -> minimal) l=20: accuracy change +0.005 [-0.018, +0.027]
+      negative control (same -> minimal) l=22: accuracy change +0.002 [-0.025, +0.027]
+    H12b self-address (self -> minimal; stale share; 99%):
+      l=14: stale change +0.398 [+0.355, +0.443] | minus same +0.402 [+0.358, +0.445]  PASS
+      l=17: stale change +0.763 [+0.723, +0.803] | minus same +0.760 [+0.720, +0.800]  PASS
+      l=20: stale change +0.828 [+0.793, +0.862] | minus same +0.837 [+0.803, +0.868]  PASS
+      l=22: stale change +0.830 [+0.795, +0.862] | minus same +0.837 [+0.800, +0.873]  PASS
+      l=25: stale change -0.055 [-0.098, -0.010] | minus same -0.068 [-0.113, -0.020]
+    => H12b PASSES at layers [14, 17, 20, 22]
+    H12c rescue (same -> noncancel3; accuracy; 99%):
+      l=14: accuracy change -0.003 [-0.027, +0.018] (stale change -0.175; content effect, distinct items, -0.002)
+      l=17: accuracy change +0.093 [+0.057, +0.133] (stale change -0.462; content effect, distinct items, -0.005)
+      l=20: accuracy change +0.563 [+0.518, +0.610] (stale change -0.555; content effect, distinct items, -0.052)  PASS
+      l=22: accuracy change +0.733 [+0.692, +0.777] (stale change -0.570; content effect, distinct items, -0.075)  PASS
+      l=25: accuracy change +0.040 [-0.003, +0.083] (stale change -0.553; content effect, distinct items, +0.765)
+    => H12c PASSES at layers [20, 22]
+    H12d across formats (xdiff -> minimal; source in the other format; 99%):
+      H12d l=14: address -0.005 [-0.022, +0.011] | address - max(others) -0.015 [-0.042, +0.011]
+      H12d l=17: address +0.065 [+0.040, +0.092] | address - max(others) +0.047 [+0.005, +0.088]
+      H12d l=20: address +0.412 [+0.349, +0.475] | address - max(others) +0.425 [+0.334, +0.512]  PASS
+      H12d l=22: address +0.499 [+0.433, +0.571] | address - max(others) +0.519 [+0.414, +0.624]  PASS
+      H12d l=25: address +0.009 [-0.023, +0.043] | address - max(others) -0.621 [-0.692, -0.544]
+    => H12d PASSES at layers [20, 22]
+    H12e (colour words): address > content at layers [20, 22] in W; content - address at the last layer +0.871 [+0.826, +0.915] => address first, colour later
+    exploratory, diff with correct sources only: l=14: addr -0.01/cont +0.00 l=17: addr +0.00/cont +0.00 l=20: addr +0.40/cont -0.06 l=22: addr +0.93/cont -0.11 l=25: addr +0.04/cont +0.76
+
+## gemma3-27b-4bit  (62 layers; window W = [31, 37, 43, 50, 56]; last = 61)
+
+  [code | A_img_grid]  layer-0 check: answers unchanged in 1.000 of 3000 rows
+    no patch: minimal acc 0.675 stale 0.182 | noncancel3 acc 0.142 stale 0.577 | sources correct: same 0.67, diff 0.68, self 0.88, xdiff 0.95
+    profile diff -> minimal (n distinct = 360 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l=16: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc -0.01 stale +0.00 
+      l=25: addr +0.01 cont -0.01 lett +0.00 inde +0.01 | acc -0.05 stale +0.06 
+      l=31: addr +0.06 cont +0.01 lett -0.01 inde +0.00 | acc -0.21 stale +0.14 
+      l=37: addr +0.15 cont +0.22 lett -0.01 inde -0.02 | acc -0.49 stale +0.00 
+      l=43: addr +0.17 cont +0.17 lett +0.08 inde -0.03 | acc -0.58 stale -0.02 
+      l=50: addr +0.09 cont +0.05 lett +0.42 inde -0.02 | acc -0.56 stale -0.03 
+      l=56: addr -0.01 cont -0.01 lett +0.86 inde -0.04 | acc -0.58 stale -0.06 
+      l=61: addr -0.05 cont -0.03 lett +0.94 inde -0.04 | acc -0.57 stale -0.06
+    profile xdiff -> minimal (n distinct = 346 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l=16: addr -0.00 cont +0.01 lett +0.00 inde +0.00 | acc +0.01 stale +0.00 
+      l=25: addr +0.00 cont +0.00 lett +0.00 inde +0.01 | acc +0.03 stale -0.05 
+      l=31: addr +0.03 cont +0.02 lett -0.01 inde +0.01 | acc -0.14 stale +0.11 
+      l=37: addr +0.27 cont +0.06 lett -0.01 inde -0.03 | acc -0.54 stale -0.04 
+      l=43: addr +0.19 cont -0.02 lett +0.41 inde -0.06 | acc -0.60 stale -0.04 
+      l=50: addr +0.10 cont -0.05 lett +0.85 inde -0.06 | acc -0.58 stale -0.04 
+      l=56: addr +0.05 cont -0.03 lett +0.94 inde -0.04 | acc -0.57 stale -0.05 
+      l=61: addr +0.04 cont -0.04 lett +0.95 inde -0.04 | acc -0.57 stale -0.06
+    profile self -> minimal (n distinct = 365 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l=16: addr +0.02 cont +0.00 lett +0.01 inde +0.01 | acc -0.01 stale +0.01 
+      l=25: addr +0.26 cont -0.02 lett -0.01 inde -0.02 | acc -0.30 stale +0.30 
+      l=31: addr +0.43 cont +0.06 lett -0.02 inde -0.05 | acc -0.58 stale +0.51 
+      l=37: addr +0.07 cont +0.43 lett -0.02 inde -0.04 | acc -0.56 stale +0.17 
+      l=43: addr +0.04 cont +0.20 lett +0.30 inde -0.05 | acc -0.58 stale +0.12 
+      l=50: addr -0.01 cont +0.09 lett +0.78 inde -0.05 | acc -0.58 stale +0.06 
+      l=56: addr -0.07 cont -0.01 lett +0.95 inde -0.04 | acc -0.58 stale -0.01 
+      l=61: addr -0.12 cont -0.05 lett +0.97 inde -0.04 | acc -0.58 stale -0.07
+    profile same -> minimal (n distinct = 368 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l=16: addr -0.01 cont +0.00 lett +0.00 inde +0.00 | acc -0.00 stale -0.00 
+      l=25: addr +0.01 cont +0.00 lett +0.00 inde +0.00 | acc +0.01 stale +0.01 
+      l=31: addr +0.01 cont +0.02 lett +0.00 inde -0.01 | acc -0.02 stale +0.01 
+      l=37: addr -0.23 cont +0.21 lett +0.00 inde -0.00 | acc -0.19 stale -0.03 
+      l=43: addr -0.39 cont +0.24 lett +0.12 inde +0.00 | acc -0.41 stale +0.01 
+      l=50: addr -0.43 cont +0.13 lett +0.46 inde +0.01 | acc -0.46 stale -0.00 
+      l=56: addr -0.53 cont +0.05 lett +0.90 inde +0.00 | acc -0.55 stale -0.06 
+      l=61: addr -0.54 cont -0.01 lett +0.98 inde -0.01 | acc -0.57 stale -0.09
+    profile same -> noncancel3 (n distinct = 368 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l=16: addr +0.02 cont +0.00 lett +0.00 inde -0.00 | acc +0.01 stale +0.02 
+      l=25: addr -0.01 cont +0.00 lett +0.00 inde -0.01 | acc +0.01 stale -0.02 
+      l=31: addr +0.10 cont +0.01 lett +0.00 inde -0.03 | acc +0.20 stale -0.35 
+      l=37: addr +0.02 cont +0.20 lett -0.01 inde -0.05 | acc +0.22 stale -0.43 
+      l=43: addr -0.07 cont +0.20 lett +0.10 inde -0.05 | acc +0.12 stale -0.38 
+      l=50: addr -0.12 cont +0.08 lett +0.42 inde -0.04 | acc +0.06 stale -0.39 
+      l=56: addr -0.21 cont +0.00 lett +0.88 inde -0.05 | acc -0.02 stale -0.46 
+      l=61: addr -0.22 cont -0.05 lett +0.97 inde -0.06 | acc -0.04 stale -0.48
+    positive control (diff, last layer): largest effect +0.944 -> OK
+    H12a address (diff -> minimal; 99% intervals):
+      H12a l=31: address +0.064 [+0.028, +0.107] | address - max(others) +0.053 [-0.023, +0.104]
+      H12a l=37: address +0.147 [+0.088, +0.212] | address - max(others) -0.072 [-0.181, +0.042]
+      H12a l=43: address +0.175 [+0.099, +0.242] | address - max(others) +0.000 [-0.113, +0.115]
+      H12a l=50: address +0.092 [+0.023, +0.157] | address - max(others) -0.333 [-0.458, -0.222]
+      H12a l=56: address -0.008 [-0.054, +0.034] | address - max(others) -0.864 [-0.931, -0.800]
+    => H12a fails
+    H12b self-address (self -> minimal; stale share; 99%):
+      l=31: stale change +0.505 [+0.443, +0.565] | minus same +0.490 [+0.415, +0.558]  PASS
+      l=37: stale change +0.165 [+0.092, +0.235] | minus same +0.195 [+0.127, +0.262]  PASS
+      l=43: stale change +0.123 [+0.052, +0.198] | minus same +0.115 [+0.043, +0.188]  PASS
+      l=50: stale change +0.063 [-0.008, +0.135] | minus same +0.067 [-0.002, +0.135]
+      l=56: stale change -0.013 [-0.078, +0.055] | minus same +0.050 [-0.003, +0.107]
+    => H12b PASSES at layers [31, 37, 43]
+    H12c rescue (same -> noncancel3; accuracy; 99%):
+      l=31: accuracy change +0.195 [+0.150, +0.238] (stale change -0.348; content effect, distinct items, +0.005)  PASS
+      l=37: accuracy change +0.218 [+0.163, +0.273] (stale change -0.428; content effect, distinct items, +0.198)  PASS
+      l=43: accuracy change +0.120 [+0.067, +0.172] (stale change -0.383; content effect, distinct items, +0.196)  PASS
+      l=50: accuracy change +0.060 [-0.002, +0.118] (stale change -0.387; content effect, distinct items, +0.082)
+      l=56: accuracy change -0.017 [-0.072, +0.038] (stale change -0.460; content effect, distinct items, +0.003)
+    => H12c PASSES at layers [31, 37, 43]
+    H12d across formats (xdiff -> minimal; source in the other format; 99%):
+      H12d l=31: address +0.032 [+0.003, +0.065] | address - max(others) +0.012 [-0.055, +0.066]
+      H12d l=37: address +0.269 [+0.195, +0.349] | address - max(others) +0.205 [+0.096, +0.328]  PASS
+      H12d l=43: address +0.191 [+0.135, +0.248] | address - max(others) -0.220 [-0.319, -0.114]
+      H12d l=50: address +0.104 [+0.050, +0.162] | address - max(others) -0.749 [-0.829, -0.676]
+      H12d l=56: address +0.049 [+0.006, +0.096] | address - max(others) -0.893 [-0.951, -0.833]
+    => H12d PASSES at layers [37]
+    exploratory, diff with correct sources only: l=31: addr +0.04/cont +0.02 l=37: addr +0.20/cont +0.25 l=43: addr +0.27/cont +0.20 l=50: addr +0.18/cont +0.07 l=56: addr +0.08/cont -0.02
+
+  [code | L_txt_labelled]  layer-0 check: answers unchanged in 1.000 of 3000 rows
+    no patch: minimal acc 0.948 stale 0.047 | noncancel3 acc 0.328 stale 0.432 | sources correct: same 0.94, diff 0.95, self 0.98, xdiff 0.68
+    profile diff -> minimal (n distinct = 346 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l=16: addr +0.00 cont +0.00 lett -0.00 inde +0.00 | acc -0.00 stale +0.00 
+      l=25: addr +0.01 cont +0.01 lett +0.00 inde -0.01 | acc +0.00 stale -0.00 
+      l=31: addr +0.05 cont +0.01 lett +0.00 inde -0.01 | acc -0.17 stale +0.12 
+      l=37: addr +0.78 cont -0.08 lett -0.04 inde -0.10 | acc -0.85 stale +0.06 
+      l=43: addr +0.61 cont -0.08 lett +0.18 inde -0.10 | acc -0.90 stale +0.10 
+      l=50: addr +0.35 cont -0.07 lett +0.81 inde -0.08 | acc -0.87 stale +0.15 
+      l=56: addr +0.12 cont -0.03 lett +0.94 inde -0.05 | acc -0.85 stale +0.09 
+      l=61: addr +0.05 cont -0.02 lett +0.95 inde -0.05 | acc -0.84 stale +0.08
+    profile xdiff -> minimal (n distinct = 360 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l=16: addr +0.00 cont +0.00 lett -0.00 inde +0.00 | acc -0.01 stale +0.01 
+      l=25: addr +0.06 cont -0.01 lett +0.00 inde -0.01 | acc -0.15 stale +0.15 
+      l=31: addr +0.11 cont -0.00 lett +0.00 inde -0.02 | acc -0.31 stale +0.23 
+      l=37: addr +0.37 cont -0.01 lett -0.02 inde -0.02 | acc -0.72 stale +0.20 
+      l=43: addr +0.32 cont +0.01 lett +0.07 inde -0.04 | acc -0.85 stale +0.17 
+      l=50: addr +0.23 cont -0.02 lett +0.40 inde -0.05 | acc -0.85 stale +0.16 
+      l=56: addr +0.11 cont -0.03 lett +0.86 inde -0.06 | acc -0.85 stale +0.11 
+      l=61: addr +0.04 cont -0.03 lett +0.94 inde -0.06 | acc -0.84 stale +0.08
+    profile self -> minimal (n distinct = 367 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l=16: addr +0.01 cont +0.00 lett +0.00 inde -0.00 | acc -0.01 stale +0.01 
+      l=25: addr +0.16 cont -0.02 lett -0.01 inde -0.02 | acc -0.16 stale +0.16 
+      l=31: addr +0.92 cont -0.15 lett -0.04 inde -0.12 | acc -0.93 stale +0.93 
+      l=37: addr +0.92 cont -0.15 lett -0.04 inde -0.11 | acc -0.94 stale +0.93 
+      l=43: addr +0.62 cont -0.14 lett +0.50 inde -0.12 | acc -0.91 stale +0.62 
+      l=50: addr +0.50 cont -0.14 lett +0.92 inde -0.11 | acc -0.90 stale +0.47 
+      l=56: addr +0.12 cont -0.10 lett +0.96 inde -0.07 | acc -0.87 stale +0.16 
+      l=61: addr +0.00 cont -0.08 lett +0.96 inde -0.05 | acc -0.86 stale +0.07
+    profile same -> minimal (n distinct = 364 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l=16: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc -0.01 stale +0.01 
+      l=25: addr +0.01 cont -0.00 lett +0.00 inde +0.00 | acc -0.00 stale +0.00 
+      l=31: addr +0.02 cont -0.01 lett +0.00 inde -0.00 | acc +0.00 stale +0.00 
+      l=37: addr +0.02 cont -0.01 lett +0.00 inde -0.00 | acc -0.01 stale -0.01 
+      l=43: addr -0.27 cont +0.01 lett +0.18 inde -0.00 | acc -0.28 stale +0.10 
+      l=50: addr -0.53 cont +0.02 lett +0.80 inde +0.03 | acc -0.57 stale +0.15 
+      l=56: addr -0.75 cont +0.04 lett +0.99 inde +0.05 | acc -0.74 stale +0.10 
+      l=61: addr -0.88 cont +0.06 lett +0.99 inde +0.06 | acc -0.84 stale +0.06
+    profile same -> noncancel3 (n distinct = 364 of 600):
+      l= 0: addr +0.00 cont +0.00 lett +0.00 inde +0.00 | acc +0.00 stale +0.00 
+      l=16: addr +0.01 cont +0.00 lett +0.00 inde -0.00 | acc +0.00 stale +0.00 
+      l=25: addr +0.05 cont -0.00 lett +0.01 inde -0.00 | acc +0.07 stale -0.11 
+      l=31: addr +0.22 cont -0.03 lett +0.01 inde -0.04 | acc +0.28 stale -0.38 
+      l=37: addr +0.51 cont -0.06 lett -0.02 inde -0.08 | acc +0.54 stale -0.37 
+      l=43: addr +0.28 cont -0.05 lett +0.15 inde -0.08 | acc +0.34 stale -0.30 
+      l=50: addr -0.01 cont -0.03 lett +0.77 inde -0.06 | acc +0.05 stale -0.26 
+      l=56: addr -0.21 cont -0.02 lett +0.96 inde -0.03 | acc -0.12 stale -0.29 
+      l=61: addr -0.34 cont +0.01 lett +0.97 inde -0.03 | acc -0.22 stale -0.33
+    positive control (diff, last layer): largest effect +0.951 -> OK
+    H12a address (diff -> minimal; 99% intervals):
+      H12a l=31: address +0.046 [+0.020, +0.075] | address - max(others) +0.038 [+0.000, +0.070]
+      H12a l=37: address +0.780 [+0.724, +0.836] | address - max(others) +0.818 [+0.741, +0.888]  PASS
+      H12a l=43: address +0.613 [+0.534, +0.686] | address - max(others) +0.428 [+0.296, +0.547]  PASS
+      H12a l=50: address +0.347 [+0.262, +0.439] | address - max(others) -0.462 [-0.561, -0.355]
+      H12a l=56: address +0.118 [+0.070, +0.174] | address - max(others) -0.818 [-0.876, -0.755]
+    => H12a PASSES at layers [37, 43]
+      negative control (same -> minimal) l=37: accuracy change -0.007 [-0.028, +0.015]
+      negative control (same -> minimal) l=43: accuracy change -0.280 [-0.322, -0.240]
+    H12b self-address (self -> minimal; stale share; 99%):
+      l=31: stale change +0.932 [+0.908, +0.953] | minus same +0.932 [+0.908, +0.953]  PASS
+      l=37: stale change +0.925 [+0.898, +0.950] | minus same +0.933 [+0.907, +0.958]  PASS
+      l=43: stale change +0.617 [+0.552, +0.680] | minus same +0.517 [+0.440, +0.583]  PASS
+      l=50: stale change +0.467 [+0.402, +0.533] | minus same +0.317 [+0.243, +0.393]  PASS
+      l=56: stale change +0.160 [+0.110, +0.213] | minus same +0.065 [+0.013, +0.113]  PASS
+    => H12b PASSES at layers [31, 37, 43, 50, 56]
+    H12c rescue (same -> noncancel3; accuracy; 99%):
+      l=31: accuracy change +0.282 [+0.218, +0.343] (stale change -0.383; content effect, distinct items, -0.027)  PASS
+      l=37: accuracy change +0.542 [+0.472, +0.610] (stale change -0.373; content effect, distinct items, -0.060)  PASS
+      l=43: accuracy change +0.345 [+0.262, +0.425] (stale change -0.298; content effect, distinct items, -0.047)  PASS
+      l=50: accuracy change +0.053 [-0.025, +0.132] (stale change -0.255; content effect, distinct items, -0.033)
+      l=56: accuracy change -0.125 [-0.205, -0.048] (stale change -0.295; content effect, distinct items, -0.019)
+    => H12c PASSES at layers [31, 37, 43]
+    H12d across formats (xdiff -> minimal; source in the other format; 99%):
+      H12d l=31: address +0.111 [+0.071, +0.155] | address - max(others) +0.111 [+0.052, +0.159]  PASS
+      H12d l=37: address +0.372 [+0.306, +0.438] | address - max(others) +0.378 [+0.286, +0.448]  PASS
+      H12d l=43: address +0.319 [+0.255, +0.381] | address - max(others) +0.244 [+0.146, +0.337]  PASS
+      H12d l=50: address +0.225 [+0.169, +0.285] | address - max(others) -0.175 [-0.282, -0.058]
+      H12d l=56: address +0.111 [+0.065, +0.159] | address - max(others) -0.747 [-0.811, -0.680]
+    => H12d PASSES at layers [31, 37, 43]
+    exploratory, diff with correct sources only: l=31: addr +0.03/cont +0.01 l=37: addr +0.78/cont -0.08 l=43: addr +0.61/cont -0.09 l=50: addr +0.35/cont -0.07 l=56: addr +0.11/cont -0.04
