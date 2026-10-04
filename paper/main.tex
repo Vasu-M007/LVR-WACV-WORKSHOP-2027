@@ -59,10 +59,11 @@ original content, below chance in two models, while repaints that state the new 
 shows that language models keep the original bindings and apply a swap when the query is answered; we ask what the update
 is when the state is an image, and why it fails. Attention knockouts show that the answer is fetched from the original
 entries, text lines or image patches, through heads that text and images share. Interchange interventions show what the
-swaps contribute: an \emph{address}. Copied between items on different grids, the question's internal state transfers
-which original cell to read, not that cell's colour, before it becomes the answer. Copying the state of a question
-whose cell never moved produces stale answers, and copying a correct address repairs failing three-swap items: a stale
-answer is the read-out with the default address, the queried cell itself. Separately, whether images beat text depends
+swaps contribute: an \emph{address}. Copied between items on different grids, the question's internal state makes the
+target answer from the cell the source answered from, not with the source's colour (in three models; one image arm is
+an exception), before the answer forms; with colour-word answers the address precedes the colour. In every arm, copying
+the state of a question whose cell never moved produces stale answers, and copying a correct address repairs failing
+three-swap items: a stale answer is the read-out with the default address, the queried cell itself. Separately, whether images beat text depends
 on the text format: images beat row lists but tie with or lose to labelled lines. Confirmatory tests and their decision
 rules were fixed in a time-stamped internal log before data collection.
 \end{abstract}
@@ -96,7 +97,8 @@ specific to updates that must be traced: repaints that state the new colour rare
 (ii) Knockouts show that the answer is fetched from the original entries, text lines or image patches, through heads
 that text and images share (\cref{sec:lookup}). (iii) Interchange interventions show that the question turns the swaps
 into an \emph{address}, which original cell to read, and only later into the answer: copied from an item on another
-grid, it moves the answer to the target's own colour in that cell, never to the source's colour (\cref{fig:mechanism,sec:address}).
+grid, it moves the answer to the target's own colour in that cell rather than to the source's colour, in the labelled-text
+arm of all three models tested (\cref{fig:mechanism,sec:address}).
 (iv) A stale answer is the default address: the question state of an item whose cell never moved makes the target stale,
 and a correct address repairs failing three-swap items (\cref{sec:default}). (v) The image--text gap \emph{changes sign}
 with the text format: images beat row lists but tie with or lose to labelled lines (\cref{sec:format}).
