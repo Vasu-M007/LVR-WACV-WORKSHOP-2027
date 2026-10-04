@@ -846,3 +846,14 @@ results/phase2_report.txt, results/p12_summary.json, figures; copy figures/fig_p
 **Paper:** restructured (main.tex): §4 stale first, format second; §5 knockouts → address (P12) → default address;
 heads/timing/photo figures moved to the supplement; Gemma numbers marked with \gem{} (red) — fill from
 logs/p12_decisions.txt and remove the \gem macro; then add P12 checks to paper/verify_paper.py (helpers p12, p12_best exist).
+
+## 5 Oct ~05:05 IST: overnight queue finished
+- P12 complete in four models (InternVL, 7B, Gemma: 10 arms; 32B: labelled text, amendment 23). Registered outcomes:
+  address (H12a) holds in the labelled-text arm of all four models and in InternVL's image arm; fails in the 7B and Gemma
+  image arms (the source's colour also transfers). Own-cell → stale (H12b) and rescue (H12c) hold in all eleven arms.
+  Cross-format with codes: image→text in InternVL, Gemma, 32B; text→image in Gemma only (registered claim fails); with
+  colour words both ways in InternVL and the 7B. Address before colour (H12e) in all four colour-word arms.
+- Paper updated throughout (no placeholders left); main text ends on page 8; verifier 272/272; results, report,
+  figures and tables committed. GPU idle, runner stopped.
+- Morning to-do: read §5.2–5.3 and Figure 1(b); the P12 table is dense at column width (consider moving it to full
+  width or the supplement if space is needed); co-author read before the freeze.
