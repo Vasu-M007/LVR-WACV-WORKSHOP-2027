@@ -105,6 +105,7 @@ measure perception.
   P8 repaints, P9, P9b (4 models) & 280--339 & 4{,}200--4{,}800 each \\
   P10 photos & 400--459 & 3{,}480 + 22{,}800--26{,}400 \\
   P10 pilot & 900--919 & 1{,}160 / model \\
+  P12 interchange (InternVL, 7B, Gemma) & 340--399 & 30{,}600 per arm \\
   \bottomrule
   \end{tabular}
   \caption{Grid ranges and item counts. Each block of studies used grids that no earlier block had used; studies within a
@@ -196,12 +197,107 @@ The plan and every amendment were committed to a git repository, each with its d
 governs; commit timestamps are retained (hashes withheld for anonymity, released after review). This is an internal
 registration, not an external registry. \Cref{tab:s-reg} lists every registered test and its outcome. Two integrity
 notes: H9 was committed after the 32B's codebook data were generated and is therefore treated as pilot-derived for the
-32B; the 7B's H10 data generation started before H10 was committed, so H10 is confirmatory only for Gemma.
+32B; the 7B's H10 data generation started before H10 was committed, so H10 is confirmatory only for Gemma. For P12 the
+analysis was run once on an incomplete file (half of InternVL's labelled-text code arm) because a monitoring script
+matched a smoke-test line; nothing in the design, rules or analysis changed afterwards.
 
 
 % ======================================================================================================================
 \section{Additional results}
 \label{sec:s-results}
+
+\paragraph{Interchange at the question (P12, Amendment 22).} A target item is run with the residual stream entering one
+text-decoder layer $\ell$ at its question positions (from ``After all the operations'' to the answer position, chat
+template and prefill included) replaced by the residual stream at the same positions of a \emph{source} item that asks
+about the same cell; the question tokens of the two items are identical (checked token by token). Sources come from
+another grid of the block (30 ids away) and contain one swap: the queried cell with the target's correct source cell
+(\emph{same cell}); the queried cell with another cell drawn by a fixed seed (\emph{another cell}); two other cells, so
+the queried cell is unmoved (\emph{own cell}); and \emph{another cell} with the state in the other format (labelled text
+$\leftrightarrow$ image). Targets are 1-swap items (all four sources) and 3-swap items with the same net swap (\emph{same
+cell}), 600 each per arm, on fresh grids 340--399. Each patched answer is compared with four predictions computed from the
+source's own answer, in cell $a$ of the source grid: the target's colour in cell $a$ (\emph{address}); the source's
+colour (\emph{content}); the source's code letter (\emph{letter}; scored as an extra option when it is not one of the
+target's codes); and the target code listed where the source's code was listed (\emph{index}). Effects are changes in
+the share of answers equal to a prediction, relative to the unpatched target, on the items whose predictions differ
+(about 350 of 600 with codes, 550 with colour words); intervals resample target grids. The window of depths
+$\tfrac12$--$0.9$, the Bonferroni correction (99\% intervals) and the decision rules were fixed before the data.
+Controls: at $\ell=0$ the patch replaces identical embeddings and changed no answer in any arm; a source asking the same
+cell with the same swap on another grid leaves accuracy unchanged in the window; at the last layer every arm's answers
+follow the source (positive control). \Cref{tab:s-p12} gives the registered outcomes and \cref{fig:s-p12colour} the
+colour-word profiles.
+
+\begin{table*}[t]
+  \centering\footnotesize
+  \input{table_p12}
+  \caption{\textbf{Interchange at the question (P12): registered outcomes.} Change in the share of answers (target
+  items, fresh grids): address, the target's colour in the source's answer cell (\emph{another cell} source); content, the
+  source's colour, at the same layer; own cell, stale answers when the source's cell is unmoved; rescue, accuracy of
+  3-swap targets with a \emph{same cell} source; other format, address with the source state in the other format.
+  Values are the largest effect over the layers where the registered rule passed ($\checkmark$), or over the window if it
+  failed ($\times$). Where, then what: with colour words, address above content in the window and content above address
+  at the last layer.}
+  \label{tab:s-p12}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_p12_colour.pdf}
+  \caption{\textbf{Interchange with colour-word answers.} As \cref{M-fig:address}, with colour-word answers: the
+  question carries the address (green) before the colour (grey).}
+  \label{fig:s-p12colour}
+\end{figure*}
+
+\paragraph{Timing of the knockouts.} \Cref{fig:s-timing} starts each read-out knockout at later layers. With codes the
+entries, fetched by the code list, mostly stop mattering by half depth, while the steps still matter there and no longer
+at three-quarters; with colour words the question needs the steps as long but reads the entries after that.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_timing.pdf}
+  \caption{\textbf{Entries first, move information later (knockouts).} Rate kept relative to no knockout when the
+  knockout, from the read-out, starts at layer $\ell$: accuracy with the correct entry hidden (green), stale share with the
+  queried entry hidden (red), accuracy with the swap steps hidden (black). Code answers (left); colour-word answers
+  (right, shaded). Gemma's entries were tested from two layers.}
+  \label{fig:s-timing}
+\end{figure*}
+
+\paragraph{Shared heads (P3e).} Heads that read the grid in one format read it in the other: per-head attention from
+the read-out to the queried and source entries correlates between labelled text and image with Spearman $\rho = 0.85$
+(InternVL, 1152 heads), $0.90$ (Gemma, 1984 heads) and $0.88$ (32B, 2560 heads); 11 of the top 16 heads are shared in
+InternVL and Gemma, and 8 in the 32B (fewer than one expected by chance). In these heads the code list attends to the
+entries 1.8 to 5.9 times as strongly per token as the question; as it reads every cell, the heads are not cell-specific.
+The sharing is causal (\cref{fig:s-heads-ivl}): 64 text-selected heads remove $+0.253$ $[+0.213, +0.290]$ of InternVL's
+image stale answers (own top-64: $+0.217$), image-selected heads remove $+0.283$ in text (own: $+0.310$), layer-matched
+random heads nothing ($-0.007$, $-0.010$); in Gemma, 16 text-selected heads remove $+0.257$ of the image stale answers
+(own: $+0.253$) and 64 image-selected heads $+0.113$ in text (own: $+0.077$). The read-out is not sparse: 64 heads (3--8\%
+of all heads) remove from a sixth to nearly all of what blocking every head removes.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_heads_internvl35.pdf}
+  \caption{\textbf{Shared state-reading heads (InternVL3.5-8B).} (a, b) Attention from the read-out to the queried and
+  source entries, per layer and head, for labelled text and image; circles: heads in both top-16 sets. (c) Head scores,
+  text vs.\ image. (d) Stale answers removed when the queried entry is hidden in $k$ heads: the format's own top heads,
+  the other format's top heads, random heads, and all heads (dashed lines).}
+  \label{fig:s-heads-ivl}
+\end{figure*}
+
+\paragraph{Photographs (P10).} \Cref{fig:s-photo} shows the photo study. In the 32B (registered), stale answers occur
+with photographs (0.29 at 3 swaps, $[0.27, 0.32]$, vs.\ 0.09 at 1 swap); hiding the queried photograph from the read-out
+cuts them to 0.16, hiding the correct photograph cuts accuracy from 0.34 to 0.18, and with the swap steps hidden 0.77 of
+answers are the original object; from half depth the steps are still needed ($+0.46$) while the queried photograph's
+effect halves. InternVL and Gemma show the same signature (exploratory; stale 0.33 and 0.63). Colour-selected heads remove
+0.335 of the 0.377 that all heads remove in Gemma (exploratory), 0.045 in InternVL, and fail the registered test in the
+32B ($+0.017$ over random heads).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_photo.pdf}
+  \caption{\textbf{The lookup with natural photographs.} (a) A photo grid. (b) Stale share with colour vs.\ photo tiles
+  (image, 3 swaps). (c, d) Photo grids, 3 swaps: stale share and accuracy with the queried photo, the correct photo or
+  the swap steps hidden from the read-out (from layer 0). Solid: 32B, registered; dashed: exploratory.}
+  \label{fig:s-photo}
+\end{figure*}
 
 \paragraph{Knockout routes (P3c).} \Cref{fig:s-knockout} shows all routes and cells. Hiding the queried line from the
 swap steps alone has no effect in InternVL and the 7B; in Gemma it lowers accuracy (0.28 to 0.16), because Gemma's swap
@@ -223,7 +319,7 @@ concentrated image lookup (top-64 heads remove 0.487 of 0.517) and a distributed
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figs/fig_heads_gemma3.pdf}
-  \caption{\textbf{Lookup heads in Gemma-3-27B}, as in Fig.~\ref{M-fig:heads} of the main paper.}
+  \caption{\textbf{Lookup heads in Gemma-3-27B}, as in \cref{fig:s-heads-ivl}.}
   \label{fig:s-heads}
 \end{figure*}
 
@@ -360,7 +456,7 @@ read-out to an uninvolved cell correlates across formats as strongly as attentio
 the top heads attend to those cells only about 1.1 times as much as to the uninvolved one; the excess correlates weakly.
 The heads shared by text and image are mainly those through which the code list reads the grid (see ``Attention by
 read-out part'' above). The causal transfer
-(Sec.~\ref{M-sec:heads}) shows that blocking the queried entry in these heads removes stale answers in the other format.
+(\cref{fig:s-heads-ivl}) shows that blocking the queried entry in these heads removes stale answers in the other format.
 
 \begin{table}[t]
   \centering\small

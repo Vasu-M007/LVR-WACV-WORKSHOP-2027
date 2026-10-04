@@ -14,7 +14,7 @@ from scipy.stats import spearmanr
 
 R = "results"
 MOD = {"32B": "qwen2.5-vl-32b-4bit", "IVL": "internvl3.5-8b", "7B": "qwen2.5-vl-7b", "GEM": "gemma3-27b-4bit"}
-TEX = open("paper/main.tex").read() + open("paper/figs/fig1_teaser.tex").read()
+TEX = open("paper/main.tex").read() + open("paper/figs/fig1_teaser.tex").read() + open("paper/supplementary.tex").read()
 REPORT = open("results/phase2_report.txt").read()
 P = ["minimal", "noncancel3"]
 checks, fails = [], []
@@ -396,8 +396,21 @@ check("Fig1b none stale", "0.80", rate(s11("IVL", "L_txt_labelled", "none"), "ca
 check("Fig1b TL entry hidden from code list", "0.03", rate(s11("IVL", "L_txt_labelled", "q", "codelist"), "capture"))
 check("Fig1b steps hidden from question", "1.00", rate(s11("IVL", "L_txt_labelled", "steps", "question"), "capture"))
 
+# --------------------------------------------------------------------------------------------- P12 interchange (amendment 22)
+P12 = {(a["model"], a["mode"], a["cond"]): a for a in json.load(open("results/p12_summary.json"))}
+
+
+def p12(m, mode, cond, key, layer_frac, col):
+    a = P12[(MOD[m], mode, cond)]
+    return a["profiles"][key][str(round(layer_frac * a["n_layers"]) if layer_frac < 1 else a["n_layers"] - 1)][col]
+
+
+def p12_best(m, mode, cond, key, col, rule):
+    a = P12[(MOD[m], mode, cond)]
+    return max(a["profiles"][key][str(l)][col] for l in (a[rule] or a["window"]))
+
 # --------------------------------------------------------------------------------------------- text snippets
-for s in ["0.33 $[0.29, 0.37]$", "$+0.218$ $[+0.180, +0.260]$"]:
+for s in ["$+0.218$ $[+0.180, +0.260]$"]:
     intex(s)
 
 print(f"{sum(c[3] for c in checks)} / {len(checks)} numeric checks pass")
