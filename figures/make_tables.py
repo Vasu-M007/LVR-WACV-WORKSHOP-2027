@@ -113,5 +113,44 @@ def p11_table():
     print(tex)
 
 
+def p12_table():
+    """Registered P12 outcomes per arm (from results/p12_summary.json, written by analysis section p12): the largest
+    effect in the window and whether the registered rule passed (and at which depths)."""
+    import json
+    if not os.path.exists("results/p12_summary.json"):
+        return
+    S = json.load(open("results/p12_summary.json"))
+    names = {"internvl3.5-8b": "InternVL", "qwen2.5-vl-7b": "Qwen-7B", "gemma3-27b-4bit": "Gemma", "qwen2.5-vl-32b-4bit": "Qwen-32B"}
+    order = [(m, md, c) for m in names for md in ("code", "colour") for c in ("L_txt_labelled", "A_img_grid")]
+    lines = []
+    for m, md, c in order:
+        a = next((x for x in S if (x["model"], x["mode"], x["cond"]) == (m, md, c)), None)
+        if a is None:
+            continue
+        nl, W = a["n_layers"], a["window"]
+        dep = lambda ls: ",".join(f"{l / nl:.1f}" for l in ls)
+        pr = a["profiles"]
+        # largest effect over the layers where the registered rule passed (over the whole window if it failed)
+        mx = lambda key, col, ok: max(pr[key][str(l)][col] for l in (ok or W))
+        cell = lambda v, ok: f"{v:+.2f}" + (r"\,\checkmark" if ok else r"\,$\times$")
+        row = [f"{names[m]}, {md}, {'text' if c[0] == 'L' else 'image'}",
+               cell(mx("diff->minimal", "address", a["H12a"]), a["H12a"]),
+               f"{pr['diff->minimal'][str(max(a['H12a'] or W, key=lambda l: pr['diff->minimal'][str(l)]['address']))]['content']:+.2f}",
+               cell(mx("self->minimal", "stale", a["H12b"]), a["H12b"]),
+               cell(mx("same->noncancel3", "acc", a["H12c"]), a["H12c"]),
+               cell(mx("xdiff->minimal", "address", a["H12d"]), a["H12d"]),
+               (dep(a["H12a"]) or "--"),
+               ("--" if a["H12e"] is None else (r"\checkmark" if a["H12e"] and a["H12e_last"] > 0 else r"$\times$"))]
+        lines.append(" & ".join(row) + r" \\")
+    head = (r"\begin{tabular}{@{}l ccccc c c@{}}" "\n" r"\toprule" "\n"
+            r" & address & content, & own cell & rescue & other format & address at & where, \\" "\n"
+            r"arm & (H12a) & same layer & stale (H12b) & acc.\ (H12c) & (H12d) & depth & then what \\" "\n" r"\midrule" "\n")
+    tex = head + "\n".join(lines) + "\n" r"\bottomrule" "\n" r"\end{tabular}" "\n"
+    open("figures/table_p12.tex", "w").write(tex)
+    print(tex)
+
+
 if os.environ.get("P11_TABLE", "1") == "1":
     p11_table()
+if os.environ.get("P12_TABLE", "1") == "1":
+    p12_table()

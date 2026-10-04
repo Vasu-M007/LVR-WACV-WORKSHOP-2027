@@ -834,7 +834,7 @@ if "p12" in want:
 
     scond = lambda st, cond: cond if st != "xdiff" else {"L_txt_labelled": "A_img_grid", "A_img_grid": "L_txt_labelled"}[cond]
     SUMMARY = []   # per arm: decisions and effects by layer (written to results/p12_summary.json for tables and checks)
-    for m in MECH:
+    for m in MECH + ["qwen2.5-vl-32b-4bit"]:   # the 32B: amendment 23 (labelled text, code answers)
         path = f"results/{m}/p12_address.jsonl"
         if not os.path.exists(path) or os.path.getsize(path) == 0:
             continue

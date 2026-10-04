@@ -537,6 +537,19 @@ Analysis: `analysis/analyse_phase2.py` section `p12`. Jobs `jobs/queue/95_p12_in
 unchanged, last layer transfers). The error typology of existing P1 data (wrong answers concentrate on colours that
 passed through the queried cell) was looked at before this amendment and is exploratory.
 
+## Amendment 23 (Mon 5 Oct 2026, ~01:35 IST, before any of its data): P12 in the 32B (labelled text, code answers)
+**Why.** The 32B is the phase-1 primary model but has no colour-grid mechanism test (its mechanism results use
+photographs). P12 so far: H12a passes in InternVL (text, image) and the 7B text arm, fails in the 7B image arm (content
+transfers); H12b and H12c pass in every arm run. Running the same design on the 32B tests whether the address account
+holds at the largest scale. Only the labelled-text arm fits the remaining GPU time.
+**Design:** exactly Amendment 22 (`experiments/mechanism/p12_address.py`, grids 340–399, `--modes code --conds
+L_txt_labelled`, prefill "Answer: **", 4-bit NF4 as in all 32B runs); the `xdiff` sources are image items as in
+Amendment 22. **Rules:** H12a–H12d exactly as in Amendment 22 for this arm (window ½–0.9 of 64 layers, Bonferroni 99%);
+reported alongside the three models; the "in general" statement of Amendment 22 (labelled-text arm of all three models)
+is unchanged and the 32B is reported as an additional model.
+Jobs: `jobs/queue/98_p12_report.sh` (registered analyses, figures and tables after Gemma), `99_p12_32b.sh`,
+`99_zz_p12_report.sh` (the same after the 32B). Analysis: section `p12` now also reads the 32B file (no rule changed).
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

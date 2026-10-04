@@ -131,8 +131,8 @@ def fig_paint():
     ax.grid(axis="x", color="#eeeeee", lw=0.5)
     h = [plt.Line2D([], [], color=C["ink"], marker="o", ls="", ms=4, mfc="white", label="3 repaints"),
          plt.Line2D([], [], color=C["ink"], marker="o", ls="", ms=4, label="3 swaps"),
-         plt.Line2D([], [], color=C["L_txt_labelled"], lw=1.4, label="labelled text"),
-         plt.Line2D([], [], color=C["A_img_grid"], lw=1.4, label="image")]
+         plt.Line2D([], [], color=C["L_txt_labelled"], lw=1.4, label="labelled-text targets"),
+         plt.Line2D([], [], color=C["A_img_grid"], lw=1.4, label="image targets")]
     fig.legend(handles=h, loc="upper center", ncol=4, frameon=False, fontsize=6.3, handlelength=1.2,
                columnspacing=0.9, bbox_to_anchor=(0.55, 1.07))
     save(fig, "fig_paint")
@@ -452,8 +452,8 @@ def fig_heads(model="internvl3.5-8b", title="InternVL3.5-8B"):
          plt.Line2D([], [], color=C["ink"], ls="--", lw=1, marker="o", mfc="white", ms=3, label="other modality's heads"),
          plt.Line2D([], [], color=C["muted"], ls=":", lw=1, label="random heads"),
          plt.Line2D([], [], color=C["ink"], ls=(0, (3, 2)), lw=0.6, label="all heads"),
-         plt.Line2D([], [], color=C["L_txt_labelled"], marker="o", ls="", ms=3, label="labelled text"),
-         plt.Line2D([], [], color=C["A_img_grid"], marker="s", ls="", ms=3, label="image")]
+         plt.Line2D([], [], color=C["L_txt_labelled"], marker="o", ls="", ms=3, label="labelled-text targets"),
+         plt.Line2D([], [], color=C["A_img_grid"], marker="s", ls="", ms=3, label="image targets")]
     fig.legend(handles=h, loc="upper center", ncol=6, frameon=False, fontsize=6, handlelength=1.8,
                bbox_to_anchor=(0.5, -0.05))
     fig.suptitle(title, x=0.02, ha="left", fontsize=8.5, y=1.04)
@@ -530,7 +530,100 @@ def fig_mechanism():
     save(fig, "fig_mechanism")
 
 
-FIGS = {"signflip": fig_signflip, "operations": fig_operations, "knockout": fig_knockout, "timing": fig_timing,
+def _p12_effects(m):
+    """Per-row effects of the P12 patches (as analysis section p12): hit of each prediction minus the no-patch hit."""
+    import random as _r
+    from gridsim.grid import make_codebook
+    path = f"results/{m}/p12_address.jsonl"
+    if not os.path.exists(path):
+        return None
+    d = pd.read_json(path, lines=True).drop_duplicates("id", keep="last")
+    d = d[d.family != "source"]
+    key = ["mode", "cond", "family", "grid", "q", "src"]
+    base = d[d.stype == "none"].set_index(key)[["pred", "top"]].rename(columns={"pred": "b_pred", "top": "b_top"})
+    x = d[d.stype != "none"].join(base, on=key)
+    x["layer"] = x.layer.astype(int)
+    cbs = {g: make_codebook(_r.Random(f"code-{g}"))[0] for g in x.grid.unique()}
+    x["letter_key"] = [None if not isinstance(l, str) else {v: c for c, v in cbs[g].items()}.get(l, "x:" + l)
+                       for l, g in zip(x.letter, x.grid)]
+    for p, k in (("address", "address"), ("content", "content"), ("index", "index"), ("letter", "letter_key")):
+        kv = x[k].where(x[k].notna(), None)
+        isx = kv.astype(str).str.startswith("x:")
+        h = kv.notna() & np.where(isx, x.top == kv, x.pred == kv)
+        b = kv.notna() & np.where(isx, x.b_top == kv, x.b_pred == kv)
+        x[f"e_{p}"] = h.astype(float) - b.astype(float)
+    x["e_acc"] = x.correct.astype(float) - (x.b_pred == x.target).astype(float)
+    x["e_stale"] = x.stale.astype(float) - (x.b_pred == x.orig).astype(float)
+    ks = lambda r: [r["address"], r["content"]] + ([r["index"], r["letter_key"]] if r["mode"] == "code" else [])
+    x["dset"] = [len(set(ks(r))) == len(ks(r)) for _, r in x.iterrows()]
+    return x
+
+
+def _band(z, col, n=1000, seed=0):
+    grids = np.array(sorted(z.grid.unique()))
+    gi = z.grid.map({g: i for i, g in enumerate(grids)}).to_numpy()
+    s = np.bincount(gi, weights=z[col].to_numpy(float), minlength=len(grids))
+    c = np.bincount(gi, minlength=len(grids)).astype(float)
+    w = np.random.default_rng(seed).multinomial(len(grids), [1 / len(grids)] * len(grids), size=n)
+    v = (w @ s) / np.maximum(w @ c, 1e-9)
+    return s.sum() / c.sum(), np.percentile(v, 2.5), np.percentile(v, 97.5)
+
+
+def fig_p12(mode="code"):
+    """P12: what the question carries. Effects of patching the question positions from another item, by depth."""
+    rows = [("internvl3.5-8b", "InternVL3.5-8B"), ("qwen2.5-vl-7b", "Qwen2.5-VL-7B"), ("gemma3-27b-4bit", "Gemma-3-27B"),
+            ("qwen2.5-vl-32b-4bit", "Qwen2.5-VL-32B")]
+    data = [(m, lab, _p12_effects(m)) for m, lab in rows]
+    data = [(m, lab, x[x["mode"] == mode]) for m, lab, x in data if x is not None and (x["mode"] == mode).any()]
+    cols = [("diff", "minimal", "(a) source answers another cell"), ("xdiff", "minimal", "(b) same, source in other format"),
+            ("self", "minimal", "(c) source's cell unmoved"), ("same", "noncancel3", "(d) correct cell, into 3 swaps")]
+    fig, axes = plt.subplots(len(data), len(cols), figsize=(COL2, 1.2 * len(data) + 0.3), sharex=True, sharey=True,
+                             squeeze=False, gridspec_kw={"wspace": 0.12, "hspace": 0.35})
+    LS = {"L_txt_labelled": "-", "A_img_grid": "--"}
+    for r, (m, lab, x) in enumerate(data):
+        for c, (st, fam, title) in enumerate(cols):
+            ax = axes[r][c]
+            z0 = x[(x.stype == st) & (x.family == fam)]
+            for cond in ("L_txt_labelled", "A_img_grid"):
+                z = z0[z0.cond == cond]
+                if z.empty:
+                    continue
+                L = sorted(z.layer.unique())
+                nl = int(z.n_layers.iloc[0])
+                xs = [l / nl for l in L]
+                if st in ("diff", "xdiff"):
+                    lines = [("e_address", C["correct"], "address")] + ([("e_letter", C["muted"], "letter")] if mode == "code"
+                                                                          else [("e_content", C["muted"], "content")])
+                    zz = z[z.dset]
+                elif st == "self":
+                    lines, zz = [("e_stale", C["stale"], "stale")], z
+                else:
+                    lines, zz = [("e_acc", C["correct"], "accuracy"), ("e_stale", C["stale"], "stale")], z
+                for col, colr, _ in lines:
+                    est = [_band(zz[zz.layer == l], col) for l in L]
+                    ax.plot(xs, [e[0] for e in est], LS[cond], color=colr, lw=1.1)
+                    if cond == "L_txt_labelled":
+                        ax.fill_between(xs, [e[1] for e in est], [e[2] for e in est], color=colr, alpha=0.15, lw=0)
+            ax.axhline(0, color="#cccccc", lw=0.5)
+            ax.axvspan(0.5, 0.9, color="#f3f3f3", zorder=-1)
+            if r == 0:
+                ax.set_title(title, fontsize=7, loc="left")
+            if c == 0:
+                ax.set_ylabel(f"{lab}\nchange in share", fontsize=6.6)
+            if r == len(data) - 1:
+                ax.set_xlabel("patched at depth", fontsize=6.6)
+            ax.set_ylim(-1.05, 1.05)
+            ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+    h = [plt.Line2D([], [], color=C["correct"], lw=1.1, label="target's colour at the source's answer cell (address)"),
+         plt.Line2D([], [], color=C["muted"], lw=1.1, label="source's code letter" if mode == "code" else "source's colour (content)"),
+         plt.Line2D([], [], color=C["stale"], lw=1.1, label="stale answers (queried cell's original)"),
+         plt.Line2D([], [], color=C["ink"], lw=1.1, ls="-", label="labelled-text targets"),
+         plt.Line2D([], [], color=C["ink"], lw=1.1, ls="--", label="image targets")]
+    fig.legend(handles=h, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.99), fontsize=6.2)
+    save(fig, f"fig_p12_{mode}")
+
+
+FIGS = {"p12": fig_p12, "p12colour": lambda: fig_p12("colour"), "signflip": fig_signflip, "operations": fig_operations, "knockout": fig_knockout, "timing": fig_timing,
         "written": fig_written, "heads": fig_heads, "heads_gemma": lambda: fig_heads("gemma3-27b-4bit", "Gemma-3-27B"),
         "paint": fig_paint, "order": fig_order, "photo": fig_photo, "mechanism": fig_mechanism}
 if __name__ == "__main__":
