@@ -419,14 +419,14 @@ check("P12 7B code text address 0.7", "+0.18", p12("7B", "code", L_, D, 0.7, "ad
 check("P12 7B code text address 0.8", "+0.25", p12("7B", "code", L_, D, 0.8, "address"))
 # content / index never above 0.03 in the window, where H12a passed (code arms)
 cmax = max(max(P12[(MOD[m], "code", c)]["profiles"][D][str(l)][k] for l in P12[(MOD[m], "code", c)]["window"] for k in ("content", "index"))
-           for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("GEM", L_)))
+           for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("GEM", L_), ("32B", L_)))
 check("P12 content/index max (H12a arms)", "0.03", cmax)
-def _peak(m, c):
-    a = P12[(MOD[m], "code", c)]
-    return max(a["H12a"], key=lambda l: a["profiles"][D][str(l)]["address"])
-amax = max(abs(P12[(MOD[m], "code", c)]["profiles"][SAME][str(_peak(m, c))]["acc"]) for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("GEM", L_)))
+def _first(m, c):
+    return min(P12[(MOD[m], "code", c)]["H12a"])
+amax = max(abs(P12[(MOD[m], "code", c)]["profiles"][SAME][str(_first(m, c))]["acc"])
+           for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("GEM", L_), ("32B", L_)))
 check("P12 same-cell source accuracy change at H12a layers", "0.02", amax)
-let = [p12(m, "code", c, D, 0.9, "letter") for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("7B", A_), ("GEM", L_), ("GEM", A_))]
+let = [p12(m, "code", c, D, 0.9, "letter") for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("7B", A_), ("GEM", L_), ("GEM", A_), ("32B", L_))]
 check("P12 letter at 0.9 min", "+0.70", min(let)); check("P12 letter at 0.9 max", "+0.94", max(let))
 # 7B image exception
 d7 = load("7B", "p12_address")
@@ -503,6 +503,14 @@ check("P12 Gemma image xdiff best", "+0.27", p12_best("GEM", "code", A_, X, "add
 check("P12 self Gemma code image", "+0.51", p12_best("GEM", "code", A_, SELF, "stale", "H12b"))
 check("P12 rescue Gemma code image", "0.22", p12_best("GEM", "code", A_, RES, "acc", "H12c"))
 assert all(a["H12b"] and a["H12c"] for a in P12.values()), "H12b/H12c must pass in every arm (text says 'in every arm')"
+
+check("P12 32B address 0.7", "+0.17", p12("32B", "code", L_, D, 0.7, "address"))
+check("P12 32B address 0.8", "+0.64", p12("32B", "code", L_, D, 0.8, "address"))
+check("P12 32B xdiff best", "+0.37", p12_best("32B", "code", L_, X, "address", "H12d"))
+check("P12 self 32B", "+0.80", p12_best("32B", "code", L_, SELF, "stale", "H12b"))
+check("P12 rescue 32B", "0.49", p12_best("32B", "code", L_, RES, "acc", "H12c"))
+_b = P12[(MOD["32B"], "code", L_)]
+check("P12 rescue 32B stale", "-0.28", _b["profiles"][RES][str(max(_b["H12c"], key=lambda l: _b["profiles"][RES][str(l)]["acc"]))]["stale"])
 
 # --------------------------------------------------------------------------------------------- text snippets
 for s in ["$+0.218$ $[+0.180, +0.260]$"]:

@@ -5,8 +5,8 @@ experiment chosen to separate the live mechanistic accounts (P12, Amendment 22),
 what survived. Every paper below was opened at its arXiv / ACL Anthology / venue page; every number comes from
 `results/` through the registered analyses (`analysis/analyse_phase2.py`, sections up to `p12`) or `paper/verify_paper.py`.
 
-**Status (5 Oct, 04:20 IST):** P12 complete in InternVL, the 7B and Gemma (10 arms); the 32B arm (amendment 23) is
-running. Registered outcomes: H12a (address beats colour, letter and list position) holds in the labelled-text arm of all
+**Status (5 Oct, 04:20 IST):** P12 complete in InternVL, the 7B and Gemma (10 arms); the 32B arm (amendment 23) passed
+H12a (+0.64 at 0.8 depth), H12b, H12c and H12d (image→text +0.37). Registered outcomes: H12a (address beats colour, letter and list position) holds in the labelled-text arm of all
 three models — the registered test of generality — and in InternVL's image arm; it fails in the 7B and Gemma image arms,
 where the source's colour also transfers. H12b (an unmoved cell's question state makes targets stale) and H12c (a
 correct address repairs 3-swap targets) hold in all ten arms. H12d (address across formats, codes): image→text in
@@ -64,7 +64,7 @@ Not run, with reasons: alias/addressability, rendered text, a fifth architecture
   queried cell itself): copying an unmoved-cell question state produces it in every arm, and a correct address repairs
   failing 3-swap items in every arm. Scope: the address beats the colour with text states in all three models and with images in
   InternVL; with images the 7B and Gemma also carry the colour at the question; cross-format transfer is partial with
-  codes (registered claim fails) and complete with colour words. [32B pending]
+  codes (registered claim fails) and complete with colour words. The 32B (labelled text) passes every test.
 - **Ambitious — NOT SUPPORTED.** A modality-independent pointer explains both the stale error and the format effect.
   The cross-format transfer fails its registered rule, and the format link is one exploratory early-layer observation.
 
