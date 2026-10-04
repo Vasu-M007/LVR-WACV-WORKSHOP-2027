@@ -409,6 +409,76 @@ def p12_best(m, mode, cond, key, col, rule):
     a = P12[(MOD[m], mode, cond)]
     return max(a["profiles"][key][str(l)][col] for l in (a[rule] or a["window"]))
 
+L_, A_ = "L_txt_labelled", "A_img_grid"
+D, X, SELF, RES, SAME = "diff->minimal", "xdiff->minimal", "self->minimal", "same->noncancel3", "same->minimal"
+# address at 0.6 / 0.7 / 0.8 depth (registered window layers)
+check("P12 IVL code text address 0.6", "+0.13", p12("IVL", "code", L_, D, 0.6, "address"))
+check("P12 IVL code text address 0.7", "+0.26", p12("IVL", "code", L_, D, 0.7, "address"))
+check("P12 IVL code image address 0.6", "+0.23", p12("IVL", "code", A_, D, 0.6, "address"))
+check("P12 7B code text address 0.7", "+0.18", p12("7B", "code", L_, D, 0.7, "address"))
+check("P12 7B code text address 0.8", "+0.25", p12("7B", "code", L_, D, 0.8, "address"))
+# content / index never above 0.03 in the window, where H12a passed (code arms)
+cmax = max(max(P12[(MOD[m], "code", c)]["profiles"][D][str(l)][k] for l in P12[(MOD[m], "code", c)]["window"] for k in ("content", "index"))
+           for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_)))
+check("P12 content/index max (H12a arms)", "0.03", cmax)
+amax = max(abs(P12[(MOD[m], "code", c)]["profiles"][SAME][str(l)]["acc"]) for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_))
+           for l in P12[(MOD[m], "code", c)]["H12a"])
+check("P12 same-cell source accuracy change at H12a layers", "0.02", amax)
+let = [p12(m, "code", c, D, 0.9, "letter") for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("7B", A_))]
+check("P12 letter at 0.9 min", "+0.70", min(let)); check("P12 letter at 0.9 max", "+0.88", max(let))
+# 7B image exception
+d7 = load("7B", "p12_address")
+none7 = d7[(d7.stype == "none") & (d7["mode"] == "code") & (d7.cond == A_) & (d7.family == "minimal")]
+check("P12 7B image 1-swap accuracy", "0.22", none7.correct.mean())
+check("P12 7B image content 0.8", "+0.18", p12("7B", "code", A_, D, 0.8, "content"))
+check("P12 7B image address 0.8", "-0.10", p12("7B", "code", A_, D, 0.8, "address"))
+# correct sources only (exploratory), 0.8 depth: recompute from rows
+z = d7[(d7["mode"] == "code") & (d7.cond == A_) & (d7.family == "minimal") & (d7.stype == "diff") & (d7.layer == 22) & (d7.s_correct == True)]
+b = none7.set_index(["grid", "q", "src"]).pred
+zb = z.join(b.rename("b_pred"), on=["grid", "q", "src"])
+from gridsim.grid import make_codebook
+import random as _rnd
+ok = zb.address != zb.content
+zb = zb[ok]
+# distinct predictions as in the registered analysis: address, content, index, letter key
+def _lk(r):
+    inv = {v: c for c, v in make_codebook(_rnd.Random(f"code-{r.grid}"))[0].items()}
+    return inv.get(r.letter, "x:" + r.letter)
+zb = zb.assign(lk=zb.apply(_lk, axis=1))
+zb = zb[[len({r.address, r.content, r["index"], r.lk}) == 4 for _, r in zb.iterrows()]]
+check("P12 7B image correct sources address 0.8", "+0.17", ((zb.pred == zb.address).astype(float) - (zb.b_pred == zb.address)).mean())
+check("P12 7B image correct sources content 0.8", "+0.10", ((zb.pred == zb.content).astype(float) - (zb.b_pred == zb.content)).mean())
+# colour words
+check("P12 IVL colour text address 0.6", "+0.41", p12("IVL", "colour", L_, D, 0.6, "address"))
+check("P12 IVL colour text address 0.7", "+0.52", p12("IVL", "colour", L_, D, 0.7, "address"))
+check("P12 IVL colour image address 0.6", "+0.20", p12("IVL", "colour", A_, D, 0.6, "address"))
+check("P12 7B colour text address 0.7", "+0.43", p12("7B", "colour", L_, D, 0.7, "address"))
+check("P12 7B colour text address 0.8", "+0.85", p12("7B", "colour", L_, D, 0.8, "address"))
+check("P12 IVL colour text content 0.8", "+0.56", p12("IVL", "colour", L_, D, 0.8, "content"))
+check("P12 IVL colour text content last", "+0.85", p12("IVL", "colour", L_, D, 1.0, "content"))
+check("P12 7B colour text content 0.9", "+0.74", p12("7B", "colour", L_, D, 0.9, "content"))
+# across formats
+check("P12 IVL code text xdiff 0.6", "+0.28", p12("IVL", "code", L_, X, 0.6, "address"))
+check("P12 IVL colour text xdiff 0.6", "+0.28", p12("IVL", "colour", L_, X, 0.6, "address"))
+check("P12 7B colour text xdiff 0.8", "+0.50", p12("7B", "colour", L_, X, 0.8, "address"))
+check("P12 IVL colour image xdiff 0.6", "+0.23", p12("IVL", "colour", A_, X, 0.6, "address"))
+check("P12 IVL code image xdiff 0.6", "+0.11", p12("IVL", "code", A_, X, 0.6, "address"))
+# own cell -> stale (largest over passing layers) and rescue
+check("P12 self IVL code text", "+0.52", p12_best("IVL", "code", L_, SELF, "stale", "H12b"))
+check("P12 self IVL code image", "+0.42", p12_best("IVL", "code", A_, SELF, "stale", "H12b"))
+check("P12 self 7B code text", "+0.47", p12_best("7B", "code", L_, SELF, "stale", "H12b"))
+check("P12 self 7B code image", "+0.33", p12_best("7B", "code", A_, SELF, "stale", "H12b"))
+check("P12 self IVL colour text", "+0.82", p12_best("IVL", "colour", L_, SELF, "stale", "H12b"))
+check("P12 self 7B colour text", "+0.83", p12_best("7B", "colour", L_, SELF, "stale", "H12b"))
+check("P12 rescue IVL code text", "0.32", p12_best("IVL", "code", L_, RES, "acc", "H12c"))
+check("P12 rescue 7B code text", "0.36", p12_best("7B", "code", L_, RES, "acc", "H12c"))
+check("P12 rescue IVL code image", "0.15", p12_best("IVL", "code", A_, RES, "acc", "H12c"))
+check("P12 rescue 7B code image", "0.16", p12_best("7B", "code", A_, RES, "acc", "H12c"))
+check("P12 rescue IVL colour text", "0.37", p12_best("IVL", "colour", L_, RES, "acc", "H12c"))
+check("P12 rescue 7B colour text", "0.73", p12_best("7B", "colour", L_, RES, "acc", "H12c"))
+check("P12 rescue IVL code text stale", "-0.55", P12[(MOD["IVL"], "code", L_)]["profiles"][RES][str(max(P12[(MOD["IVL"], "code", L_)]["H12c"], key=lambda l: P12[(MOD["IVL"], "code", L_)]["profiles"][RES][str(l)]["acc"]))]["stale"])
+check("P12 rescue 7B code text stale", "-0.60", P12[(MOD["7B"], "code", L_)]["profiles"][RES][str(max(P12[(MOD["7B"], "code", L_)]["H12c"], key=lambda l: P12[(MOD["7B"], "code", L_)]["profiles"][RES][str(l)]["acc"]))]["stale"])
+
 # --------------------------------------------------------------------------------------------- text snippets
 for s in ["$+0.218$ $[+0.180, +0.260]$"]:
     intex(s)
