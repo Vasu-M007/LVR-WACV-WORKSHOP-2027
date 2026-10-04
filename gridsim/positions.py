@@ -56,7 +56,8 @@ def char_spans(it):
     mark = next((m for m in ("Color codes:", "Object codes:") if m in p), "After all the operations")   # objects: P10
     r0 = p.index(mark)
     a0 = p.index("Apply the following operations")
-    spans = {"steps": (s0, r0), "readout": (r0, len(p)), "instruction": (a0, s0 - 1)}
+    spans = {"steps": (s0, r0), "readout": (r0, len(p)), "instruction": (a0, s0 - 1),
+             "question": (p.find("After all the operations") if "After all the operations" in p else r0, len(p))}   # P11
     if it["cond"] == "L_txt_labelled":
         for k in range(9):
             line = f"{NAMES[k]}: {it['names'][k]}"
@@ -66,7 +67,7 @@ def char_spans(it):
 
 
 def positions(sc, it, ids_b, cell_tok):
-    """({cell: positions}, {"steps"|"readout"|"instruction": positions}) in the padded batch row ids_b."""
+    """({cell: positions}, {"steps"|"readout"|"instruction"|"question"|"codelist": positions}) in the padded batch row ids_b."""
     chat = sc.chat_text(it["prompt"], it["image"] is not None)
     tail = chat[chat.index(it["prompt"]):]
     enc = sc.tok(tail, add_special_tokens=False, return_offsets_mapping=True)
@@ -78,6 +79,13 @@ def positions(sc, it, ids_b, cell_tok):
     pos = {"steps": tok_in(*sp["steps"]), "readout": tok_in(sp["readout"][0], len(tail)),
            "instruction": tok_in(*sp["instruction"])}
     assert pos["readout"][-1] == len(ids_b) - 1, "the readout route must end at the answer position"
+    # P11 split of the readout: the question (from "After all the operations" to the answer position, chat tail and
+    # prefill included) and the code list before it (empty in colour mode); a token straddling the boundary goes to the
+    # question, and the two parts partition the readout.
+    qs = set(tok_in(sp["question"][0], len(tail)))
+    pos["question"] = [p for p in pos["readout"] if p in qs]
+    pos["codelist"] = [p for p in pos["readout"] if p not in qs]
+    assert pos["question"] and pos["question"][-1] == len(ids_b) - 1
     if it["cond"] == "L_txt_labelled":
         cells = {k: tok_in(*sp[k]) for k in range(9)}
     else:

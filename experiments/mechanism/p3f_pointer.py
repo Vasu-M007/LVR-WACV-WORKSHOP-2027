@@ -7,8 +7,11 @@ minimal + noncancel3. If the stale answer is the lookup landing on the queried c
 missing, hiding the steps should push answers to the queried cell's original colour; the layer at which hiding the
 steps stops mattering dates the arrival of the move information at the question.
 
-Usage: python experiments/mechanism/p3f_pointer.py --model internvl3.5-8b [--conds L_txt_labelled A_img_grid] [--limit 8]
-Writes results/<model>/p3f_pointer.jsonl (p3f_pointer_smoke.jsonl with --limit)."""
+Amendment 21 (P11b) adds --mode colour (answer with the colour word; no code list, so the readout is the question,
+chat tail, prefill and answer position), on the same items.
+
+Usage: python experiments/mechanism/p3f_pointer.py --model internvl3.5-8b [--mode colour] [--conds L_txt_labelled A_img_grid] [--limit 8]
+Writes results/<model>/p3f_pointer[_colour].jsonl (..._smoke.jsonl with --limit)."""
 import argparse
 import json
 import os
@@ -29,6 +32,7 @@ ap.add_argument("--fracs", nargs="+", type=float, default=[0, 0.25, 0.5, 0.75])
 ap.add_argument("--conds", nargs="+", default=["L_txt_labelled", "A_img_grid"])
 ap.add_argument("--bs", type=int, default=16)
 ap.add_argument("--limit", type=int, default=0)
+ap.add_argument("--mode", choices=["code", "colour"], default="code")
 a = ap.parse_args()
 
 lo, hi = map(int, a.grids.split("-"))
@@ -36,9 +40,9 @@ sc = Scorer(a.model, answer_prefix=a.prefix)
 NL = sc.model.config.text_config.num_hidden_layers
 LAYERS = sorted({int(round(f * NL)) for f in a.fracs})
 CELL_TOK = cell_tokens(image_side(sc))
-out = f"results/{a.model}/p3f_pointer{'_smoke' if a.limit else ''}.jsonl"
+out = f"results/{a.model}/p3f_pointer{'_colour' if a.mode == 'colour' else ''}{'_smoke' if a.limit else ''}.jsonl"
 done = {json.loads(l)["id"] for l in open(out)} if os.path.exists(out) and not a.limit else set()
-items = {c: build(sc, GridSpace(3), c, range(lo, hi + 1)) for c in a.conds}
+items = {c: build(sc, GridSpace(3), c, range(lo, hi + 1), mode=a.mode) for c in a.conds}
 if a.limit:
     items = {c: v[:a.limit] for c, v in items.items()}
 runs = [("none", None)] + [(k, l) for l in LAYERS for k in ("steps", "instruction")]

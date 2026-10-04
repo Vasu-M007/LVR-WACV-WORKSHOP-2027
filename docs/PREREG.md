@@ -422,6 +422,61 @@ spread over more of them (64 = 2.5% of its 2560 heads)? Design: the same procedu
 the same photo items and knockout (`p10_objects.py --hk 256`). Read as "spread out" if top-256 − random-256 is clearly
 positive for both arms' heads; as "photo lookup not carried by colour-chosen heads" if not.
 
+## Amendment 21 (Sun 4 Oct 2026, 18:45 IST, before any of its data): read-out anatomy (P11a, P11b) and the anchoring test (P9c)
+**Why (observed in data already reported, re-read during the paper review).** (1) The "readout" route of P3c/P3e/P3f is
+the code list ("Color codes: purple = K, ...") **plus** the question. The code list names all nine colours, so its
+tokens may themselves read the grid; the P3e head scores average over it, which would explain why the top heads
+attend to an uninvolved cell nearly as much as to the queried one (ratio 1.1). (2) The timing of the entry fetch
+depends on the answer format: with codes, hiding the queried entry from half depth leaves InternVL's labelled-text
+stale share near normal (0.733 vs 0.803); with colour words (no code list) hiding it from **3/4** depth still removes
+the stale answers (InternVL 0.285 → 0.008; 7B 0.715 → 0.000; P3c colour mode, same items). So "entries are fetched
+in the first half" is a property of code answers, and the move-information timing (P3f) was measured with codes only.
+(3) The account of the prompt-order effect (P9/P9b: naming the cell after the state raises stale answers in the 7B
+image arm, InternVL image arm and Gemma text arm) is untested.
+
+**P11a: which part of the read-out reads the original state** (`experiments/mechanism/p11_readout.py --stage
+split`; code mode; the P3c items, grids 220–279, `noncancel3`, 600 items per arm; InternVL and Gemma arms L and A, the
+7B arm L; prefills as in P3c). The readout is split into the **code list** (from "Color codes:" to the question) and
+the **question** (from "After all the operations" to the answer position; chat tail and prefill included; a token
+straddling the boundary goes to the question). Knockouts in all heads from text layer ℓ: the queried entry (q) and the
+correct entry (src) hidden from either part at ℓ = 0 and ℓ = half depth; a control cell (P3c's rule) and the numbered
+swap steps hidden from either part at ℓ = 0; one unmasked pass (13 runs per arm).
+**Primaries (per model and arm; both reported):** Q: stale(ctl hidden from the question) − stale(q hidden from the
+question) > 0 → "the question itself reads the original entry"; C: the same with the code list → "the code list reads
+the original entry" (grid bootstrap, CI > 0). A part reads the original entry **in general** if it passes in the
+labelled-text arm of all three models. **Secondary:** each part's share of the whole read-out's effect (P3c, same
+items); the correct-entry contrasts (accuracy drop); steps hidden from each part (stale increase); the effects from half
+depth (which part's fetch is early); agreement of the unmasked pass with P3c's.
+**Exploratory measurement** (`--stage record`; the P3e items, `minimal` + `noncancel3`, same arms; nothing changed):
+per layer and head, the mean attention from the code-list positions and from the question positions to the queried,
+correct and control entries; cell specificity of each part's top heads ((q+src)/2 : ctl) and the text–image head
+correlations per part.
+
+**P11b: move-information timing with colour-word answers** (`experiments/mechanism/p3f_pointer.py --mode colour`; the
+P3f/P3c items, grids 220–279, `minimal` + `noncancel3`; InternVL and the 7B, arm L, the two models with colour-mode
+P3c data; Gemma's labelled-text colour stale share is 0.05). P3f's design: the readout (here the question) hidden from
+the numbered swap steps, or from the instruction sentence (control), from ℓ at 0, ¼, ½, ¾ of depth.
+**Primary (per model, pooled families, as P3f):** stale(steps, ℓ ≥ 0) − stale(instruction, ℓ ≥ 0) > 0 → without the
+steps the colour answer is the original colour. **Secondary (ordering, same items as P3c colour):** at ℓ = ¾, entry
+effect (P3c: stale(control) − stale(queried)) CI > 0 and step effect not → "entries are read after the move
+information" (order reversed relative to codes); at ℓ = ½, step effect CI > 0 and entry effect not → "entries first, as
+with codes"; otherwise no ordering is claimed. Effects by starting layer reported for both.
+
+**P9c: does the after-state preface read the queried entry early?** (`experiments/phase2/p9c_anchor.py`; code mode;
+the P9/P9b items, grids 280–339, `noncancel3`; the three cells where naming after the state raised stale answers:
+the 7B image arm, InternVL image arm, Gemma text arm; prefills as in P9b). The P9/P9b prefaces at the after-state
+position (text: between the state lines and the operations instruction; image: the first text after the image), with,
+in all heads from layer 0, the preface tokens prevented from attending to the queried cell's entry (q) or to a control
+cell's entry (ctl), or no knockout; both prefaces (6 runs per cell).
+**Primary (per cell):** stale(named preface, ctl hidden) − stale(named preface, q hidden) > 0 → the named preface
+reads the queried entry, and that raises stale answers. **Secondary:** replication of the excess, stale(named, none) −
+stale(neutral, none); the difference-in-differences against the neutral preface; the share of the excess removed.
+The paper calls the order effect "explained by the early fetch" only if the primary passes in at least two of the
+three cells; otherwise the order section keeps "consistent with, not tested".
+
+Analyses: `analysis/analyse_phase2.py` sections `p11`, `p11b`, `p9c`. Jobs `jobs/queue/91_p11_internvl.sh`,
+`92_p11_7b.sh`, `93_p11_gemma.sh`. Smoke tests ran on practice grid 0 only (token spans checked; no test data).
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

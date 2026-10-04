@@ -14,7 +14,7 @@ MODELS = ["qwen2.5-vl-32b-4bit", "internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-
 P = ["minimal", "noncancel3"]
 out = io.StringIO()
 log = lambda *a: print(*a, file=out, flush=True)
-want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7", "p8", "p9", "p9b", "p10"}
+want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7", "p8", "p9", "p9b", "p10", "p11", "p11b", "p9c"}
 
 
 def load(path):
@@ -674,6 +674,141 @@ if "p10" in want:
                             f" | text-arm top-{hk} {fmt(hd['txt'])} | random-{hk} {fmt(hd['rand'])}")
                         log(f"  {'':5s} {'':10s}   image top-{hk} - random {fmt(hd['img'] - hd['rand'])} | text top-{hk} - random"
                             f" {fmt(hd['txt'] - hd['rand'])} | all heads {fmt(s0)}")
+
+# ------------------------------------------------------------------ P11a / P11b / P9c (amendment 21)
+item_key = lambda ids: ids.str.split("|").str[-4:].str.join("|")   # grid|family|seq|q, shared by every item id
+MECH = ["internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-4bit"]
+
+if "p11" in want:
+    log("\n" + "=" * 100 + "\nP11a: which part of the read-out reads the original state (code mode, P3c items, grids 220-279,"
+        " noncancel3)\n" + "=" * 100)
+    passes = {"question": [], "codelist": []}
+    for m in MECH:
+        d, c3 = load(f"results/{m}/p11_split.jsonl"), load(f"results/{m}/p3c_knockout.jsonl")
+        if d is None or (d.groupby("cond").size() != 13 * 600).any():
+            continue   # missing or still running
+        d["layer"] = d.layer.fillna(-1).astype(int)
+        d["cm"] = d.key + "@" + d.route.fillna("-") + "@" + d.layer.astype(str)
+        half = int(d.layer[d.layer > 0].min())
+        log(f"\n## {m}  (half depth = layer {half})")
+        for cond in sorted(d.cond.unique()):
+            x = d[d.cond == cond]
+            full = c3[(c3.cond == cond) & (c3.family == "noncancel3") & ((c3.cell == "none") | ((c3.route == "readout") & (c3.layer == 0)))]
+            full = full.assign(cm="p3c_" + full.cell)
+            n0, p0 = x[x.cm == "none@-@-1"], full[full.cm == "p3c_none"]
+            agree = (n0.assign(k=item_key(n0.id)).set_index("k").pred == p0.assign(k=item_key(p0.id)).set_index("k").pred).mean()
+            B = Boot(pd.concat([x, full], ignore_index=True).assign(cond=lambda z: z.cm))
+            r = lambda cm, col="correct": B.rate(cm, ["noncancel3"], col)
+            log(f"  {cond[:5]}: none acc {r('none@-@-1')[0]:.3f} stale {r('none@-@-1', 'capture')[0]:.3f} | same answer as the P3c"
+                f" unmasked pass on {agree:.3f} of items")
+            red_full = r("p3c_control", "capture") - r("p3c_source", "capture")
+            drop_full = r("p3c_control") - r("p3c_target")
+            for route in ("question", "codelist"):
+                red = r(f"ctl@{route}@0", "capture") - r(f"q@{route}@0", "capture")
+                drop = r(f"ctl@{route}@0") - r(f"src@{route}@0")
+                stp = r(f"steps@{route}@0", "capture") - r(f"ctl@{route}@0", "capture")
+                ok = ci(red)[1] > 0
+                if cond == "L_txt_labelled":
+                    passes[route].append(ok)
+                verdict = {"question": " => the question itself reads the original entry",
+                           "codelist": " => the code list reads the original entry"}[route] if ok else " => not shown"
+                log(f"    queried entry hidden from the {route:8s} (l>=0): stale {r(f'q@{route}@0', 'capture')[0]:.3f}; "
+                    f"stale(ctl) - stale(q) {fmt(red)}  <- PRIMARY{verdict}")
+                log(f"      share of the whole read-out's effect (P3c, same items) {fmt(red / np.maximum(red_full, 1e-9))}"
+                    f" | from half depth: stale {r(f'q@{route}@{half}', 'capture')[0]:.3f}, reduction "
+                    f"{fmt(r(f'ctl@{route}@0', 'capture') - r(f'q@{route}@{half}', 'capture'))}")
+                log(f"      correct entry hidden: acc {r(f'src@{route}@0')[0]:.3f}, acc(ctl) - acc(src) {fmt(drop)} (share "
+                    f"{fmt(drop / np.maximum(drop_full, 1e-9))}) | from half depth: acc {r(f'src@{route}@{half}')[0]:.3f}")
+                log(f"      steps hidden: stale {r(f'steps@{route}@0', 'capture')[0]:.3f}, acc {r(f'steps@{route}@0')[0]:.3f};"
+                    f" stale(steps) - stale(ctl) {fmt(stp)}")
+    if passes["question"]:
+        log(f"\n  labelled text, models passing: question {sum(passes['question'])} of {len(passes['question'])}, code list "
+            f"{sum(passes['codelist'])} of {len(passes['codelist'])} (a part 'reads the original entry' in general if it passes in all three)")
+    # exploratory: attention from each part of the readout (P3e items), per head
+    for m in MECH:
+        if not os.path.exists(f"results/{m}/p11_items.jsonl"):
+            continue
+        meta = pd.read_json(f"results/{m}/p11_items.jsonl", lines=True)
+        log(f"\n## {m}: attention from each part of the read-out (EXPLORATORY; P3e items, minimal + noncancel3)")
+        sc_ = {}
+        for cond in sorted(meta.cond.unique()):
+            att = np.load(f"results/{m}/p11_attention_{cond}.npy").astype(np.float32)   # items, layers, heads, route, set
+            for ri, route in enumerate(("codelist", "question")):
+                s = att[:, :, :, ri, :].mean(0)                                          # layers, heads, (q, src, ctl)
+                sc_[(cond, route)] = s
+                tot = s.sum(axis=(0, 1))
+                top = np.argsort(-(s[:, :, 0] + s[:, :, 1]), axis=None)[:16]
+                ratio = np.median([(s[..., 0] + s[..., 1]).flat[i] / 2 / max(s[..., 2].flat[i], 1e-9) for i in top])
+                log(f"  {cond[:5]} {route:8s}: summed attention to q / src / ctl {tot[0]:.2f} / {tot[1]:.2f} / {tot[2]:.2f};"
+                    f" top-16 heads (q+src): median (q+src)/2 : ctl = {ratio:.2f}")
+        if {("L_txt_labelled", "question"), ("A_img_grid", "question")} <= set(sc_):
+            from scipy.stats import spearmanr
+            for route in ("codelist", "question"):
+                L, A = sc_[("L_txt_labelled", route)], sc_[("A_img_grid", route)]
+                rho = lambda f: spearmanr(f(L).ravel(), f(A).ravel())[0]
+                log(f"  text vs image head scores, {route}: rho(q+src) {rho(lambda s: s[..., 0] + s[..., 1]):.2f} | rho(ctl) "
+                    f"{rho(lambda s: s[..., 2]):.2f} | rho(q+src - 2 ctl) {rho(lambda s: s[..., 0] + s[..., 1] - 2 * s[..., 2]):.2f}")
+
+if "p11b" in want:
+    log("\n" + "=" * 100 + "\nP11b: the question without the swap steps, COLOUR-word answers (P3c/P3f items, grids 220-279)\n" + "=" * 100)
+    for m in MECH:
+        d, c3 = load(f"results/{m}/p3f_pointer_colour.jsonl"), load(f"results/{m}/p3c_knockout_colour.jsonl")
+        if d is None or c3 is None:
+            continue
+        d["layer"] = d.layer.fillna(-1).astype(int)
+        layers = sorted(int(v) for v in d.layer[d.layer >= 0].unique())
+        if len(layers) != 4 or d.groupby("cond").size().ne(9 * 1200).any():
+            continue
+        c3["layer"] = c3.layer.fillna(-1).astype(int)
+        log(f"\n## {m}  (layers {layers})")
+        for cond in sorted(d.cond.unique()):
+            x = d[d.cond == cond].assign(cm=lambda z: z.keyset + "@" + z.layer.astype(str))
+            y = c3[(c3.cond == cond) & ((c3.cell == "none") | (c3.route == "readout"))]
+            y = y.assign(cm="p3c_" + y.cell + "@" + y.layer.astype(str))
+            B = Boot(pd.concat([x, y], ignore_index=True).assign(cond=lambda z: z.cm))
+            for fams, name in ((["minimal", "noncancel3"], "pooled"), (["noncancel3"], "noncancel3")):
+                r = lambda cm, col="correct": B.rate(cm, fams, col)
+                dst = r(f"steps@{layers[0]}", "capture") - r(f"instruction@{layers[0]}", "capture")
+                tag = "  <- PRIMARY" if name == "pooled" else ""
+                verdict = ((" => without the steps the colour answer is the original colour" if ci(dst)[1] > 0 else " => not shown")
+                           if tag else "")
+                log(f"  {cond[:5]} {name:10s}: none acc {r('none@-1')[0]:.3f} stale {r('none@-1', 'capture')[0]:.3f} | steps hidden"
+                    f" from l>=0: stale {r(f'steps@{layers[0]}', 'capture')[0]:.3f} | stale(steps) - stale(instruction) {fmt(dst)}{tag}{verdict}")
+                es = {l: r(f"steps@{l}", "capture") - r(f"instruction@{l}", "capture") for l in layers}
+                eq = {l: r(f"p3c_control@{l}", "capture") - r(f"p3c_source@{l}", "capture") for l in layers}
+                et = {l: r(f"p3c_control@{l}") - r(f"p3c_target@{l}") for l in layers}
+                log(f"      effect by starting layer: steps hidden (stale increase) " + " | ".join(f"l>={l} {fmt(es[l])}" for l in layers))
+                log(f"      {'':24s} queried entry hidden (stale reduction, P3c) " + " | ".join(f"l>={l} {fmt(eq[l])}" for l in layers))
+                log(f"      {'':24s} correct entry hidden (accuracy drop, P3c) " + " | ".join(f"l>={l} {fmt(et[l])}" for l in layers))
+                if name == "pooled":
+                    l3, l2 = layers[3], layers[2]
+                    rev = ci(eq[l3])[1] > 0 and not ci(es[l3])[1] > 0
+                    same = ci(es[l2])[1] > 0 and not ci(eq[l2])[1] > 0
+                    log(f"      ordering (secondary): at l>={l3} entry effect {'> 0' if ci(eq[l3])[1] > 0 else 'not shown'}, step effect "
+                        f"{'> 0' if ci(es[l3])[1] > 0 else 'not shown'} => " + ("entries are read AFTER the move information (order reversed vs codes)"
+                        if rev else ("entries first, move information later (as with codes)" if same else "no ordering shown")))
+
+if "p9c" in want:
+    log("\n" + "=" * 100 + "\nP9c: does the after-state preface read the queried entry early? (code mode, grids 280-339, noncancel3)\n" + "=" * 100)
+    for m in MECH:
+        d = load(f"results/{m}/p9c_anchor.jsonl")
+        if d is None or (d.groupby("cond").size() != 6 * 600).any():
+            continue
+        log(f"\n## {m}")
+        for cond in sorted(d.cond.unique()):
+            x = d[d.cond == cond].assign(cond=lambda z: z.variant + "@" + z.key)
+            B = Boot(x)
+            r = lambda cm, col="capture": B.rate(cm, ["noncancel3"], col)
+            log(f"  {cond[:5]}: stale (acc) | named: none {r('query_first@none')[0]:.3f} ({r('query_first@none', 'correct')[0]:.3f}),"
+                f" q hidden {r('query_first@q')[0]:.3f}, ctl hidden {r('query_first@ctl')[0]:.3f} | neutral: none {r('neutral@none')[0]:.3f},"
+                f" q hidden {r('neutral@q')[0]:.3f}, ctl hidden {r('neutral@ctl')[0]:.3f}")
+            prim = r("query_first@ctl") - r("query_first@q")
+            excess = r("query_first@none") - r("neutral@none")
+            did = prim - (r("neutral@ctl") - r("neutral@q"))
+            log(f"    stale(named, ctl hidden) - stale(named, q hidden) {fmt(prim)}  <- PRIMARY"
+                + (" => the named preface reads the queried entry, which raises stale answers" if ci(prim)[1] > 0 else " => not shown"))
+            log(f"    excess of naming after the state (replication of P9/P9b) {fmt(excess)} | difference-in-differences vs the neutral"
+                f" preface {fmt(did)} | share of the excess removed {fmt((r('query_first@none') - r('query_first@q')) / np.maximum(excess, 1e-9))}")
 
 report = out.getvalue()
 open("results/phase2_report.txt", "w").write(report)
