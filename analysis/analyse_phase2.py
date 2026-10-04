@@ -833,6 +833,7 @@ if "p12" in want:
         return f"{v[0]:+.3f} [{lo:+.3f}, {hi:+.3f}]", lo, hi
 
     scond = lambda st, cond: cond if st != "xdiff" else {"L_txt_labelled": "A_img_grid", "A_img_grid": "L_txt_labelled"}[cond]
+    SUMMARY = []   # per arm: decisions and effects by layer (written to results/p12_summary.json for tables and checks)
     for m in MECH:
         path = f"results/{m}/p12_address.jsonl"
         if not os.path.exists(path) or os.path.getsize(path) == 0:
@@ -965,6 +966,18 @@ if "p12" in want:
             xs = xa[(xa.family == "minimal") & (xa.stype == "diff") & xa.dset & (xa.s_correct == True)]
             log("    exploratory, diff with correct sources only: " + " ".join(
                 f"l={l}: addr {xs[xs.layer == l].e_address.mean():+.2f}/cont {xs[xs.layer == l].e_content.mean():+.2f}" for l in W))
+            prof = {}
+            for fam, st in (("minimal", "diff"), ("minimal", "xdiff"), ("minimal", "self"), ("minimal", "same"), ("noncancel3", "same")):
+                zz = xa[(xa.family == fam) & (xa.stype == st)]
+                prof[f"{st}->{fam}"] = {int(l): dict(
+                    **{p: float(zz[(zz.layer == l) & zz.dset][f"e_{p}"].mean()) for p in preds},
+                    acc=float(zz[zz.layer == l].e_acc.mean()), stale=float(zz[zz.layer == l].e_stale.mean()),
+                    n=int((zz.layer == l).sum()), n_distinct=int(((zz.layer == l) & zz.dset).sum())) for l in sorted(zz.layer.unique())}
+            SUMMARY.append(dict(model=m, mode=mode, cond=cond, n_layers=NLm, window=W, positive_control=float(pc),
+                                H12a=pa, H12b=pb, H12c=pcx, H12d=pdx, H12e=(pe if mode == "colour" else None),
+                                H12e_last=(float(s_last.split()[0]) if mode == "colour" else None), profiles=prof))
+    with open("results/p12_summary.json", "w") as fh:
+        json.dump(SUMMARY, fh, indent=1)
 
 report = out.getvalue()
 open("results/phase2_report.txt", "w").write(report)
