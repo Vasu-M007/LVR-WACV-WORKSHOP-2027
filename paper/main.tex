@@ -237,7 +237,7 @@ of answers equal to the queried cell's original colour grows from 1 to 5 swaps: 
   3 swaps: labelled-text accuracy and stale share, and image stale share. Knockouts (labelled text, 3 swaps, from layer
   0): accuracy and stale share without $\to$ with the queried entry hidden from the question; stale share with the swap
   steps hidden. Written: stale share when the model writes its reasoning (40 items). The 32B was not part of the colour
-  knockout studies; its mechanism results use photographs (\cref{sec:photos}).}
+  knockout studies; its mechanism results use photographs (Sec.~\ref{sec:photos}).}
   \label{tab:summary}
 \end{table*}
 
@@ -274,15 +274,16 @@ position), the swap steps, or everything after the key set. Head-level variants 
 
 In InternVL with labelled text (3 swaps), hiding the queried cell's line from the question alone raises accuracy from
 0.068 to 0.352 and cuts stale answers from 0.803 to 0.023; hiding the same line from the swap steps changes nothing
-(0.062, 0.782)\reg\ (\cref{fig:mechanism}b, c). The registered test passes: accuracy rises against a control
-knockout ($+0.218$, $[+0.180, +0.260]$), and the remaining answers are correct far above chance among the other eight
-codes (0.33 vs.\ 0.125). The question route delivers the stale answer in all three knockout models (7B: stale 0.82 to
+(0.062, 0.782; \cref{fig:mechanism}b, c). The registered test, which hides the line from all later tokens,
+passes\reg: accuracy rises against a control-cell knockout by $+0.218$ $[+0.180, +0.260]$, and 0.33 $[0.29, 0.37]$ of
+the remaining answers are correct, far above the 0.125 expected among the other eight codes; hiding the line from the
+question alone has a larger effect ($+0.288$; 0.36). The question route delivers the stale answer in all three knockout models (7B: stale 0.82 to
 0.07; Gemma: 0.48 to 0.00) and with images (InternVL 0.395 to 0.017; Gemma 0.58 to 0.04)\reg. Gemma's registered
 variant, which hides the line from \emph{all} later tokens, fails, because Gemma's swap processing also reads the
 queried line; we report it as such.
 
 The correct value comes from the same place. Hiding the \emph{source} cell's entry, which holds the correct colour, from
-the question drives accuracy to about zero in every model and format (InternVL 0.000, with 0.837 stale). The question
+the question drives accuracy to about zero in every model and format (InternVL 0.000, with 0.84 stale). The question
 therefore fetches entries of the \emph{original} state, both the stale and the correct one; it does not read an updated
 grid assembled during the steps. We do not claim that an updated grid is computed and then overwritten.
 
@@ -384,8 +385,8 @@ such a repeat and gives at most small gains except in the 32B ($+0.23$).
 
 When the model writes its reasoning before answering (40 paired items per model, labelled text, 3 swaps), stale answers
 fall from 0.85 to 0.15 in InternVL and from 0.85 to 0.35 in the 7B\reg; in Gemma the reduction is not shown (0.43 to
-0.23, interval touching zero). In 21 of Gemma's 22 stale written answers, its own written final grid shows the correct
-value at the queried cell before it answers with the original one\expl: the retrieval of the original value at the
+0.23, interval touching zero). In 21 of Gemma's 22 stale written answers (labelled text, 1 and 3 swaps), its own written final
+grid shows the correct value at the queried cell before it answers with the original one\expl: the retrieval of the original value at the
 answer step can override even a correct, explicit update.
 
 % ======================================================================================================================

@@ -1,0 +1,276 @@
+% Supplementary material for the LVR @ WACV 2027 submission (same WACV 2027 author kit, review mode).
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[review,algorithms]{wacv}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{xr-hyper}
+\definecolor{wacvblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=wacvblue]{hyperref}
+\externaldocument[M-]{main}
+\def\wacvPaperID{*****}
+\def\confName{WACV}
+\def\confYear{2027}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\newcommand{\pt}[1]{\texttt{\small #1}}
+
+\title{From State Update to Stale Lookup:\\Diagnosing Silent State Tracking in Vision-Language Models\\[4pt]
+\large Supplementary Material}
+\author{Anonymous submission}
+
+\begin{document}
+\maketitle
+
+This document gives the full protocol (\cref{sec:s-task,sec:s-models,sec:s-ko,sec:s-stats}), the complete registration
+log with the outcome of every registered test, including the failures (\cref{sec:s-reg}), additional results
+(\cref{sec:s-results}), and the experiments we dropped and why (\cref{sec:s-dropped}). Section, figure and table numbers
+without an S refer to the main paper. Code and data will be released after review.
+
+% ======================================================================================================================
+\section{Task and stimuli}
+\label{sec:s-task}
+
+\paragraph{Grids.} Nine colours (red, orange, yellow, green, blue, purple, pink, brown, black), one per cell, in a
+random arrangement per grid id. Cells are named \emph{top-left, top-middle, top-right, middle-left, center,
+middle-right, bottom-left, bottom-middle, bottom-right}. Images are rendered with tile edges on vision-token boundaries
+(28-pixel tokens; $504\times504$ pixels before the model's own resizing; a 12\% grey border inside each cell).
+InternVL3.5 sees one $448$-pixel view ($16\times16$ tokens, no tiling), Gemma-3 one $896$-pixel view (256 tokens,
+pan-and-scan off), Qwen2.5-VL $18\times18$ tokens. Shapes (P7) replace colours with nine shapes. Photographs (P10) are
+Imagenette~\cite{howard2019imagenette} validation images (classes: fish, dog, cassette player, chainsaw, church, horn,
+truck, gas pump, golf ball, parachute), nine classes per grid, one centre-cropped photo per class, all drawn with a
+seeded generator per grid id, in the same tile geometry.
+
+\paragraph{Operation families.} For each grid we draw five net swaps $(a\,b)$. \emph{minimal}: the net swap alone.
+\emph{3 swaps} / \emph{5 swaps}: random sequences of genuine swaps whose composition is $(a\,b)$, with no step undone by
+the next. Phase-1 families also included one swap plus filler sentences, one swap plus inert numbered steps, and a
+2-swap chain. \emph{Repaints} (P8): three steps ``Paint the tile in the $\langle$cell$\rangle$ cell $\langle$colour$\rangle$.'',
+one of them the queried cell, with the same final colour for the queried cell as the swap item; and three repaints of
+the queried cell itself. We query the two cells whose content changes.
+
+\paragraph{Prompts.} One user turn, then an assistant prefill. Labelled text, code mode:
+{\scriptsize\begin{verbatim}
+Here is a 3x3 grid of colored tiles:
+top-left: brown
+top-middle: green
+... (nine lines)
+Apply the following operations to the grid,
+in order. Each operation moves whole tiles;
+tiles keep their color.
+1. Swap the tiles in the top-right and
+   bottom-middle cells.
+2. Swap the tiles in the top-left and
+   bottom-middle cells.
+3. Swap the tiles in the top-right and
+   bottom-middle cells.
+Color codes: purple = K, brown = D, blue = F,
+black = T, pink = V, green = X, red = G,
+yellow = P, orange = N.
+After all the operations, what is the code of
+the color of the tile in the top-left cell?
+Answer with one letter.
+\end{verbatim}}
+\noindent(Line breaks inside sentences are added here for width; the prompt has one line per sentence group.)
+\noindent The image format replaces the header and nine lines with ``The image shows a 3x3 grid of colored tiles.''
+(the image precedes the text); the row-list format with ``Here is a 3x3 grid of colored tiles:'' and three lines
+\pt{Row 1: brown, green, purple}. Colour mode ends with ``what color is the tile in the top-left cell? Answer with one
+word.'' and omits the codes. Photo grids say ``each tile shows a photo of one object'', ``tiles keep their photo'' and
+``Object codes''. The two P9 prefaces are ``You will be asked: after all the operations, what is the code of the color
+of the tile in the $\langle$cell$\rangle$ cell?'' and the neutral ``You will be asked about the code of the color of one
+tile after all the operations.''
+
+\paragraph{Scoring.} The prefill is \pt{Answer: **} (\pt{Answer:} for Qwen2.5-VL-7B), chosen per model by a rule fixed
+before the confirmatory runs (highest minimum option mass on pilot grids). We score the next-token log-probabilities of
+the nine options (log-sum-exp over case variants for colour words) and take the highest. Readback items (no operations)
+measure perception.
+
+\begin{table*}[t]
+  \centering\small
+  \begin{tabular}{@{}l l r@{}}
+  \toprule
+  Study & grids & scored items \\
+  \midrule
+  P1 formats, depth (4 models) & 160--219 & 35{,}520 / model \\
+  P7 shapes (32B, InternVL) & 160--219 & 5{,}220 / model \\
+  P3c knockouts (InternVL, 7B, Gemma) & 220--279 & 44{,}400--88{,}800 \\
+  P3f steps hidden & 220--279 & 10{,}800--21{,}600 \\
+  P3e heads (selection / evaluation) & 220--249 / 250--279 & 1{,}200--10{,}800 \\
+  P5$'$ written reasoning & 160--219 & 160 / model \\
+  P8 repaints, P9, P9b (4 models) & 280--339 & 4{,}200--4{,}800 each \\
+  P10 photos & 400--459 & 3{,}480 + 22{,}800--26{,}400 \\
+  P10 pilot & 900--919 & 1{,}160 / model \\
+  \bottomrule
+  \end{tabular}
+  \caption{Grid ranges and item counts. Every study used grids no earlier study had used.}
+  \label{tab:s-counts}
+\end{table*}
+
+\begin{table*}[t]
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  Amend. & Study & Registered test (primary) & Outcome \\
+  \midrule
+  plan, 1 & H1--H7 & Phase 1 (image vs row-list text, 32B and 7B): image advantage (H1), not layout (H2), pixel channel (H3), capture (H4), no depth tax (H5), inert steps (H6), silent-specific (H7) & H1, H2, H6 hold; H3 fails; H4 fragile; H5: no tax; H7 inconclusive (ceiling) \\
+  2 & H8 & 7B, answer-position mask on the row-list state & guard triggered: access necessary for any answer \\
+  3 & H9 & code answers magnify the image advantage via capture & holds (pilot-derived for the 32B) \\
+  4, 9 & models & non-Qwen language model; competence rule & Gemma-3-12B fails the rule; Gemma-3-27B admitted \\
+  5 & P1 & image minus labelled text, fresh grids & image advantage explained by text format (all four models) \\
+  6 & -- & P2, P4, P6 and a Gemma rerun dropped before data & (\cref{sec:s-dropped}) \\
+  7 & H10, P5$'$ & depth cost of labelled text; silent vs written & H10a holds; H10b, H10c fail in Gemma; P5$'$ holds (InternVL) \\
+  8 & P3a$'$ & answer-position mask on one cell's line & positive control fails: no conclusion \\
+  10 & P3c & hide the queried line from all later tokens (InternVL) & holds ($+0.218$; $U=0.33$) \\
+  11 & P3c ext. & same in the 7B and Gemma; colour mode & holds in 7B (both modes); fails in Gemma (all-token route); 2-of-3 rule met \\
+  12 & P5$'$ ext. & written reasoning reduces stale answers (7B, Gemma) & holds in 7B; not shown in Gemma \\
+  13 & P3e, P3f & lookup heads (top-16 knockout, attention balance AUC); steps hidden from the question & top-16: not shown (all three models); AUC: holds in InternVL (text) and Gemma, fails in the 7B; P3f holds in all \\
+  14 & transfer & heads selected on the other format remove stale answers & holds both ways (InternVL); Gemma image $k$=16, 64 and text $k$=64 \\
+  15 & P8 & swaps vs repaints & holds in all four models \\
+  16 & P9 & naming the cell first reduces stale answers (text) & holds in all four models \\
+  17 & P9b & before minus after the state (text) & holds in 3 of 4 (7B not shown) \\
+  18 & P10 & photos: stale answers; queried / correct photo knockout; steps hidden (32B) & all three hold \\
+  19 & P10h & colour-selected heads on photos (32B) & fails (text-selected heads) \\
+  20 & dose & 256 heads, exploratory & colour-selected heads carry about 30\% \\
+  \bottomrule
+  \end{tabularx}
+  \caption{Every registered test and its outcome. Pilot rules for P10 (fixed before the pilot): image readback $\ge 0.85$
+  and 3-swap accuracy between $1/9$ and 0.90; only the 32B passed (InternVL readback 0.844; 7B and Gemma accuracy 0.040
+  and 0.050, below chance because of stale answers). The other three models ran the same design as exploratory checks.}
+  \label{tab:s-reg}
+\end{table*}
+
+% ======================================================================================================================
+\section{Models and inference}
+\label{sec:s-models}
+
+Qwen/Qwen2.5-VL-7B-Instruct (bf16), Qwen/Qwen2.5-VL-32B-Instruct (language model in 4-bit NF4~\cite{dettmers2023qlora},
+vision encoder and output head in bf16), OpenGVLab/InternVL3\_5-8B-HF (bf16; Qwen3 language model) and
+google/gemma-3-27b-it (4-bit NF4, as the 32B), loaded with Hugging Face Transformers and PyTorch scaled-dot-product
+attention on one 40\,GB A100. All runs are zero-shot single forward passes, except the written-reasoning runs (greedy
+generation, then the last letter parsed; parse rates 0.96--1.00). Across all studies and pilots the evaluation scored
+about 0.96 million items.
+
+% ======================================================================================================================
+\section{Attention knockout and head analyses}
+\label{sec:s-ko}
+
+\paragraph{Implementation.} We wrap the attention function of every text-decoder layer and add $-\infty$ to the
+attention logits from the chosen query positions to the chosen key positions, at layers $\ell' \ge \ell$; the vision
+encoder is untouched. Token positions are found by tokenising the prompt with character offsets and aligning it to the
+padded batch row (asserted token by token). A cell's key set is its labelled line, or the image tokens whose centres lie
+inside its coloured square (16 tokens in every model). The \emph{question} route is every position from the code list
+to the answer position. Checks before any data: an empty mask reproduces the unmasked logits exactly; head-restricted
+masks block only the chosen heads; recorded attention matches a reference softmax.
+
+\paragraph{Head scores and selection (P3e).} For each head we record the attention from the question positions to the
+queried and the source entries (summed, averaged over positions and items), on selection grids 220--249. Top-$k$ heads
+are ranked by attention to the queried entry; random sets take one head from the same layer per chosen head. Knockouts
+are evaluated on grids 250--279. Transfer (P3e-transfer) applies the other format's top-$k$ set unchanged.
+
+% ======================================================================================================================
+\section{Statistics}
+\label{sec:s-stats}
+
+All intervals are 95\% percentile intervals from a grid-clustered paired bootstrap with 4000 resamples: grids are
+resampled with replacement and every condition of a resampled grid enters with the same weight, so differences are
+paired. Rates are ratios of sums within each resample. The statistic $U$ of P3c is the share of correct answers among
+non-stale answers (chance $1/8$). Item-level bootstraps are used for the 40-item written-reasoning comparison. Within an
+experiment, secondary contrasts are reported with their intervals and are not used for claims unless marked.
+
+% ======================================================================================================================
+\section{Registration log}
+\label{sec:s-reg}
+
+The plan and every amendment were committed to a git repository, each with its decision rule, before the data it
+governs; commit timestamps are retained (hashes withheld for anonymity, released after review). This is an internal
+registration, not an external registry. \Cref{tab:s-reg} lists every registered test and its outcome. Two integrity
+notes: H9 was committed after the 32B's codebook data were generated and is therefore treated as pilot-derived for the
+32B; the 7B's H10 data generation started before H10 was committed, so H10 is confirmatory only for Gemma.
+
+
+% ======================================================================================================================
+\section{Additional results}
+\label{sec:s-results}
+
+\paragraph{Knockout routes (P3c).} \Cref{fig:s-knockout} shows all routes and cells. Hiding the queried line from the
+swap steps alone has no effect in InternVL and the 7B; in Gemma it lowers accuracy (0.28 to 0.16), because Gemma's swap
+processing reads the queried line, which is why its all-token registered test fails while its question-route effect is
+as large as in the other models.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_knockout.pdf}
+  \caption{\textbf{Knockout routes} (3 swaps, from layer 0). One cell's entry is hidden from one route: the question,
+  the swap steps, or all later tokens. Queried: the cell's own (stale) entry; correct: the entry of the cell whose tile
+  ends there; control: an untouched cell.}
+  \label{fig:s-knockout}
+\end{figure*}
+
+\paragraph{Gemma's heads.} \Cref{fig:s-heads} repeats the head analysis for Gemma: shared rankings ($\rho=0.90$), a
+concentrated image lookup (top-64 heads remove 0.487 of 0.517) and a distributed text lookup (0.077 of 0.453).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_heads_gemma3.pdf}
+  \caption{\textbf{Lookup heads in Gemma-3-27B}, as in Fig.~\ref{M-fig:heads} of the main paper.}
+  \label{fig:s-heads}
+\end{figure*}
+
+\paragraph{Where the cell is named (P9, P9b).} \Cref{fig:s-order} shows the stale answers removed by naming the
+queried cell before or after the state, in both formats.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/fig_order.pdf}
+  \caption{\textbf{Naming the queried cell early}, before vs.\ after the state (3 swaps; neutral minus named; 95\%
+  grid-bootstrap intervals). Points left of zero: naming the cell increased stale answers.}
+  \label{fig:s-order}
+\end{figure}
+
+\paragraph{Written reasoning.} \Cref{fig:s-written} shows silent vs written answers on the same items. In Gemma, the
+written final grid is correct at the queried cell in 21 of 22 stale written answers.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_written.pdf}
+  \caption{\textbf{Silent vs written reasoning} on the same 3-swap items (40 per format and model): stale share and
+  accuracy.}
+  \label{fig:s-written}
+\end{figure*}
+
+\paragraph{Photo test, per class.} In the 32B, the stale share at 3 swaps ranges from 0.21 (gas pump) to 0.42 (cassette
+player) across the queried object's class, and readback from 0.88 (chainsaw) to 1.00 (dog); no single class drives the
+effect. Hiding an untouched control photograph changes the stale share by $-0.03$.
+
+\paragraph{Answer validity.} The nine options receive a median of at least 0.96 of the next-token probability in every
+condition where this was recorded (0.97--1.00 in most).
+
+% ======================================================================================================================
+\section{Dropped and failed experiments}
+\label{sec:s-dropped}
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item Rotations and reflections of the grid (the original task) were infeasible silently: all models were near chance
+at three or more operations. We moved to swaps before any confirmatory run.
+\item P2 (composition shortfall), P4 (inert steps, image vs row list) and P6 (robustness of image minus row list) were
+dropped before their data, because P1 showed their premise held only against the row-list format.
+\item P3a$'$ (masking one cell's line from the answer position only) failed its positive control (hiding the correct
+cell did not lower accuracy: 0.557 vs.\ 0.552); no conclusion was drawn, and P3c replaced it.
+\item An attention-balance pointer index predicted correct vs.\ stale answers in InternVL text (AUC 0.64) and Gemma
+(0.69), but not in the 7B (0.43) or InternVL's image arm (0.37); it is not used as a claim.
+\item A word-alias control and an inverse-query test were proposed by an internal review and rejected before data as
+redundant with existing contrasts.
+\item A fifth model (Pixtral-12B) and latent-visual-reasoning checkpoints were considered; the latter need custom
+decoding that our silent scoring would not engage, and neither was run.
+\end{itemize}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{refs}
+}
+\end{document}
