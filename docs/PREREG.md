@@ -414,7 +414,7 @@ the readout from layer 0 in the colour image-arm top-64 heads, their random head
 **Secondary:** Spearman ρ and top-16 overlap of text vs image head lookup scores on the colour selection grids; the
 pooled families; the share of the all-heads effect. Analyses `analysis/analyse_phase2.py p3e p10`.
 
-## Amendment 20 (Sun 4 Oct 2026, ~05:40 IST, before any of its data): EXPLORATORY dose check after the P10h failure
+## Amendment 20 (Sun 4 Oct 2026, 05:30 IST = commit 890bd97, before any of its data): EXPLORATORY dose check after the P10h failure
 No primary; reported as exploratory. Amendment 19 failed in the 32B (colour-chosen top-64 heads: image +0.017, text
 +0.003 over random, of +0.133 for all heads). Question: is the 32B's photo lookup carried by colour-chosen heads but
 spread over more of them (64 = 2.5% of its 2560 heads)? Design: the same procedure with k = 256 (10%;
