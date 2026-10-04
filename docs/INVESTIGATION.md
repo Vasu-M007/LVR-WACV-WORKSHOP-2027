@@ -5,7 +5,13 @@ experiment chosen to separate the live mechanistic accounts (P12, Amendment 22),
 what survived. Every paper below was opened at its arXiv / ACL Anthology / venue page; every number comes from
 `results/` through the registered analyses (`analysis/analyse_phase2.py`, sections up to `p12`) or `paper/verify_paper.py`.
 
-**Status:** Gemma's P12 run is pending; sections marked [GEMMA] are filled in when it completes.
+**Status (5 Oct, 04:20 IST):** P12 complete in InternVL, the 7B and Gemma (10 arms); the 32B arm (amendment 23) is
+running. Registered outcomes: H12a (address beats colour, letter and list position) holds in the labelled-text arm of all
+three models — the registered test of generality — and in InternVL's image arm; it fails in the 7B and Gemma image arms,
+where the source's colour also transfers. H12b (an unmoved cell's question state makes targets stale) and H12c (a
+correct address repairs 3-swap targets) hold in all ten arms. H12d (address across formats, codes): image→text in
+InternVL and Gemma, text→image in Gemma only — the registered claim fails; with colour words it holds both ways in both
+models. H12e (address before colour) holds in all four colour-word arms.
 
 ---
 
@@ -56,9 +62,9 @@ Not run, with reasons: alias/addressability, rendered text, a fifth architecture
   into an address of an original cell, the answer is read from the original state through that address — lines or
   image patches — and only then becomes the answer token; a stale answer is the read-out with the default address (the
   queried cell itself): copying an unmoved-cell question state produces it in every arm, and a correct address repairs
-  failing 3-swap items in every arm. Scope: the address beats the colour in InternVL (both formats) and the 7B with text;
-  the 7B with images (1-swap accuracy 0.22) is the registered exception; cross-format transfer of the address is partial
-  and its registered claim fails. [GEMMA, 32B]
+  failing 3-swap items in every arm. Scope: the address beats the colour with text states in all three models and with images in
+  InternVL; with images the 7B and Gemma also carry the colour at the question; cross-format transfer is partial with
+  codes (registered claim fails) and complete with colour words. [32B pending]
 - **Ambitious — NOT SUPPORTED.** A modality-independent pointer explains both the stale error and the format effect.
   The cross-format transfer fails its registered rule, and the format link is one exploratory early-layer observation.
 
@@ -130,7 +136,7 @@ are stated, and whether images beat text depends on the text format.
 | novelty | 6.5/10 | the address/default-address result and the failure analysis are new; the re-read-the-original account, option reading and head overlap are not |
 | rigor | 8/10 | registered rules per study, fresh grids, positive/negative controls, all failures reported; internal registration; one disclosed interim look |
 | LVR relevance | 6/10 | a direct diagnostic of where silent updates live; not an LVR method |
-| generality | 6/10 | four models (two families of LM), colours/shapes/photos; one synthetic task; 7B image exception; photos partial |
+| generality | 6/10 | address in text arms of three LM families (Qwen2.5, Qwen3, Gemma 3) and stale-default/rescue in all ten arms; image arms mixed; one synthetic task; photos partial |
 | mechanistic strength | 7.5/10 | knockouts + interchange with exclusive predictions and controls; no circuit or subspace |
 | archival readiness | 7/10 | after the edits in this round and the Gemma/32B numbers |
 
