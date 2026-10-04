@@ -422,7 +422,7 @@ spread over more of them (64 = 2.5% of its 2560 heads)? Design: the same procedu
 the same photo items and knockout (`p10_objects.py --hk 256`). Read as "spread out" if top-256 − random-256 is clearly
 positive for both arms' heads; as "photo lookup not carried by colour-chosen heads" if not.
 
-## Amendment 21 (Sun 4 Oct 2026, 18:45 IST, before any of its data): read-out anatomy (P11a, P11b) and the anchoring test (P9c)
+## Amendment 21 (Sun 4 Oct 2026, 18:45 IST = commit f5bb6cc, before any of its data): read-out anatomy (P11a, P11b) and the anchoring test (P9c)
 **Why (observed in data already reported, re-read during the paper review).** (1) The "readout" route of P3c/P3e/P3f is
 the code list ("Color codes: purple = K, ...") **plus** the question. The code list names all nine colours, so its
 tokens may themselves read the grid; the P3e head scores average over it, which would explain why the top heads

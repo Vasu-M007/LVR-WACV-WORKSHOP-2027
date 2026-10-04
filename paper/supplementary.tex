@@ -107,7 +107,9 @@ measure perception.
   P10 pilot & 900--919 & 1{,}160 / model \\
   \bottomrule
   \end{tabular}
-  \caption{Grid ranges and item counts. Every study used grids no earlier study had used.}
+  \caption{Grid ranges and item counts. Each block of studies used grids that no earlier block had used; studies within a
+  block share items, so their comparisons are paired (P7 and P5$'$ use the P1 grids; P3f, P3e and P11 the P3c items; P9,
+  P9b and P9c the P8 items).}
   \label{tab:s-counts}
 \end{table*}
 
@@ -128,7 +130,7 @@ measure perception.
   10 & P3c & hide the queried line from all later tokens (InternVL) & holds ($+0.218$; $U=0.33$) \\
   11 & P3c ext. & same in the 7B and Gemma; colour mode & holds in 7B (both modes); fails in Gemma (all-token route); 2-of-3 rule met \\
   12 & P5$'$ ext. & written reasoning reduces stale answers (7B, Gemma) & holds in 7B; not shown in Gemma \\
-  13 & P3e, P3f & lookup heads (top-16 knockout, attention balance AUC); steps hidden from the question & top-16: not shown (all three models); AUC: holds in InternVL (text) and Gemma, fails in the 7B; P3f holds in all \\
+  13 & P3e, P3f & lookup heads (top-16 knockout, attention balance AUC); steps hidden from the read-out & top-16: not shown (all three models); AUC: holds in InternVL (text) and Gemma, fails in the 7B; P3f holds in all \\
   14 & transfer & heads selected on the other format remove stale answers & holds both ways (InternVL); Gemma image $k$=16, 64 and text $k$=64 \\
   15 & P8 & swaps vs repaints & holds in all four models \\
   16 & P9 & naming the cell first reduces stale answers (text) & holds in all four models \\
@@ -136,6 +138,9 @@ measure perception.
   18 & P10 & photos: stale answers; queried / correct photo knockout; steps hidden (32B) & all three hold \\
   19 & P10h & colour-selected heads on photos (32B) & fails (text-selected heads) \\
   20 & dose & 256 heads, exploratory & colour-selected heads carry about 30\% \\
+  21 & P11a, P11b, P9c & which read-out part reads the entries and the steps; steps hidden with colour-word answers; the
+  naming sentence hidden from the queried entry & code list reads the original entries in all three models; question's own read small, not general; P11b holds
+(InternVL, 7B), order reversed in InternVL; P9c: 2 of 3 cells, but explains little (31\%, 4\%, reversed in Gemma) \\
   \bottomrule
   \end{tabularx}
   \caption{Every registered test and its outcome. Pilot rules for P10 (fixed before the pilot): image readback $\ge 0.85$
@@ -163,11 +168,12 @@ about 0.96 million items.
 attention logits from the chosen query positions to the chosen key positions, at layers $\ell' \ge \ell$; the vision
 encoder is untouched. Token positions are found by tokenising the prompt with character offsets and aligning it to the
 padded batch row (asserted token by token). A cell's key set is its labelled line, or the image tokens whose centres lie
-inside its coloured square (16 tokens in every model). The \emph{question} route is every position from the code list
-to the answer position. Checks before any data: an empty mask reproduces the unmasked logits exactly; head-restricted
+inside its coloured square (16 tokens in every model). The \emph{read-out} route is every position from the code list
+to the answer position; P11a splits it into the \emph{code list} (from ``Color codes:'' to the question) and the
+\emph{question} (from ``After all the operations'' to the answer position, chat template and prefill included). Checks before any data: an empty mask reproduces the unmasked logits exactly; head-restricted
 masks block only the chosen heads; recorded attention matches a reference softmax.
 
-\paragraph{Head scores and selection (P3e).} For each head we record the attention from the question positions to the
+\paragraph{Head scores and selection (P3e).} For each head we record the attention from the read-out positions to the
 queried and the source entries (summed, averaged over positions and items), on selection grids 220--249. Top-$k$ heads
 are ranked by attention to the queried entry; random sets take one head from the same layer per chosen head. Knockouts
 are evaluated on grids 250--279. Transfer (P3e-transfer) applies the other format's top-$k$ set unchanged.
@@ -199,13 +205,13 @@ notes: H9 was committed after the 32B's codebook data were generated and is ther
 
 \paragraph{Knockout routes (P3c).} \Cref{fig:s-knockout} shows all routes and cells. Hiding the queried line from the
 swap steps alone has no effect in InternVL and the 7B; in Gemma it lowers accuracy (0.28 to 0.16), because Gemma's swap
-processing reads the queried line, which is why its all-token registered test fails while its question-route effect is
+processing reads the queried line, which is why its all-token registered test fails while its read-out effect is
 as large as in the other models.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figs/fig_knockout.pdf}
-  \caption{\textbf{Knockout routes} (3 swaps, from layer 0). One cell's entry is hidden from one route: the question,
+  \caption{\textbf{Knockout routes} (3 swaps, from layer 0). One cell's entry is hidden from one route: the read-out,
   the swap steps, or all later tokens. Queried: the cell's own (stale) entry; correct: the entry of the cell whose tile
   ends there; control: an untouched cell.}
   \label{fig:s-knockout}
@@ -247,6 +253,47 @@ written final grid is correct at the queried cell in 21 of 22 stale written answ
 player) across the queried object's class, and readback from 0.88 (chainsaw) to 1.00 (dog); no single class drives the
 effect. Hiding an untouched control photograph changes the stale share by $-0.03$.
 
+\paragraph{Read-out anatomy (P11a).} \Cref{tab:s-p11} splits the read-out into the code list and the question
+(Amendment 21; P3c items, 3 swaps, from layer 0 unless noted). In every model and format, hiding the queried or the
+correct entry from the code list alone has the effect of hiding it from the whole read-out, while hiding it from the
+question alone has little effect; the swap steps matter through the question and not through the code list; the
+code-list fetch is mostly over by half depth. Registered contrasts (stale share with a control cell hidden from the same part minus with the queried entry hidden):
+code list $+0.798$ $[+0.758, +0.835]$ (InternVL text), $+0.398$ (image), $+0.717$ (7B), $+0.485$ (Gemma text and image),
+all intervals above zero, so the code list reads the original entry in all three models; question $+0.063$, $+0.070$,
+$+0.112$, $-0.007$ $[-0.038, +0.025]$ (Gemma text) and $+0.123$ (Gemma image), so the question's own read is small and
+not general. The unmasked pass reproduces P3c's answers on 0.995--1.000 of the items.
+
+\begin{table*}[t]
+  \centering\small
+  \input{table_p11}
+  \caption{\textbf{Which part of the read-out reads what} (P11a; 3 swaps; knockouts from layer 0 except ``from
+  $\frac12$''). CL: code list; Q: question (with chat template and answer position). Stale share, or accuracy where
+  marked.}
+  \label{tab:s-p11}
+\end{table*}
+
+\paragraph{Colour-word answers (P11b).} With colour-word answers (no code list) the swap steps hidden from the question
+still make answers stale (registered contrast, pooled families: InternVL $+0.635$ $[+0.602, +0.667]$, 7B $+0.607$ $[+0.582, +0.632]$). Hiding the steps from
+three-quarter depth no longer matters (InternVL $+0.000$ $[-0.007, +0.007]$; 7B $+0.007$ $[+0.002, +0.014]$), while hiding the queried entry from there
+still removes the stale answers (InternVL $+0.206$ $[+0.182, +0.230]$; 7B $+0.427$ $[+0.405, +0.448]$). By the registered ordering rule the entries
+are read after the move information in InternVL; in the 7B the step effect at three-quarters is small but above zero, so
+no order is claimed.
+
+\paragraph{Where the cell is named, causally (P9c).} Naming the queried cell after the state raised stale answers in three cells (P9/P9b). Blocking only the
+naming sentence from the queried cell's entry (from layer 0, all heads; Amendment 21) reduces stale answers relative to
+blocking a control cell in InternVL's image arm ($+0.023$ $[+0.010, +0.037]$; 31\% of the increase) and the 7B's image arm
+($+0.013$ $[+0.002, +0.027]$; 4\%), and increases them in Gemma's text arm ($-0.073$ $[-0.105, -0.042]$). The registered
+minimum (two of three cells) is met, but the early fetch explains little of the increase, so the main paper does not
+attribute the order effect to it. The unmasked runs replicate the P9/P9b increases ($+0.082$, $+0.287$, $+0.063$).
+
+\paragraph{Attention by read-out part (exploratory).} Recording the attention of each read-out part separately (P3e items, nothing changed) shows why the
+P3e heads are not cell-specific: the code list attends equally to the queried, the correct and an uninvolved cell (top-16
+heads: ratio 0.98--1.01 in all three models), because each listed colour reads its own entry, while the question's top
+heads prefer the queried and correct cells (1.4--1.9). In the P3e top-64 heads the code list attends to the entries 1.8 to
+5.9 times as strongly per token as the question. Head scores correlate across formats for both parts (code list
+$\rho = 0.85$ and 0.91, question 0.75 and 0.87; InternVL and Gemma); only the question's cell preference also correlates
+(0.62 and 0.47 vs.\ 0.18 and 0.13).
+
 \paragraph{Answer validity.} The nine options receive a median of at least 0.96 of the next-token probability in every
 condition where this was recorded (0.97--1.00 in most).
 
@@ -257,9 +304,9 @@ condition where this was recorded (0.97--1.00 in most).
 These analyses use existing data and are exploratory; each answers a question a reader may raise.
 
 \paragraph{Which route carries which value?} \Cref{tab:s-routes} hides one entry from one route (3 swaps, from layer 0).
-The queried (stale) entry matters through the question, not through the steps (except Gemma, whose step processing also
-reads it). The correct (source) entry is needed by the question (accuracy at most 0.023 without it) and, to a smaller
-degree, by the steps. An uninvolved control cell matters through neither.
+The queried (stale) entry matters through the read-out, not through the steps (except Gemma, whose step processing
+also reads it). The correct (source) entry is needed by the read-out (accuracy at most 0.023 without it) and, to a
+smaller degree, by the steps; \cref{tab:s-p11} splits the read-out further. An uninvolved control cell matters through neither.
 
 \begin{table*}[t]
   \centering\small
@@ -267,7 +314,7 @@ degree, by the steps. An uninvolved control cell matters through neither.
   \toprule
   & none & \multicolumn{3}{c}{queried entry hidden from} & \multicolumn{3}{c}{correct entry hidden from} & \multicolumn{2}{c}{control hidden from} \\
   \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}
-  & & question & steps & all later & question & steps & all later & question & steps \\
+  & & read-out & steps & all later & read-out & steps & all later & read-out & steps \\
   \midrule
   InternVL, text  & .07/.80 & .35/.02 & .06/.78 & .33/.00 & .00/.84 & .03/.85 & .00/.84 & .06/.82 & .06/.82 \\
   InternVL, image & .23/.40 & .32/.02 & .25/.34 & .31/.03 & .01/.50 & .19/.43 & .01/.50 & .22/.43 & .23/.40 \\
@@ -309,16 +356,18 @@ in InternVL ($+0.055$); shuffled lines are within 0.07 of ordered lines in every
 the reading order, makes text addressable.
 
 \paragraph{Are the shared heads specific to the queried cell?} No (\cref{tab:s-heads}). Per-head attention from the
-question to an uninvolved cell correlates across formats as strongly as attention to the queried and correct cells, and
+read-out to an uninvolved cell correlates across formats as strongly as attention to the queried and correct cells, and
 the top heads attend to those cells only about 1.1 times as much as to the uninvolved one; the excess correlates weakly.
-The heads shared by text and image are the heads through which the question reads the grid. The causal transfer
+The heads shared by text and image are mainly those through which the code list reads the grid (see ``Attention by
+read-out part'' above). The causal transfer
 (Sec.~\ref{M-sec:heads}) shows that blocking the queried entry in these heads removes stale answers in the other format.
 
 \begin{table}[t]
   \centering\small
+  \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}l ccc c@{}}
   \toprule
-  & \multicolumn{3}{c}{Spearman $\rho$, text vs.\ image, per head} & ratio \\
+  & \multicolumn{3}{c}{$\rho$, text vs.\ image, per head} & ratio \\
   \cmidrule(lr){2-4}
   & queried+correct & control cell & excess & \\
   \midrule

@@ -297,8 +297,107 @@ check("control-cell rho min", "0.84", min(rc)); check("control-cell rho max", "0
 check("specificity rho min", "0.25", min(rs)); check("specificity rho max", "0.36", max(rs))
 check("queried/control attention ratio (median, top-64)", "1.1", float(np.median(rat)))
 
+# --------------------------------------------------------------------------------------------- review fixes and amendment 21 (4 Oct evening)
+# colour-word answers: image minus labelled text (all four negative), image minus row lists (two beat, two tie)
+al, ab = {}, {}
+for m in MOD:
+    d = load(m, "p1_labelled"); d = d[(d["mode"] == "colour") & d.family.isin(P)]
+    a_ = rate(d[d.cond == "A_img_grid"])
+    al[m], ab[m] = a_ - rate(d[d.cond == "L_txt_labelled"]), a_ - rate(d[d.cond == "B_txt_rows"])
+check("colour A-L max", "-0.062", max(al.values())); check("colour A-L min", "-0.276", min(al.values()))
+check("colour A-B 32B", "+0.098", ab["32B"]); check("colour A-B 7B", "+0.104", ab["7B"])
+inreport("P1b: A - L -0.188 [-0.220, -0.157]  * | A - B +0.005 [-0.020, +0.031] |")   # InternVL ties rows
+inreport("P1b: A - L -0.276 [-0.304, -0.247]  * | A - B -0.010 [-0.033, +0.013] |")   # Gemma ties rows
+# 7B below chance, 3 swaps (P1, labelled text, code)
+d = load("7B", "p1_labelled"); d = d[(d["mode"] == "code") & (d.cond == "L_txt_labelled")]
+B7 = Boot(d.assign(cond="x")); v7 = B7.rate("x", ["noncancel3"])
+check("7B labelled acc 3 swaps", "0.032", v7[0]); check("7B labelled acc 3 swaps upper bound", "0.045", np.percentile(v7[1:], 97.5))
+# repaints of the queried cell itself
+acc_same = [rate(load(m, "p8_paint").query("cond == 'L_txt_labelled' and family == 'paint3_same'")) for m in MOD]
+check("paint3_same acc min", "0.75", min(acc_same)); check("paint3_same acc max", "0.99", max(acc_same))
+inreport("3 repaints of the queried cell: errors = original colour 0.37, an earlier repaint 0.59 (n errors 75)")
+inreport("3 repaints of the queried cell: errors = original colour 0.08, an earlier repaint 0.90 (n errors 49)")
+# P9b: InternVL image arm after the state
+check("P9b IVL image after (more stale)", "0.08", -benefit("IVL", "A_img_grid", "after"))
+# labelled text raises stale above the image in three models, lowers it in Gemma (H10c)
+for m, sign in (("32B", 1), ("IVL", 1), ("7B", 1), ("GEM", -1)):
+    d = load(m, "p1_labelled"); d = d[(d["mode"] == "code") & (d.family == "noncancel3")]
+    v = rate(d[d.cond == "L_txt_labelled"], "capture") - rate(d[d.cond == "A_img_grid"], "capture")
+    checks.append((f"H10c sign {m}", sign, round(v, 3), np.sign(v) == sign)); (np.sign(v) == sign) or fails.append(("H10c sign", m, v))
+
+# P11a: the read-out split (code list vs question)
+def s11(m, cond, key, route=None, layer=0):
+    d = load(m, "p11_split"); d = d[d.cond == cond]
+    return d[d.key == "none"] if key == "none" else d[(d.key == key) & (d.route == route) & (d.layer == layer)]
+
+
+for m, cond, base, cl in (("IVL", "L_txt_labelled", "0.80", "0.03"), ("IVL", "A_img_grid", "0.40", "0.03"),
+                          ("7B", "L_txt_labelled", "0.82", "0.13"), ("GEM", "L_txt_labelled", "0.48", "0.02"),
+                          ("GEM", "A_img_grid", "0.58", "0.11")):
+    check(f"P11 {m} {cond} none stale", base, rate(s11(m, cond, "none"), "capture"))
+    check(f"P11 {m} {cond} q hidden from code list stale", cl, rate(s11(m, cond, "q", "codelist"), "capture"))
+ARMS = (("IVL", "L_txt_labelled"), ("IVL", "A_img_grid"), ("7B", "L_txt_labelled"), ("GEM", "L_txt_labelled"), ("GEM", "A_img_grid"))
+check("P11 correct hidden from code list: max acc", "0.03", max(rate(s11(m, c, "src", "codelist")) for m, c in ARMS))
+qs = []
+for m, c in ARMS:
+    full = rate(ko(m, c, "control", "readout"), "capture") - rate(ko(m, c, "source", "readout"), "capture")
+    qs.append((rate(s11(m, c, "ctl", "question"), "capture") - rate(s11(m, c, "q", "question"), "capture")) / full)
+check("P11 question share of read-out effect: max", "0.22", max(qs))
+for (m, c), v in zip(ARMS, ("1.00", "0.87", "0.98", "1.00", "0.85")):
+    check(f"P11 {m} {c} steps hidden from question stale", v, rate(s11(m, c, "steps", "question"), "capture"))
+dcl = [rate(s11(m, c, "steps", "codelist"), "capture") - rate(s11(m, c, "ctl", "codelist"), "capture") for m, c in ARMS]
+check("P11 steps hidden from code list: min change", "-0.08", min(dcl)); check("P11 steps hidden from code list: max change", "+0.02", max(dcl))
+inreport("labelled text, models passing: question 2 of 3, code list 3 of 3")
+for s_ in ("+0.798 [+0.758, +0.835]", "+0.398 [+0.365, +0.432]", "+0.717 [+0.675, +0.757]", "+0.485 [+0.450, +0.522]",
+           "+0.485 [+0.437, +0.530]", "+0.063 [+0.043, +0.087]", "+0.070 [+0.048, +0.092]", "+0.112 [+0.082, +0.142]",
+           "-0.007 [-0.038, +0.025]", "+0.123 [+0.092, +0.160]"):
+    inreport(s_)
+# colour-word answers (P3c colour mode; P11b)
+def koc(m, cell, layer=0):
+    d = load(m, "p3c_knockout_colour"); d = d[(d.cond == "L_txt_labelled") & (d.family == "noncancel3")]
+    return d[d.cell == "none"] if cell == "none" else d[(d.cell == cell) & (d.route == "readout") & (d.layer == layer)]
+
+
+for m, base, l34, v0, v34 in (("IVL", "0.29", 27, "0.00", "0.01"), ("7B", "0.72", 21, "0.00", "0.00")):
+    check(f"colour {m} none stale", base, rate(koc(m, "none"), "capture"))
+    check(f"colour {m} q hidden from l0", v0, rate(koc(m, "source"), "capture"))
+    check(f"colour {m} q hidden from 3/4", v34, rate(koc(m, "source", l34), "capture"))
+for s_ in ("+0.635 [+0.602, +0.667]", "+0.607 [+0.582, +0.632]", "l>=27 +0.000 [-0.007, +0.007]", "l>=21 +0.007 [+0.002, +0.014]",
+           "l>=27 +0.206 [+0.182, +0.230]", "l>=21 +0.427 [+0.405, +0.448]"):
+    inreport(s_)
+
+# P9c: the naming sentence hidden from the queried entry (share of the after-naming increase removed)
+def p9c(m, cond):
+    d = load(m, "p9c_anchor"); d = d[d.cond == cond]
+    r_ = lambda v, k: d[(d.variant == v) & (d.key == k)].capture.mean()
+    return (r_("query_first", "none") - r_("query_first", "q")) / (r_("query_first", "none") - r_("neutral", "none")), r_
+sh, _ = p9c("IVL", "A_img_grid"); check("P9c IVL share removed (%)", "31", 100 * sh)
+sh, _ = p9c("7B", "A_img_grid"); check("P9c 7B share removed (%)", "4", 100 * sh)
+_, rg = p9c("GEM", "L_txt_labelled")
+check("P9c Gemma named none stale", "0.38", rg("query_first", "none")); check("P9c Gemma named q hidden stale", "0.45", rg("query_first", "q"))
+for s_ in ("+0.023 [+0.010, +0.037]  *  <- PRIMARY", "+0.013 [+0.002, +0.027]  *  <- PRIMARY", "-0.073 [-0.105, -0.042]  *  <- PRIMARY",
+           "replication of P9/P9b) +0.082", "replication of P9/P9b) +0.287", "replication of P9/P9b) +0.063"):
+    inreport(s_)
+# heads: code list vs question attention per token in the P3e top-64 heads (range over InternVL/Gemma, text/image)
+rr = []
+for m in ("IVL", "GEM"):
+    sel = json.load(open(f"{R}/{MOD[m]}/p3e_heads.json"))
+    for cond in ("L_txt_labelled", "A_img_grid"):
+        A = np.load(f"{R}/{MOD[m]}/p11_attention_{cond}.npy").astype(np.float32).mean(0)
+        top = sel[cond]["64"]["top"]
+        rr.append(np.mean([A[l, h, 0, 0] + A[l, h, 0, 1] for l, h in top]) / np.mean([A[l, h, 1, 0] + A[l, h, 1, 1] for l, h in top]))
+check("code list / question attention in top-64 heads: min", "1.8", min(rr)); check("... max", "5.9", max(rr))
+for s_ in ("median (q+src)/2 : ctl = 0.98", "median (q+src)/2 : ctl = 1.01", "median (q+src)/2 : ctl = 1.39",
+           "median (q+src)/2 : ctl = 1.89", "codelist: rho(q+src) 0.85", "codelist: rho(q+src) 0.91",
+           "question: rho(q+src) 0.75", "question: rho(q+src) 0.87", "rho(q+src - 2 ctl) 0.62", "rho(q+src - 2 ctl) 0.47"):
+    inreport(s_)
+# Figure 1(b) key (InternVL, labelled text)
+check("Fig1b none stale", "0.80", rate(s11("IVL", "L_txt_labelled", "none"), "capture"))
+check("Fig1b TL entry hidden from code list", "0.03", rate(s11("IVL", "L_txt_labelled", "q", "codelist"), "capture"))
+check("Fig1b steps hidden from question", "1.00", rate(s11("IVL", "L_txt_labelled", "steps", "question"), "capture"))
+
 # --------------------------------------------------------------------------------------------- text snippets
-for s in ["0.33 $[0.29, 0.37]$", "$+0.218$ $[+0.180, +0.260]$", "($+0.288$; 0.36)"]:
+for s in ["0.33 $[0.29, 0.37]$", "$+0.218$ $[+0.180, +0.260]$"]:
     intex(s)
 
 print(f"{sum(c[3] for c in checks)} / {len(checks)} numeric checks pass")

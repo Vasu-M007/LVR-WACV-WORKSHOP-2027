@@ -171,9 +171,9 @@ def fig_order():
 def fig_photo(tag=""):
     """P10: (a) an example photo grid; (b) stale answers with colour tiles vs photo tiles (image arm, 3 swaps);
     (c, d) photo grids, 3 swaps: stale share and accuracy when the queried tile, the correct tile or the swap steps are
-    hidden from the question (from layer 0). Solid = registered (32B); dashed = exploratory (pilot rule)."""
+    hidden from the read-out (from layer 0). Solid = registered (32B); dashed = exploratory (pilot rule)."""
     from gridsim.objects import grid_objects, render as render_objects
-    fig = plt.figure(figsize=(COL2, 1.9))
+    fig = plt.figure(figsize=(COL2, 1.78))
     gs = fig.add_gridspec(1, 5, width_ratios=[1.0, 0.3, 1.0, 0.85, 0.85], wspace=0.5)
     ax = fig.add_subplot(gs[0])
     names, paths = grid_objects(400)
@@ -226,7 +226,7 @@ def fig_photo(tag=""):
         ax.set_xticks(range(len(runs)), [r[1] for r in runs], fontsize=6, rotation=35, ha="right")
         ax.set_ylim(0, 1)
         ax.set_title(title, loc="left")
-        ax.set_xlabel("hidden from question", fontsize=6.5, labelpad=1)
+        ax.set_xlabel("hidden from read-out", fontsize=6, labelpad=1)
         ax.grid(axis="y", color="#eeeeee", lw=0.5)
         if p_ == 0:
             ax.set_ylabel("share (photo, 3 swaps)", fontsize=7)
@@ -254,8 +254,8 @@ def fig_knockout():
     """Hiding one entry of the given state from one route of later tokens (3 swaps, from layer 0)."""
     conds = [("none", "none", -1, "no knockout", "o", "white"),
              ("source", "steps", 0, "queried entry hidden from swap steps", "s", C["muted"]),
-             ("source", "readout", 0, "queried entry hidden from question", "o", None),
-             ("target", "readout", 0, "correct entry hidden from question", "X", C["ink"])]
+             ("source", "readout", 0, "queried entry hidden from read-out", "o", None),
+             ("target", "readout", 0, "correct entry hidden from read-out", "X", C["ink"])]
     fig, axes = plt.subplots(1, 2, figsize=(COL2, 2.2), sharey=True)
     for i, (m, f, cond, label) in enumerate(P3C):
         d = p3c(m, f)
@@ -263,7 +263,7 @@ def fig_knockout():
         t = x.groupby(["cell", "route", "layer"])[["correct", "capture"]].mean()
         for ax, col, colour in ((axes[0], "correct", C["correct"]), (axes[1], "capture", C["stale"])):
             v = {c[3]: t.loc[(c[0], c[1], c[2]), col] for c in conds}
-            ax.plot([v["no knockout"], v["queried entry hidden from question"]], [i, i], color=colour, lw=1.2, alpha=0.6)
+            ax.plot([v["no knockout"], v["queried entry hidden from read-out"]], [i, i], color=colour, lw=1.2, alpha=0.6)
             for c in conds:
                 fc = c[5] if c[5] is not None else colour
                 ax.plot(v[c[3]], i, c[4], ms=4.6 if c[4] != "X" else 4.2, mfc=fc, mec=colour if c[4] != "X" else C["ink"],
@@ -284,15 +284,19 @@ def fig_knockout():
 
 
 def fig_timing():
-    """From which layer does hiding an entry from the question stop mattering? Correct and stale are fetched together."""
-    rows = [("internvl3.5-8b", "p3c_knockout", "L_txt_labelled", "InternVL · labelled", 36),
-            ("internvl3.5-8b", "p3c_knockout", "A_img_grid", "InternVL · image", 36),
-            ("qwen2.5-vl-7b", "p3c_knockout", "L_txt_labelled", "Qwen-7B · labelled", 28),
-            ("gemma3-27b-4bit", "p3c_knockout", "L_txt_labelled", "Gemma · labelled", 62),
-            ("gemma3-27b-4bit", "p3c_knockout", "A_img_grid", "Gemma · image", 62)]
-    fig, axes = plt.subplots(1, len(rows), figsize=(COL2, 1.55), sharey=True)
-    for ax, (m, f, cond, label, nl) in zip(axes, rows):
-        d = p3c(m, f)
+    """From which layer does hiding an entry or the steps from the read-out stop mattering? Code answers (P3c/P3f) and
+    colour-word answers (P3c colour mode, P11b), same items."""
+    rows = [("internvl3.5-8b", "", "L_txt_labelled", "InternVL · text", 36),
+            ("internvl3.5-8b", "", "A_img_grid", "InternVL · image", 36),
+            ("qwen2.5-vl-7b", "", "L_txt_labelled", "Qwen-7B · text", 28),
+            ("gemma3-27b-4bit", "", "L_txt_labelled", "Gemma · text", 62),
+            ("gemma3-27b-4bit", "", "A_img_grid", "Gemma · image", 62),
+            ("internvl3.5-8b", "_colour", "L_txt_labelled", "InternVL · text", 36),
+            ("qwen2.5-vl-7b", "_colour", "L_txt_labelled", "Qwen-7B · text", 28)]
+    fig, axes = plt.subplots(1, len(rows), figsize=(COL2, 1.52), sharey=True,
+                             gridspec_kw={"wspace": 0.18, "width_ratios": [1] * 5 + [1] * 2})
+    for ax, (m, mode, cond, label, nl) in zip(axes, rows):
+        d = p3c(m, f"p3c_knockout{mode}")
         x = d[(d.cond == cond) & d.route.isin(["readout", "none"])]
         t = x.groupby(["cell", "layer"])[["correct", "capture"]].mean()
         L = sorted(x.layer[x.layer >= 0].unique())
@@ -301,8 +305,8 @@ def fig_timing():
         st = [t.loc[("source", l), "capture"] / t.loc[("none", -1), "capture"] for l in L]
         ax.plot(L, acc, "-o", color=C["correct"], lw=1.2, ms=3)
         ax.plot(L, st, "--o", color=C["stale"], lw=1.2, ms=3, mfc="white")
-        pf = f"results/{m}/p3f_pointer.jsonl"
-        if os.path.exists(pf):   # P3f: the swap steps hidden from the question
+        pf = f"results/{m}/p3f_pointer{mode}.jsonl"
+        if os.path.exists(pf):   # P3f / P11b: the swap steps hidden from the read-out
             q = load(pf)
             q = q[q.cond == cond]
             q["layer"] = q.layer.fillna(-1).astype(int)
@@ -311,18 +315,23 @@ def fig_timing():
             if len(Lq) and ("none", -1) in tq.index:
                 ax.plot(Lq, [tq[("steps", l)] / tq[("none", -1)] for l in Lq], "-s", color=C["ink"], lw=1.2, ms=2.8)
                 ticks |= set(Lq)
-        ax.set_title(label, loc="left", fontsize=7.5)
+        ax.set_title(label, loc="left", fontsize=7)
         ax.set_xticks(sorted(ticks))
+        ax.tick_params(axis="x", labelsize=6)
         ax.set_xlim(-nl * 0.05, nl * 0.8)
-        ax.set_xlabel(f"from layer (of {nl})")
+        ax.set_xlabel(f"from layer (of {nl})", fontsize=6.6)
         ax.set_ylim(-0.04, 1.15)
         ax.grid(axis="y", color="#eeeeee", lw=0.5)
+        if mode:
+            ax.set_facecolor("#f6f6f6")
     axes[0].set_ylabel("rate kept\n(vs no knockout)")
-    h = [plt.Line2D([], [], color=C["correct"], marker="o", ms=3, lw=1.2, label="accuracy, correct entry hidden from question"),
+    fig.text(0.075, 1.0, "code answers", fontsize=7, fontweight="bold", va="bottom")
+    fig.text(0.735, 1.0, "colour-word answers", fontsize=7, fontweight="bold", va="bottom")
+    h = [plt.Line2D([], [], color=C["correct"], marker="o", ms=3, lw=1.2, label="accuracy, correct entry hidden"),
          plt.Line2D([], [], color=C["stale"], marker="o", ms=3, mfc="white", ls="--", lw=1.2,
-                    label="stale answers, queried entry hidden from question"),
-         plt.Line2D([], [], color=C["ink"], marker="s", ms=2.8, lw=1.2, label="accuracy, swap steps hidden from question")]
-    fig.legend(handles=h, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.12), fontsize=6.3)
+                    label="stale answers, queried entry hidden"),
+         plt.Line2D([], [], color=C["ink"], marker="s", ms=2.8, lw=1.2, label="accuracy, swap steps hidden (all from the read-out)")]
+    fig.legend(handles=h, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.2), fontsize=6.3)
     save(fig, "fig_timing")
 
 

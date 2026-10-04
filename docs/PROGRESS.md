@@ -10,9 +10,37 @@ Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice m
 reports regenerate byte-identically). Old → new file names: [README.md](README.md#old-file-names--new-locations-prereg-and-older-progress-entries-use-the-old-names).
 Older entries below use the old file names.
 
-GPU queue: **empty** (4 Oct ~05:45 IST; P9b, P10, P10h and the dose check done). Next: review the evidence and the
+GPU queue: **empty** (4 Oct ~22:20 IST; Amendment 21 done: P11a, P11b, P9c; the VM stopped once during the Gemma run,
+which resumed from the written items, job 94). Next: review the evidence and the
 figure proposal (`docs/PAPER_PLAN.md`), story freeze Tue 6 Oct 12:00 IST. Dropped before data: P2, P4, P6, Gemma on grids 100–159
 (Amendment 6), the first Amendment 10 draft, the 7B image arm and Gemma colour mode (Amendment 11). On hold: P3a.
+
+---
+
+### 4 Oct ~22:20 IST: Amendment 21 results (read-out anatomy, colour-word timing, anchoring test) [Observed, registered]
+Why: the paper review found that the "question" route of P3c/P3e/P3f includes the code list, and that with colour-word
+answers the queried entry is still read after 3/4 depth (P3c colour mode), so "entries first" was a code-mode result.
+Files: `results/<model>/p11_split.jsonl`, `p11_items.jsonl` (+ local `p11_attention_*.npy`), `p3f_pointer_colour.jsonl`,
+`p9c_anchor.jsonl`; report sections P11a, P11b, P9c in `results/phase2_report.txt`.
+- **P11a (code answers): the code list reads the original state, the question reads the moves.** Queried entry hidden
+  from the code list alone: stale 0.80 → 0.03 (InternVL text), 0.40 → 0.03 (image), 0.82 → 0.13 (7B), 0.48 → 0.02 and
+  0.58 → 0.11 (Gemma text, image); share of the whole read-out's effect 0.87–1.00. Correct entry hidden from the code
+  list: accuracy ≤ 0.03. Code-list primary passes in all three models (general). From the question alone: small (≤ 0.22
+  of the effect; passes in InternVL and the 7B, not in Gemma text, so not general). Steps hidden from the question:
+  stale 0.85–1.00; from the code list: −0.08 to +0.02. The code-list fetch is mostly over by half depth.
+- **P11b (colour words): primary holds** (InternVL +0.635, 7B +0.607). Steps from 3/4: +0.000 (InternVL), +0.007 (7B,
+  CI just above 0); queried entry from 3/4 still +0.21 / +0.43. Ordering rule: entries after the move information in
+  InternVL; no order claimed for the 7B.
+- **P9c (anchoring): not an explanation.** Primary passes in InternVL image (+0.023; 31% of the after-naming increase)
+  and the 7B image (+0.013; 4%), reverses in Gemma text (−0.073: blocking raises stale 0.38 → 0.45). The registered
+  minimum (2 of 3) is met, but the paper does not attribute the order effect to an early fetch.
+- **Attention by part (exploratory):** code list attends equally to queried, correct and control cells (0.98–1.01);
+  the question's top heads prefer the queried/correct cells (1.4–1.9); P3e top-64 heads: code list 1.8–5.9× the
+  question per token. This explains the non-specific P3e heads.
+- **Paper:** mechanism rewritten around the read-out (code list = stage 1, question = stage 2), Figure 1(b) redrawn,
+  timing figure gains colour-word panels, Table 1 gains the split, supplement Table S3 + P11b/P9c/attention paragraphs;
+  order section reports the failed anchoring account. Also fixed: "fresh grids" claims (blocks), colour-mode scope of the
+  sign flip, repaint and order wording, 7B below-chance interval, figure order. Verifier 208/208; main text ends on p. 8.
 
 ---
 

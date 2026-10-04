@@ -1067,10 +1067,120 @@ P10: natural photos of objects in the tiles (code mode)
 P11a: which part of the read-out reads the original state (code mode, P3c items, grids 220-279, noncancel3)
 ====================================================================================================
 
+## internvl3.5-8b  (half depth = layer 18)
+  A_img: none acc 0.225 stale 0.395 | same answer as the P3c unmasked pass on 1.000 of items
+    queried entry hidden from the question (l>=0): stale 0.340; stale(ctl) - stale(q) +0.070 [+0.048, +0.092]  *  <- PRIMARY => the question itself reads the original entry
+      share of the whole read-out's effect (P3c, same items) +0.168 [+0.119, +0.220]  * | from half depth: stale 0.335, reduction +0.075 [+0.052, +0.100]  *
+      correct entry hidden: acc 0.217, acc(ctl) - acc(src) +0.005 [-0.012, +0.022] (share +0.023 [-0.054, +0.098]) | from half depth: acc 0.222
+      steps hidden: stale 0.868, acc 0.020; stale(steps) - stale(ctl) +0.458 [+0.412, +0.503]  *
+    queried entry hidden from the codelist (l>=0): stale 0.033; stale(ctl) - stale(q) +0.398 [+0.365, +0.432]  *  <- PRIMARY => the code list reads the original entry
+      share of the whole read-out's effect (P3c, same items) +0.956 [+0.918, +0.996]  * | from half depth: stale 0.375, reduction +0.057 [+0.032, +0.082]  *
+      correct entry hidden: acc 0.010, acc(ctl) - acc(src) +0.215 [+0.185, +0.245]  * (share +0.992 [+0.931, +1.054]  *) | from half depth: acc 0.215
+      steps hidden: stale 0.410, acc 0.227; stale(steps) - stale(ctl) -0.022 [-0.052, +0.008]
+  L_txt: none acc 0.068 stale 0.802 | same answer as the P3c unmasked pass on 0.995 of items
+    queried entry hidden from the question (l>=0): stale 0.743; stale(ctl) - stale(q) +0.063 [+0.043, +0.087]  *  <- PRIMARY => the question itself reads the original entry
+      share of the whole read-out's effect (P3c, same items) +0.079 [+0.054, +0.109]  * | from half depth: stale 0.758, reduction +0.048 [+0.030, +0.068]  *
+      correct entry hidden: acc 0.067, acc(ctl) - acc(src) -0.003 [-0.012, +0.005] (share -0.053 [-0.185, +0.071]) | from half depth: acc 0.063
+      steps hidden: stale 1.000, acc 0.000; stale(steps) - stale(ctl) +0.193 [+0.158, +0.230]  *
+    queried entry hidden from the codelist (l>=0): stale 0.032; stale(ctl) - stale(q) +0.798 [+0.758, +0.835]  *  <- PRIMARY => the code list reads the original entry
+      share of the whole read-out's effect (P3c, same items) +1.000 [+0.975, +1.024]  * | from half depth: stale 0.770, reduction +0.060 [+0.037, +0.085]  *
+      correct entry hidden: acc 0.000, acc(ctl) - acc(src) +0.058 [+0.042, +0.077]  * (share +0.921 [+0.766, +1.100]  *) | from half depth: acc 0.058
+      steps hidden: stale 0.755, acc 0.090; stale(steps) - stale(ctl) -0.075 [-0.105, -0.045]  *
+
+## qwen2.5-vl-7b  (half depth = layer 14)
+  L_txt: none acc 0.053 stale 0.823 | same answer as the P3c unmasked pass on 1.000 of items
+    queried entry hidden from the question (l>=0): stale 0.717; stale(ctl) - stale(q) +0.112 [+0.082, +0.142]  *  <- PRIMARY => the question itself reads the original entry
+      share of the whole read-out's effect (P3c, same items) +0.146 [+0.108, +0.184]  * | from half depth: stale 0.722, reduction +0.107 [+0.078, +0.137]  *
+      correct entry hidden: acc 0.048, acc(ctl) - acc(src) +0.007 [-0.002, +0.015] (share +0.118 [-0.031, +0.281]) | from half depth: acc 0.047
+      steps hidden: stale 0.982, acc 0.007; stale(steps) - stale(ctl) +0.153 [+0.122, +0.185]  *
+    queried entry hidden from the codelist (l>=0): stale 0.128; stale(ctl) - stale(q) +0.717 [+0.675, +0.757]  *  <- PRIMARY => the code list reads the original entry
+      share of the whole read-out's effect (P3c, same items) +0.935 [+0.891, +0.978]  * | from half depth: stale 0.640, reduction +0.205 [+0.163, +0.248]  *
+      correct entry hidden: acc 0.002, acc(ctl) - acc(src) +0.052 [+0.037, +0.068]  * (share +0.912 [+0.813, +1.000]  *) | from half depth: acc 0.032
+      steps hidden: stale 0.843, acc 0.038; stale(steps) - stale(ctl) -0.002 [-0.025, +0.023]
+
+## gemma3-27b-4bit  (half depth = layer 31)
+  A_img: none acc 0.133 stale 0.577 | same answer as the P3c unmasked pass on 1.000 of items
+    queried entry hidden from the question (l>=0): stale 0.453; stale(ctl) - stale(q) +0.123 [+0.092, +0.160]  *  <- PRIMARY => the question itself reads the original entry
+      share of the whole read-out's effect (P3c, same items) +0.222 [+0.171, +0.274]  * | from half depth: stale 0.558, reduction +0.018 [-0.008, +0.045]
+      correct entry hidden: acc 0.140, acc(ctl) - acc(src) -0.002 [-0.018, +0.015] (share -0.015 [-0.185, +0.138]) | from half depth: acc 0.140
+      steps hidden: stale 0.850, acc 0.020; stale(steps) - stale(ctl) +0.273 [+0.227, +0.320]  *
+    queried entry hidden from the codelist (l>=0): stale 0.108; stale(ctl) - stale(q) +0.485 [+0.437, +0.530]  *  <- PRIMARY => the code list reads the original entry
+      share of the whole read-out's effect (P3c, same items) +0.871 [+0.828, +0.911]  * | from half depth: stale 0.588, reduction +0.005 [-0.010, +0.020]
+      correct entry hidden: acc 0.025, acc(ctl) - acc(src) +0.108 [+0.085, +0.135]  * (share +0.985 [+0.870, +1.115]  *) | from half depth: acc 0.128
+      steps hidden: stale 0.595, acc 0.120; stale(steps) - stale(ctl) +0.002 [-0.022, +0.025]
+  L_txt: none acc 0.283 stale 0.480 | same answer as the P3c unmasked pass on 1.000 of items
+    queried entry hidden from the question (l>=0): stale 0.507; stale(ctl) - stale(q) -0.007 [-0.038, +0.025]  <- PRIMARY => not shown
+      share of the whole read-out's effect (P3c, same items) -0.013 [-0.078, +0.047] | from half depth: stale 0.440, reduction +0.060 [+0.043, +0.078]  *
+      correct entry hidden: acc 0.282, acc(ctl) - acc(src) -0.013 [-0.027, +0.000] (share -0.051 [-0.108, +0.000]) | from half depth: acc 0.282
+      steps hidden: stale 1.000, acc 0.000; stale(steps) - stale(ctl) +0.500 [+0.465, +0.535]  *
+    queried entry hidden from the codelist (l>=0): stale 0.017; stale(ctl) - stale(q) +0.485 [+0.450, +0.522]  *  <- PRIMARY => the code list reads the original entry
+      share of the whole read-out's effect (P3c, same items) +0.951 [+0.913, +0.987]  * | from half depth: stale 0.480, reduction +0.022 [-0.002, +0.045]
+      correct entry hidden: acc 0.002, acc(ctl) - acc(src) +0.267 [+0.230, +0.302]  * (share +1.013 [+0.965, +1.068]  *) | from half depth: acc 0.273
+      steps hidden: stale 0.525, acc 0.263; stale(steps) - stale(ctl) +0.023 [-0.002, +0.050]
+
+  labelled text, models passing: question 2 of 3, code list 3 of 3 (a part 'reads the original entry' in general if it passes in all three)
+
+## internvl3.5-8b: attention from each part of the read-out (EXPLORATORY; P3e items, minimal + noncancel3)
+  A_img codelist: summed attention to q / src / ctl 5.16 / 5.16 / 5.19; top-16 heads (q+src): median (q+src)/2 : ctl = 0.99
+  A_img question: summed attention to q / src / ctl 1.57 / 1.36 / 1.20; top-16 heads (q+src): median (q+src)/2 : ctl = 1.39
+  L_txt codelist: summed attention to q / src / ctl 7.47 / 7.47 / 7.50; top-16 heads (q+src): median (q+src)/2 : ctl = 1.01
+  L_txt question: summed attention to q / src / ctl 3.82 / 3.00 / 2.90; top-16 heads (q+src): median (q+src)/2 : ctl = 1.81
+  text vs image head scores, codelist: rho(q+src) 0.85 | rho(ctl) 0.85 | rho(q+src - 2 ctl) 0.18
+  text vs image head scores, question: rho(q+src) 0.75 | rho(ctl) 0.74 | rho(q+src - 2 ctl) 0.62
+
+## qwen2.5-vl-7b: attention from each part of the read-out (EXPLORATORY; P3e items, minimal + noncancel3)
+  L_txt codelist: summed attention to q / src / ctl 6.00 / 6.00 / 5.94; top-16 heads (q+src): median (q+src)/2 : ctl = 1.01
+  L_txt question: summed attention to q / src / ctl 3.47 / 2.68 / 2.63; top-16 heads (q+src): median (q+src)/2 : ctl = 1.82
+
+## gemma3-27b-4bit: attention from each part of the read-out (EXPLORATORY; P3e items, minimal + noncancel3)
+  A_img codelist: summed attention to q / src / ctl 10.02 / 10.02 / 10.03; top-16 heads (q+src): median (q+src)/2 : ctl = 1.00
+  A_img question: summed attention to q / src / ctl 3.80 / 3.37 / 3.06; top-16 heads (q+src): median (q+src)/2 : ctl = 1.80
+  L_txt codelist: summed attention to q / src / ctl 9.29 / 9.29 / 9.52; top-16 heads (q+src): median (q+src)/2 : ctl = 0.98
+  L_txt question: summed attention to q / src / ctl 5.99 / 4.86 / 4.47; top-16 heads (q+src): median (q+src)/2 : ctl = 1.89
+  text vs image head scores, codelist: rho(q+src) 0.91 | rho(ctl) 0.91 | rho(q+src - 2 ctl) 0.13
+  text vs image head scores, question: rho(q+src) 0.87 | rho(ctl) 0.86 | rho(q+src - 2 ctl) 0.47
+
 ====================================================================================================
 P11b: the question without the swap steps, COLOUR-word answers (P3c/P3f items, grids 220-279)
 ====================================================================================================
 
+## internvl3.5-8b  (layers [0, 9, 18, 27])
+  L_txt pooled    : none acc 0.536 stale 0.216 | steps hidden from l>=0: stale 0.832 | stale(steps) - stale(instruction) +0.635 [+0.602, +0.667]  *  <- PRIMARY => without the steps the colour answer is the original colour
+      effect by starting layer: steps hidden (stale increase) l>=0 +0.635 [+0.602, +0.667]  * | l>=9 +0.669 [+0.639, +0.698]  * | l>=18 +0.777 [+0.752, +0.800]  * | l>=27 +0.000 [-0.007, +0.007]
+                               queried entry hidden (stale reduction, P3c) l>=0 +0.226 [+0.202, +0.251]  * | l>=9 +0.226 [+0.203, +0.251]  * | l>=18 +0.227 [+0.205, +0.249]  * | l>=27 +0.206 [+0.182, +0.230]  *
+                               correct entry hidden (accuracy drop, P3c) l>=0 +0.539 [+0.513, +0.564]  * | l>=9 +0.536 [+0.510, +0.560]  * | l>=18 +0.541 [+0.516, +0.564]  * | l>=27 +0.440 [+0.415, +0.463]  *
+      ordering (secondary): at l>=27 entry effect > 0, step effect not shown => entries are read AFTER the move information (order reversed vs codes)
+  L_txt noncancel3: none acc 0.285 stale 0.285 | steps hidden from l>=0: stale 0.843 | stale(steps) - stale(instruction) +0.567 [+0.527, +0.607]  *
+      effect by starting layer: steps hidden (stale increase) l>=0 +0.567 [+0.527, +0.607]  * | l>=9 +0.642 [+0.608, +0.675]  * | l>=18 +0.705 [+0.668, +0.740]  * | l>=27 +0.003 [-0.008, +0.015]
+                               queried entry hidden (stale reduction, P3c) l>=0 +0.287 [+0.253, +0.320]  * | l>=9 +0.285 [+0.252, +0.318]  * | l>=18 +0.288 [+0.255, +0.322]  * | l>=27 +0.285 [+0.250, +0.318]  *
+                               correct entry hidden (accuracy drop, P3c) l>=0 +0.293 [+0.257, +0.328]  * | l>=9 +0.287 [+0.250, +0.323]  * | l>=18 +0.295 [+0.258, +0.330]  * | l>=27 +0.288 [+0.250, +0.325]  *
+
+## qwen2.5-vl-7b  (layers [0, 7, 14, 21])
+  L_txt pooled    : none acc 0.430 stale 0.423 | steps hidden from l>=0: stale 0.898 | stale(steps) - stale(instruction) +0.607 [+0.582, +0.632]  *  <- PRIMARY => without the steps the colour answer is the original colour
+      effect by starting layer: steps hidden (stale increase) l>=0 +0.607 [+0.582, +0.632]  * | l>=7 +0.533 [+0.506, +0.561]  * | l>=14 +0.436 [+0.410, +0.463]  * | l>=21 +0.007 [+0.002, +0.014]  *
+                               queried entry hidden (stale reduction, P3c) l>=0 +0.427 [+0.405, +0.448]  * | l>=7 +0.420 [+0.397, +0.443]  * | l>=14 +0.419 [+0.397, +0.441]  * | l>=21 +0.427 [+0.405, +0.448]  *
+                               correct entry hidden (accuracy drop, P3c) l>=0 +0.416 [+0.397, +0.433]  * | l>=7 +0.429 [+0.412, +0.447]  * | l>=14 +0.429 [+0.412, +0.447]  * | l>=21 +0.429 [+0.412, +0.447]  *
+      ordering (secondary): at l>=21 entry effect > 0, step effect > 0 => no ordering shown
+  L_txt noncancel3: none acc 0.070 stale 0.715 | steps hidden from l>=0: stale 0.880 | stale(steps) - stale(instruction) +0.402 [+0.363, +0.438]  *
+      effect by starting layer: steps hidden (stale increase) l>=0 +0.402 [+0.363, +0.438]  * | l>=7 +0.292 [+0.250, +0.333]  * | l>=14 +0.167 [+0.133, +0.200]  * | l>=21 +0.013 [+0.003, +0.025]  *
+                               queried entry hidden (stale reduction, P3c) l>=0 +0.703 [+0.665, +0.740]  * | l>=7 +0.703 [+0.663, +0.742]  * | l>=14 +0.703 [+0.663, +0.742]  * | l>=21 +0.715 [+0.675, +0.753]  *
+                               correct entry hidden (accuracy drop, P3c) l>=0 +0.068 [+0.050, +0.088]  * | l>=7 +0.070 [+0.052, +0.090]  * | l>=14 +0.070 [+0.052, +0.090]  * | l>=21 +0.067 [+0.048, +0.085]  *
+
 ====================================================================================================
 P9c: does the after-state preface read the queried entry early? (code mode, grids 280-339, noncancel3)
 ====================================================================================================
+
+## internvl3.5-8b
+  A_img: stale (acc) | named: none 0.433 (0.223), q hidden 0.408, ctl hidden 0.432 | neutral: none 0.352, q hidden 0.348, ctl hidden 0.343
+    stale(named, ctl hidden) - stale(named, q hidden) +0.023 [+0.010, +0.037]  *  <- PRIMARY => the named preface reads the queried entry, which raises stale answers
+    excess of naming after the state (replication of P9/P9b) +0.082 [+0.045, +0.117]  * | difference-in-differences vs the neutral preface +0.028 [+0.013, +0.043]  * | share of the excess removed +0.306 [+0.136, +0.579]  *
+
+## qwen2.5-vl-7b
+  A_img: stale (acc) | named: none 0.738 (0.072), q hidden 0.727, ctl hidden 0.740 | neutral: none 0.452, q hidden 0.450, ctl hidden 0.457
+    stale(named, ctl hidden) - stale(named, q hidden) +0.013 [+0.002, +0.027]  *  <- PRIMARY => the named preface reads the queried entry, which raises stale answers
+    excess of naming after the state (replication of P9/P9b) +0.287 [+0.247, +0.327]  * | difference-in-differences vs the neutral preface +0.007 [-0.013, +0.027] | share of the excess removed +0.041 [+0.000, +0.078]
+
+## gemma3-27b-4bit
+  L_txt: stale (acc) | named: none 0.380 (0.338), q hidden 0.450, ctl hidden 0.377 | neutral: none 0.317, q hidden 0.317, ctl hidden 0.320
+    stale(named, ctl hidden) - stale(named, q hidden) -0.073 [-0.105, -0.042]  *  <- PRIMARY => not shown
+    excess of naming after the state (replication of P9/P9b) +0.063 [+0.030, +0.100]  * | difference-in-differences vs the neutral preface -0.077 [-0.108, -0.045]  * | share of the excess removed -1.105 [-3.053, -0.424]  *

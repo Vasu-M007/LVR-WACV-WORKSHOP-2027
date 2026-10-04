@@ -1,0 +1,13 @@
+\begin{tabular}{@{}l c cc cc cc c cc@{}}
+\toprule
+ & none & \multicolumn{2}{c}{queried hidden (stale)} & \multicolumn{2}{c}{correct hidden (acc.)} & \multicolumn{2}{c}{steps hidden (stale)} & queried, CL & \multicolumn{2}{c}{control hidden (stale)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){10-11}
+ & acc/stale & CL & Q & CL & Q & CL & Q & from $\frac12$ & CL & Q \\
+\midrule
+InternVL, text & 0.07/0.80 & 0.03 & 0.74 & 0.00 & 0.07 & 0.76 & 1.00 & 0.77 & 0.83 & 0.81 \\
+InternVL, image & 0.23/0.40 & 0.03 & 0.34 & 0.01 & 0.22 & 0.41 & 0.87 & 0.38 & 0.43 & 0.41 \\
+Qwen-7B, text & 0.05/0.82 & 0.13 & 0.72 & 0.00 & 0.05 & 0.84 & 0.98 & 0.64 & 0.84 & 0.83 \\
+Gemma, text & 0.28/0.48 & 0.02 & 0.51 & 0.00 & 0.28 & 0.53 & 1.00 & 0.48 & 0.50 & 0.50 \\
+Gemma, image & 0.13/0.58 & 0.11 & 0.45 & 0.03 & 0.14 & 0.59 & 0.85 & 0.59 & 0.59 & 0.58 \\
+\bottomrule
+\end{tabular}
