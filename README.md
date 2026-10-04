@@ -36,7 +36,7 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
 | Phase 2: heads, timing and transfer (P3e, P3f, Amendments 13–14; InternVL, 7B, Gemma) | Done (3–4 Oct): see finding 6 |
 | Phase 2: repaint vs swap (P8, Amendment 15; four models) | Done (4 Oct): primary passes in all four (finding 7) |
 | Phase 2: ask-first and where the cell is named (P9, P9b, Amendments 16–17; four models) | Done (4 Oct): finding 8 |
-| Phase 2: natural photos of objects in the tiles (P10, Amendment 18) | Running: 32B registered, InternVL/Gemma/7B exploratory (pilot rules) |
+| Phase 2: natural photos of objects in the tiles (P10, Amendments 18–20) | Done (4 Oct): registered in the 32B (3 primaries pass); InternVL/Gemma/7B exploratory; colour-chosen heads on photos fail the registered test (finding 9) |
 | Writing | Not started; story freeze Tue 6 Oct 12:00 IST |
 
 ## 3. Findings so far (observed; full tables in [docs/PROGRESS.md](docs/PROGRESS.md))
@@ -112,7 +112,15 @@ options (**silent forced choice**). Statistics are 95% bootstrap CIs that resamp
    3 of 4) and can **anchor the original value**: more stale answers in InternVL, the 7B and Gemma (e.g. 7B image −0.285).
    Static-VQA precedent (Abhinandan et al. 2026) finds echoing the question around the image helps; for state tracking
    our image "before" condition (an echo) gives at most small gains, except the 32B (+0.227).
-9. **What did not hold:** the pre-registered "pixel channel" account (H3), a general "inert steps hurt text" effect (H6
+9. **Natural photos** (P10, Amendments 18–20; Imagenette objects in the same tiles). Registered in the 32B (the only
+   model to pass the pilot rules): stale answers 0.29 at 3 swaps (chance 0.11, 0.09 at 1 swap); hiding the queried photo
+   from the question cuts them to 0.16, hiding the correct photo cuts accuracy 0.34 → 0.18, and without the swap steps
+   0.77 of answers are the original object; the steps are still needed at half depth. Exploratory in InternVL, Gemma
+   and the 7B (stale 0.33, 0.63, 0.75), with the same two-stage signature in InternVL and Gemma. Colour-chosen heads
+   carry the photo lookup in Gemma (0.335 of 0.377) but little in InternVL (0.045 vs 0.015 random) and the 32B
+   (registered test fails; +0.040 over random even with 256 heads). Text–image head overlap on colour grids also holds
+   in the 32B (ρ 0.877).
+10. **What did not hold:** the pre-registered "pixel channel" account (H3), a general "inert steps hurt text" effect (H6
    is a row-list effect), any claim that chain-of-thought dissociates the modalities (H7 hit ceiling), P3a′
    (answer-position masking; positive control failed), "a few heads carry the lookup" (top-16 not enough), and
    "attention balance predicts the answer" (1 of 3 models).

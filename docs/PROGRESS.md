@@ -10,8 +10,8 @@ Labels: **[Observed]** comes from a finished run · **[Decision]** is a choice m
 reports regenerate byte-identically). Old → new file names: [README.md](README.md#old-file-names--new-locations-prereg-and-older-progress-entries-use-the-old-names).
 Older entries below use the old file names.
 
-GPU queue: P9b position (Amendment 17), four models. Next: photo-grid pilot (practice grids), then a registered photo
-replication if the pilot passes; story freeze Tue 6 Oct. Dropped before data: P2, P4, P6, Gemma on grids 100–159
+GPU queue: **empty** (4 Oct ~05:45 IST; P9b, P10, P10h and the dose check done). Next: review the evidence and the
+figure proposal (`docs/PAPER_PLAN.md`), story freeze Tue 6 Oct 12:00 IST. Dropped before data: P2, P4, P6, Gemma on grids 100–159
 (Amendment 6), the first Amendment 10 draft, the 7B image arm and Gemma colour mode (Amendment 11). On hold: P3a.
 
 ---
@@ -39,6 +39,14 @@ replication if the pilot passes; story freeze Tue 6 Oct. Dropped before data: P2
 ---
 
 ## Sun 4 Oct 2026
+
+### ~05:45 IST: exploratory dose check (Amendment 20): the 32B's photo lookup is mostly not in its colour-chosen heads [Observed, exploratory]
+32B, photo grids, image arm, 3 swaps, queried photo hidden in 256 colour-chosen heads (10% of 2560): image-arm heads
++0.028 vs random −0.012 (difference +0.040 [+0.017, +0.063], about 30% of the all-heads +0.133); text-arm heads − random
++0.013 [−0.007, +0.033]. **Reading:** in the 32B the photo lookup is not carried by the heads that read colour grids,
+even at 10% of heads; in Gemma it largely is (89% with 64 heads). Head sharing across *formats* (text vs image, same
+tiles) is robust (ρ 0.85–0.90, causal transfer in InternVL and Gemma); sharing across *stimuli* (colour → photo) is
+model-specific. GPU work for the night ends here (queue empty).
 
 ### ~05:30 IST: P10h (Amendment 19, 32B): registered primary FAILS; head sharing across formats replicates [Observed, pre-registered]
 - **Colour-grid head overlap in the 32B (secondary):** Spearman ρ of head lookup scores, text vs image, 0.877; top-16

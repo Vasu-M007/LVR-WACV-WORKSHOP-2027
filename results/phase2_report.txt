@@ -973,10 +973,14 @@ P10: natural photos of objects in the tiles (code mode)
                    steps hidden from l>=32: stale(steps) - stale(instruction) +0.458 [+0.408, +0.508]  *  (move information still needed at half depth if > 0)
                    heads chosen on COLOUR grids, queried tile hidden: image-arm top-64 +0.017 [+0.003, +0.030]  * | text-arm top-64 +0.003 [-0.010, +0.017] | random-64 +0.000 [-0.012, +0.012]
                      image top-64 - random +0.017 [+0.002, +0.033]  * | text top-64 - random +0.003 [-0.010, +0.017] | all heads +0.133 [+0.107, +0.162]  *
+                   heads chosen on COLOUR grids, queried tile hidden (EXPLORATORY dose check): image-arm top-256 +0.028 [+0.007, +0.050]  * | text-arm top-256 +0.002 [-0.017, +0.022] | random-256 -0.012 [-0.023, -0.002]  *
+                     image top-256 - random +0.040 [+0.017, +0.063]  * | text top-256 - random +0.013 [-0.007, +0.033] | all heads +0.133 [+0.107, +0.162]  *
   A_img pooled     timing: queried tile hidden from l>=0 +0.078 [+0.062, +0.095]  * vs from l>=32 +0.042 [+0.028, +0.055]  * (difference +0.037 [+0.027, +0.047]  *) | correct tile: from 0 +0.218 [+0.190, +0.247]  * vs from 32 +0.120 [+0.101, +0.139]  *
                    steps hidden from l>=32: stale(steps) - stale(instruction) +0.538 [+0.493, +0.581]  *  (move information still needed at half depth if > 0)
                    heads chosen on COLOUR grids, queried tile hidden: image-arm top-64 +0.011 [+0.003, +0.018]  * | text-arm top-64 +0.004 [-0.003, +0.012] | random-64 +0.000 [-0.006, +0.006]
                      image top-64 - random +0.011 [+0.003, +0.019]  * | text top-64 - random +0.004 [-0.003, +0.011] | all heads +0.078 [+0.062, +0.095]  *
+                   heads chosen on COLOUR grids, queried tile hidden (EXPLORATORY dose check): image-arm top-256 +0.016 [+0.003, +0.028]  * | text-arm top-256 +0.002 [-0.010, +0.013] | random-256 -0.008 [-0.015, -0.003]  *
+                     image top-256 - random +0.024 [+0.012, +0.038]  * | text top-256 - random +0.010 [-0.002, +0.022] | all heads +0.078 [+0.062, +0.095]  *
   L_txt noncancel3 tiles from l>=0: queried hidden: stale reduction +0.497 [+0.453, +0.537]  *, accuracy change +0.242 [+0.203, +0.280]  * | correct hidden: accuracy drop +0.213 [+0.185, +0.243]  * | control hidden: stale reduction -0.028 [-0.050, -0.005]  *
   L_txt minimal    tiles from l>=0: queried hidden: stale reduction +0.058 [+0.037, +0.082]  *, accuracy change +0.038 [+0.015, +0.063]  * | correct hidden: accuracy drop +0.738 [+0.698, +0.778]  * | control hidden: stale reduction -0.015 [-0.028, -0.003]  *
   L_txt pooled     steps hidden from l>=0: stale 0.901, acc 0.014 | stale(steps) - stale(instruction) +0.716 [+0.677, +0.752]  *
