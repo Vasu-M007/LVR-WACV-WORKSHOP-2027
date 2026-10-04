@@ -339,22 +339,23 @@ another grid, after a different swap. If the question carries content, the targe
 it carries the code, with the source's letter or the code at the same place in the list; if it carries an address, with
 its \emph{own} colour in the cell the source answered from.
 
-The answers follow the address in three of the four code arms (\cref{fig:address}a, \cref{tab:address}). In a window after
-the steps have been read and before the answer is formed (0.6--0.7 of depth in InternVL, 0.7--0.8 in the 7B\gem{, ?? in
-Gemma}), the patch moves answers to the address: $+0.13$ to $+0.26$ (InternVL, text), $+0.23$ (image) and $+0.18$ to
-$+0.25$ (7B, text)\gem{...}. In these arms the source's colour and the code's place in the list do not transfer
-($\le 0.03$), and a source that asks the same cell on another grid changes accuracy by at most 0.02. After the window the
-question carries the code letter ($+0.70$ to $+0.88$ at 0.9 depth): the code is bound late, as in multiple-choice
+The answers follow the address in the labelled-text arm of all three models, the registered test of generality
+(\cref{fig:address}a, \cref{tab:address})\gem{ + Gemma image}. In a window after the steps have been read and before the
+answer is formed (0.6--0.7 of depth in InternVL and Gemma, 0.7--0.8 in the 7B), the patch moves answers to the address:
+$+0.13$ to $+0.26$ (InternVL), $+0.18$ to $+0.25$ (7B) and $+0.78$ (Gemma) in text, $+0.23$ (InternVL) with images. In
+these arms the source's colour and the code's place in the list do not transfer ($\le 0.03$), and at the address peak a
+source that asks the same cell on another grid changes accuracy by at most 0.02. After the window the question carries
+the code letter ($+0.70$ to $+0.94$ at 0.9 depth): the code is bound late, as in multiple-choice
 answering~\cite{wong2026decide}. The exception is the 7B's image arm, whose 1-swap accuracy is only 0.22: there the
 source's colour transfers more than the address ($+0.18$ vs.\ $-0.10$ at 0.8 depth), although among sources that
 answered correctly the address leads ($+0.17$ vs.\ $+0.10$)\expl. With colour words the order is \emph{where} before
 \emph{what} (\cref{fig:address}b)\reg: the question carries the address first (InternVL at 0.6--0.7 depth: $+0.41$ and
-$+0.52$, text, $+0.20$, image; the 7B at 0.7--0.8 depth: $+0.43$ and $+0.85$, text\gem{, image}) and the source's colour
-after it (InternVL from 0.8 depth, $+0.56$ rising to $+0.85$; the 7B at 0.9 depth, $+0.74$). The address computed with
-an image state moves text answers (InternVL: $+0.28$ with codes and with colour words; 7B: $+0.50$ with colour words),
-and in InternVL with colour words the reverse holds ($+0.23$); with codes, from text to image ($+0.11$) and in the 7B, the
-transfer misses our criterion\gem{ (Gemma: ...)}, so the registered claim that the address is shared across formats
-fails.
+$+0.52$ with text, $+0.20$ with images; the 7B at 0.7--0.8 depth: $+0.43$ and $+0.85$, and $+0.35$ and $+0.38$) and the
+source's colour after it (InternVL from 0.8 depth, $+0.56$ rising to $+0.85$; the 7B at 0.9 depth, $+0.74$). The address
+also crosses formats. With colour words it transfers in both directions in both models (image to text: $+0.28$ and
+$+0.50$; text to image: $+0.23$ and $+0.41$); with codes, from image to text in InternVL ($+0.28$) and Gemma ($+0.37$),
+but not from text to image in InternVL ($+0.11$) or the 7B\gem{, Gemma?}, so the registered claim for codes (both
+directions in two models) fails.
 
 \begin{table}[t]
   \centering
@@ -372,15 +373,16 @@ fails.
 
 If a stale answer is the read-out with the queried cell's own address, the question state of an item whose cell never
 moved should make the target stale. It does, in every arm (\cref{fig:address}c)\reg: in the window it raises stale
-answers by up to $+0.52$ (InternVL, text), $+0.42$ (image), $+0.47$ (7B, text) and $+0.33$ (7B, image) with codes\gem{,
-Gemma ...}, and by $+0.82$ and $+0.83$ with colour words (InternVL and 7B, text), while a same-cell source changes
-nothing. This state is in place before another cell's address (from 0.4 depth in InternVL): the question settles early
-whether its cell moved. Conversely, if 3-swap failures are failures of the address rather than of the lookup, the
-question state of a 1-swap item with the same net swap, from another grid, should repair them. It does, in every
-arm\reg: with codes, accuracy rises by up to $0.32$ (InternVL) and $0.36$ (7B) in text, with stale answers falling by
-$0.55$ and $0.60$, and by $0.15$ and $0.16$ with images\gem{, Gemma ...}; with colour words, by $0.37$ and $0.73$ (text).
-The longer history spoils the address the question computes; the lookup through the address works. A stale answer is
-what the read-out returns when the moves have not redirected the address.
+answers by up to $+0.52$ (InternVL), $+0.47$ (7B) and $+0.93$ (Gemma) with text and codes, $+0.42$ and $+0.33$ with
+images\gem{ (Gemma?)}, and by $+0.82$ and $+0.83$ with colour words (InternVL and 7B, text), while a same-cell source
+changes nothing. This state is in place before another cell's address (from 0.4 depth in InternVL and the 7B): the
+question settles early whether its cell moved. Conversely, if 3-swap failures are failures of the address rather than of
+the lookup, the question state of a 1-swap item with the same net swap, from another grid, should repair them. It does,
+in every arm\reg: with codes and text, accuracy rises by up to $0.32$ (InternVL), $0.36$ (7B) and $0.54$ (Gemma), with
+stale answers falling by $0.55$, $0.60$ and $0.37$; with images by $0.15$ and $0.16$\gem{ (Gemma?)}; with colour words,
+by $0.37$ and $0.73$ (text) and $0.17$ and $0.35$ (image). The longer history spoils the address the question computes;
+the lookup through the address works. A stale answer is what the read-out returns when the moves have not redirected the
+address.
 
 \subsection{Photographs and the position of the query}
 \label{sec:photos}

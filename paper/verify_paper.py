@@ -419,13 +419,15 @@ check("P12 7B code text address 0.7", "+0.18", p12("7B", "code", L_, D, 0.7, "ad
 check("P12 7B code text address 0.8", "+0.25", p12("7B", "code", L_, D, 0.8, "address"))
 # content / index never above 0.03 in the window, where H12a passed (code arms)
 cmax = max(max(P12[(MOD[m], "code", c)]["profiles"][D][str(l)][k] for l in P12[(MOD[m], "code", c)]["window"] for k in ("content", "index"))
-           for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_)))
+           for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("GEM", L_)))
 check("P12 content/index max (H12a arms)", "0.03", cmax)
-amax = max(abs(P12[(MOD[m], "code", c)]["profiles"][SAME][str(l)]["acc"]) for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_))
-           for l in P12[(MOD[m], "code", c)]["H12a"])
+def _peak(m, c):
+    a = P12[(MOD[m], "code", c)]
+    return max(a["H12a"], key=lambda l: a["profiles"][D][str(l)]["address"])
+amax = max(abs(P12[(MOD[m], "code", c)]["profiles"][SAME][str(_peak(m, c))]["acc"]) for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("GEM", L_)))
 check("P12 same-cell source accuracy change at H12a layers", "0.02", amax)
-let = [p12(m, "code", c, D, 0.9, "letter") for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("7B", A_))]
-check("P12 letter at 0.9 min", "+0.70", min(let)); check("P12 letter at 0.9 max", "+0.88", max(let))
+let = [p12(m, "code", c, D, 0.9, "letter") for m, c in (("IVL", L_), ("IVL", A_), ("7B", L_), ("7B", A_), ("GEM", L_))]
+check("P12 letter at 0.9 min", "+0.70", min(let)); check("P12 letter at 0.9 max", "+0.94", max(let))
 # 7B image exception
 d7 = load("7B", "p12_address")
 none7 = d7[(d7.stype == "none") & (d7["mode"] == "code") & (d7.cond == A_) & (d7.family == "minimal")]
@@ -478,6 +480,20 @@ check("P12 rescue IVL colour text", "0.37", p12_best("IVL", "colour", L_, RES, "
 check("P12 rescue 7B colour text", "0.73", p12_best("7B", "colour", L_, RES, "acc", "H12c"))
 check("P12 rescue IVL code text stale", "-0.55", P12[(MOD["IVL"], "code", L_)]["profiles"][RES][str(max(P12[(MOD["IVL"], "code", L_)]["H12c"], key=lambda l: P12[(MOD["IVL"], "code", L_)]["profiles"][RES][str(l)]["acc"]))]["stale"])
 check("P12 rescue 7B code text stale", "-0.60", P12[(MOD["7B"], "code", L_)]["profiles"][RES][str(max(P12[(MOD["7B"], "code", L_)]["H12c"], key=lambda l: P12[(MOD["7B"], "code", L_)]["profiles"][RES][str(l)]["acc"]))]["stale"])
+
+check("P12 Gemma code text address 0.6", "+0.78", p12("GEM", "code", L_, D, 0.6, "address"))
+check("P12 7B colour image address 0.7", "+0.35", p12("7B", "colour", A_, D, 0.7, "address"))
+check("P12 7B colour image address 0.8", "+0.38", p12("7B", "colour", A_, D, 0.8, "address"))
+check("P12 7B colour image xdiff 0.8", "+0.41", p12("7B", "colour", A_, X, 0.8, "address"))
+check("P12 Gemma code text xdiff best", "+0.37", p12_best("GEM", "code", L_, X, "address", "H12d"))
+check("P12 self Gemma code text", "+0.93", p12_best("GEM", "code", L_, SELF, "stale", "H12b"))
+check("P12 rescue Gemma code text", "0.54", p12_best("GEM", "code", L_, RES, "acc", "H12c"))
+_g = P12[(MOD["GEM"], "code", L_)]
+check("P12 rescue Gemma code text stale", "-0.37", _g["profiles"][RES][str(max(_g["H12c"], key=lambda l: _g["profiles"][RES][str(l)]["acc"]))]["stale"])
+check("P12 rescue IVL colour image", "0.17", p12_best("IVL", "colour", A_, RES, "acc", "H12c"))
+check("P12 rescue 7B colour image", "0.35", p12_best("7B", "colour", A_, RES, "acc", "H12c"))
+for m in ("IVL", "7B"):   # 'own cell' state in place from 0.4 depth, another cell's address not yet
+    assert p12(m, "code", L_, SELF, 0.4, "stale") > 0.1 and abs(p12(m, "code", L_, D, 0.4, "address")) < 0.05, m
 
 # --------------------------------------------------------------------------------------------- text snippets
 for s in ["$+0.218$ $[+0.180, +0.260]$"]:
