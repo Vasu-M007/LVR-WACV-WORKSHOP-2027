@@ -1,0 +1,11 @@
+*.aux
+*.log
+*.blg
+*.out
+*.brf
+*.synctex.gz
+kit.zip
+kit/
+arxiv.xml
+t.xml
+build.log

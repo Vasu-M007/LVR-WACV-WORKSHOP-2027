@@ -1,0 +1,212 @@
+\begin{thebibliography}{28}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abhinandan et~al.(2026)Abhinandan, Galeotti, Ramanan, and
+  Gare]{abhinandan2026ask}
+Rakshanda~Hassan Abhinandan, John Galeotti, Deva Ramanan, and
+  Gautam~Rajendrakumar Gare.
+\newblock {Ask Twice, Look Twice: Prompt Echoing Resolves the Question-First
+  Paradox in Vision-Language Models}.
+\newblock In \emph{ECCV Workshop on Explainable Computer Vision (eXCV)}, 2026.
+\newblock arXiv:2607.15565.
+
+\bibitem[Assouel et~al.(2025)Assouel, Campbell, Bengio, and
+  Webb]{assouel2025visual}
+Rim Assouel, Declan Campbell, Yoshua Bengio, and Taylor Webb.
+\newblock {Visual symbolic mechanisms: Emergent symbol processing in vision
+  language models}.
+\newblock arXiv:2506.15871, 2025.
+
+\bibitem[Bai et~al.(2025)Bai, Chen, Liu, Wang, Ge, Song,
+  et~al.]{bai2025qwen25vl}
+Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, et~al.
+\newblock {Qwen2.5-VL Technical Report}.
+\newblock arXiv:2502.13923, 2025.
+
+\bibitem[Cohen and Mooney(2026)]{cohen2026metbench}
+Vanya Cohen and Raymond Mooney.
+\newblock {MET-Bench: Multimodal Entity Tracking for Evaluating the Limitations
+  of Vision-Language and Reasoning Models}.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2026.
+\newblock arXiv:2502.10886.
+
+\bibitem[Deng et~al.(2009)Deng, Dong, Socher, Li, Li, and
+  Fei-Fei]{deng2009imagenet}
+Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, and Li Fei-Fei.
+\newblock {ImageNet: A Large-Scale Hierarchical Image Database}.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition
+  (CVPR)}, 2009.
+
+\bibitem[Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and
+  Zettlemoyer]{dettmers2023qlora}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer.
+\newblock {QLoRA: Efficient Finetuning of Quantized LLMs}.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+\newblock arXiv:2305.14314.
+
+\bibitem[Fan et~al.(2026)Fan, Fu, Li, Liu, He, Ma, et~al.]{fan2026recompute}
+Wenxiao Fan, Jingling Fu, Fang Li, Luohang Liu, Yu He, Lichen Ma, et~al.
+\newblock {Recompute or Reuse? Diagnosing and Mitigating Textual Shortcuts in
+  VLM Self-Reflection}.
+\newblock arXiv:2608.01930, 2026.
+
+\bibitem[Fu et~al.(2024)Fu, Guo, Khalighinejad, Liu, Dhingra, Yogatama, Jia,
+  and Neiswanger]{fu2024isobench}
+Deqing Fu, Ruohao Guo, Ghazal Khalighinejad, Ollie Liu, Bhuwan Dhingra, Dani
+  Yogatama, Robin Jia, and Willie Neiswanger.
+\newblock {IsoBench: Benchmarking Multimodal Foundation Models on Isomorphic
+  Representations}.
+\newblock In \emph{Conference on Language Modeling (COLM)}, 2024.
+\newblock arXiv:2404.01266.
+
+\bibitem[{Gemma Team}(2025)]{gemma2025gemma3}
+{Gemma Team}.
+\newblock {Gemma 3 Technical Report}.
+\newblock arXiv:2503.19786, 2025.
+
+\bibitem[Geva et~al.(2023)Geva, Bastings, Filippova, and
+  Globerson]{geva2023dissecting}
+Mor Geva, Jasmijn Bastings, Katja Filippova, and Amir Globerson.
+\newblock {Dissecting Recall of Factual Associations in Auto-Regressive
+  Language Models}.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing (EMNLP)}, 2023.
+\newblock arXiv:2304.14767.
+
+\bibitem[Hao et~al.(2025)Hao, Sukhbaatar, Su, Li, Hu, Weston, and
+  Tian]{hao2024coconut}
+Shibo Hao, Sainbayar Sukhbaatar, DiJia Su, Xian Li, Zhiting Hu, Jason Weston,
+  and Yuandong Tian.
+\newblock {Training Large Language Models to Reason in a Continuous Latent
+  Space}.
+\newblock In \emph{Conference on Language Modeling (COLM)}, 2025.
+\newblock arXiv:2412.06769.
+
+\bibitem[Howard(2019)]{howard2019imagenette}
+Jeremy Howard.
+\newblock {Imagenette}: A subset of 10 easily classified classes from
+  {ImageNet}.
+\newblock \url{https://github.com/fastai/imagenette}, 2019.
+
+\bibitem[Kaduri et~al.(2025)Kaduri, Bagon, and Dekel]{kaduri2025whats}
+Omri Kaduri, Shai Bagon, and Tali Dekel.
+\newblock {What's in the Image? A Deep-Dive into the Vision of Vision Language
+  Models}.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, 2025.
+\newblock arXiv:2411.17491.
+
+\bibitem[Kim et~al.(2025)Kim, Kang, Park, Kim, and Hwang]{kim2025heads}
+Jinyeong Kim, Seil Kang, Jiwoo Park, Junhyeok Kim, and Seong~Jae Hwang.
+\newblock {Interpreting Attention Heads for Image-to-Text Information Flow in
+  Large Vision-Language Models}.
+\newblock arXiv:2509.17588, 2025.
+
+\bibitem[Kim and Schuster(2023)]{kim2023entity}
+Najoung Kim and Sebastian Schuster.
+\newblock {Entity Tracking in Language Models}.
+\newblock In \emph{Annual Meeting of the Association for Computational
+  Linguistics (ACL)}, 2023.
+\newblock arXiv:2305.02363.
+
+\bibitem[Li et~al.(2026)Li, Wang, Zhao, Du, Li, Ren, et~al.]{li2026retrieval}
+Aaron Branson~Cigres Li, Zhaowei Wang, Yu Zhao, Yiming Du, Haobo Li, Xiyu Ren,
+  et~al.
+\newblock {Can Retrieval Heads See Images? Multimodal Retrieval Heads in
+  Long-Context Vision-Language Models}.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing (EMNLP)}, 2026.
+\newblock arXiv:2605.27243.
+
+\bibitem[Li et~al.(2025{\natexlab{a}})Li, Sun, Liu, Wang, Wu, Yu, Chen,
+  Barsoum, Chen, and Liu]{li2025lvr}
+Bangzheng Li, Ximeng Sun, Jiang Liu, Ze Wang, Jialian Wu, Xiaodong Yu, Hao
+  Chen, Emad Barsoum, Muhao Chen, and Zicheng Liu.
+\newblock {Latent Visual Reasoning}.
+\newblock arXiv:2509.24251, 2025{\natexlab{a}}.
+
+\bibitem[Li et~al.(2025{\natexlab{b}})Li, Guo, and Andreas]{li2025track}
+Belinda~Z. Li, Zifan~Carl Guo, and Jacob Andreas.
+\newblock {(How) Do Language Models Track State?}
+\newblock In \emph{International Conference on Machine Learning (ICML)},
+  2025{\natexlab{b}}.
+\newblock arXiv:2503.02854.
+
+\bibitem[Modarressi et~al.(2025)Modarressi, Deilamsalehy, Dernoncourt, Bui,
+  Rossi, Yoon, and Schütze]{modarressi2025nolima}
+Ali Modarressi, Hanieh Deilamsalehy, Franck Dernoncourt, Trung Bui, Ryan~A.
+  Rossi, Seunghyun Yoon, and Hinrich Schütze.
+\newblock {NoLiMa: Long-Context Evaluation Beyond Literal Matching}.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
+\newblock arXiv:2502.05167.
+
+\bibitem[Oh and Demberg(2026)]{oh2026rebinding}
+Soyoung Oh and Vera Demberg.
+\newblock {A retrieval conditioned rebinding circuit for dynamic entity
+  tracking in large language models}.
+\newblock arXiv:2606.08644, 2026.
+
+\bibitem[Park et~al.(2026)Park, Jung, and Kang]{park2026reason}
+Suhyeong Park, Junha Jung, and Jaewoo Kang.
+\newblock {Reason Through the Latent! Making Latent Visual Reasoning
+  Necessary}.
+\newblock arXiv:2609.06746, 2026.
+
+\bibitem[Prakash et~al.(2024)Prakash, Shaham, Haklay, Belinkov, and
+  Bau]{prakash2024finetuning}
+Nikhil Prakash, Tamar~Rott Shaham, Tal Haklay, Yonatan Belinkov, and David Bau.
+\newblock {Fine-Tuning Enhances Existing Mechanisms: A Case Study on Entity
+  Tracking}.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock arXiv:2402.14811.
+
+\bibitem[Tang et~al.(2026)Tang, Zhao, Franco, Wijaya, Mueller, Schuster, and
+  Kim]{tang2026track}
+Zilu Tang, Qiao Zhao, Gabriel Franco, Derry Wijaya, Aaron Mueller, Sebastian
+  Schuster, and Najoung Kim.
+\newblock {Do Language Models Track Entities Across State Changes?}
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2026.
+\newblock arXiv:2605.30233.
+
+\bibitem[Wang and Sun(2025)]{wang2025unable}
+Chupei Wang and Jiaqiu~Vince Sun.
+\newblock {Unable to Forget: Proactive Interference Reveals Working Memory
+  Limits in LLMs Beyond Context Length}.
+\newblock In \emph{ICML Workshop on Long-Context Foundation Models}, 2025.
+\newblock arXiv:2506.08184.
+
+\bibitem[Wang et~al.(2025{\natexlab{a}})Wang, Shi, Wang, Zhang, Wan, Gai, Ying,
+  and Wang]{wang2025monet}
+Qixun Wang, Yang Shi, Yifei Wang, Yuanxing Zhang, Pengfei Wan, Kun Gai,
+  Xianghua Ying, and Yisen Wang.
+\newblock {Monet: Reasoning in Latent Visual Space Beyond Images and Language}.
+\newblock arXiv:2511.21395, 2025{\natexlab{a}}.
+
+\bibitem[Wang et~al.(2025{\natexlab{b}})Wang, Gao, Gu, Pu, Cui, Wei,
+  et~al.]{wang2025internvl35}
+Weiyun Wang, Zhangwei Gao, Lixin Gu, Hengjun Pu, Long Cui, Xingguang Wei,
+  et~al.
+\newblock {InternVL3.5: Advancing Open-Source Multimodal Models in Versatility,
+  Reasoning, and Efficiency}.
+\newblock arXiv:2508.18265, 2025{\natexlab{b}}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Tao, Du, Liu, and Zhou]{zhang2026visual}
+Xin Zhang, Qiqi Tao, Jiawei Du, Moyun Liu, and Joey~Tianyi Zhou.
+\newblock {Visual Latents Know More Than They Say: Unsilencing Latent Reasoning
+  in MLLMs}.
+\newblock arXiv:2605.02735, 2026.
+
+\bibitem[Zhang et~al.(2025)Zhang, Yadav, Han, and Shutova]{zhang2025crossmodal}
+Zhi Zhang, Srishti Yadav, Fengze Han, and Ekaterina Shutova.
+\newblock {Cross-modal Information Flow in Multimodal Large Language Models}.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, 2025.
+\newblock arXiv:2411.18620.
+
+\end{thebibliography}

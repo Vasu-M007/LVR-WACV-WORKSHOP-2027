@@ -1,0 +1,420 @@
+% LVR @ WACV 2027 (archival track). Built from the official WACV 2027 author kit (wacv.sty, ieeenat_fullname.bst).
+% Every number in this draft comes from results/phase2_report.txt, docs/PROGRESS.md or figures/make_*.py.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[review,algorithms]{wacv}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{capt-of}
+\newcommand{\reg}{\textsuperscript{R}}      % registered before data
+\newcommand{\expl}{\textsuperscript{E}}     % exploratory
+
+\definecolor{wacvblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=wacvblue]{hyperref}
+
+\def\wacvPaperID{*****}
+\def\confName{WACV}
+\def\confYear{2027}
+
+\title{From State Update to Stale Lookup:\\Diagnosing Silent State Tracking in Vision-Language Models}
+
+\author{Anonymous submission}
+
+\begin{document}
+\twocolumn[{%
+\renewcommand\twocolumn[1][]{#1}%
+\maketitle
+\vspace{-1.2em}
+\begin{center}
+  \includegraphics[width=\textwidth]{figs/fig_mechanism.pdf}
+  \captionof{figure}{\textbf{The two-stage question-time lookup.} Left: the question fetches entries of the original state (the
+  queried cell, holding the stale colour, and the source cell whose tile now sits at the queried cell, holding the
+  correct colour); the swap steps contribute later and decide which entry wins. Right: InternVL3.5-8B, labelled text,
+  3 swaps; accuracy and stale share when one key set is hidden from the question tokens from layer 0. Hiding the queried
+  entry removes stale answers; hiding the correct entry or the swap steps leaves only stale answers.}
+  \label{fig:mechanism}
+\end{center}
+\vspace{0.6em}
+}]
+
+% ======================================================================================================================
+\begin{abstract}
+Vision-language models (VLMs) are increasingly asked to reason over scenes that change, often silently, without writing
+out intermediate steps. We study this setting with a controlled diagnostic: a $3\times3$ grid of tiles, a list of tile
+swaps, and one question about one cell, with the grid given as an image or as text and the answer given silently.
+Across four open VLMs, three findings emerge. First, whether an image beats text depends on how addressable the text
+is: images beat row-list text but tie with or lose to labelled text, so the sign of the modality gap flips. Second,
+the characteristic silent error is \emph{stale}: as swaps accumulate, models answer with the queried cell's original
+content, below chance accuracy in two models; with the number of operations fixed, stated changes (repaints) barely
+produce this error, so it belongs to changes that must be traced. Third, attention knockouts show why. When the
+question arrives, the model fetches entries of the \emph{original} state, text lines or image patches, through
+attention heads that text and images share: heads selected on one format remove stale answers in the other. The swap
+information is used later in the network, only to choose which entry wins; without it, the queried cell's own original
+entry wins. The same two-stage lookup holds when the tiles are natural photographs, and where the query is named
+matters: naming the cell before the state helps, while naming it after the state is in view can anchor the stale value.
+All confirmatory tests were registered before their data.
+\end{abstract}
+
+% ======================================================================================================================
+\section{Introduction}
+\label{sec:intro}
+
+A growing line of work asks models to reason \emph{with} visual state: to keep a picture of a situation, update it, and
+read answers off it, sometimes in a latent space rather than in words~\cite{li2025lvr,wang2025monet,hao2024coconut}.
+Benchmarks that compare equivalent image and text inputs point the other way, often finding that text
+wins~\cite{fu2024isobench,cohen2026metbench}. Underneath both lies a basic capability that is rarely isolated: can a VLM
+\emph{silently} update a represented scene and report its new content, and when it cannot, what goes wrong inside it?
+
+We isolate that capability with a diagnostic built for causal analysis. A model sees a $3\times3$ grid of nine distinct
+colours, a numbered list of swaps (``Swap the tiles in the top-left and bottom-middle cells''), and one question (``what
+is the colour of the tile in the top-middle cell?''). The grid is given as an image, as row-list text, or as labelled
+text. The model answers with one token and no written reasoning. Four controls keep the comparison fair: the net effect
+of the swaps is fixed while their number varies; answers are per-grid letter codes, so every format requires the same
+output step; every study uses fresh grids; and every confirmatory test, with its decision rule, was committed to a
+time-stamped log before its data (\cref{sec:task}).
+
+\paragraph{Findings.} (i) The image--text gap \emph{changes sign} with the text format: images beat row lists in all four
+models but tie with or lose to labelled lines (\cref{sec:format}). (ii) The dominant silent error is the queried cell's
+\emph{original} content, a stale answer, and it is specific to updates that must be traced: repaints that state the new
+colour barely produce it (\cref{sec:stale}). (iii) Attention knockouts locate the error in a two-stage, question-time
+lookup (\cref{fig:mechanism}). When the question arrives, it fetches entries of the original state, both the stale entry
+and the correct one, in the first half of the network; the move information from the swap steps arrives later and only
+chooses between them; without it, nearly every answer is stale (\cref{sec:lookup,sec:timing}). The heads that perform
+the lookup are shared by text and images, causally: heads chosen on one format remove stale answers in the other
+(\cref{sec:heads}). The account holds when the tiles are natural photographs (\cref{sec:photos}) and predicts a prompt
+effect: naming the queried cell after the state is in view anchors the stale value (\cref{sec:order}).
+
+\paragraph{Relation to text-only work.} Language models do not track entities step by step; they keep the original
+bindings and resolve them when the query appears~\cite{tang2026track,oh2026rebinding,prakash2024finetuning}. Our results
+are consistent with that account and extend it in three ways: to \emph{visual} states, read from image patches; to an
+explanation of \emph{why} the original value is the characteristic error, namely that it is the lookup's default when
+the move information falls short; and to a causal test showing that the lookup heads are shared across formats.
+
+\paragraph{Contributions.}
+\begin{itemize}\setlength\itemsep{1pt}
+\item A controlled comparison showing that the sign of the image--text gap in silent state tracking depends on text
+addressability, in four VLMs and with colours and shapes.
+\item The identification of stale-state lookup as the characteristic silent failure, specific to traced updates.
+\item A causal account: a two-stage, question-time lookup over the original state, carried by heads shared by text and
+images, holding for natural photographs, with a confirmed prompt-order prediction. All confirmatory tests were
+registered before data; failed tests are reported.
+\end{itemize}
+
+
+
+% ======================================================================================================================
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Images versus text.} IsoBench finds large gaps between isomorphic image and text inputs, usually favouring
+text~\cite{fu2024isobench}; MET-Bench finds text-based entity tracking ahead of image-based tracking~\cite{cohen2026metbench}.
+We hold the task and its updates fixed and vary only the text format, which reverses the direction of the gap.
+
+\paragraph{State tracking in language models.} Entity tracking from an initial description plus operations is a standard
+probe~\cite{kim2023entity}; models trained on permutation composition learn specific state-tracking
+algorithms~\cite{li2025track}. In pretrained models, entity tracking uses position-transmitting and value-fetching
+heads~\cite{prakash2024finetuning}; models aggregate state at the query rather than incrementally~\cite{tang2026track},
+and swaps are applied as a rebinding at retrieval~\cite{oh2026rebinding}. Proactive interference from earlier values of
+the same key degrades retrieval~\cite{wang2025unable}. We study zero-shot VLMs, visual states, and the stale error.
+
+\paragraph{Information flow and heads in VLMs.} Attention knockout~\cite{geva2023dissecting} shows that image information
+reaches the answer through the question tokens~\cite{zhang2025crossmodal}, that fine details are read from localised
+image tokens~\cite{kaduri2025whats}, and that a subset of heads carries image-to-text flow~\cite{kim2025heads}. VLMs bind
+features through spatial indices~\cite{assouel2025visual}. Multimodal retrieval heads are sparse and partly overlap
+between text and images~\cite{li2026retrieval}; we test the overlap causally, by transferring head sets across formats.
+Lexical overlap drives long-context retrieval~\cite{modarressi2025nolima}; in our data, word-level addressability
+amplifies stale answers only in some models.
+
+\paragraph{Latent reasoning and prompt order.} Latent visual reasoning methods train models to reason in visual
+embedding space~\cite{li2025lvr,wang2025monet}; such latents can be present yet unused~\cite{zhang2026visual}, and
+diagnostics must show that latent paths are used~\cite{park2026reason}. Stale textual evidence also competes with visual
+recomputation during self-reflection~\cite{fan2026recompute}. For static VQA, placing the question before the image
+underperforms, and repeating it on both sides helps~\cite{abhinandan2026ask}; under updates we find that early naming
+can anchor the stale value.
+
+% ======================================================================================================================
+\section{Task and protocol}
+\label{sec:task}
+
+\paragraph{Grids and operations.} Each grid assigns nine distinct colours to the cells of a $3\times3$ board, named
+\emph{top-left}, \emph{top-middle}, \ldots, \emph{bottom-right}. An operation swaps the tiles of two named cells. For
+each grid we draw five net swaps and three \emph{families} with the same net effect: \emph{minimal} (the net swap alone),
+and \emph{3 swaps} and \emph{5 swaps} (sequences whose composition equals the net swap, with no step undone by the next).
+We query the two cells whose content changes, so the correct answer (the \emph{source} cell's original colour) always
+differs from the \emph{stale} answer (the queried cell's original colour).
+
+\paragraph{Formats.} The \emph{image} format renders the grid with tile edges on vision-token boundaries. The
+\emph{row-list} text gives rows (\texttt{Row 2: yellow, brown, black}); the \emph{labelled} text gives one line per cell
+(\texttt{middle-right: black}). Two variants replace colours with shapes, and with natural photographs of objects
+(\cref{sec:photos}).
+
+\paragraph{Silent answers.} After the steps, the prompt lists a random letter code per colour (\texttt{Color codes:
+purple = K, \ldots}) and asks for the code of the queried tile. Codes make every format end in the same lookup-and-copy
+step. We score the next-token log-probabilities of the nine codes after an assistant prefill (\texttt{Answer:}); the nine
+codes receive at least 96\% of the probability mass (median) in every condition where it was recorded. Chance accuracy, and the chance stale
+share, is $1/9$.
+
+\paragraph{Models.} Qwen2.5-VL-7B and -32B~\cite{bai2025qwen25vl}, InternVL3.5-8B~\cite{wang2025internvl35} and
+Gemma-3-27B~\cite{gemma2025gemma3}, used zero-shot. The 32B and 27B language models run with 4-bit NF4
+weights~\cite{dettmers2023qlora} (vision encoders and computation in bf16).
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox{0.95\linewidth}{\scriptsize\ttfamily
+  Here is a 3x3 grid of colored tiles:\\
+  top-left: brown \quad top-middle: green \quad \ldots \quad bottom-right: yellow\\
+  Apply the following operations to the grid, in order. Each operation moves whole tiles; tiles keep their color.\\
+  1. Swap the tiles in the top-right and bottom-middle cells.\\
+  2. Swap the tiles in the top-left and bottom-middle cells.\\
+  3. Swap the tiles in the top-right and bottom-middle cells.\\
+  Color codes: purple = K, brown = D, blue = F, \ldots, orange = N.\\
+  After all the operations, what is the code of the color of the tile in the top-left cell? Answer with one letter.\\
+  \textrm{\emph{Assistant:}} Answer: \_\_}}
+  \caption{\textbf{A 3-swap item} (labelled text, code answers; the nine lines are abbreviated). The image format replaces
+  the nine lines with ``The image shows a 3x3 grid of colored tiles.'' Correct: the code of the source cell's original
+  colour; stale: the code of brown.}
+  \label{fig:prompt}
+\end{figure}
+
+\paragraph{Statistics and registration.} Each study uses 60 fresh grids (600 items per format and family). Intervals are
+95\% grid-clustered paired bootstrap intervals (4000 resamples). Every confirmatory test and its decision rule was
+committed to a time-stamped git log before its data (an internal registration, not an external registry); results marked
+\reg\ are registered, \expl\ exploratory. The supplement lists all amendments, including failed tests.
+
+% ======================================================================================================================
+\section{Behaviour}
+\label{sec:behaviour}
+
+\subsection{The image--text gap changes sign with the text format}
+\label{sec:format}
+
+Against row-list text, the image wins in all four models (code mode, 1 and 3 swaps pooled): $+0.212$ (32B), $+0.153$
+(InternVL), $+0.079$ (7B), $+0.160$ (Gemma), all intervals above zero (\cref{fig:signflip})\reg. Against labelled text,
+the same images tie or lose: $-0.072$, $+0.010$, $-0.057$, $-0.209$. Row lists force the model to locate the $k$-th word of
+a row; labelled lines name each cell as the question does. With shapes instead of colours the pattern repeats (image
+minus row list $+0.288$ and $+0.093$; image minus labelled $-0.008$ and $-0.090$; 32B and InternVL)\reg. A visual
+advantage in this setting is therefore an advantage over a poorly addressable text format, not over text.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_signflip.pdf}
+  \caption{\textbf{The sign of the image--text gap depends on the text format.} Accuracy, image minus text, 1 and 3
+  swaps pooled, fresh grids, 95\% grid-bootstrap intervals; left: code answers, right: colour-word answers.}
+  \label{fig:signflip}
+\end{figure*}
+
+\subsection{Silent failures are stale, and specific to traced updates}
+\label{sec:stale}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_operations.pdf}
+  \caption{\textbf{More swaps, same net change: accuracy falls and answers turn stale.} Accuracy (top) and stale share
+  (bottom; the queried cell's original colour) for 1, 3 and 5 swaps with the same net effect, per model and state
+  format; bands: 95\% grid-bootstrap intervals; dashed: chance (1/9).}
+  \label{fig:operations}
+\end{figure*}
+
+With the net effect fixed, accuracy falls as swaps are added, and the errors are not random (\cref{fig:operations}). In labelled text, the share
+of answers equal to the queried cell's original colour grows from 1 to 5 swaps: 0.21 to 0.49 (32B), 0.43 to 0.92
+(InternVL), 0.40 to 0.87 (7B), 0.05 to 0.59 (Gemma; image 0.16 to 0.66). InternVL and the 7B fall below chance accuracy
+(InternVL 0.068 at 3 swaps on fresh grids, upper bound 0.085~$<1/9$)\reg. \Cref{tab:summary} summarises the four models.
+
+\begin{table*}[t]
+  \centering
+  \small
+  \resizebox{\textwidth}{!}{\input{table_summary}}
+  \caption{\textbf{Summary.} Format: accuracy differences (code mode, 1 and 3 swaps; $^\ast$ interval excludes 0).
+  3 swaps: labelled-text accuracy and stale share, and image stale share. Knockouts (labelled text, 3 swaps, from layer
+  0): accuracy and stale share without $\to$ with the queried entry hidden from the question; stale share with the swap
+  steps hidden. Written: stale share when the model writes its reasoning (40 items). The 32B was not part of the colour
+  knockout studies; its mechanism results use photographs (\cref{sec:photos}).}
+  \label{tab:summary}
+\end{table*}
+
+Is the failure about updates in general, or about a particular kind of update? We kept three operations and the same
+final colour for the queried cell, but replaced the swaps with \emph{repaints} that state a new colour (``Paint the
+tile in the top-middle cell green.'')\reg. If models ignored the steps or could not hold three operations, repaints would fail too. They do not
+(\cref{fig:paint}): in labelled text, stale answers fall from 0.52 to 0.02 (32B), 0.83 to 0.06 (InternVL), 0.83 to 0.19
+(7B) and 0.42 to 0.06 (Gemma), with 0.79--0.98 accuracy; the registered contrast passes in all four models ($+0.358$ to
+$+0.763$), and images show the same pattern. Three repaints of the queried cell itself produce mostly
+\emph{intermediate}-value errors, the proactive interference known from text models~\cite{wang2025unable}, not stale
+ones. Stale answers belong to changes that must be traced: which original tile is now in this cell?
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/fig_paint.pdf}
+  \caption{\textbf{Stale answers belong to traced updates.} Stale share after 3 swaps (filled) and after 3 repaints
+  that each state a new colour for one tile, the queried one included (open); same final colour for the queried cell,
+  fresh grids.}
+  \label{fig:paint}
+\end{figure}
+
+% ======================================================================================================================
+\section{Mechanism: a two-stage lookup at the question}
+\label{sec:mechanism}
+
+\paragraph{Method.} We use attention knockout~\cite{geva2023dissecting,zhang2025crossmodal}: in every text-model layer
+from $\ell$ onward, the positions of one \emph{route} may not attend to the positions of one \emph{key set}. Key sets are
+a cell's entry (its labelled line, or the image-patch tokens inside its tile), the numbered swap steps, or, as a control,
+the instruction sentence. Routes are the \emph{question} (the code list, the question, the chat template and the answer
+position), the swap steps, or everything after the key set. Head-level variants restrict the knockout to chosen heads.
+
+\subsection{The question reads the original state}
+\label{sec:lookup}
+
+In InternVL with labelled text (3 swaps), hiding the queried cell's line from the question alone raises accuracy from
+0.068 to 0.352 and cuts stale answers from 0.803 to 0.023; hiding the same line from the swap steps changes nothing
+(0.062, 0.782)\reg\ (\cref{fig:mechanism}, right). The registered test passes: accuracy rises against a control
+knockout ($+0.218$, $[+0.180, +0.260]$), and the remaining answers are correct far above chance among the other eight
+codes (0.33 vs.\ 0.125). The question route delivers the stale answer in all three knockout models (7B: stale 0.82 to
+0.07; Gemma: 0.48 to 0.00) and with images (InternVL 0.395 to 0.017; Gemma 0.58 to 0.04)\reg. Gemma's registered
+variant, which hides the line from \emph{all} later tokens, fails, because Gemma's swap processing also reads the
+queried line; we report it as such.
+
+The correct value comes from the same place. Hiding the \emph{source} cell's entry, which holds the correct colour, from
+the question drives accuracy to about zero in every model and format (InternVL 0.000, with 0.837 stale). The question
+therefore fetches entries of the \emph{original} state, both the stale and the correct one; it does not read an updated
+grid assembled during the steps. We do not claim that an updated grid is computed and then overwritten.
+
+\subsection{Two stages: entries first, move information later}
+\label{sec:timing}
+
+What does the question need from the swap steps? We hid all step tokens from the question\reg. Without them, answers
+become the queried cell's original colour almost every time: stale 0.99 (InternVL text), 0.88 (InternVL image), 0.99
+(7B), 1.00 (Gemma text), 0.84 (Gemma image), against controls that hide the instruction sentence (registered contrasts
+$+0.26$ to $+0.72$). Starting each knockout at later layers dates the two stages (\cref{fig:timing}). Hiding the cell
+entries from half depth onward has little effect in InternVL and Gemma (the 7B keeps about 40\% of the effect), so the
+entries are fetched mostly in the first half; hiding the steps still matters at half depth and no longer at
+three-quarters, in all three models and both formats. The stale answer is the
+lookup's default: when the move information does not arrive or does not win, the queried cell's own entry is reported.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_timing.pdf}
+  \caption{\textbf{Entries first, move information later.} Rate kept relative to no knockout when the knockout starts at
+  layer $\ell$: accuracy with the correct entry hidden (green), stale share with the queried entry hidden (red),
+  accuracy with the swap steps hidden (black). Entries stop mattering by half depth; the steps still matter there.}
+  \label{fig:timing}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_photo.pdf}
+  \caption{\textbf{The lookup with natural photographs.} (a) A photo grid. (b) Stale share with colour vs.\ photo tiles
+  (image, 3 swaps). (c, d) Photo grids, 3 swaps: stale share and accuracy with the queried photo, the correct photo or
+  the swap steps hidden from the question (from layer 0). Solid: 32B, registered; dashed: exploratory.}
+  \label{fig:photo}
+\end{figure*}
+
+\subsection{One lookup for text and images}
+\label{sec:heads}
+
+We recorded, for every attention head, the attention from the question to each cell entry, and ranked heads by their
+attention to the queried and source entries. The rankings for labelled text and for the image agree closely: Spearman
+$\rho = 0.85$ (InternVL, 1152 heads), $0.90$ (Gemma, 1984 heads) and $0.88$ (32B, 2560 heads, selection grids); 11 of the top 16 heads are
+shared in InternVL and Gemma, and 8 in the 32B (fewer than one expected by chance)\reg.
+
+The sharing is causal (\cref{fig:heads})\reg. Hiding the queried entry from the question in only the 64 heads selected on
+\emph{text} removes $+0.253$ $[+0.213, +0.290]$ of InternVL's image stale answers, more than the image's own top-64 heads
+($+0.217$); heads selected on the \emph{image} remove $+0.283$ in text (own: $+0.310$); layer-matched random heads remove
+nothing ($-0.007$, $-0.010$). In Gemma, 16 text-selected heads remove $+0.257$ of the image stale answers (own: $+0.253$),
+and 64 image-selected heads remove $+0.113$ in text (own: $+0.077$). The lookup is specific but not sparse: 16 heads are
+not enough, and 64 heads (3--8\% of all heads) remove from a sixth (Gemma, text) to nearly all (Gemma, image) of what
+blocking every head removes.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_heads_internvl35.pdf}
+  \caption{\textbf{Shared lookup heads (InternVL3.5-8B).} (a, b) Attention from the question to the queried and source
+  entries, per layer and head, for labelled text and image; circles: heads in both top-16 sets. (c) Head scores, text
+  vs.\ image. (d) Stale answers removed when the queried entry is hidden in $k$ heads: the format's own top heads, the
+  other format's top heads, random heads, and all heads (dashed lines).}
+  \label{fig:heads}
+\end{figure*}
+
+\subsection{Natural photographs}
+\label{sec:photos}
+
+Colour tiles are a minimal visual feature. We rebuilt the task with a natural photograph of an object in each tile
+(nine of the ten Imagenette classes~\cite{howard2019imagenette,deng2009imagenet} per grid, one photo each, in the same
+geometry; codes per object). A pilot on practice grids applied rules fixed in advance: recognition of each tile in the
+image grid at least 0.85, and 3-swap accuracy between chance and 0.90. Only the 32B passed both; InternVL missed recognition
+by 0.006, and the 7B and Gemma fell below chance accuracy because their stale share was so high. We kept the rules: the
+32B is the registered test, and the others ran the same design as exploratory checks (\cref{fig:photo}).
+
+In the 32B\reg, stale answers occur with photographs (0.29 at 3 swaps, $[0.27, 0.32]$, vs.\ 0.09 at 1 swap), hiding the
+queried photograph from the question cuts them to 0.16, hiding the correct photograph cuts accuracy from 0.34 to 0.18,
+and with the swap steps hidden 0.77 of answers are the original object; from half depth the steps are still needed
+($+0.46$) while the queried photograph's effect halves ($+0.13$ to $+0.07$). These are the 32B's first mechanism results; with them, the
+two-stage signature holds in four models. The photo effects are partial (0.29 to 0.16, not to zero), consistent with
+object identity also reaching the question through other image tokens. InternVL and Gemma show the same signature\expl\
+(stale 0.33 and 0.63; queried photo hidden: $-0.15$, $-0.38$; steps hidden: 0.83, 0.76 stale).
+
+Do the heads that read colour grids also read photographs? Not in general. In Gemma, the 64 heads selected on colour
+grids remove 0.335 of the 0.377 that all heads remove\expl; in InternVL only 0.045 (random 0.015)\expl; and in the 32B
+the registered test fails\reg: colour-selected heads remove $+0.017$ more than random heads (text-selected: $+0.003$, not
+significant), and still only $+0.040$ with 256 heads\expl. Sharing across formats is robust; sharing across kinds of
+visual content is model-specific.
+
+
+\subsection{Where the query is named}
+\label{sec:order}
+
+If the lookup fires when the cell is named, naming it once the original state is in view should fetch the stale value
+early. We added one sentence naming the queried cell, or a neutral sentence of similar length, either before or after
+the state\reg. Named before the text state, it reduces stale answers in all four models ($+0.05$ to $+0.44$, 3 swaps);
+before minus after is positive in 3 of 4 models for text (the 7B is near 0.93 stale) and in all four for images ($+0.09$
+to $+0.32$). Named after the state, it can \emph{increase} stale answers (7B image: $-0.29$; Gemma text: $-0.06$). Where
+static VQA benefits from repeating the question around the image~\cite{abhinandan2026ask}, our before-image condition is
+such a repeat and gives at most small gains except in the 32B ($+0.23$).
+
+% ======================================================================================================================
+\section{Written reasoning}
+\label{sec:written}
+
+When the model writes its reasoning before answering (40 paired items per model, labelled text, 3 swaps), stale answers
+fall from 0.85 to 0.15 in InternVL and from 0.85 to 0.35 in the 7B\reg; in Gemma the reduction is not shown (0.43 to
+0.23, interval touching zero). In 21 of Gemma's 22 stale written answers, its own written final grid shows the correct
+value at the queried cell before it answers with the original one\expl: the retrieval of the original value at the
+answer step can override even a correct, explicit update.
+
+% ======================================================================================================================
+\section{Discussion and limitations}
+\label{sec:discussion}
+
+\paragraph{What this means for latent visual reasoning.} The models we study do not maintain an updated scene, visual or
+textual, during silent processing. They keep the original scene and resolve the query against it, with the update
+entering late and as a pointer. Methods that hope to reason in a latent visual workspace should therefore test whether
+updates are written into the workspace or only applied at read-out; our knockouts give a direct test. Two practical
+consequences follow: the format of a textual state description can decide image-versus-text comparisons, and where a
+question is placed can anchor stale values.
+
+\paragraph{Limitations.} One synthetic task family, though with colours, shapes and photographs; synthetic diagnostics are
+standard in this literature~\cite{prakash2024finetuning,tang2026track,oh2026rebinding}. Three of the four language models
+are from the Qwen family; Gemma replicates the core results. Two models run with 4-bit weights. The photo test is
+registered in one model. Registration is internal. Attention knockouts are coarse (four starting layers) and can take
+models off-distribution; random-head, control-cell and instruction controls bound this. Head-level evidence is
+distributed and model-dependent; we make no circuit claim.
+
+% ======================================================================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Silent state tracking in VLMs fails in a specific way. The question re-reads the original state, image patches
+included, through heads shared with text; the update arrives late and only as a choice between fetched entries; and when
+that choice fails, the original value is what remains. Comparing images and text without controlling the text format,
+or evaluating latent visual reasoning without checking where updates live, will mislead.
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{refs}
+}
+
+\end{document}
