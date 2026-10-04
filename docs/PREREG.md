@@ -477,6 +477,66 @@ three cells; otherwise the order section keeps "consistent with, not tested".
 Analyses: `analysis/analyse_phase2.py` sections `p11`, `p11b`, `p9c`. Jobs `jobs/queue/91_p11_internvl.sh`,
 `92_p11_7b.sh`, `93_p11_gemma.sh`. Smoke tests ran on practice grid 0 only (token spans checked; no test data).
 
+## Amendment 22 (Sun 4 Oct 2026, ~23:55 IST, before any of its data): does the question carry an address? (P12)
+**Why.** The closest text-only work (Oh & Demberg 2026, arXiv 2606.08644 v2) already shows that LLMs keep the original
+bindings and apply a single swap as a remapping at answer retrieval; our knockouts show *where* the original entries
+are read but not *what* the question contributes. Two accounts fit P3c/P11: (pointer) the question computes, from the
+steps, *which original cell* to read (an address), and the answer is that cell's original entry; stale answers are
+this address defaulting to the queried cell itself; (content) the question reads or computes the updated *colour*
+(or the code) directly. Knockouts cannot separate them; interchange interventions can.
+
+**Design** (`experiments/mechanism/p12_address.py`; fresh grids **340–399**, never used; items as `positions.build`,
+families `minimal` and `noncancel3`, 600 items each per arm). The residual stream entering one text-decoder layer ℓ
+at the target's **question positions** (from "After all the operations" to the answer position, chat tail and prefill
+included) is replaced by the residual stream at the same positions of a **source** item that asks about the same cell
+(question tokens identical, asserted). The source uses the grid 30 ids away in the block and one swap:
+`same` (q, src) → it answers from the target's correct cell; `diff` (q, d), d ∉ {q, src} chosen by a fixed seed;
+`self` a swap of two other cells (q untouched) → it answers from q itself; `xdiff` = `diff` with the source state in
+the other format (labelled text ↔ image). `minimal` targets get all four; `noncancel3` targets (3 swaps, same net
+swap) get `same`. Layers ℓ: 0, ¼, 0.4, ½, 0.6, 0.7, 0.8, 0.9 of depth (rounded) and the last layer; one no-patch pass.
+Predictions, from the **source run's own answer** (the cell a whose source-grid colour it chose): **address** = the
+target's colour at a; **content** = the source's chosen colour; **letter** (codes) = the source's chosen code letter
+(scored as an extra option when it is not one of the target's codes); **index** (codes) = the target code listed at the
+position of the source's code in its code list. Analysis set: items whose predictions are pairwise distinct. Effect of a
+prediction = share of patched answers equal to it − share of no-patch answers equal to it (same items; grid-clustered
+bootstrap, 4000 resamples, over target grids). Window **W** = {½, 0.6, 0.7, 0.8, 0.9} of depth (5 layers; Bonferroni:
+99% intervals).
+
+**Arms.** InternVL3.5-8B and Qwen2.5-VL-7B: code and colour-word answers, labelled text (L) and image (A). Gemma-3-27B:
+code answers, L and A (its labelled-text colour-word stale share is 0.05). Prefills as in P3c.
+
+**Positive control (per arm):** at the last layer, `diff` changes answers: the largest of the four effects ≥ 0.30.
+If not, patching is declared ineffective for that arm and nothing below is interpreted there. At ℓ = 0 the question
+embeddings are identical, so any change there is a bug (stop). **Negative control:** `same` on `minimal` targets
+(same address, other grid and colours): its accuracy change at the layer where H12a passes must be smaller in size than
+the address effect there (reported).
+
+**Primaries (per arm; code answers):**
+- **H12a address:** `diff` on `minimal` targets: at some ℓ ∈ W, address effect − max(content, letter, index effects)
+  has a 99% interval above 0, and the address effect ≥ 0.10 → "the question carries an address of the original cell".
+- **H12b self-address:** `self` on `minimal` targets: at some ℓ ∈ W the stale share rises by ≥ 0.10 (99% interval
+  above 0) and by more than under `same` at that ℓ (99% interval of the difference above 0) → "a stale answer is what
+  the read-out gives when the address is the queried cell itself".
+- **H12c rescue:** `same` on `noncancel3` targets: at some ℓ ∈ W accuracy rises by ≥ 0.10 (99% interval above 0) →
+  "the 3-swap failure is a failure of the address the question computes, not of the lookup".
+- **H12d across formats:** `xdiff` as H12a, per direction (text source → image target; image source → text target).
+A hypothesis holds **in general** if it passes in the labelled-text arm of all three models; image arms are reported per
+model; "the address is shared across formats" requires H12d in both directions in at least two models.
+**Secondary (colour words; InternVL, 7B; L and A):** H12e: address effect − content effect > 0 at some ℓ ∈ W (99%) and
+content − address > 0 at the last layer (95%) → "address first, colour later"; otherwise the profile is described.
+**Exploratory:** full layer profiles; letter vs index at late layers (cf. MCQ symbol binding); conditioning on whether
+the source answered correctly.
+
+**Kill / narrow rules.** If H12a fails in all three labelled-text arms while the content effect exceeds the address
+effect in W, the paper drops "the move information only selects among fetched entries" and states that the question
+carries the updated value. If no effect reaches 0.10 in W in any arm, the address is not held at the question
+positions; the paper keeps only the knockout claims and reports P12 as negative.
+
+Analysis: `analysis/analyse_phase2.py` section `p12`. Jobs `jobs/queue/95_p12_internvl.sh`, `96_p12_7b.sh`,
+`97_p12_gemma.sh`. Smoke test on practice grids 0–1 only (4 groups per arm; checked: identity patch exact, ℓ = 0
+unchanged, last layer transfers). The error typology of existing P1 data (wrong answers concentrate on colours that
+passed through the queried cell) was looked at before this amendment and is exploratory.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
