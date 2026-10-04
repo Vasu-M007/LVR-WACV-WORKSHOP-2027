@@ -299,7 +299,7 @@ lookup's default: when the move information does not arrive or does not win, the
   \includegraphics[width=\textwidth]{figs/fig_timing.pdf}
   \caption{\textbf{Entries first, move information later.} Rate kept relative to no knockout when the knockout starts at
   layer $\ell$: accuracy with the correct entry hidden (green), stale share with the queried entry hidden (red),
-  accuracy with the swap steps hidden (black). Entries stop mattering by half depth; the steps still matter there.}
+  accuracy with the swap steps hidden (black). Entries mostly stop mattering by half depth; the steps still matter there.}
   \label{fig:timing}
 \end{figure*}
 
@@ -370,7 +370,7 @@ If the lookup fires when the cell is named, naming it once the original state is
 early. We added one sentence naming the queried cell, or a neutral sentence of similar length, either before or after
 the state\reg. Named before the text state, it reduces stale answers in all four models ($+0.05$ to $+0.44$, 3 swaps);
 before minus after is positive in 3 of 4 models for text (the 7B is near 0.93 stale) and in all four for images ($+0.09$
-to $+0.32$). Named after the state, it can \emph{increase} stale answers (7B image: $-0.29$; Gemma text: $-0.06$). Where
+to $+0.32$). Named after the state, it can \emph{increase} stale answers (by 0.29 in the 7B's image arm and by 0.06 in Gemma's text arm). Where
 static VQA benefits from repeating the question around the image~\cite{abhinandan2026ask}, our before-image condition is
 such a repeat and gives at most small gains except in the 32B ($+0.23$).
 
@@ -388,16 +388,17 @@ answer step can override even a correct, explicit update.
 \section{Discussion and limitations}
 \label{sec:discussion}
 
-\paragraph{What this means for latent visual reasoning.} The models we study do not maintain an updated scene, visual or
-textual, during silent processing. They keep the original scene and resolve the query against it, with the update
-entering late and as a pointer. Methods that hope to reason in a latent visual workspace should therefore test whether
+\paragraph{What this means for latent visual reasoning.} In silent processing, the models we study answer from the \emph{original}
+scene: the question reads its entries, and the update enters late, as a choice between them. Whatever updated
+information exists elsewhere in the network, the answer does not come from it: hiding the original correct entry from
+the question drives accuracy to zero. Methods that hope to reason in a latent visual workspace should therefore test whether
 updates are written into the workspace or only applied at read-out; our knockouts give a direct test. Two practical
 consequences follow: the format of a textual state description can decide image-versus-text comparisons, and where a
 question is placed can anchor stale values.
 
 \paragraph{Limitations.} One synthetic task family, though with colours, shapes and photographs; synthetic diagnostics are
 standard in this literature~\cite{prakash2024finetuning,tang2026track,oh2026rebinding}. Three of the four language models
-are from the Qwen family; Gemma replicates the core results. Two models run with 4-bit weights. The photo test is
+are Qwen-based (InternVL3.5 uses a Qwen3 language model); Gemma replicates the core results. Two models run with 4-bit weights. The photo test is
 registered in one model. Registration is internal. Attention knockouts are coarse (four starting layers) and can take
 models off-distribution; random-head, control-cell and instruction controls bound this. Head-level evidence is
 distributed and model-dependent; we make no circuit claim.
