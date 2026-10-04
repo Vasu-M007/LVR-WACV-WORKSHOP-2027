@@ -837,6 +837,7 @@ if "p12" in want:
         if not os.path.exists(path) or os.path.getsize(path) == 0:
             continue
         d = pd.read_json(path, lines=True).drop_duplicates("id", keep="last")
+        srcs = d[d.family == "source"]
         d = d[d.family != "source"]
         NLm = int(d.n_layers.dropna().iloc[0])
         W = [round(f * NLm) for f in (0.5, 0.6, 0.7, 0.8, 0.9)]
@@ -877,8 +878,8 @@ if "p12" in want:
             bt = d[(d.stype == "none") & (d["mode"] == mode) & (d.cond == cond)]
             log(f"    no patch: minimal acc {bt[bt.family == 'minimal'].correct.mean():.3f} stale {(bt[bt.family == 'minimal'].pred == bt[bt.family == 'minimal'].orig).mean():.3f}"
                 f" | noncancel3 acc {bt[bt.family == 'noncancel3'].correct.mean():.3f} stale {(bt[bt.family == 'noncancel3'].pred == bt[bt.family == 'noncancel3'].orig).mean():.3f}"
-                f" | sources correct: " + ", ".join(f"{st} {d[(d.stype == 'source:' + st) & (d['mode'] == mode) & (d.cond == (cond if st != 'xdiff' else ('A_img_grid' if cond == 'L_txt_labelled' else 'L_txt_labelled')))].correct.mean():.2f}"
-                                                 for st in ("same", "diff", "self")) )
+                f" | sources correct: " + ", ".join(f"{st} {srcs[(srcs.stype == 'source:' + st) & (srcs['mode'] == mode) & (srcs.cond == (cond if st != "xdiff" else {"L_txt_labelled": "A_img_grid", "A_img_grid": "L_txt_labelled"}[cond]))].correct.mean():.2f}"
+                                                 for st in ("same", "diff", "self", "xdiff")))
             # profiles
             for fam, st in (("minimal", "diff"), ("minimal", "xdiff"), ("minimal", "self"), ("minimal", "same"), ("noncancel3", "same")):
                 xs = xa[(xa.family == fam) & (xa.stype == st)]

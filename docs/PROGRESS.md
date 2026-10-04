@@ -819,3 +819,9 @@ Adopted from the plan review and an independent external review:
 
 ### ~16:45: Project started from scratch
 - Previous planning folder discarded at the user's request. All code was written fresh in this repository.
+
+## 5 Oct ~00:05 IST: P12 (amendment 22) running; interim look recorded
+- Registration 22f129b and analysis code 52c1a78 were pushed before any P12 data.
+- A wait condition matched a smoke-test line, so the analysis was run once on an incomplete file (InternVL, code
+  answers, labelled text, 304 of 600 groups). Nothing in the design, the decision rules or the analysis has changed
+  since; the only later edit is a descriptive line (source accuracy) that ignored the source rows.
