@@ -27,21 +27,21 @@ state is in context anchors the original value (more stale answers in 3 models) 
    original state, carried by heads shared across text and image, steered late by the move information.
 3. **Silent vs written reasoning** dissociation and its exception (Gemma's written override).
 
-## Figures and tables (8 pages; references extra)
+## Figures and tables (8 pages; references extra) — proposal, 4 Oct; decide at the freeze
+Eleven figures exist; the main text can hold about six. Proposal:
+
 | # | File | Claim | Section |
 |---|---|---|---|
-| Fig 1 | `fig_mechanism` | overview: task, two-stage lookup, knockout outcomes | 1 Intro |
-| Fig 2 | `fig_signflip` | format flips the sign | 4.1 |
-| Fig 3 | `fig_operations` | stale answers grow with operations; model-specific | 4.2 |
-| Fig 4 | `fig_knockout` | question route carries the stale value; correct value also read there | 5.1 |
-| Fig 5 | `fig_timing` | entries fetched first, move information later | 5.2 |
-| Fig 6 | `fig_heads_internvl35` (+ `fig_heads_gemma3` in the supplement or as a second row) | shared lookup heads, causal transfer in two families | 5.3 |
-| Fig 7 | `fig_paint` (column) | stated vs traced updates, same number of operations | 4.3 |
-| Fig 8 | `fig_written` | silent vs written; Gemma's override | 6 |
+| Fig 1 | `fig_mechanism` | overview: task, the two-stage question-time lookup, knockout outcomes | 1 Intro |
+| Fig 2 | `fig_signflip` | the image-vs-text gap flips sign with text format | 4.1 |
+| Fig 3 | `fig_paint` (column) | stale answers belong to traced updates (swaps vs repaints) | 4.2 |
+| Fig 4 | `fig_timing` | entries fetched by half depth; move information later (3 models, both formats) | 5.1 |
+| Fig 5 | `fig_heads_internvl35` | shared lookup heads; causal transfer across formats | 5.2 |
+| Fig 6 | `fig_photo` | the same lookup with natural photos (32B registered; InternVL, Gemma exploratory) | 5.3 |
 | Tab 1 | `table_summary.tex` | all models at a glance | 4 |
 
-Supplement: probes (P3b), P3a′ (failed positive control), attention-balance AUCs (1 of 3 models), all amendments,
-dropped experiments, the second head figure, prompts, item counts, compute.
+Supplement: `fig_operations`, `fig_knockout` (route detail), `fig_heads_gemma3`, `fig_order` (P9/P9b, could replace
+Fig 3 if the order result is promoted), `fig_written`, probes, all amendments with pass/fail, pilot rules, prompts.
 
 ## Section budget
 1 Intro (0.9 p) · 2 Related work (0.6 p; `docs/RELATED_WORK.md`) · 3 Task and protocol (1.0 p) · 4 Behaviour
@@ -65,4 +65,4 @@ causal test; no state updates). We say "consistent with and extends"; we never c
 | C3 | The question reads the **original visual state** (image patches) at answer time; without the move information the lookup defaults to the queried cell (stale 0.84–1.00), which is why that error dominates; the move information is used later (½–¾ depth) than the entries (≤ ½) | P3c, P3f; 3 models | Text only in Oh & Demberg / Tang; neither explains the identity of the error nor dates the two stages |
 | C4 | The heads that deliver the stale value are **shared** by text and image, and this is **causal across modalities**: heads chosen on one format remove stale answers in the other | P3e, transfer; InternVL both ways, Gemma | Li et al.: overlap only |
 | C5 | Where the queried cell is named matters: before the state it helps; after the state is in context it can anchor the original value | P9, P9b | Checked: Abhinandan et al. 2026 (static VQA; echoing the question around the image helps). Ours is about updates: early naming after the state anchors the stale value; echoing does not help image state tracking (InternVL; others pending) |
-| C6 | (pending P10) C2–C4 hold with natural photos of objects in the tiles | P10 | — |
+| C6 | The stale lookup and its two stages hold with natural photos of objects in the tiles (registered in the 32B; exploratory in InternVL, Gemma, 7B). Colour-chosen heads carry the photo lookup in Gemma (89%) but little in InternVL and the 32B (registered test fails): head sharing across *stimuli* is not general | P10, P10h | No precedent tests photo vs colour states for this failure |
