@@ -339,7 +339,7 @@ another grid, after a different swap. If the question carries content, the targe
 it carries the code, with the source's letter or the code at the same place in the list; if it carries an address, with
 its \emph{own} colour in the cell the source answered from.
 
-The answers follow the address in three of the four code arms (\cref{fig:address}a; supplement). In a window after
+The answers follow the address in three of the four code arms (\cref{fig:address}a, \cref{tab:address}). In a window after
 the steps have been read and before the answer is formed (0.6--0.7 of depth in InternVL, 0.7--0.8 in the 7B\gem{, ?? in
 Gemma}), the patch moves answers to the address: $+0.13$ to $+0.26$ (InternVL, text), $+0.23$ (image) and $+0.18$ to
 $+0.25$ (7B, text)\gem{...}. In these arms the source's colour and the code's place in the list do not transfer
@@ -355,6 +355,17 @@ an image state moves text answers (InternVL: $+0.28$ with codes and with colour 
 and in InternVL with colour words the reverse holds ($+0.23$); with codes, from text to image ($+0.11$) and in the 7B, the
 transfer misses our criterion\gem{ (Gemma: ...)}, so the registered claim that the address is shared across formats
 fails.
+
+\begin{table}[t]
+  \centering
+  \resizebox{\linewidth}{!}{\input{table_p12}}
+  \caption{\textbf{Interchange: registered outcomes per arm} (fresh grids). Address: target's colour in the source's
+  answer cell; content: the source's colour at the same layer; own cell: stale answers when the source's cell is
+  unmoved; rescue: accuracy of 3-swap targets; other format: address with the source state in the other format. Largest
+  effect over the layers where the rule passed ($\checkmark$; over the window if it failed, $\times$). Where, then what:
+  address before colour (colour words).}
+  \label{tab:address}
+\end{table}
 
 \subsection{Stale answers are the default address}
 \label{sec:default}
