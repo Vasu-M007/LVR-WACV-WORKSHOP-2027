@@ -14,7 +14,7 @@ MODELS = ["qwen2.5-vl-32b-4bit", "internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-
 P = ["minimal", "noncancel3"]
 out = io.StringIO()
 log = lambda *a: print(*a, file=out, flush=True)
-want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7", "p8", "p9", "p9b", "p10", "p11", "p11b", "p9c"}
+want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7", "p8", "p9", "p9b", "p10", "p11", "p11b", "p9c", "p12"}
 
 
 def load(path):
@@ -809,6 +809,160 @@ if "p9c" in want:
                 + (" => the named preface reads the queried entry, which raises stale answers" if ci(prim)[1] > 0 else " => not shown"))
             log(f"    excess of naming after the state (replication of P9/P9b) {fmt(excess)} | difference-in-differences vs the neutral"
                 f" preface {fmt(did)} | share of the excess removed {fmt((r('query_first@none') - r('query_first@q')) / np.maximum(excess, 1e-9))}")
+
+# ------------------------------------------------------------------ P12 (amendment 22)
+if "p12" in want:
+    import random as _random
+    from gridsim.grid import make_codebook
+    log("\n" + "=" * 100 + "\nP12: does the question carry an address? Interchange at the question positions (grids 340-399)\n" + "=" * 100)
+    PRED = ["address", "content", "letter", "index"]
+
+    def gboot(df, col, n_boot=4000, seed=0):
+        """Grid-clustered bootstrap of the mean of `col` (ratio of sums); row 0 = observed."""
+        grids = np.array(sorted(df.grid.unique()))
+        gi = df.grid.map({g: i for i, g in enumerate(grids)}).to_numpy()
+        s = np.bincount(gi, weights=df[col].to_numpy(float), minlength=len(grids))
+        n = np.bincount(gi, minlength=len(grids)).astype(float)
+        rng = np.random.default_rng(seed)
+        w = np.vstack([np.ones(len(grids)), rng.multinomial(len(grids), [1 / len(grids)] * len(grids), size=n_boot)])
+        return (w @ s) / np.maximum(w @ n, 1e-9)
+
+    def cif(v, level=95):
+        a = (100 - level) / 2
+        lo, hi = np.percentile(v[1:], [a, 100 - a])
+        return f"{v[0]:+.3f} [{lo:+.3f}, {hi:+.3f}]", lo, hi
+
+    for m in MECH:
+        path = f"results/{m}/p12_address.jsonl"
+        if not os.path.exists(path) or os.path.getsize(path) == 0:
+            continue
+        d = pd.read_json(path, lines=True).drop_duplicates("id", keep="last")
+        d = d[d.family != "source"]
+        NLm = int(d.n_layers.dropna().iloc[0])
+        W = [round(f * NLm) for f in (0.5, 0.6, 0.7, 0.8, 0.9)]
+        LAST = NLm - 1
+        key = ["mode", "cond", "family", "grid", "q", "src"]
+        base = d[d.stype == "none"].set_index(key)[["pred", "top"]].rename(columns={"pred": "b_pred", "top": "b_top"})
+        x = d[d.stype != "none"].join(base, on=key)
+        x["layer"] = x.layer.astype(int)
+        cbs = {g: make_codebook(_random.Random(f"code-{g}"))[0] for g in x.grid.unique()}
+
+        def letter_key(r):
+            if not isinstance(r.letter, str):
+                return None
+            inv = {v: c for c, v in cbs[r.grid].items()}
+            return inv.get(r.letter, "x:" + r.letter)
+
+        x["letter_key"] = x.apply(letter_key, axis=1)
+        for p, k in (("address", "address"), ("content", "content"), ("index", "index"), ("letter", "letter_key")):
+            kv = x[k].where(x[k].notna(), None)
+            isx = kv.astype(str).str.startswith("x:")
+            valid = kv.notna()
+            x[f"h_{p}"] = valid & np.where(isx, x.top == kv, x.pred == kv)
+            x[f"b_{p}"] = valid & np.where(isx, x.b_top == kv, x.b_pred == kv)
+            x[f"e_{p}"] = x[f"h_{p}"].astype(float) - x[f"b_{p}"].astype(float)
+        x["e_acc"] = x.correct.astype(float) - (x.b_pred == x.target).astype(float)
+        x["e_stale"] = x.stale.astype(float) - (x.b_pred == x.orig).astype(float)
+
+        def distinct(r):
+            ks = [r["address"], r["content"]] + ([r["index"], r["letter_key"]] if r["mode"] == "code" else [])
+            return len(set(ks)) == len(ks)
+        x["dset"] = x.apply(distinct, axis=1)
+        log(f"\n## {m}  ({NLm} layers; window W = {W}; last = {LAST})")
+        for (mode, cond), xa in x.groupby(["mode", "cond"]):
+            preds = PRED if mode == "code" else PRED[:2]
+            l0 = xa[xa.layer == 0]
+            log(f"\n  [{mode} | {cond}]  layer-0 check: answers unchanged in {(l0.pred == l0.b_pred).mean():.3f} of {len(l0)} rows"
+                + ("" if (l0.pred == l0.b_pred).all() else "  <- BUG: STOP"))
+            bt = d[(d.stype == "none") & (d["mode"] == mode) & (d.cond == cond)]
+            log(f"    no patch: minimal acc {bt[bt.family == 'minimal'].correct.mean():.3f} stale {(bt[bt.family == 'minimal'].pred == bt[bt.family == 'minimal'].orig).mean():.3f}"
+                f" | noncancel3 acc {bt[bt.family == 'noncancel3'].correct.mean():.3f} stale {(bt[bt.family == 'noncancel3'].pred == bt[bt.family == 'noncancel3'].orig).mean():.3f}"
+                f" | sources correct: " + ", ".join(f"{st} {d[(d.stype == 'source:' + st) & (d['mode'] == mode) & (d.cond == (cond if st != 'xdiff' else ('A_img_grid' if cond == 'L_txt_labelled' else 'L_txt_labelled')))].correct.mean():.2f}"
+                                                 for st in ("same", "diff", "self")) )
+            # profiles
+            for fam, st in (("minimal", "diff"), ("minimal", "xdiff"), ("minimal", "self"), ("minimal", "same"), ("noncancel3", "same")):
+                xs = xa[(xa.family == fam) & (xa.stype == st)]
+                if xs.empty:
+                    continue
+                xd = xs[xs.dset]
+                log(f"    profile {st} -> {fam} (n distinct = {xd.groupby('layer').size().max() if len(xd) else 0} of {xs.groupby('layer').size().max()}):"
+                    + " ".join(f"\n      l={l:2d}: " + " ".join(f"{p[:4]} {xd[xd.layer == l]['e_' + p].mean():+.2f}" for p in preds)
+                               + f" | acc {xs[xs.layer == l].e_acc.mean():+.2f} stale {xs[xs.layer == l].e_stale.mean():+.2f}"
+                               for l in sorted(xs.layer.unique())))
+            # positive control
+            xl = xa[(xa.family == "minimal") & (xa.stype == "diff") & (xa.layer == LAST) & xa.dset]
+            pc = max(xl[f"e_{p}"].mean() for p in preds) if len(xl) else 0
+            ok = pc >= 0.30
+            log(f"    positive control (diff, last layer): largest effect {pc:+.3f} -> {'OK' if ok else 'FAILED: patching ineffective, nothing interpreted'}")
+            if not ok:
+                continue
+
+            def h_addr(st, label):
+                xs = xa[(xa.family == "minimal") & (xa.stype == st) & xa.dset]
+                passed = []
+                for l in W:
+                    z = xs[xs.layer == l]
+                    if z.empty:
+                        continue
+                    bv = {p: gboot(z, f"e_{p}") for p in preds}
+                    others = np.max(np.vstack([bv[p] for p in preds if p != "address"]), axis=0)
+                    s99, lo, _ = cif(bv["address"] - others, 99)
+                    ea = bv["address"][0]
+                    flag = lo > 0 and ea >= 0.10
+                    passed += [l] if flag else []
+                    log(f"      {label} l={l}: address {cif(bv['address'], 99)[0]} | address - max(others) {s99}" + ("  PASS" if flag else ""))
+                return passed
+
+            log(f"    H12a address (diff -> minimal; 99% intervals):")
+            pa = h_addr("diff", "H12a")
+            log(f"    => H12a {'PASSES at layers ' + str(pa) if pa else 'fails'}")
+            if pa:
+                xs = xa[(xa.family == "minimal") & (xa.stype == "same")]
+                for l in pa:
+                    z = xs[xs.layer == l]
+                    log(f"      negative control (same -> minimal) l={l}: accuracy change {cif(gboot(z, 'e_acc'))[0]}")
+            log(f"    H12b self-address (self -> minimal; stale share; 99%):")
+            pb = []
+            for l in W:
+                zs = xa[(xa.family == "minimal") & (xa.stype == "self") & (xa.layer == l)]
+                zc = xa[(xa.family == "minimal") & (xa.stype == "same") & (xa.layer == l)]
+                if zs.empty or zc.empty:
+                    continue
+                vs, vc = gboot(zs, "e_stale"), gboot(zc, "e_stale")
+                s1, lo1, _ = cif(vs, 99)
+                s2, lo2, _ = cif(vs - vc, 99)
+                flag = vs[0] >= 0.10 and lo1 > 0 and lo2 > 0
+                pb += [l] if flag else []
+                log(f"      l={l}: stale change {s1} | minus same {s2}" + ("  PASS" if flag else ""))
+            log(f"    => H12b {'PASSES at layers ' + str(pb) if pb else 'fails'}")
+            log(f"    H12c rescue (same -> noncancel3; accuracy; 99%):")
+            pcx = []
+            for l in W:
+                z = xa[(xa.family == "noncancel3") & (xa.stype == "same") & (xa.layer == l)]
+                if z.empty:
+                    continue
+                v = gboot(z, "e_acc")
+                s1, lo1, _ = cif(v, 99)
+                flag = v[0] >= 0.10 and lo1 > 0
+                pcx += [l] if flag else []
+                log(f"      l={l}: accuracy change {s1} (stale change {z.e_stale.mean():+.3f}; content effect, distinct items,"
+                    f" {z[z.dset].e_content.mean():+.3f})" + ("  PASS" if flag else ""))
+            log(f"    => H12c {'PASSES at layers ' + str(pcx) if pcx else 'fails'}")
+            log(f"    H12d across formats (xdiff -> minimal; source in the other format; 99%):")
+            pdx = h_addr("xdiff", "H12d")
+            log(f"    => H12d {'PASSES at layers ' + str(pdx) if pdx else 'fails'}")
+            if mode == "colour":
+                xs = xa[(xa.family == "minimal") & (xa.stype == "diff") & xa.dset]
+                pe = [l for l in W if not xs[xs.layer == l].empty and
+                      cif(gboot(xs[xs.layer == l], "e_address") - gboot(xs[xs.layer == l], "e_content"), 99)[1] > 0]
+                zl = xs[xs.layer == LAST]
+                s_last, lo_last, _ = cif(gboot(zl, "e_content") - gboot(zl, "e_address"))
+                log(f"    H12e (colour words): address > content at layers {pe or 'none'} in W; content - address at the last layer {s_last}"
+                    + (" => address first, colour later" if pe and lo_last > 0 else " => no ordering claimed"))
+            # exploratory: diff restricted to correct sources
+            xs = xa[(xa.family == "minimal") & (xa.stype == "diff") & xa.dset & (xa.s_correct == True)]
+            log("    exploratory, diff with correct sources only: " + " ".join(
+                f"l={l}: addr {xs[xs.layer == l].e_address.mean():+.2f}/cont {xs[xs.layer == l].e_content.mean():+.2f}" for l in W))
 
 report = out.getvalue()
 open("results/phase2_report.txt", "w").write(report)
