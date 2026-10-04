@@ -637,5 +637,60 @@
   ],
   "published": "2026-05-26",
   "comment": "Accepted to EMNLP 2026"
+ },
+ "2410.07149": {
+  "title": "Towards Interpreting Visual Information Processing in Vision-Language Models",
+  "authors": [
+   "Clement Neo",
+   "Luke Ong",
+   "Philip Torr",
+   "Mor Geva",
+   "David Krueger",
+   "Fazl Barez"
+  ],
+  "published": "2024-10-09",
+  "comment": "Published at ICLR 2025"
+ },
+ "2505.14685": {
+  "title": "Language Models use Lookbacks to Track Beliefs",
+  "authors": [
+   "Nikhil Prakash",
+   "Natalie Shapira",
+   "Arnab Sen Sharma",
+   "Christoph Riedl",
+   "Yonatan Belinkov",
+   "Tamar Rott Shaham",
+   "David Bau",
+   "Atticus Geiger"
+  ],
+  "published": "2025-05-20",
+  "comment": "38 pages, 50 figures. Code and data at https://belief.baulab.info/"
+ },
+ "2310.17191": {
+  "title": "How do Language Models Bind Entities in Context?",
+  "authors": [
+   "Jiahai Feng",
+   "Jacob Steinhardt"
+  ],
+  "published": "2023-10-26",
+  "comment": ""
+ },
+ "2411.00238": {
+  "title": "Understanding the Limits of Vision Language Models Through the Lens of the Binding Problem",
+  "authors": [
+   "Declan Campbell",
+   "Sunayana Rane",
+   "Tyler Giallanza",
+   "Nicol\u00f2 De Sabbata",
+   "Kia Ghods",
+   "Amogh Joshi",
+   "Alexander Ku",
+   "Steven M. Frankland",
+   "Thomas L. Griffiths",
+   "Jonathan D. Cohen",
+   "Taylor W. Webb"
+  ],
+  "published": "2024-10-31",
+  "comment": ""
  }
 }

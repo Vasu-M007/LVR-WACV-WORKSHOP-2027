@@ -258,6 +258,45 @@ for m, s0, s1 in (("IVL", "0.85", "0.15"), ("7B", "0.85", "0.35"), ("GEM", "0.43
 wg = json.load(open("results/cot_written_grid.json"))
 print("written-grid json keys:", list(wg)[:6])
 
+# --------------------------------------------------------------------------------------------- review additions (4 Oct)
+from gridsim.stats import Boot
+# colour-mode stale, 3 swaps (labelled 0.17-0.69, image 0.19-0.39; Gemma labelled 0.05)
+cl, ci_ = [], []
+for m in MOD:
+    d = load(m, "p1_labelled"); d = d[(d["mode"] == "colour") & (d.family == "noncancel3")]
+    cl.append(rate(d[d.cond == "L_txt_labelled"], "capture")); ci_.append(rate(d[d.cond == "A_img_grid"], "capture"))
+check("colour-mode labelled stale min", "0.17", sorted(cl)[1]); check("colour-mode labelled stale max", "0.69", max(cl))
+check("colour-mode image stale min", "0.19", min(ci_)); check("colour-mode image stale max", "0.39", max(ci_))
+check("colour-mode Gemma labelled stale", "0.05", cl[list(MOD).index("GEM")])
+# shuffled labelled lines (code, 1+3 swaps): image - shuffled
+for m, v in (("32B", "-0.120"), ("7B", "-0.106"), ("GEM", "-0.276"), ("IVL", "+0.055")):
+    d = load(m, "p1_labelled"); d = d[(d["mode"] == "code") & d.family.isin(P)]
+    check(f"shuffled {m} image-shuffled", v, rate(d[d.cond == "A_img_grid"]) - rate(d[d.cond == "L2_txt_labelled_shuf"]))
+# control-cell and correct-entry-from-steps knockouts
+z = ko("IVL", "L_txt_labelled", "control", "readout")
+check("P3c IVL control cell acc", "0.063", rate(z)); check("P3c IVL control cell stale", "0.822", rate(z, "capture"))
+for m, cond, a, b in (("IVL", "L_txt_labelled", "0.068", "0.028"), ("IVL", "A_img_grid", "0.225", "0.187"), ("GEM", "L_txt_labelled", "0.283", "0.198")):
+    check(f"P3c {m} {cond} none acc", a, rate(ko(m, cond, "none", None)))
+    check(f"P3c {m} {cond} correct entry hidden from steps acc", b, rate(ko(m, cond, "target", "steps")))
+mx = max(rate(ko(m, c, "target", "readout")) for m, c in (("IVL", "L_txt_labelled"), ("IVL", "A_img_grid"), ("7B", "L_txt_labelled"), ("GEM", "L_txt_labelled"), ("GEM", "A_img_grid")))
+check("correct entry hidden from question: max acc", "0.023", mx)
+# head specificity (recorded attention; arrays are local, not in git)
+rc, rs, rat = [], [], []
+for m in ("IVL", "GEM", "32B"):
+    meta = pd.read_json(f"{R}/{MOD[m]}/p3e_items.jsonl", lines=True)
+    S = {}
+    for cond in ("L_txt_labelled", "A_img_grid"):
+        A = np.load(f"{R}/{MOD[m]}/p3e_attention_{cond}.npy").astype(np.float32)[meta[meta.cond == cond].row.to_numpy()]
+        S[cond] = dict(look=(A[..., 0] + A[..., 1]).mean(0), ctl=A[..., 2].mean(0), spec=((A[..., 0] + A[..., 1]) / 2 - A[..., 2]).mean(0))
+    T, I = S["L_txt_labelled"], S["A_img_grid"]
+    rc.append(spearmanr(T["ctl"].ravel(), I["ctl"].ravel()).correlation)
+    rs.append(spearmanr(T["spec"].ravel(), I["spec"].ravel()).correlation)
+    top = np.argsort(-T["look"], axis=None)[:64]
+    rat.append(np.median((T["look"].ravel()[top] / 2) / T["ctl"].ravel()[top]))
+check("control-cell rho min", "0.84", min(rc)); check("control-cell rho max", "0.90", max(rc))
+check("specificity rho min", "0.25", min(rs)); check("specificity rho max", "0.36", max(rs))
+check("queried/control attention ratio (median, top-64)", "1.1", float(np.median(rat)))
+
 # --------------------------------------------------------------------------------------------- text snippets
 for s in ["0.33 $[0.29, 0.37]$", "$+0.218$ $[+0.180, +0.260]$", "($+0.288$; 0.36)"]:
     intex(s)

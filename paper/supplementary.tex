@@ -29,7 +29,8 @@
 
 This document gives the full protocol (\cref{sec:s-task,sec:s-models,sec:s-ko,sec:s-stats}), the complete registration
 log with the outcome of every registered test, including the failures (\cref{sec:s-reg}), additional results
-(\cref{sec:s-results}), and the experiments we dropped and why (\cref{sec:s-dropped}). Section, figure and table numbers
+(\cref{sec:s-results}), robustness checks (\cref{sec:s-robust}), and the experiments we dropped and why
+(\cref{sec:s-dropped}). Section, figure and table numbers
 without an S refer to the main paper. Code and data will be released after review.
 
 % ======================================================================================================================
@@ -248,6 +249,88 @@ effect. Hiding an untouched control photograph changes the stale share by $-0.03
 
 \paragraph{Answer validity.} The nine options receive a median of at least 0.96 of the next-token probability in every
 condition where this was recorded (0.97--1.00 in most).
+
+% ======================================================================================================================
+\section{Robustness checks}
+\label{sec:s-robust}
+
+These analyses use existing data and are exploratory; each answers a question a reader may raise.
+
+\paragraph{Which route carries which value?} \Cref{tab:s-routes} hides one entry from one route (3 swaps, from layer 0).
+The queried (stale) entry matters through the question, not through the steps (except Gemma, whose step processing also
+reads it). The correct (source) entry is needed by the question (accuracy at most 0.023 without it) and, to a smaller
+degree, by the steps. An uninvolved control cell matters through neither.
+
+\begin{table*}[t]
+  \centering\small
+  \begin{tabular}{@{}l c ccc ccc cc@{}}
+  \toprule
+  & none & \multicolumn{3}{c}{queried entry hidden from} & \multicolumn{3}{c}{correct entry hidden from} & \multicolumn{2}{c}{control hidden from} \\
+  \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}
+  & & question & steps & all later & question & steps & all later & question & steps \\
+  \midrule
+  InternVL, text  & .07/.80 & .35/.02 & .06/.78 & .33/.00 & .00/.84 & .03/.85 & .00/.84 & .06/.82 & .06/.82 \\
+  InternVL, image & .23/.40 & .32/.02 & .25/.34 & .31/.03 & .01/.50 & .19/.43 & .01/.50 & .22/.43 & .23/.40 \\
+  Qwen-7B, text   & .05/.82 & .18/.07 & .04/.84 & .18/.01 & .00/.86 & .02/.87 & .00/.85 & .06/.84 & .05/.83 \\
+  Gemma, text     & .28/.48 & .37/.00 & .16/.67 & .21/.00 & .00/.57 & .20/.52 & .00/.56 & .27/.51 & .27/.49 \\
+  Gemma, image    & .13/.58 & .24/.04 & .14/.57 & .24/.14 & .02/.63 & .09/.59 & .03/.62 & .13/.60 & .13/.59 \\
+  \bottomrule
+  \end{tabular}
+  \caption{\textbf{Knockouts by route} (accuracy / stale share; 3 swaps; from layer 0).}
+  \label{tab:s-routes}
+\end{table*}
+
+\paragraph{Is the stale answer a codebook artefact?} \Cref{tab:s-colour} compares code answers with colour-word answers
+(3 swaps). The code step, a second lookup, amplifies stale answers; with colour words they remain above chance in seven
+of eight model--format pairs (95\% intervals all exclude $1/9$), the exception being Gemma's labelled text. The knockout
+result also holds with colour words in InternVL and the 7B (registered, Amendment 11).
+
+\begin{table}[t]
+  \centering\small
+  \begin{tabular}{@{}l cc cc@{}}
+  \toprule
+  & \multicolumn{2}{c}{labelled text} & \multicolumn{2}{c}{image} \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+  & colour & code & colour & code \\
+  \midrule
+  Qwen2.5-VL-32B & 0.17 & 0.49 & 0.19 & 0.42 \\
+  InternVL3.5-8B & 0.29 & 0.82 & 0.31 & 0.39 \\
+  Qwen2.5-VL-7B  & 0.69 & 0.80 & 0.39 & 0.55 \\
+  Gemma-3-27B    & 0.05 & 0.44 & 0.36 & 0.57 \\
+  \bottomrule
+  \end{tabular}
+  \caption{\textbf{Stale share by answer mode} (3 swaps; chance $1/9$).}
+  \label{tab:s-colour}
+\end{table}
+
+\paragraph{Order or addressability?} Labelled lines in a fixed shuffled order (code, 1 and 3 swaps) still beat the image
+in three models (image minus shuffled: 32B $-0.120$ $[-0.148, -0.091]$, 7B $-0.106$, Gemma $-0.276$) and trail it slightly
+in InternVL ($+0.055$); shuffled lines are within 0.07 of ordered lines in every model. Naming each cell in its line, not
+the reading order, makes text addressable.
+
+\paragraph{Are the shared heads specific to the queried cell?} No (\cref{tab:s-heads}). Per-head attention from the
+question to an uninvolved cell correlates across formats as strongly as attention to the queried and correct cells, and
+the top heads attend to those cells only about 1.1 times as much as to the uninvolved one; the excess correlates weakly.
+The heads shared by text and image are the heads through which the question reads the grid. The causal transfer
+(Sec.~\ref{M-sec:heads}) shows that blocking the queried entry in these heads removes stale answers in the other format.
+
+\begin{table}[t]
+  \centering\small
+  \begin{tabular}{@{}l ccc c@{}}
+  \toprule
+  & \multicolumn{3}{c}{Spearman $\rho$, text vs.\ image, per head} & ratio \\
+  \cmidrule(lr){2-4}
+  & queried+correct & control cell & excess & \\
+  \midrule
+  InternVL3.5-8B & 0.85 & 0.84 & 0.36 & 1.1 \\
+  Gemma-3-27B    & 0.90 & 0.90 & 0.25 & 1.1 \\
+  Qwen2.5-VL-32B & 0.88 & 0.87 & 0.32 & 1.1 \\
+  \bottomrule
+  \end{tabular}
+  \caption{\textbf{Head specificity.} Excess: attention per queried/correct cell minus attention to the control cell.
+  Ratio: median, over the top-64 text heads, of attention per queried/correct cell to attention to the control cell.}
+  \label{tab:s-heads}
+\end{table}
 
 % ======================================================================================================================
 \section{Dropped and failed experiments}
