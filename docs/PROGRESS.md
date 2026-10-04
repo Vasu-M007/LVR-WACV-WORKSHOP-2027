@@ -42,8 +42,7 @@ replication if the pilot passes; story freeze Tue 6 Oct. Dropped before data: P2
 
 ### ~05:30 IST: P10h (Amendment 19, 32B): registered primary FAILS; head sharing across formats replicates [Observed, pre-registered]
 - **Colour-grid head overlap in the 32B (secondary):** Spearman ρ of head lookup scores, text vs image, 0.877; top-16
-  overlap 8 of 16 (2560 heads; chance 0.10). Cross-format head sharing now holds in four models (InternVL, 7B-not-run,
-  Gemma, 32B: ρ 0.85, 0.90, 0.877).
+  overlap 8 of 16 (2560 heads; chance 0.10). Cross-format head sharing now holds in three models with both arms (InternVL ρ 0.85, Gemma 0.90, 32B 0.877).
 - **Primary (both parts): fails.** Photo grids, image arm, 3 swaps, queried photo hidden in 64 heads chosen on the
   colour grids: image-arm heads − random +0.017 [+0.002, +0.033] (passes, but 13% of the all-heads +0.133); text-arm
   heads − random +0.003 [−0.010, +0.017] (fails).

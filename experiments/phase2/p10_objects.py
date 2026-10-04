@@ -34,6 +34,7 @@ ap.add_argument("--tag", default="")
 ap.add_argument("--conds", nargs="+", default=["L_txt_labelled", "A_img_grid"])
 ap.add_argument("--bs", type=int, default=16)
 ap.add_argument("--limit", type=int, default=0)
+ap.add_argument("--hk", type=int, default=64, help="head-set size for the head runs (64 registered; 256 exploratory)")
 a = ap.parse_args()
 
 lo, hi = map(int, a.grids.split("-"))
@@ -51,10 +52,10 @@ HALF = sc.model.config.text_config.num_hidden_layers // 2
 HEADS = {}
 if a.stage == "knockout" and os.path.exists(f"results/{a.model}/p3e_heads.json"):
     sel = json.load(open(f"results/{a.model}/p3e_heads.json"))
-    for name, (arm, kind) in {"img64": ("A_img_grid", "top"), "rand64": ("A_img_grid", "rand"),
-                              "txt64": ("L_txt_labelled", "top")}.items():
+    for name, (arm, kind) in {f"img{a.hk}": ("A_img_grid", "top"), f"rand{a.hk}": ("A_img_grid", "rand"),
+                              f"txt{a.hk}": ("L_txt_labelled", "top")}.items():
         by_layer = {}
-        for l, h in sel[arm]["64"][kind]:
+        for l, h in sel[arm][str(a.hk)][kind]:
             by_layer.setdefault(l, []).append(h)
         HEADS[name] = {l: torch.tensor(v, dtype=torch.long, device="cuda") for l, v in by_layer.items()}
 
@@ -66,7 +67,7 @@ def runs_for(cond):
     if cond == "L_txt_labelled":
         return base
     return base + [("source", HALF), ("target", HALF), ("steps", HALF), ("instruction", HALF)] + \
-        [(h, 0) for h in ("img64", "rand64", "txt64") if h in HEADS]   # head runs need colour-grid head lists (P3e)
+        [(h, 0) for h in (f"img{a.hk}", f"rand{a.hk}", f"txt{a.hk}") if h in HEADS]   # head runs need colour-grid head lists (P3e)
 
 
 

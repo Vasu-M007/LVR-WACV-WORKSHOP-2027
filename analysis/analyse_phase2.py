@@ -621,7 +621,8 @@ if "p10" in want:
             k["layer"] = k.layer.fillna(-1).astype(int)
             k = k.assign(run=k.cell + "|" + k.layer.astype(str))
             has_heads = k.cell.isin(["img64", "rand64", "txt64"]).any()
-            if k.groupby(["cond", "run", "family"]).size().nunique() > 1 or k.run.nunique() < (13 if has_heads else 10):
+            n_dose = 3 if k.cell.isin(["img256", "rand256", "txt256"]).any() else 0
+            if k.groupby(["cond", "run", "family"]).size().nunique() > 1 or k.run.nunique() < (13 if has_heads else 10) + n_dose:
                 continue   # still running
             half = int(k[(k.cell == "steps") & (k.layer > 0)].layer.iloc[0])
             k = k.assign(cond=k.cond + "|" + k.run)
@@ -664,11 +665,15 @@ if "p10" in want:
                     if not has_heads:
                         continue
                     none = R(cond, "none|-1", fam, "capture")
-                    hd = {h: none - R(cond, f"{h}|0", fam, "capture") for h in ("img64", "rand64", "txt64")}
-                    log(f"  {'':5s} {'':10s} heads chosen on COLOUR grids, queried tile hidden: image-arm top-64 {fmt(hd['img64'])}"
-                        f" | text-arm top-64 {fmt(hd['txt64'])} | random-64 {fmt(hd['rand64'])}")
-                    log(f"  {'':5s} {'':10s}   image top-64 - random {fmt(hd['img64'] - hd['rand64'])} | text top-64 - random"
-                        f" {fmt(hd['txt64'] - hd['rand64'])} | all heads {fmt(s0)}")
+                    for hk in (64, 256):
+                        if f"img{hk}|0" not in set(k.run):
+                            continue
+                        hd = {h: none - R(cond, f"{h}{hk}|0", fam, "capture") for h in ("img", "rand", "txt")}
+                        lab = "" if hk == 64 else " (EXPLORATORY dose check)"
+                        log(f"  {'':5s} {'':10s} heads chosen on COLOUR grids, queried tile hidden{lab}: image-arm top-{hk} {fmt(hd['img'])}"
+                            f" | text-arm top-{hk} {fmt(hd['txt'])} | random-{hk} {fmt(hd['rand'])}")
+                        log(f"  {'':5s} {'':10s}   image top-{hk} - random {fmt(hd['img'] - hd['rand'])} | text top-{hk} - random"
+                            f" {fmt(hd['txt'] - hd['rand'])} | all heads {fmt(s0)}")
 
 report = out.getvalue()
 open("results/phase2_report.txt", "w").write(report)

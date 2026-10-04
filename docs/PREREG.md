@@ -414,6 +414,14 @@ the readout from layer 0 in the colour image-arm top-64 heads, their random head
 **Secondary:** Spearman ρ and top-16 overlap of text vs image head lookup scores on the colour selection grids; the
 pooled families; the share of the all-heads effect. Analyses `analysis/analyse_phase2.py p3e p10`.
 
+## Amendment 20 (Sun 4 Oct 2026, ~05:40 IST, before any of its data): EXPLORATORY dose check after the P10h failure
+No primary; reported as exploratory. Amendment 19 failed in the 32B (colour-chosen top-64 heads: image +0.017, text
++0.003 over random, of +0.133 for all heads). Question: is the 32B's photo lookup carried by colour-chosen heads but
+spread over more of them (64 = 2.5% of its 2560 heads)? Design: the same procedure with k = 256 (10%;
+`experiments/mechanism/p3e_select_k.py`; random heads layer-matched where possible, 252 of 256, else the nearest layer),
+the same photo items and knockout (`p10_objects.py --hk 256`). Read as "spread out" if top-256 − random-256 is clearly
+positive for both arms' heads; as "photo lookup not carried by colour-chosen heads" if not.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
