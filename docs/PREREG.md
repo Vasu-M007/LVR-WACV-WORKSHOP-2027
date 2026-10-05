@@ -602,6 +602,38 @@ queried cell's position. "General" = passes in the labelled-text arm of all mode
 **Reporting.** The 32B is reported as a fourth model for H13a–f; Amendment 24's three-model verdicts stand as
 registered. The paper says "all four models" for a test only if it also passes in the 32B's labelled-text arm.
 
+## Amendment 26 (Tue 6 Oct 2026, ~02:30 IST, before any of its data): where vs what; explicit source; interface position (P14)
+**Why (novelty sprint, docs/NOVELTY_SPRINT.md).** Pointer/payload retrieval is established in text (Prakash et al.,
+lookbacks) and for static VLM grids (Assouel et al., position IDs); FlipSet reports intact components but failed
+composition (behaviour). Open: whether a VLM that answers a transformed cell with stale content can name the cell the
+tile came from (is the default in computing the source, or in using it?), whether an explicitly stated source restores
+the answer, and whether this differs between text and image states. An InternVL pilot on practice grids 960–979 (not
+used) motivated adding a readback baseline and knockouts under the hint.
+**Design** (`experiments/phase2/p14_compose.py`; fresh grids **520–579**, never used). Per grid 24 base items: two random
+net swaps × both swapped cells × {one swap, three swaps with the same net}, and the eight global operations × two
+changed cells (seeded). Tasks on the same items, labelled text (L) and image (A), one-letter codes (chance 1/9):
+`payload` (usual colour-code question), `coord` (cell codes; "which cell did the tile that is now in the X cell start
+in?"), `hint` / `wronghint` (one sentence naming the correct / another cell as the tile's start), `qfirst` (question before
+the code list), `cbfirst` (code list before the operations), `colour` (colour words), `readback` (no operations; the source
+cell's colour), and under the correct hint the queried entry, a control entry (P3c rule) or the source entry hidden from
+the read-out from layer 0 (`hint_koq`, `hint_koctl`, `hint_kosrc`). Models: InternVL3.5-8B, Qwen2.5-VL-7B (prefill
+"Answer:"), Gemma-3-27B, Qwen2.5-VL-32B (prefill "Answer: **").
+**Primaries (per model and format, families pooled; grid bootstrap 4000; 95% intervals; paired by item):**
+- **H14a where vs what:** accuracy(coord) − accuracy(payload); reported with its sign (two-sided).
+- **H14b identity default in the source answer:** in `coord`, identity share − mean share of each other wrong cell > 0.
+- **H14c an explicit source restores the answer:** accuracy(hint) − accuracy(payload) > 0; and the wrong hint is
+  followed above 1/9.
+- **H14d image-specific residual:** [accuracy(readback) − accuracy(hint)] in images − the same in text > 0 (paired by item).
+- **H14e the queried image entry competes with a stated source (images):** accuracy(hint_koq) − accuracy(hint_koctl) > 0;
+  interpretable only if the positive control accuracy(hint) − accuracy(hint_kosrc) > 0.
+- **H14f interface position:** stale(qfirst) − stale(payload) and stale(cbfirst) − stale(payload), two-sided, Bonferroni ×2.
+"General" = passes in all four models; image claims (H14d, H14e) need ≥3 of 4. Secondary: per-family results, coordinate
+error types (identity, inverse, partial, other), payload outcome given coordinate outcome, colour-word interface.
+**Kill / narrow:** if H14a is not > 0 in text in ≥3 models and H14b passes, the claim is "the default lies in computing
+the source" (no where/what dissociation). If H14d fails in ≥2 models, no image-specific claim. Back-patching (the
+"address arrives too late" test) is run only if H14a > +0.15 in text in ≥2 models; otherwise it is not run.
+Analysis: `analysis/p14_analysis.py`. Jobs `jobs/queue/105_p14_*.sh`.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
