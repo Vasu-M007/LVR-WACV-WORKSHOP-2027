@@ -112,8 +112,143 @@ original entry. Falsifier: the answer always follows the latest statement (no ad
 Feasibility first (one checkpoint, its own environment). If decoding runs: fallback rate vs base model; blocking the
 original image at decode. Falsifier: LVR models avoid fallback.
 
-## Running lists (updated through the sprint)
-**Believe:** fallback to visible content is reported independently for rotations (Wang), photo edits (MindEdit) and
-board states (MET-Bench baseline). **Uncertain:** whether one mechanism produces it across transformation types;
-whether the "address" is computed or copied. **Would falsify my preferred theory:** direction errors dominating
-rotations; address interchange failing for global operations; LVR models avoiding fallback.
+## 5. What was run (P13, Amendments 24–25; fresh grids 460–519; `results/p13_report.txt`)
+One global operation (8 kinds: rotations 90°/180°/270°, flips, both diagonal reflections, cyclic row shift), every
+changed cell queried; code answers unless stated. InternVL3.5-8B / Qwen2.5-VL-7B / Gemma-3-27B. All observed.
+
+| Labelled text, code | InternVL | 7B | Gemma |
+|---|---|---|---|
+| accuracy (one global operation) | 0.051 | 0.037 | 0.137 |
+| stale (queried cell's visible colour) | 0.818 | 0.902 | 0.635 |
+| inverse-direction answers | 0.015 | 0.013 | 0.035 |
+| *one swap, for comparison (P1, other grids): accuracy / stale* | *0.56 / 0.43* | *0.36 / 0.41* | *0.95 / 0.05* |
+| stale, queried entry hidden from the read-out (control cell hidden) | 0.014 (0.853) | 0.014 (0.922) | 0.000 (0.727) |
+| stale, queried entry hidden from the code list | 0.056 | 0.268 | 0.042 |
+| stale, operation sentence hidden from the question (instruction hidden) | 0.996 (0.841) | 0.979 (0.903) | 0.997 (0.689) |
+| stale, queried entry hidden from the read-out only from half depth | 0.673 | 0.219 | 0.599 |
+| H13e correct among non-stale, entry hidden (chance 0.125) | 0.215 ✓ | 0.140 ✗ | 0.235 ✓ |
+| H13f correct − wrong-operation answers among non-stale | +0.065 ✓ | −0.031 ✗ | +0.060 ✓ |
+
+Registered verdicts: **H13a–d general** (all three labelled-text arms; the image arms also pass, the 7B's weakly:
+read-out knockout 0.75 → 0.60 stale). **H13e, H13f not general** (7B fails both; its non-stale answers prefer
+wrong-operation cells). Stale answers exceed correct ones for every one of the 8 operations in every model (text).
+Exceptions: Gemma with colour-word answers in text does not fall back (stale 0.07; accuracy 0.35, flips up to 0.89),
+the same exception the paper reports for swaps (0.05). Inverse task (which operation?) pilot: 0.21/0.18 vs 0.125,
+image answers almost all "flip horizontally" → negative, not run. 32B (Amendment 25): **pending, job 104**.
+
+# FINAL MEMO
+
+**1. Frontier map** — §1. The unresolved questions: (1) why VLMs fail on states they must construct while reading
+the same states when shown, and whether one mechanism covers transformation types; (2) whether LVR latents are
+unnecessary only because diagnostic benchmarks keep the answer visible; (3) which representation the answer reads when
+an original and an updated state coexist; (4) when written reasoning helps or hurts.
+
+**2. Top novel gaps** (ranked; collision → what is open): (1) visible-state fallback has a behavioural record
+(Wang et al. 2606.07641 rotation, correlational, one model; MindEdit-Bench 2607.00491, photos, no mechanism) but no
+causal account across operations; (2) LVR latent redundancy is causal only on static benchmarks (Park et al.
+2609.06746); (3) original-vs-updated competition is shown for text reuse only (Recompute or Reuse 2608.01930);
+(4) the forward<inverse asymmetry (TransformEval) has no mechanism; (5) the CoT sign flip (Kancheti 2604.16060 vs
+MET-Bench) has no hidden variable tested. Full scoring in §3–§4.
+
+**3. Three best ideas** (fields in §3 table and §4 programmes; outcome added here)
+
+| | A. "Fallback to the visible state" (H1+H2) | B. "Which state does the answer read?" (H4) | C. LVR checkpoints on constructed states (H3) |
+|---|---|---|---|
+| Central question | Is visible-state fallback one causal mechanism across operation types? | With original and explicit updated state both present, which does the answer read? | Do LVR-trained models escape fallback? |
+| Causal test | read-out / code-list / question knockouts; computed-vs-copied address | knock out statement vs original entry | block original image at decode |
+| Falsifier | inverse-direction errors dominate; knockout without effect | answer always follows the latest statement | LVR models avoid fallback |
+| Compute / risk | 4–6 GPU h / low | 2 GPU h / low | 4 GPU h / high (custom decoders) |
+| **Outcome** | **Run (P13). Fallback + knockout signature general; computed address not general; inverse add-on negative** | Dropped: already answered in the paper — explicit repaints (P8) remove stale answers, and Gemma's own correct written grid is overridden at the answer step (§6) | Dropped: Monet/LVR inference needs patched Transformers/vLLM; not feasible with deadline margin |
+
+**4. The best idea, and is it stronger than the current paper?** A is the best *new* idea. It is **not** stronger
+than the current paper on its own. What survived of A — fallback dominates for every global operation, and the stale
+answer is caused by the read-out's access to the queried cell's visible entry, through the code list, with the
+operation acting only through the question (in InternVL and Gemma most of the fetch precedes half depth; not in the 7B) — is the current paper's §5.1/§5.3 signature on a new
+operation class. What would have made A a different paper failed: the computed address beneath the default (H13e/f) is
+weak (+0.06 over a wrong-operation baseline) and absent in the 7B; the inverse asymmetry did not appear; interchange
+is impossible for global operations (source accuracy ≈ 0.05, too few informative sources). A standalone A paper would
+lack the one result that makes the mechanism non-trivial: the P12 address transfer.
+
+**5. Current paper as baseline.** Swaps, four models, registered: stale answers grow with swaps; read-out knockouts;
+interchange shows the question carries an address (P12, all four models in labelled text); default address = the
+queried cell; photos; written reasoning. A adds generality (8 operation types, image and text) and a direct link to
+the 2026 behavioural fallback literature it currently does not cite. The best paper is current + P13.
+
+**6. Novelty distinction.** *Prior work establishes* that VLMs answer questions about a rotated or edited state with
+the original, visible one (Wang et al. 2026: rotation, hidden-state and attention correlates in one model;
+MindEdit-Bench: object edits in photos, behaviour only), and that text LMs re-read original bindings at retrieval
+(Oh & Demberg 2026). *Our paper would establish* that in open VLMs this fallback is a causal lookup default common to
+local (swaps) and global (rotations, reflections, shifts) operations: the answer position fetches the queried
+location's visible entry, through the answer-option list, and a stated operation changes the answer only by
+redirecting that lookup from the question; one global operation almost never redirects it (stale 0.64–0.90, against
+0.05–0.43 for one swap). *The distinction is experimentally demonstrated by* read-out knockouts (stale 0.64–0.90 →
+0.00–0.014 when the queried entry, but not a control entry, is hidden), hiding the operation from the question (stale
+0.98–1.00), and, for swaps, interchange of the question's state (P12).
+
+**7. Five strongest reviewer attacks**
+1. *Near-tautology:* a model that cannot rotate copies the visible cell; hiding that cell removes copies. (Answer:
+   the code-list and question routes are not implied by copying; the control cell is
+   unchanged. Residual: a reviewer may still call P13's knockout unsurprising.)
+2. *Floor effect:* accuracy 0.04–0.14 means the models do not execute global operations at all; a mechanism of
+   "nothing" is thin. (Answer: the point is which default wins, and Gemma is 0.95 correct after one swap but 0.14
+   after one rotation; residual risk real.)
+3. *Incremental over Wang et al.:* rotation fallback and its late-layer correlates are published. (Answer: causal,
+   three-to-four models, eight operations, image and text, and the route; we must cite them prominently.)
+4. *Synthetic 3×3 grids; no LVR-trained model:* relevance to latent visual reasoning is argued, not shown.
+5. *Forking paths:* 25 amendments, internal registration, one disclosed interim look; many tests.
+
+**8. Self-attack** (kill attempts and what they did)
+- H13e looked like a computed address; H13f (registered before computing it) shows most of the excess over chance is
+  positional bias: wrong-operation answers 0.15 vs 0.125 chance. Survives only as +0.06 in two models; **not claimed**.
+- The 7B's image arm keeps 0.60 stale under the read-out knockout: the visible-entry route is not the whole story
+  there (same as the paper's 7B image exception for swaps). Generality claims are limited to labelled text.
+- H13d in the 7B is +0.08 only (baseline already 0.90). Gemma's colour-word text arm does not fall back at all.
+- "One global operation ≈ five swaps" is descriptive, across different grids; not claimed as a test.
+- Timing is not general: a read-out knockout starting at half depth leaves most stale answers in InternVL (0.67) and
+  Gemma (0.60) but not the 7B (0.22). No "early fetch" claim across models.
+- What did not die: fallback dominance for all 8 operations in all models; the knockout signature in every
+  labelled-text arm; the operation acting only through the question.
+
+**9. Salvage** — smallest publishable version: one subsection + one table in the current paper ("One global
+operation: the same default"), a sentence in the abstract, the 2026 fallback papers in related work; per-operation
+table, H13e/f and the inverse pilot in the supplement. If space forces a cut, P13 moves to the supplement and the
+paper is unchanged.
+
+**10. Experiment queue** (information gain / novelty / compute / implementation risk / deadline risk)
+
+| Rank | Experiment | Gain | Novelty | GPU | Impl. risk | Deadline risk | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | P13 behaviour + knockout, 3 models | high | medium | 3 h | low | low | **done**, H13a–d general |
+| 2 | H13f wrong-operation baseline | high (kills an overclaim) | — | 0 | low | none | **done**, not general |
+| 3 | P13 in the 32B (Amendment 25) | medium (fourth model) | low | ~1.5 h | low | low | **running** |
+| 4 | P13 interchange | high if feasible | medium | 2 h | high (too few correct sources) | medium | not run (registered) |
+| 5 | Inverse task (H2) confirmatory | low after pilot | medium | 1 h | medium | low | not run (negative pilot) |
+| 6 | Programme C (LVR checkpoints) | high | high | 4 h + engineering | high | high | dropped |
+
+No new experiment after the story freeze (Tue 6 Oct 12:00 IST) except the running 32B job.
+
+**Go/no-go (sprint, hours 42–46): A — CURRENT PAPER IS BEST**, extended by P13. Not chosen for sunk cost: B–E were
+tested, not assumed. The new idea was run on fresh grids under registration; its distinctive parts failed, and its
+surviving part is a generalisation of the current mechanism that needs the current paper's interchange result to be
+non-trivial.
+
+**11. Final decision: CURRENT PAPER** (title and central claim unchanged; P13 added as the generality result).
+
+**Single most important new knowledge we can establish (most of it now observed, registered):** the visible-state
+fallback that 2026 benchmarks report for imagined transformations is, in open VLMs, a causal default lookup — the
+answer position reads the queried location's visible entry, and a stated operation helps only insofar as the
+question redirects that lookup; for a whole-grid rotation, reflection or shift it almost never does, and blocking the
+visible entry removes the stale answers without revealing a reliably computed one.
+
+**Would I bet an archival acceptance on it? BORDERLINE.** For: a registered causal account, four models, swaps and
+global operations, image and text, controls for every knockout, and a direct answer to an open question in the 2026
+literature. Against: synthetic grids, near-floor accuracy for global operations invites the "it just copies"
+reading, no LVR-trained model, and a dense 8-page paper whose new section has to be short. For a workshop track I
+expect it to be accepted more often than not, but I would not call it safe.
+
+## Running lists (final)
+**Believe (observed, registered):** fallback to the visible content dominates one global operation in three VLMs
+(text and image); the read-out's access to the queried entry causes it; the operation acts through the question.
+**Uncertain:** whether a computed address exists beneath the default (two models, small); the 32B (running); whether
+LVR-trained models behave the same (untested). **Falsified:** the computed address as a general effect (7B); the
+inverse-task asymmetry in our setting (pilot).
