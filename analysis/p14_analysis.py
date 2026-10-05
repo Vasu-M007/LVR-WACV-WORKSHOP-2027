@@ -79,3 +79,67 @@ for m in MODELS:
         OUT.append(res)
 if not SUF:
     json.dump(OUT, open("results/p14_summary.json", "w"), indent=1)
+
+# ---------------------------------------------------------------- registered primaries (Amendment 26), families pooled
+print("\n" + "=" * 100 + "\nREGISTERED (Amendment 26): families pooled, per model and format\n" + "=" * 100)
+REG = []
+for m in MODELS:
+    p = f"results/{m}/p14_compose{SUF}.jsonl"
+    if not os.path.exists(p):
+        continue
+    d = pd.read_json(p, lines=True).drop_duplicates("id", keep="last")
+    for c in ("correct", "ident", "follows_hint"):
+        d[c] = d[c].astype(float)
+    d["base"] = d.fam + "|" + d.grid.astype(str) + "|" + d.seq.astype(str) + "|" + d.q.astype(str)
+    W = d.pivot_table(index=["base", "grid", "cond"], columns="task", values=["correct", "ident", "follows_hint"], aggfunc="first")
+    W.columns = [f"{a}_{b}" for a, b in W.columns]
+    W = W.reset_index()
+    print(f"\n## {m}")
+    for cond, w in W.groupby("cond"):
+        r = dict(model=m, cond=cond)
+        need = lambda *t: all(f"correct_{x}" in w and w[f"correct_{x}"].notna().all() for x in t)
+        if need("coord", "payload"):
+            r["H14a"] = ci(gb(w.assign(v=w.correct_coord - w.correct_payload), "v"))
+            co = d[(d.cond == cond) & (d.task == "coord")]
+            r["H14b"] = ci(gb(co.assign(v=co.ident - (1 - co.correct - co.ident) / 7), "v"))
+            r["H14b"]["pass"] = r["H14b"]["lo"] > 0
+        if need("hint", "payload", "wronghint"):
+            r["H14c_acc"] = ci(gb(w.assign(v=w.correct_hint - w.correct_payload), "v"))
+            r["H14c_follow"] = ci(gb(w.assign(v=w.follows_hint_wronghint), "v"))
+            r["H14c_pass"] = r["H14c_acc"]["lo"] > 0 and r["H14c_follow"]["lo"] > 1 / 9
+        if need("hint_koq", "hint_koctl", "hint_kosrc", "hint"):
+            r["H14e"] = ci(gb(w.assign(v=w.correct_hint_koq - w.correct_hint_koctl), "v"))
+            r["H14e_ctl"] = ci(gb(w.assign(v=w.correct_hint - w.correct_hint_kosrc), "v"))
+            r["H14e_stale"] = ci(gb(w.assign(v=w.ident_hint_koctl - w.ident_hint_koq), "v"))
+            r["H14e_pass"] = r["H14e"]["lo"] > 0 and r["H14e_ctl"]["lo"] > 0
+        for t in ("qfirst", "cbfirst"):
+            if need(t, "payload"):
+                r[f"H14f_{t}"] = ci(gb(w.assign(v=w[f"ident_{t}"] - w.ident_payload), "v"), a=0.025)
+                r[f"H14f_{t}"]["pass"] = r[f"H14f_{t}"]["lo"] > 0 or r[f"H14f_{t}"]["hi"] < 0
+        for t in ("payload", "coord", "hint", "readback", "hint_koq", "hint_koctl", "hint_kosrc", "colour", "qfirst", "cbfirst"):
+            if f"correct_{t}" in w:
+                r[f"acc_{t}"] = float(w[f"correct_{t}"].mean())
+                r[f"stale_{t}"] = float(w[f"ident_{t}"].mean())
+        REG.append(r)
+        g = lambda k: fmt(r[k]) if k in r else "--"
+        print(f"  [{cond}] acc: " + ", ".join(f"{t} {r[f'acc_{t}']:.3f}" for t in ("payload", "coord", "hint", "readback", "colour") if f"acc_{t}" in r))
+        print(f"    H14a coord - payload {g('H14a')}")
+        print(f"    H14b identity default in coord {g('H14b')} -> {'PASS' if r.get('H14b', {}).get('pass') else 'fails'}")
+        print(f"    H14c hint - payload {g('H14c_acc')}; wrong hint followed {g('H14c_follow')} -> {'PASS' if r.get('H14c_pass') else 'fails'}")
+        print(f"    H14e hint_koq - hint_koctl (acc) {g('H14e')}; stale ctl - q {g('H14e_stale')}; positive control hint - kosrc "
+              f"{g('H14e_ctl')} -> {'PASS' if r.get('H14e_pass') else 'fails'}")
+        for t in ("qfirst", "cbfirst"):
+            print(f"    H14f stale({t}) - stale(payload) {g(f'H14f_{t}')} (97.5%) -> {'PASS' if r.get(f'H14f_{t}', {}).get('pass') else 'fails'}")
+    # H14d: [readback - hint](image) - [readback - hint](text), paired by base item
+    if {"correct_readback", "correct_hint"} <= set(W.columns):
+        L = W[W.cond == "L_txt_labelled"].set_index("base")
+        A = W[W.cond == "A_img_grid"].set_index("base")
+        j = L[["grid", "correct_readback", "correct_hint"]].join(A[["correct_readback", "correct_hint"]], rsuffix="_A", how="inner")
+        if len(j):
+            j["v"] = (j.correct_readback_A - j.correct_hint_A) - (j.correct_readback - j.correct_hint)
+            h = ci(gb(j.reset_index(), "v"))
+            h["pass"] = h["lo"] > 0
+            REG.append(dict(model=m, cond="both", H14d=h))
+            print(f"  H14d (readback - hint) image minus text {fmt(h)} -> {'PASS' if h['pass'] else 'fails'}")
+if not SUF:
+    json.dump(REG, open("results/p14_registered.json", "w"), indent=1)

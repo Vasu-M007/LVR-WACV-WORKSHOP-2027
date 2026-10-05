@@ -90,3 +90,28 @@ it is answered by explicit-update data (Phase III check).
 ## Running log
 - 01:40 IST: P14 script (`experiments/phase2/p14_compose.py`) written; smoke test passed; InternVL pilot on practice
   grids 960–979 running (not used for claims).
+
+## Phase III. What our existing data already answer (opened only now)
+- **H1 factorization:** P12 (Amendments 22–23) already contains the informative cell of the factorial: the question state
+  of a source on another grid makes the target answer with *its own* colour in the source's answer cell (address from
+  A, payload from the target), against content, letter and list-position predictions; labelled text in all four models,
+  InternVL's image arm; fails in the 7B and Gemma image arms (the colour also transfers). The remaining cell (payload
+  from a third grid via state patching) would show where the payload lives; with Prakash and Assouel it is incremental.
+  **Not run.**
+- **H6 provenance:** P8 (repaints that state the new colour) rarely produce stale answers in all four models: when the
+  new value of a slot is explicit, old-vs-new is resolved. The failure is not a provenance conflict about values. **Not run.**
+- **H4 interface:** colour-word answers exist (P1, P13); P11a shows the code list reads the entries. P14 adds the two
+  untested orders (question first; code list before the operations).
+- **H2/H5:** no existing data; P14 is new. **H3 back-patching:** gated on H14a (Amendment 26).
+
+## Checkpoint 1 (~02:45 IST)
+1. Believe: in text the default sits in computing the source (pilot: identity answers in the coordinate task, hint
+   repairs almost fully); with images there is a second, location-bound default.
+2. Falsifier: coordinate accuracy ≫ payload in text (then the default is in using the source); no image–text difference
+   under the hint; knockout of the queried patches not raising hint accuracy.
+3. Most dangerous prior work: Assouel et al. (position-ID retrieval would predict that a named location retrieves its own
+   features; the image result could be "two location mentions compete", a direct consequence of their mechanism).
+4. Informative or supportive? The coordinate task can contradict the current paper (if where ≫ what); the hint knockout
+   can fail. Both are worth the GPU time.
+5. Different hypothesis to test instead: H14 (wrong render images) and H12 (pruning) are the best non-state-tracking
+   alternatives; not run unless P14 yields nothing.
