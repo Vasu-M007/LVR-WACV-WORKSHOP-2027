@@ -993,7 +993,16 @@ if "p13" in want:
         w = np.vstack([np.ones(len(grids)), np.random.default_rng(seed).multinomial(len(grids), [1 / len(grids)] * len(grids), size=n_boot)])
         return (w @ s) / np.maximum(w @ n, 1e-9)
 
-    for m in MECH:
+    from gridsim.items import grid_colours
+    from gridsim.transforms import OPS as P13_OPS
+
+    def alt_share(r):
+        """Mean, over the other operations whose source cell for q is neither q nor the true source, of pred == that cell's colour."""
+        names, true_src = grid_colours(int(r.grid)), P13_OPS[r.op][1][int(r.q)]
+        alts = {P13_OPS[o][1][int(r.q)] for o in P13_OPS if o != r.op} - {int(r.q), true_src}
+        return np.mean([r.pred == names[c] for c in alts]) if alts else 0.0
+
+    for m in MECH + ["qwen2.5-vl-32b-4bit"]:   # the 32B: amendment 25
         pb, pk = f"results/{m}/p13_behaviour{P13_FILE}.jsonl", f"results/{m}/p13_knockout{P13_FILE}.jsonl"
         if not os.path.exists(pb):
             continue
@@ -1043,6 +1052,10 @@ if "p13" in want:
             u = gb(z, "cor", "nonstale")
             log(f"    H13e correct among non-stale answers, q hidden from read-out {fmt(u)} (chance 0.125) -> "
                 f"{'PASS' if np.percentile(u[1:], 2.5) > 0.125 else 'fails'}")
+            z["spec"] = z.cor - z.apply(alt_share, axis=1) * z.nonstale
+            f_ = gb(z, "spec", "nonstale")
+            log(f"    H13f correct minus wrong-operation answers among non-stale, q hidden from read-out {fmt(f_)} -> "
+                f"{'PASS' if np.percentile(f_[1:], 2.5) > 0 else 'fails'}")
             if half is not None and ("q", "readout", half) in runs:
                 e_ = contrast(("q", "readout", half), ("q", "readout", 0))
                 log(f"    secondary: stale(q hidden from half depth) - stale(q hidden from 0) {fmt(e_)} (early fetch if > 0)")

@@ -586,6 +586,22 @@ the paper keeps its swap scope. If H13b fails in all three, the knockout mechani
 Analysis: `analysis/analyse_phase2.py` section `p13`. Jobs `jobs/queue/101_p13_internvl.sh`, `102_p13_7b.sh`,
 `103_p13_gemma.sh`. Smoke tests on practice grid 0.
 
+## Amendment 25 (Tue 6 Oct 2026, ~00:15 IST, before any 32B P13 data and before H13f is computed): P13 in the 32B; H13f
+**Why.** Amendment 24's results (three models) are in (`results/p13_report.txt`): H13a–d pass in the labelled-text arm
+of all three; H13e passes in InternVL and Gemma, fails in the 7B. Two gaps: the paper's other results cover four models,
+and H13e's chance level (1/8) assumes non-stale answers are spread evenly over the other colours, which a positional
+bias (e.g. towards neighbouring cells) would violate.
+**Design.** P13 exactly as in Amendment 24 (behaviour: code and colour words; knockout: code; L and A; grids 460–519)
+in Qwen2.5-VL-32B (4-bit, prefill "Answer: **"), job `jobs/queue/104_p13_32b.sh`.
+**H13f (new primary, all four models; data for three models already exist, but this contrast has not been computed):**
+with the queried entry hidden from the read-out (layer 0), among non-stale answers, the share of correct answers minus
+the mean share of answers equal to the colour another operation would bring to the queried cell (over the other
+operations whose source cell is neither the queried cell nor the true source) > 0 (grid bootstrap 4000, 95% CI).
+A pass means the answer, when the visible entry is unavailable, depends on which operation was stated, not only on the
+queried cell's position. "General" = passes in the labelled-text arm of all models tested.
+**Reporting.** The 32B is reported as a fourth model for H13a–f; Amendment 24's three-model verdicts stand as
+registered. The paper says "all four models" for a test only if it also passes in the 32B's labelled-text arm.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
