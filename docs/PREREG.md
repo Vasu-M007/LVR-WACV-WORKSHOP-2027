@@ -550,6 +550,42 @@ is unchanged and the 32B is reported as an additional model.
 Jobs: `jobs/queue/98_p12_report.sh` (registered analyses, figures and tables after Gemma), `99_p12_32b.sh`,
 `99_zz_p12_report.sh` (the same after the 32B). Analysis: section `p12` now also reads the 32B file (no rule changed).
 
+## Amendment 24 (Mon 5 Oct 2026, ~22:05 IST, before any of its data): one global operation instead of swaps (P13)
+**Why (clean-room sprint, docs/CLEANROOM.md).** Independent 2026 papers report that VLMs asked about a transformed state
+answer with the visible, untransformed one: rotation (Wang et al., arXiv 2606.07641; correlational, one model), object
+edits in photos (MindEdit-Bench, arXiv 2607.00491; no mechanism), prediction worse than inference (TransformEval). Our
+mechanism results are for swaps only. P13 asks whether the same causal signature governs *global* operations, where no
+cell is named in the operation, so any correct answer requires a computed (not copied) address. A pilot on practice
+grids 0–19 (InternVL; behaviour, knockout, and an inverse "which operation?" task) motivated this amendment; pilot data
+are not used.
+**Design** (`experiments/phase2/p13_transforms.py`; fresh grids **460–519**, never used). Operations (one numbered step,
+same prompt template as the swaps): rotate 90° clockwise, 180°, 90° counterclockwise; flip horizontally, vertically;
+reflect across the main diagonal, the anti-diagonal; shift every row down by one (cyclic). Queries: every cell whose
+content changes. **Behaviour:** code and colour-word answers, labelled text (L) and image (A). **Knockout** (code
+answers, L and A; two queried cells per operation and grid, seeded; from layer 0 unless stated): none; queried entry
+(q) or a control cell (ctl, P3c rule) hidden from the read-out, the code list or the question; the operation sentence
+hidden from the question, and the instruction sentence hidden from the question (control); q hidden from the read-out
+from half depth. Models: InternVL3.5-8B, Qwen2.5-VL-7B, Gemma-3-27B (prefills as before).
+**Primaries (per model and format; grid bootstrap 4000):**
+- **H13a fallback dominates:** code answers, operations pooled: stale share > 1/9 (95% CI) and stale share > the
+  share of inverse-direction answers on the non-involutive operations (rot90, rot270, shift; CI of the difference > 0).
+- **H13b the visible entry causes it:** stale(ctl hidden from read-out) − stale(q hidden from read-out) > 0.
+- **H13c the code list fetches it:** the same contrast with the code list.
+- **H13d the question reads the operation:** stale(operation hidden from question) − stale(instruction hidden from
+  question) > 0.
+- **H13e computed address:** with q hidden from the read-out, the share of correct answers among non-stale answers
+  exceeds 1/8 (95% CI lower bound > 0.125). No cell is named in any operation, so a pass means the question computes
+  the source cell.
+"General" = passes in the labelled-text arm of all three models; image arms reported per model. **Secondary:**
+per-operation shares; q hidden from half depth vs from 0 (early fetch); one global operation vs one swap (P1 rates,
+descriptive, different grids). **Not run:** interchange (source accuracy ≈ 0.07 in the pilot, too few informative
+sources); the inverse task (pilot: InternVL 0.21 text / 0.18 image vs chance 0.125, image answers almost all "flip
+horizontally"; reported as an exploratory negative pilot).
+**Kill / narrow:** if H13a fails in two of three labelled-text arms, fallback is not general across operation types and
+the paper keeps its swap scope. If H13b fails in all three, the knockout mechanism does not generalise.
+Analysis: `analysis/analyse_phase2.py` section `p13`. Jobs `jobs/queue/101_p13_internvl.sh`, `102_p13_7b.sh`,
+`103_p13_gemma.sh`. Smoke tests on practice grid 0.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

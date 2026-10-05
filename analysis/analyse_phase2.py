@@ -14,7 +14,7 @@ MODELS = ["qwen2.5-vl-32b-4bit", "internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-
 P = ["minimal", "noncancel3"]
 out = io.StringIO()
 log = lambda *a: print(*a, file=out, flush=True)
-want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7", "p8", "p9", "p9b", "p10", "p11", "p11b", "p9c", "p12"}
+want = set(sys.argv[1:]) or {"p1", "p2", "p3", "p3c", "p3e", "p3f", "p4", "p5", "p6", "p7", "p8", "p9", "p9b", "p10", "p11", "p11b", "p9c", "p12", "p13"}
 
 
 def load(path):
@@ -978,6 +978,74 @@ if "p12" in want:
                                 H12e_last=(float(s_last.split()[0]) if mode == "colour" else None), profiles=prof))
     with open("results/p12_summary.json", "w") as fh:
         json.dump(SUMMARY, fh, indent=1)
+
+# ------------------------------------------------------------------ P13 (amendment 24): one global operation
+if "p13" in want:
+    log("\n" + "=" * 100 + "\nP13: one global operation (rotation, reflection, shift); fresh grids 460-519\n" + "=" * 100)
+    P13_FILE = os.environ.get("P13_SUFFIX", "")
+
+    def gb(df, num, den=None, n_boot=4000, seed=0):
+        """Grid bootstrap of sum(num)/sum(den) (den = row count if None); row 0 = observed."""
+        grids = np.array(sorted(df.grid.unique()))
+        gi = df.grid.map({g: i for i, g in enumerate(grids)}).to_numpy()
+        s = np.bincount(gi, weights=df[num].to_numpy(float), minlength=len(grids))
+        n = np.bincount(gi, weights=(df[den].to_numpy(float) if den else np.ones(len(df))), minlength=len(grids))
+        w = np.vstack([np.ones(len(grids)), np.random.default_rng(seed).multinomial(len(grids), [1 / len(grids)] * len(grids), size=n_boot)])
+        return (w @ s) / np.maximum(w @ n, 1e-9)
+
+    for m in MECH:
+        pb, pk = f"results/{m}/p13_behaviour{P13_FILE}.jsonl", f"results/{m}/p13_knockout{P13_FILE}.jsonl"
+        if not os.path.exists(pb):
+            continue
+        b = pd.read_json(pb, lines=True).drop_duplicates("id", keep="last")
+        log(f"\n## {m}")
+        for (mode, cond), x in b.groupby(["mode", "cond"]):
+            x = x.assign(other=~(x.correct | x.capture | x.inverse))
+            ni = x[x.op.isin(["rot90", "rot270", "shiftdown"])].assign(diff=lambda z: z.capture.astype(float) - z.inverse.astype(float))
+            st, d_inv = gb(x, "capture"), gb(ni, "diff")
+            lo_st = np.percentile(st[1:], 2.5)
+            lo_d = np.percentile(d_inv[1:], 2.5)
+            log(f"  [{mode} | {cond}] n={len(x)} acc {x.correct.mean():.3f} stale {fmt(st)} inverse {x.inverse.mean():.3f} other {x.other.mean():.3f}"
+                + (f" | stale - inverse (rot90/rot270/shift) {fmt(d_inv)}" if mode == "code" else ""))
+            if mode == "code":
+                ok = lo_st > 1 / 9 and lo_d > 0
+                log(f"    H13a fallback dominates: {'PASS' if ok else 'fails'}")
+            log("    per operation (acc / stale / inverse): " + "; ".join(
+                f"{op} {g.correct.mean():.2f}/{g.capture.mean():.2f}/{g.inverse.mean():.2f}" for op, g in x.groupby("op")))
+        if not os.path.exists(pk):
+            continue
+        k = pd.read_json(pk, lines=True).drop_duplicates("id", keep="last")
+        k["layer"] = k.layer.fillna(-1).astype(int)
+        half = int(k[k.layer > 0].layer.min()) if (k.layer > 0).any() else None
+        for cond, y in k.groupby("cond"):
+            runs = {(kk, r, l): z for (kk, r, l), z in y.groupby(["key", y.route.fillna("-"), "layer"])}
+            need = [("none", "-", -1), ("q", "readout", 0), ("ctl", "readout", 0), ("q", "codelist", 0), ("ctl", "codelist", 0),
+                    ("steps", "question", 0), ("instr", "question", 0)]
+            if any(r not in runs for r in need):
+                log(f"  knockout {cond}: incomplete"); continue
+            key = ["grid", "op", "q"]
+            pair = lambda r1, r2, col: runs[r1].set_index(key)[[col]].join(runs[r2].set_index(key)[[col]], lsuffix="_a", rsuffix="_b").reset_index()
+            def contrast(r_hi, r_lo, col="capture"):
+                z = pair(r_hi, r_lo, col)
+                z["d"] = z[f"{col}_a"].astype(float) - z[f"{col}_b"].astype(float)
+                return gb(z, "d")
+            rate = lambda r, col: runs[r][col].mean()
+            log(f"  knockout [code | {cond}] none: acc {rate(('none','-',-1),'correct'):.3f} stale {rate(('none','-',-1),'capture'):.3f}"
+                + "".join(f" | {kk} hidden from {r}{'' if l == 0 else f' from {l}'}: acc {rate((kk,r,l),'correct'):.3f} stale {rate((kk,r,l),'capture'):.3f}"
+                          for (kk, r, l) in sorted(runs) if kk != "none"))
+            b_ = contrast(("ctl", "readout", 0), ("q", "readout", 0))
+            c_ = contrast(("ctl", "codelist", 0), ("q", "codelist", 0))
+            d_ = contrast(("steps", "question", 0), ("instr", "question", 0))
+            log(f"    H13b stale(ctl) - stale(q), read-out {fmt(b_)} -> {'PASS' if np.percentile(b_[1:], 2.5) > 0 else 'fails'}")
+            log(f"    H13c same, code list {fmt(c_)} -> {'PASS' if np.percentile(c_[1:], 2.5) > 0 else 'fails'}")
+            log(f"    H13d stale(operation hidden from question) - stale(instruction hidden) {fmt(d_)} -> {'PASS' if np.percentile(d_[1:], 2.5) > 0 else 'fails'}")
+            z = runs[("q", "readout", 0)].assign(nonstale=lambda t: (~t.capture).astype(float), cor=lambda t: t.correct.astype(float))
+            u = gb(z, "cor", "nonstale")
+            log(f"    H13e correct among non-stale answers, q hidden from read-out {fmt(u)} (chance 0.125) -> "
+                f"{'PASS' if np.percentile(u[1:], 2.5) > 0.125 else 'fails'}")
+            if half is not None and ("q", "readout", half) in runs:
+                e_ = contrast(("q", "readout", half), ("q", "readout", 0))
+                log(f"    secondary: stale(q hidden from half depth) - stale(q hidden from 0) {fmt(e_)} (early fetch if > 0)")
 
 report = out.getvalue()
 open("results/phase2_report.txt", "w").write(report)

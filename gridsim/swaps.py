@@ -12,13 +12,18 @@ FILLER = ["Each tile is a solid square of one color.", "Tiles never change color
 
 
 def apply(seq):
-    """Trajectory of states; non-tuple entries ("noop", "pause") leave the state unchanged."""
+    """Trajectory of states; non-tuple entries ("noop", "pause") leave the state unchanged; names of global operations
+    (gridsim.transforms.OPS, P13) permute every tile."""
+    from .transforms import OPS
     st = list(range(9))
     traj = [tuple(st)]
     for p in seq:
         if isinstance(p, tuple):
             a, b = p
             st[a], st[b] = st[b], st[a]
+        elif p in OPS:
+            perm = OPS[p][1]
+            st = [st[perm[pos]] for pos in range(9)]
         traj.append(tuple(st))
     return traj
 
@@ -63,6 +68,9 @@ def families(net, rng):
 
 
 def step_text(p):
+    from .transforms import OPS
+    if p in OPS:
+        return OPS[p][0]
     if p == "noop":
         return NOOP
     if p == "pause":
