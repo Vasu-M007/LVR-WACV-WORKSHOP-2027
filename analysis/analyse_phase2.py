@@ -1002,6 +1002,8 @@ if "p13" in want:
         alts = {P13_OPS[o][1][int(r.q)] for o in P13_OPS if o != r.op} - {int(r.q), true_src}
         return np.mean([r.pred == names[c] for c in alts]) if alts else 0.0
 
+    P13S = []
+    ci13 = lambda v: dict(est=float(v[0]), lo=float(np.percentile(v[1:], 2.5)), hi=float(np.percentile(v[1:], 97.5)))
     for m in MECH + ["qwen2.5-vl-32b-4bit"]:   # the 32B: amendment 25
         pb, pk = f"results/{m}/p13_behaviour{P13_FILE}.jsonl", f"results/{m}/p13_knockout{P13_FILE}.jsonl"
         if not os.path.exists(pb):
@@ -1016,8 +1018,13 @@ if "p13" in want:
             lo_d = np.percentile(d_inv[1:], 2.5)
             log(f"  [{mode} | {cond}] n={len(x)} acc {x.correct.mean():.3f} stale {fmt(st)} inverse {x.inverse.mean():.3f} other {x.other.mean():.3f}"
                 + (f" | stale - inverse (rot90/rot270/shift) {fmt(d_inv)}" if mode == "code" else ""))
+            P13S.append(dict(model=m, mode=mode, cond=cond, kind="behaviour", acc=float(x.correct.mean()), stale=ci13(st),
+                             inverse_ni=float(ni.inverse.mean()), stale_minus_inverse=ci13(d_inv),
+                             per_op={op: dict(acc=float(g.correct.mean()), stale=float(g.capture.mean()), inverse=float(g.inverse.mean()))
+                                     for op, g in x.groupby("op")}))
             if mode == "code":
                 ok = lo_st > 1 / 9 and lo_d > 0
+                P13S[-1]["H13a"] = bool(ok)
                 log(f"    H13a fallback dominates: {'PASS' if ok else 'fails'}")
             log("    per operation (acc / stale / inverse): " + "; ".join(
                 f"{op} {g.correct.mean():.2f}/{g.capture.mean():.2f}/{g.inverse.mean():.2f}" for op, g in x.groupby("op")))
@@ -1056,9 +1063,19 @@ if "p13" in want:
             f_ = gb(z, "spec", "nonstale")
             log(f"    H13f correct minus wrong-operation answers among non-stale, q hidden from read-out {fmt(f_)} -> "
                 f"{'PASS' if np.percentile(f_[1:], 2.5) > 0 else 'fails'}")
+            P13S.append(dict(model=m, mode="code", cond=cond, kind="knockout",
+                             rates={f"{kk}|{r}|{l}": dict(acc=float(rate((kk, r, l), "correct")), stale=float(rate((kk, r, l), "capture")))
+                                    for (kk, r, l) in runs},
+                             H13b=ci13(b_), H13c=ci13(c_), H13d=ci13(d_), H13e=ci13(u), H13f=ci13(f_), half=half))
+            for h, v, thr in (("b", b_, 0), ("c", c_, 0), ("d", d_, 0), ("e", u, 0.125), ("f", f_, 0)):
+                P13S[-1][f"H13{h}"]["pass"] = bool(np.percentile(v[1:], 2.5) > thr)
             if half is not None and ("q", "readout", half) in runs:
                 e_ = contrast(("q", "readout", half), ("q", "readout", 0))
+                P13S[-1]["early"] = ci(e_)
                 log(f"    secondary: stale(q hidden from half depth) - stale(q hidden from 0) {fmt(e_)} (early fetch if > 0)")
+    if not P13_FILE:
+        with open("results/p13_summary.json", "w") as fh:
+            json.dump(P13S, fh, indent=1)
 
 report = out.getvalue()
 open("results/phase2_report.txt", "w").write(report)

@@ -1,0 +1,25 @@
+\begin{tabular}{@{}l cccc@{}}
+\toprule
+accuracy / stale & InternVL & Qwen-7B & Gemma & Qwen-32B \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Labelled text}} \\
+rotate 90\textdegree{} cw & 0.04 / 0.73 & 0.05 / 0.89 & 0.17 / 0.53 & 0.11 / 0.51 \\
+rotate 180\textdegree & 0.01 / 0.87 & 0.00 / 0.93 & 0.17 / 0.57 & 0.20 / 0.52 \\
+rotate 90\textdegree{} ccw & 0.04 / 0.69 & 0.01 / 0.86 & 0.06 / 0.51 & 0.13 / 0.50 \\
+flip horizontally & 0.09 / 0.88 & 0.00 / 0.93 & 0.33 / 0.62 & 0.26 / 0.64 \\
+flip vertically & 0.21 / 0.77 & 0.11 / 0.87 & 0.13 / 0.68 & 0.31 / 0.63 \\
+main diagonal & 0.00 / 0.86 & 0.00 / 0.98 & 0.01 / 0.86 & 0.00 / 0.74 \\
+anti-diagonal & 0.01 / 0.84 & 0.00 / 0.90 & 0.01 / 0.75 & 0.15 / 0.47 \\
+shift rows down & 0.03 / 0.91 & 0.11 / 0.88 & 0.19 / 0.64 & 0.28 / 0.60 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Image}} \\
+rotate 90\textdegree{} cw & 0.08 / 0.35 & 0.04 / 0.69 & 0.14 / 0.42 & 0.10 / 0.20 \\
+rotate 180\textdegree & 0.03 / 0.58 & 0.01 / 0.76 & 0.14 / 0.47 & 0.18 / 0.32 \\
+rotate 90\textdegree{} ccw & 0.05 / 0.42 & 0.02 / 0.68 & 0.07 / 0.43 & 0.09 / 0.18 \\
+flip horizontally & 0.16 / 0.55 & 0.01 / 0.74 & 0.14 / 0.46 & 0.32 / 0.33 \\
+flip vertically & 0.09 / 0.64 & 0.03 / 0.92 & 0.14 / 0.70 & 0.12 / 0.54 \\
+main diagonal & 0.04 / 0.57 & 0.00 / 0.74 & 0.01 / 0.63 & 0.02 / 0.50 \\
+anti-diagonal & 0.06 / 0.39 & 0.01 / 0.70 & 0.10 / 0.54 & 0.06 / 0.44 \\
+shift rows down & 0.14 / 0.57 & 0.10 / 0.77 & 0.19 / 0.56 & 0.21 / 0.41 \\
+\bottomrule
+\end{tabular}

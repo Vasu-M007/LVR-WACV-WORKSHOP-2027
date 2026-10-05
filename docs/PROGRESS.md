@@ -857,3 +857,17 @@ logs/p12_decisions.txt and remove the \gem macro; then add P12 checks to paper/v
   figures and tables committed. GPU idle, runner stopped.
 - Morning to-do: read §5.2–5.3 and Figure 1(b); the P12 table is dense at column width (consider moving it to full
   width or the supplement if space is needed); co-author read before the freeze.
+
+## 6 Oct ~01:15 IST: clean-room sprint closed; P13 in four models; paper updated
+- Clean-room sprint (docs/CLEANROOM.md): best new idea was "visible-state fallback, causally, across transformations";
+  run as P13 (Amendment 24, fresh grids 460–519) and extended to the 32B with a stricter computed-address test H13f
+  (Amendment 25, committed before its data). Decision: CURRENT PAPER, extended by P13 (go/no-go A).
+- P13 registered outcomes: H13a–d hold in the labelled-text arm of all four models (and every image arm); H13e/H13f hold
+  in InternVL, Gemma and the 32B, fail in the 7B (not general). Images: the read-out knockout is only partial in the 7B
+  and 32B. Colour-word answers: Gemma (text) and the 32B mostly do not fall back (stale 0.07–0.17). Inverse task: negative
+  pilot, not run. Interchange: not run (too few correct sources).
+- Paper: §5.4 + Table 3 (full width, page 8), abstract and intro sentences, related-work paragraph (Wang et al.
+  2606.07641; MindEdit-Bench 2607.00491, both checked on arXiv), limitations; small wording cuts to keep the body on
+  page 8 (P9c percentages now only in the supplement). Supplement: P13 paragraph, per-operation table, registration rows
+  24–25, dropped-experiment notes; fixed a pre-existing \cref error in the supplement build. Verifier 311/311.
+- GPU idle, runner stopped (jobs/STOP present).

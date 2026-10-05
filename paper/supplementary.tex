@@ -11,6 +11,7 @@
 \usepackage{xr-hyper}
 \definecolor{wacvblue}{rgb}{0.21,0.49,0.74}
 \usepackage[pagebackref,breaklinks,colorlinks,allcolors=wacvblue]{hyperref}
+\let\cref\relax   % main.aux captions contain \cref; cleveref (loaded by the kit) defines it later
 \externaldocument[M-]{main}
 \def\wacvPaperID{*****}
 \def\confName{WACV}
@@ -149,6 +150,14 @@ measure perception.
   transfers); H12b and H12c hold in all ten arms; H12d: codes, image to text in InternVL and Gemma, text to image in Gemma
   only (cross-format claim fails), colour words both ways in both models; H12e holds in all four colour-word arms \\
   23 & P12, 32B & the same design in the 32B (labelled text, codes) & H12a, H12b, H12c and H12d (image to text) all hold \\
+  24 & P13 & one global operation (8 kinds; InternVL, 7B, Gemma; fresh grids 460--519): stale answers dominate (H13a); the
+  visible entry reaches the answer through the read-out (H13b) and the code list (H13c); the question reads the operation
+  (H13d); correct answers beyond chance with the entry hidden (H13e) & H13a--d hold in all three labelled-text arms
+  (general) and all three image arms; H13e holds in InternVL's and Gemma's text and Gemma's image arm, fails in the 7B
+  (not general) \\
+  25 & P13, 32B; H13f & the same design in the 32B; correct answers beyond answers another operation would give (H13f,
+  fixed before it was computed) & H13f holds in InternVL's and Gemma's text and Gemma's image arm, fails in the 7B (not
+  general); 32B: H13a--f all hold, labelled text and image \\
   \bottomrule
   \end{tabularx}
   \caption{Every registered test and its outcome. Pilot rules for P10 (fixed before the pilot): image readback $\ge 0.85$
@@ -253,6 +262,39 @@ colour-word profiles.
   question carries the address (green) before the colour (grey).}
   \label{fig:s-p12colour}
 \end{figure*}
+
+\paragraph{One global operation (P13, Amendments 24--25).} One numbered step in the swap template: ``Rotate the whole
+grid 90 degrees clockwise.'' (also 180 degrees, 90 degrees counterclockwise), ``Flip the whole grid horizontally (mirror
+it left to right).'' (also vertically), ``Reflect the whole grid across its diagonal from the top-left corner to the
+bottom-right corner.'' (also the other diagonal), ``Shift every row down by one; the bottom row moves to the top.''
+Every cell whose content changes is queried (57 items per grid; fresh grids 460--519; 3{,}420 items per arm), with code
+and colour-word answers, labelled text and image. Knockouts (codes): two changed cells per operation and grid (seeded;
+960 items per run), from layer 0: the queried entry or a control entry (rule of P3c) hidden from the read-out, the code
+list or the question; the operation sentence, or the instruction sentence, hidden from the question; the queried entry
+hidden from the read-out from half depth. H13e compares the correct share among non-stale answers, with the queried
+entry hidden from the read-out, with $1/8$; H13f (Amendment 25, fixed before it was computed; three models' data
+existed) compares it with the mean share of answers equal to the colour another operation would bring to the queried
+cell, which absorbs positional preferences. Per operation (\cref{tab:s-p13ops}), stale answers exceed correct ones for
+every operation, model and format with codes. With colour words, stale answers also dominate in InternVL
+and the 7B (labelled text 0.62 and 0.72; image 0.53 and 0.60) and in Gemma's image arm (0.42), but not in Gemma's
+labelled text (0.07, accuracy 0.35; the same exception as with swaps) or in the 32B (text 0.17, accuracy 0.38; image
+0.12, accuracy 0.24), whose errors are often in the inverse direction (rotation by 90 degrees counterclockwise, text:
+0.31 inverse, 0.18 correct). H13e passes in the labelled text of InternVL, Gemma and the 32B (0.215, 0.235, 0.244) and in the
+image arms of Gemma and the 32B; H13f passes in the same five arms (text $+0.06$ in all three; image $+0.10$ and
+$+0.05$) and is negative in the 7B ($-0.03$ text, $-0.04$ image): the 7B's remaining answers favour cells another
+operation would bring. Hiding the queried
+entry only from half depth leaves 0.67 (InternVL), 0.22 (7B), 0.60 (Gemma) and 0.23 (32B) stale answers in labelled
+text: most of the fetch precedes half depth in InternVL and Gemma, not in the two Qwen models. With images, hiding the
+queried entry from the read-out removes most stale answers in InternVL and Gemma but only part in the 7B (0.75 to 0.60)
+and the 32B (0.36 to 0.20).
+
+\begin{table}[t]
+  \centering\footnotesize
+  \resizebox{\linewidth}{!}{\input{table_p13_ops}}
+  \caption{\textbf{P13 per operation}: accuracy / stale share, code answers, fresh grids 460--519 (60 grids per
+  cell; changed cells only).}
+  \label{tab:s-p13ops}
+\end{table}
 
 \paragraph{Timing of the knockouts.} \Cref{fig:s-timing} starts each read-out knockout at later layers. With codes the
 entries, fetched by the code list, mostly stop mattering by half depth, while the steps still matter there and no longer
@@ -490,7 +532,12 @@ read-out part'' above). The causal transfer
 
 \begin{itemize}\setlength\itemsep{1pt}
 \item Rotations and reflections of the grid (the original task) were infeasible silently: all models were near chance
-at three or more operations. We moved to swaps before any confirmatory run.
+at three or more operations. We moved to swaps before any confirmatory run; P13 (Amendment 24) returned to one
+operation.
+\item P13 inverse task (which operation was applied?, both grids shown, eight options in shuffled order, chance 1/8):
+an InternVL pilot on practice grids gave 0.21 (labelled text) and 0.18 (image, almost all answers ``flip
+horizontally''); it was registered as not run.
+\item P13 interchange was registered as not run: one global operation leaves too few correct sources (InternVL pilot accuracy with codes 0.06--0.09).
 \item P2 (composition shortfall), P4 (inert steps, image vs row list) and P6 (robustness of image minus row list) were
 dropped before their data, because P1 showed their premise held only against the row-list format.
 \item P3a$'$ (masking one cell's line from the answer position only) failed its positive control (hiding the correct

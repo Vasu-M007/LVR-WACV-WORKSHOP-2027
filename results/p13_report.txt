@@ -19,12 +19,14 @@ P13: one global operation (rotation, reflection, shift); fresh grids 460-519
     H13c same, code list +0.510 [+0.467, +0.554]  * -> PASS
     H13d stale(operation hidden from question) - stale(instruction hidden) +0.338 [+0.286, +0.389]  * -> PASS
     H13e correct among non-stale answers, q hidden from read-out +0.140 [+0.116, +0.165]  * (chance 0.125) -> fails
+    H13f correct minus wrong-operation answers among non-stale, q hidden from read-out +0.023 [-0.001, +0.049] -> fails
     secondary: stale(q hidden from half depth) - stale(q hidden from 0) +0.376 [+0.332, +0.422]  * (early fetch if > 0)
   knockout [code | L_txt_labelled] none: acc 0.053 stale 0.802 | ctl hidden from codelist: acc 0.047 stale 0.850 | ctl hidden from question: acc 0.054 stale 0.810 | ctl hidden from readout: acc 0.047 stale 0.853 | instr hidden from question: acc 0.060 stale 0.841 | q hidden from codelist: acc 0.181 stale 0.056 | q hidden from question: acc 0.122 stale 0.549 | q hidden from readout: acc 0.212 stale 0.014 | q hidden from readout from 18: acc 0.075 stale 0.673 | steps hidden from question: acc 0.000 stale 0.996
     H13b stale(ctl) - stale(q), read-out +0.840 [+0.811, +0.869]  * -> PASS
     H13c same, code list +0.794 [+0.761, +0.826]  * -> PASS
     H13d stale(operation hidden from question) - stale(instruction hidden) +0.155 [+0.127, +0.183]  * -> PASS
     H13e correct among non-stale answers, q hidden from read-out +0.215 [+0.196, +0.237]  * (chance 0.125) -> PASS
+    H13f correct minus wrong-operation answers among non-stale, q hidden from read-out +0.065 [+0.042, +0.089]  * -> PASS
     secondary: stale(q hidden from half depth) - stale(q hidden from 0) +0.659 [+0.629, +0.690]  * (early fetch if > 0)
 
 ## qwen2.5-vl-7b
@@ -43,12 +45,14 @@ P13: one global operation (rotation, reflection, shift); fresh grids 460-519
     H13c same, code list +0.073 [+0.052, +0.096]  * -> PASS
     H13d stale(operation hidden from question) - stale(instruction hidden) +0.068 [+0.037, +0.097]  * -> PASS
     H13e correct among non-stale answers, q hidden from read-out +0.120 [+0.090, +0.152]  * (chance 0.125) -> fails
+    H13f correct minus wrong-operation answers among non-stale, q hidden from read-out -0.040 [-0.071, -0.005]  * -> fails
     secondary: stale(q hidden from half depth) - stale(q hidden from 0) +0.046 [+0.027, +0.065]  * (early fetch if > 0)
   knockout [code | L_txt_labelled] none: acc 0.032 stale 0.902 | ctl hidden from codelist: acc 0.035 stale 0.914 | ctl hidden from question: acc 0.027 stale 0.910 | ctl hidden from readout: acc 0.030 stale 0.922 | instr hidden from question: acc 0.031 stale 0.903 | q hidden from codelist: acc 0.123 stale 0.268 | q hidden from question: acc 0.090 stale 0.356 | q hidden from readout: acc 0.139 stale 0.014 | q hidden from readout from 14: acc 0.091 stale 0.219 | steps hidden from question: acc 0.002 stale 0.979
     H13b stale(ctl) - stale(q), read-out +0.908 [+0.886, +0.930]  * -> PASS
     H13c same, code list +0.646 [+0.605, +0.686]  * -> PASS
     H13d stale(operation hidden from question) - stale(instruction hidden) +0.076 [+0.058, +0.093]  * -> PASS
     H13e correct among non-stale answers, q hidden from read-out +0.140 [+0.121, +0.161]  * (chance 0.125) -> fails
+    H13f correct minus wrong-operation answers among non-stale, q hidden from read-out -0.031 [-0.054, -0.008]  * -> fails
     secondary: stale(q hidden from half depth) - stale(q hidden from 0) +0.205 [+0.170, +0.242]  * (early fetch if > 0)
 
 ## gemma3-27b-4bit
@@ -67,11 +71,39 @@ P13: one global operation (rotation, reflection, shift); fresh grids 460-519
     H13c same, code list +0.401 [+0.369, +0.432]  * -> PASS
     H13d stale(operation hidden from question) - stale(instruction hidden) +0.279 [+0.247, +0.310]  * -> PASS
     H13e correct among non-stale answers, q hidden from read-out +0.238 [+0.212, +0.265]  * (chance 0.125) -> PASS
+    H13f correct minus wrong-operation answers among non-stale, q hidden from read-out +0.096 [+0.064, +0.129]  * -> PASS
     secondary: stale(q hidden from half depth) - stale(q hidden from 0) +0.389 [+0.352, +0.424]  * (early fetch if > 0)
   knockout [code | L_txt_labelled] none: acc 0.122 stale 0.652 | ctl hidden from codelist: acc 0.109 stale 0.704 | ctl hidden from question: acc 0.111 stale 0.670 | ctl hidden from readout: acc 0.104 stale 0.727 | instr hidden from question: acc 0.114 stale 0.689 | q hidden from codelist: acc 0.256 stale 0.042 | q hidden from question: acc 0.164 stale 0.442 | q hidden from readout: acc 0.235 stale 0.000 | q hidden from readout from 31: acc 0.150 stale 0.599 | steps hidden from question: acc 0.001 stale 0.997
     H13b stale(ctl) - stale(q), read-out +0.727 [+0.699, +0.755]  * -> PASS
     H13c same, code list +0.662 [+0.633, +0.692]  * -> PASS
     H13d stale(operation hidden from question) - stale(instruction hidden) +0.308 [+0.277, +0.341]  * -> PASS
     H13e correct among non-stale answers, q hidden from read-out +0.235 [+0.215, +0.258]  * (chance 0.125) -> PASS
+    H13f correct minus wrong-operation answers among non-stale, q hidden from read-out +0.060 [+0.034, +0.086]  * -> PASS
     secondary: stale(q hidden from half depth) - stale(q hidden from 0) +0.599 [+0.564, +0.635]  * (early fetch if > 0)
+
+## qwen2.5-vl-32b-4bit
+  [code | A_img_grid] n=3420 acc 0.141 stale +0.354 [+0.333, +0.374]  * inverse 0.074 other 0.432 | stale - inverse (rot90/rot270/shift) +0.099 [+0.070, +0.130]  *
+    H13a fallback dominates: PASS
+    per operation (acc / stale / inverse): antitranspose 0.06/0.44/0.00; flipH 0.32/0.33/0.00; flipV 0.12/0.54/0.00; rot180 0.18/0.32/0.00; rot270 0.09/0.18/0.11; rot90 0.10/0.20/0.14; shiftdown 0.21/0.41/0.25; transpose 0.02/0.50/0.00
+  [code | L_txt_labelled] n=3420 acc 0.182 stale +0.570 [+0.550, +0.591]  * inverse 0.049 other 0.199 | stale - inverse (rot90/rot270/shift) +0.428 [+0.395, +0.461]  *
+    H13a fallback dominates: PASS
+    per operation (acc / stale / inverse): antitranspose 0.15/0.47/0.00; flipH 0.26/0.64/0.00; flipV 0.31/0.63/0.00; rot180 0.20/0.52/0.00; rot270 0.13/0.50/0.12; rot90 0.11/0.51/0.14; shiftdown 0.28/0.60/0.08; transpose 0.00/0.74/0.00
+  [colour | A_img_grid] n=3420 acc 0.239 stale +0.124 [+0.113, +0.136]  * inverse 0.083 other 0.554
+    per operation (acc / stale / inverse): antitranspose 0.15/0.08/0.00; flipH 0.57/0.16/0.00; flipV 0.18/0.14/0.00; rot180 0.36/0.03/0.00; rot270 0.13/0.04/0.16; rot90 0.17/0.04/0.11; shiftdown 0.30/0.31/0.28; transpose 0.04/0.20/0.00
+  [colour | L_txt_labelled] n=3420 acc 0.379 stale +0.167 [+0.159, +0.175]  * inverse 0.093 other 0.361
+    per operation (acc / stale / inverse): antitranspose 0.27/0.08/0.00; flipH 0.66/0.21/0.00; flipV 0.39/0.42/0.00; rot180 0.72/0.01/0.00; rot270 0.18/0.01/0.31; rot90 0.33/0.02/0.20; shiftdown 0.35/0.24/0.14; transpose 0.12/0.46/0.00
+  knockout [code | A_img_grid] none: acc 0.133 stale 0.365 | ctl hidden from codelist: acc 0.135 stale 0.397 | ctl hidden from question: acc 0.138 stale 0.367 | ctl hidden from readout: acc 0.141 stale 0.402 | instr hidden from question: acc 0.133 stale 0.409 | q hidden from codelist: acc 0.155 stale 0.216 | q hidden from question: acc 0.135 stale 0.334 | q hidden from readout: acc 0.169 stale 0.196 | q hidden from readout from 32: acc 0.155 stale 0.273 | steps hidden from question: acc 0.033 stale 0.622
+    H13b stale(ctl) - stale(q), read-out +0.206 [+0.167, +0.245]  * -> PASS
+    H13c same, code list +0.181 [+0.142, +0.219]  * -> PASS
+    H13d stale(operation hidden from question) - stale(instruction hidden) +0.212 [+0.166, +0.258]  * -> PASS
+    H13e correct among non-stale answers, q hidden from read-out +0.210 [+0.188, +0.232]  * (chance 0.125) -> PASS
+    H13f correct minus wrong-operation answers among non-stale, q hidden from read-out +0.052 [+0.025, +0.080]  * -> PASS
+    secondary: stale(q hidden from half depth) - stale(q hidden from 0) +0.077 [+0.051, +0.104]  * (early fetch if > 0)
+  knockout [code | L_txt_labelled] none: acc 0.181 stale 0.586 | ctl hidden from codelist: acc 0.181 stale 0.595 | ctl hidden from question: acc 0.182 stale 0.562 | ctl hidden from readout: acc 0.183 stale 0.582 | instr hidden from question: acc 0.181 stale 0.592 | q hidden from codelist: acc 0.267 stale 0.031 | q hidden from question: acc 0.163 stale 0.567 | q hidden from readout: acc 0.240 stale 0.019 | q hidden from readout from 32: acc 0.234 stale 0.230 | steps hidden from question: acc 0.018 stale 0.915
+    H13b stale(ctl) - stale(q), read-out +0.564 [+0.529, +0.598]  * -> PASS
+    H13c same, code list +0.564 [+0.528, +0.600]  * -> PASS
+    H13d stale(operation hidden from question) - stale(instruction hidden) +0.323 [+0.285, +0.359]  * -> PASS
+    H13e correct among non-stale answers, q hidden from read-out +0.244 [+0.219, +0.270]  * (chance 0.125) -> PASS
+    H13f correct minus wrong-operation answers among non-stale, q hidden from read-out +0.064 [+0.034, +0.097]  * -> PASS
+    secondary: stale(q hidden from half depth) - stale(q hidden from 0) +0.211 [+0.180, +0.242]  * (early fetch if > 0)
 

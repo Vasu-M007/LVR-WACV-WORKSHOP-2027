@@ -134,7 +134,16 @@ read-out knockout 0.75 → 0.60 stale). **H13e, H13f not general** (7B fails bot
 wrong-operation cells). Stale answers exceed correct ones for every one of the 8 operations in every model (text).
 Exceptions: Gemma with colour-word answers in text does not fall back (stale 0.07; accuracy 0.35, flips up to 0.89),
 the same exception the paper reports for swaps (0.05). Inverse task (which operation?) pilot: 0.21/0.18 vs 0.125,
-image answers almost all "flip horizontally" → negative, not run. 32B (Amendment 25): **pending, job 104**.
+image answers almost all "flip horizontally" → negative, not run.
+
+**32B (Amendment 25, complete):** code answers, labelled text: accuracy 0.18, stale 0.57, inverse 0.11 (rot90/rot270/
+shift); entry hidden from the read-out 0.02, from the code list 0.03, operation hidden from the question 0.91; H13e
+0.244, H13f +0.064. Image: stale 0.35; H13a–f all pass. So **H13a–d hold in all four labelled-text arms**, H13e/H13f in
+three of four (not the 7B). Two qualifications the 32B adds: (i) with images, hiding the entry removes only about half
+of its stale answers (0.36 → 0.20), as in the 7B (0.75 → 0.60); (ii) **with colour-word answers the 32B does not fall
+back** (stale 0.17 text / 0.12 image; accuracy 0.38 / 0.24; many inverse-direction errors, e.g. 0.31 vs 0.18 correct for
+the counterclockwise rotation). With Gemma's text arm (0.07), the fallback is largely a code-answer phenomenon in the two
+stronger models: the answer format decides whether the default wins. The paper now says this.
 
 # FINAL MEMO
 
@@ -249,6 +258,7 @@ expect it to be accepted more often than not, but I would not call it safe.
 ## Running lists (final)
 **Believe (observed, registered):** fallback to the visible content dominates one global operation in three VLMs
 (text and image); the read-out's access to the queried entry causes it; the operation acts through the question.
-**Uncertain:** whether a computed address exists beneath the default (two models, small); the 32B (running); whether
-LVR-trained models behave the same (untested). **Falsified:** the computed address as a general effect (7B); the
+**Uncertain:** whether a computed address exists beneath the default (three models, +0.06; not the 7B); whether
+LVR-trained models behave the same (untested). **Narrowed:** fallback dominance holds for code answers in all four
+models but not for colour-word answers in Gemma (text) and the 32B. **Falsified:** the computed address as a general effect (7B); the
 inverse-task asymmetry in our setting (pilot).

@@ -150,7 +150,72 @@ def p12_table():
     print(tex)
 
 
+def p13_table():
+    """P13 (amendments 24-25), from results/p13_summary.json (analysis section p13): main-paper summary with the
+    registered outcomes, and the per-operation table for the supplement."""
+    import json
+    if not os.path.exists("results/p13_summary.json"):
+        return
+    S = json.load(open("results/p13_summary.json"))
+    names = {"internvl3.5-8b": "InternVL", "qwen2.5-vl-7b": "Qwen-7B", "gemma3-27b-4bit": "Gemma", "qwen2.5-vl-32b-4bit": "Qwen-32B"}
+    get = lambda m, c, kind, mode="code": next((x for x in S if (x["model"], x["cond"], x["kind"], x["mode"]) == (m, c, kind, mode)), None)
+    mark = lambda ok: r"\,\checkmark" if ok else r"\,$\times$"
+
+    def row(label, c, f):
+        cells = []
+        for m in names:
+            b, k = get(m, c, "behaviour"), get(m, c, "knockout")
+            try:
+                cells.append(f(b, k))
+            except (TypeError, KeyError):
+                cells.append("--")
+        return f"{label} & " + " & ".join(cells) + r" \\"
+
+    full = {"qwen2.5-vl-32b-4bit": "Qwen2.5-VL-32B", "internvl3.5-8b": "InternVL3.5-8B", "qwen2.5-vl-7b": "Qwen2.5-VL-7B",
+            "gemma3-27b-4bit": "Gemma-3-27B"}
+
+    def cells(m):
+        bt, kt, bi, ki = get(m, "L_txt_labelled", "behaviour"), get(m, "L_txt_labelled", "knockout"), get(m, "A_img_grid", "behaviour"), get(m, "A_img_grid", "knockout")
+        st = lambda k, key, test: f"{k['rates'][key]['stale']:.2f}" + mark(k[test]["pass"])
+        out = []
+        for f in (lambda: f"{bt['acc']:.2f}", lambda: f"{bt['stale']['est']:.2f}" + mark(bt["H13a"]), lambda: f"{bt['inverse_ni']:.2f}",
+                  lambda: st(kt, "q|readout|0", "H13b"), lambda: st(kt, "q|codelist|0", "H13c"), lambda: st(kt, "steps|question|0", "H13d"),
+                  lambda: f"{kt['H13f']['est']:+.2f}" + mark(kt["H13f"]["pass"]),
+                  lambda: f"{bi['stale']['est']:.2f}" + mark(bi["H13a"]), lambda: st(ki, "q|readout|0", "H13b")):
+            try:
+                out.append(f())
+            except (TypeError, KeyError):
+                out.append("--")
+        return out
+    lines = [full[m] + " & " + " & ".join(cells(m)) + r" \\" for m in full]
+    head = (r"\begin{tabular}{l ccc ccc c cc}" "\n" r"\toprule" "\n"
+            r" & \multicolumn{7}{c}{labelled text} & \multicolumn{2}{c}{image} \\" "\n"
+            r"\cmidrule(lr){2-8}\cmidrule(lr){9-10}" "\n"
+            r" & & & & \multicolumn{3}{c}{stale, hidden} & correct $-$ & & stale, hidden \\" "\n"
+            r"\cmidrule(lr){5-7}" "\n"
+            r"Model & acc & stale & inverse & entry$\to$read-out & entry$\to$code list & operation$\to$question & other op. & stale & entry$\to$read-out \\" "\n"
+            r"\midrule" "\n")
+    tex = head + "\n".join(lines) + "\n" r"\bottomrule" "\n" r"\end{tabular}" "\n"
+    open("figures/table_p13.tex", "w").write(tex)
+    print(tex)
+
+    ops = {"rot90": "rotate 90\\textdegree{} cw", "rot180": "rotate 180\\textdegree", "rot270": "rotate 90\\textdegree{} ccw",
+           "flipH": "flip horizontally", "flipV": "flip vertically", "transpose": "main diagonal",
+           "antitranspose": "anti-diagonal", "shiftdown": "shift rows down"}
+    lines = []
+    for c, lab in (("L_txt_labelled", "Labelled text"), ("A_img_grid", "Image")):
+        lines += ([r"\midrule"] if lines else []) + [r"\multicolumn{5}{@{}l}{\emph{" + lab + r"}} \\"]
+        for op, t in ops.items():
+            lines.append(row(t, c, lambda b, k, op=op: f"{b['per_op'][op]['acc']:.2f} / {b['per_op'][op]['stale']:.2f}"))
+    head = (r"\begin{tabular}{@{}l cccc@{}}" "\n" r"\toprule" "\n" "accuracy / stale & " + " & ".join(names.values()) + r" \\" "\n" r"\midrule" "\n")
+    tex = head + "\n".join(lines) + "\n" r"\bottomrule" "\n" r"\end{tabular}" "\n"
+    open("figures/table_p13_ops.tex", "w").write(tex)
+    print(tex)
+
+
 if os.environ.get("P11_TABLE", "1") == "1":
     p11_table()
 if os.environ.get("P12_TABLE", "1") == "1":
     p12_table()
+if os.environ.get("P13_TABLE", "1") == "1":
+    p13_table()

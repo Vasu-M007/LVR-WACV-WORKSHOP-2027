@@ -62,7 +62,8 @@ swaps contribute: an \emph{address}. Copied between items on different grids, th
 target answer from the cell the source answered from, not with the source's colour (with text states in all four models
 we tested; with images, two of three also carry the colour), before the answer forms; with colour-word answers the address precedes the colour. In every arm, copying
 the state of a question whose cell never moved produces stale answers, and copying a correct address repairs failing
-three-swap items: a stale answer is the read-out with the default address, the queried cell itself. Separately, whether images beat text depends
+three-swap items: a stale answer is the read-out with the default address, the queried cell itself. With code
+answers, a whole-grid rotation, reflection or shift almost never moves it. Separately, whether images beat text depends
 on the text format: images beat row lists but tie with or lose to labelled lines. Confirmatory tests and their decision
 rules were fixed in a time-stamped internal log before data collection.
 \end{abstract}
@@ -99,7 +100,8 @@ into an \emph{address}, which original cell to read, and only later into the ans
 grid, it moves the answer to the target's own colour in that cell rather than to the source's colour, in the labelled-text
 arm of all four models (\cref{fig:mechanism,sec:address}).
 (iv) A stale answer is the default address: the question state of an item whose cell never moved makes the target stale,
-and a correct address repairs failing three-swap items (\cref{sec:default}). (v) The image--text gap \emph{changes sign}
+and a correct address repairs failing three-swap items (\cref{sec:default}); with code answers, a whole-grid operation,
+which names no cell, almost never moves it (\cref{sec:global}). (v) The image--text gap \emph{changes sign}
 with the text format: images beat row lists but tie with or lose to labelled lines (\cref{sec:format}).
 
 \paragraph{Contributions.}
@@ -138,6 +140,11 @@ test the overlap causally.
 \paragraph{Images versus text.} IsoBench~\cite{fu2024isobench} and MET-Bench (with image-based
 updates)~\cite{cohen2026metbench} find text ahead of images; 2D images beat a text list in a sliding-tile
 benchmark~\cite{mayer2025ivispar}. We hold the task fixed and vary only the text format, which reverses the sign.
+
+\paragraph{Imagined transformations.} VLMs recognise a rotated image or string but often fail to predict it from the
+original, their read-out shifting toward the original string~\cite{wang2026readable}; on object edits in photographs, 15
+VLMs score 8--31\% (people 81--97\%) and fall back on hard visibility edits~\cite{yu2026mindedit}. We test the fallback
+causally.
 
 \paragraph{Latent visual reasoning.} Methods train models to reason in visual embedding space~\cite{li2025lvr,wang2025monet};
 causal analyses find such latents weakly used~\cite{li2026imagination,guo2026beyond,zhang2026visual} and argue that
@@ -373,6 +380,15 @@ models) fails.
   \label{tab:address}
 \end{table}
 
+\begin{table*}[t]
+  \centering\footnotesize
+  \input{table_p13}
+  \caption{\textbf{One global operation} (eight operations pooled, fresh grids, codes). Stale: the queried cell's visible
+  colour; inverse: rotations by 90\textdegree\ and the shift; $a\to b$: $a$ hidden from $b$ (entry: the queried cell's);
+  correct $-$ other op.: among non-stale answers, entry hidden. \checkmark/$\times$: registered test (95\% intervals).}
+  \label{tab:global}
+\end{table*}
+
 \subsection{Stale answers are the default address}
 \label{sec:default}
 
@@ -389,6 +405,19 @@ by $0.37$ and $0.73$ (text) and $0.17$ and $0.35$ (image). The longer history sp
 the lookup through the address works. A stale answer is what the read-out returns when the moves have not redirected the
 address.
 
+\subsection{One global operation leaves the default in place}
+\label{sec:global}
+
+A swap names the cells it moves; a whole-grid operation names none, so the source cell must be computed. Models fail
+to predict such outcomes, drifting toward the original~\cite{wang2026readable,yu2026mindedit}. With one rotation, flip,
+diagonal reflection or row shift (eight operations), code answers are stale (\cref{tab:global})\reg: 0.57--0.90 in
+labelled text, against 0.05--0.43 after one swap, more often than correct for every operation, and rarely in the
+inverse direction. In all four models the read-out fetches the visible entry through the code list, and the operation
+acts only through the question\reg; images agree (the 7B and 32B partly). With the entry hidden, correct answers beat
+those of another operation by only 0.06 (not in the 7B)\reg. With colour words, Gemma (text) and the 32B rarely fall
+back (stale 0.07--0.17, accuracy 0.24--0.38): the answer format decides whether the default wins.
+
+
 \subsection{Photographs and the position of the query}
 \label{sec:photos}
 
@@ -397,11 +426,9 @@ per grid, same geometry; registered in the 32B, the only model that passed a pil
 occur (0.29 at 3 swaps vs.\ 0.09 at 1 swap), hiding the queried photograph from the read-out cuts them to 0.16, hiding the
 correct one cuts accuracy from 0.34 to 0.18, and with the swap steps hidden 0.77 of answers are the original
 object\reg; InternVL and Gemma show the same signature\expl. The effects are partial, and colour-selected heads do not
-carry the photo lookup in the 32B (registered test fails). Naming the queried cell in one sentence before the state
-reduces stale answers in all four models ($+0.05$ to $+0.44$, text)\reg; naming it after the state can increase them
-(by 0.29 in the 7B's image arm), and blocking the sentence from the queried entry\reg\ removes little of the increase
-(31\% and 4\%; it raises stale answers further in Gemma, 0.38 to 0.45): the position effect is real, but it is not an
-early fetch (supplement).
+carry the photo lookup in the 32B (registered test fails). Naming the queried cell in one sentence before the state reduces stale answers in all four models ($+0.05$ to
+$+0.44$, text)\reg; naming it after the state can increase them (by 0.29 in the 7B's image arm), but not through an
+early fetch: blocking the sentence from the queried entry\reg\ removes little of the increase (supplement).
 
 % ======================================================================================================================
 \section{Written reasoning}
@@ -409,9 +436,9 @@ early fetch (supplement).
 
 When the model writes its reasoning before answering (40 paired items per model, labelled text, 3 swaps), stale answers
 fall from 0.85 to 0.15 in InternVL and from 0.85 to 0.35 in the 7B\reg; in Gemma the reduction is not shown (0.43 to
-0.23, interval touching zero). In 21 of Gemma's 22 stale written answers (labelled text, 1 and 3 swaps), its own written
-final grid shows the correct value at the queried cell before it answers with the original one\expl: the retrieval of the
-original value at the answer step can override even a correct, explicit update.
+0.23, interval touching zero). In 21 of Gemma's 22 stale written answers (labelled text, 1 and 3 swaps), its written
+final grid shows the correct value at the queried cell before it answers with the original one\expl: retrieval at the
+answer step can override a correct, explicit update.
 
 % ======================================================================================================================
 \section{Discussion and limitations}
@@ -423,9 +450,7 @@ updated scene that the read-out can use. The question turns the swaps into an ad
 the original value is what is returned; hiding the original correct entry from the read-out drives accuracy to zero.
 Methods that aim to reason in a latent visual workspace should test whether they change this: an updated workspace
 should make the answer independent of the original entries (knockout) and should make the question carry content
-rather than an address (interchange). In practice, the format of a textual state description can decide
-image-versus-text comparisons, an answer format that restates the state (a code list) changes how often the default
-wins, and where a question is placed can increase stale answers.
+rather than an address (interchange). In practice, text format alone can flip image-versus-text comparisons.
 
 \paragraph{Limitations.} One synthetic task family, though with colours, shapes and photographs; such diagnostics are
 standard in this literature~\cite{prakash2024finetuning,tang2026track,oh2026rebinding}. Three of the four language models
@@ -435,7 +460,8 @@ off-distribution, and models can switch to other routes~\cite{salazar2026pathway
 instruction controls bound this. Interchange replaces everything the question tokens carry at one layer; we interpret
 only answers that distinguish the four predictions, and the effects are partial, as the target keeps reading its own
 steps after the patched layer. The address is defined by its effect (the target answers from the source's cell), not
-located in a subspace. Interchange used colour grids in four models (the 32B with labelled text only); we make no circuit claim.
+located in a subspace. Interchange used colour-grid swaps in four models (the 32B: labelled text only); global operations leave too few
+correct sources. We make no circuit claim.
 
 % ======================================================================================================================
 \section{Conclusion}

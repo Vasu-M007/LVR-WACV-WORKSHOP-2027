@@ -1,4 +1,4 @@
-\begin{thebibliography}{36}
+\begin{thebibliography}{38}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -240,6 +240,12 @@ Chupei Wang and Jiaqiu~Vince Sun.
 \newblock In \emph{ICML Workshop on Long-Context Foundation Models}, 2025.
 \newblock arXiv:2506.08184.
 
+\bibitem[Wang et~al.(2026)Wang, Liu, Wang, Guo, and Cheng]{wang2026readable}
+Lexin Wang, Shenghua Liu, Yiwei Wang, Jiafeng Guo, and Xueqi Cheng.
+\newblock {Readable Yet Unpredictable: Rotated-Outcome Prediction in
+  Vision-Language Models}.
+\newblock arXiv:2606.07641, 2026.
+
 \bibitem[Wang et~al.(2025{\natexlab{a}})Wang, Shi, Wang, Zhang, Wan, Gai, Ying,
   and Wang]{wang2025monet}
 Qixun Wang, Yang Shi, Yifei Wang, Yuanxing Zhang, Pengfei Wan, Kun Gai,
@@ -261,6 +267,14 @@ Hugh~Mee Wong, Rick Nouwen, and Albert Gatt.
   Multiple-Choice Question Answering}.
 \newblock In \emph{Findings of the Association for Computational Linguistics:
   ACL}, pages 22804--22821, 2026.
+
+\bibitem[Yu et~al.(2026)Yu, Tang, Liu, Li, Bai, Zhou, Lin, Xuan, and
+  Yokoya]{yu2026mindedit}
+Leyuan Yu, Xiao Tang, Minghao Liu, Xinyuan Li, Xiaokai Bai, Sheng Zhou, Qunshu
+  Lin, Weihao Xuan, and Naoto Yokoya.
+\newblock {MindEdit-Bench: Benchmarking Object-Level Counterfactual Spatial
+  Reasoning in VLMs from In-the-Wild Photos}.
+\newblock arXiv:2607.00491, 2026.
 
 \bibitem[Zhang et~al.(2026)Zhang, Tao, Du, Liu, and Zhou]{zhang2026visual}
 Xin Zhang, Qiqi Tao, Jiawei Du, Moyun Liu, and Joey~Tianyi Zhou.

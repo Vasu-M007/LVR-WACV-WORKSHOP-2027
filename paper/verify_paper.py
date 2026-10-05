@@ -512,6 +512,83 @@ check("P12 rescue 32B", "0.49", p12_best("32B", "code", L_, RES, "acc", "H12c"))
 _b = P12[(MOD["32B"], "code", L_)]
 check("P12 rescue 32B stale", "-0.28", _b["profiles"][RES][str(max(_b["H12c"], key=lambda l: _b["profiles"][RES][str(l)]["acc"]))]["stale"])
 
+# --------------------------------------------------------------------------------------------- P13: one global operation
+P13S = json.load(open("results/p13_summary.json"))
+p13s = lambda m, c, kind, mode="code": next(x for x in P13S if (x["model"], x["cond"], x["kind"], x["mode"]) == (MOD[m], c, kind, mode))
+P13M = ["IVL", "7B", "GEM"] + (["32B"] if any(x["model"] == MOD["32B"] and x["kind"] == "knockout" for x in P13S) else [])
+st13, ko13 = {}, {}
+for m in P13M:
+    b = load(m, "p13_behaviour")
+    for mode in ("code", "colour"):
+        for c in (L_, A_):
+            x = b[(b["mode"] == mode) & (b.cond == c)]
+            assert len(x) == 3420 and x.id.is_unique, (m, mode, c)
+            st13[m, mode, c] = (rate(x), rate(x, "capture"))
+            assert abs(rate(x, "capture") - p13s(m, c, "behaviour", mode)["stale"]["est"]) < 1e-9
+            if mode == "code":   # stale answers exceed correct ones for every operation (text and image)
+                assert all(g.capture.mean() > g.correct.mean() for _, g in x.groupby("op")), (m, c)
+    k = load(m, "p13_knockout")
+    for c in (L_, A_):
+        y = k[k.cond == c]
+        half = int(y[y.layer > 0].layer.min())
+        for (kk, r, l) in (("none", None, -1), ("q", "readout", 0), ("ctl", "readout", 0), ("q", "codelist", 0),
+                           ("steps", "question", 0), ("instr", "question", 0), ("q", "readout", half)):
+            z = y[(y.key == kk) & (y.layer == l) & ((y.route == r) if r else y.route.isna())]
+            assert len(z) == 960, (m, c, kk, r, l, len(z))
+            ko13[m, c, kk, r, "half" if l == half else l] = (rate(z), rate(z, "capture"))
+code_txt = [st13[m, "code", L_][1] for m in P13M]
+check("P13 stale text min", "0.63" if "32B" not in P13M else "0.57", min(code_txt))
+check("P13 stale text max", "0.90", max(code_txt))
+for m in P13M:   # text arms: the registered tests that the main text calls general
+    assert p13s(m, L_, "behaviour")["H13a"] and all(p13s(m, L_, "knockout")[h]["pass"] for h in ("H13b", "H13c", "H13d")), m
+for m in ("IVL", "GEM", "32B"):
+    check(f"P13 H13f {m} text", "+0.06", p13s(m, L_, "knockout")["H13f"]["est"])
+assert not p13s("7B", L_, "knockout")["H13f"]["pass"] and not p13s("7B", L_, "knockout")["H13e"]["pass"]
+# images agree except in the 7B: the read-out knockout removes most stale answers elsewhere, not in the 7B
+for m in P13M:
+    if (m, A_, "none", None, -1) in ko13:
+        kept = ko13[m, A_, "q", "readout", 0][1] / ko13[m, A_, "none", None, -1][1]
+        assert (kept > 0.5) == (m in ("7B", "32B")), (m, kept)
+# colour words: Gemma (text) and the 32B rarely fall back
+cw = [st13["GEM", "colour", L_], st13["32B", "colour", L_], st13["32B", "colour", A_]]
+check("P13 colour words stale min (Gemma text, 32B)", "0.07", min(v[1] for v in cw))
+check("P13 colour words stale max (Gemma text, 32B)", "0.17", max(v[1] for v in cw))
+check("P13 colour words acc min (Gemma text, 32B)", "0.24", min(v[0] for v in cw))
+check("P13 colour words acc max (Gemma text, 32B)", "0.38", max(v[0] for v in cw))
+assert all(v[0] > v[1] for v in cw)
+# supplement
+check("P13 colour IVL image stale", "0.53", st13["IVL", "colour", A_][1])
+check("P13 colour 7B image stale", "0.60", st13["7B", "colour", A_][1])
+check("P13 colour Gemma image stale", "0.42", st13["GEM", "colour", A_][1])
+check("P13 colour 32B text stale", "0.17", st13["32B", "colour", L_][1]); check("P13 colour 32B text acc", "0.38", st13["32B", "colour", L_][0])
+check("P13 colour 32B image stale", "0.12", st13["32B", "colour", A_][1]); check("P13 colour 32B image acc", "0.24", st13["32B", "colour", A_][0])
+_r = p13s("32B", L_, "behaviour", "colour")["per_op"]["rot270"]
+check("P13 32B colour rot270 inverse", "0.31", _r["inverse"]); check("P13 32B colour rot270 acc", "0.18", _r["acc"])
+check("P13 H13e 32B text", "0.244", p13s("32B", L_, "knockout")["H13e"]["est"])
+check("P13 H13f 32B image", "+0.05", p13s("32B", A_, "knockout")["H13f"]["est"])
+check("P13 half-depth stale 32B", "0.23", ko13["32B", L_, "q", "readout", "half"][1])
+for m, a, b in (("7B", "0.75", "0.60"), ("32B", "0.36", "0.20")):
+    check(f"P13 {m} image none stale", a, ko13[m, A_, "none", None, -1][1]); check(f"P13 {m} image read-out KO stale", b, ko13[m, A_, "q", "readout", 0][1])
+assert all(p13s("32B", c, "behaviour")["H13a"] for c in (L_, A_))
+assert all(p13s("32B", c, "knockout")[h]["pass"] for c in (L_, A_) for h in ("H13b", "H13c", "H13d", "H13e", "H13f"))
+check("P13 colour IVL text stale", "0.62", st13["IVL", "colour", L_][1])
+check("P13 colour 7B text stale", "0.72", st13["7B", "colour", L_][1])
+check("P13 colour image stale min", "0.42", min(st13[m, "colour", A_][1] for m in ("IVL", "7B", "GEM")))
+check("P13 colour image stale max", "0.60", max(st13[m, "colour", A_][1] for m in ("IVL", "7B", "GEM")))
+check("P13 colour Gemma text stale", "0.07", st13["GEM", "colour", L_][1])
+check("P13 colour Gemma text acc", "0.35", st13["GEM", "colour", L_][0])
+check("P13 H13e IVL text", "0.215", p13s("IVL", L_, "knockout")["H13e"]["est"])
+check("P13 H13e Gemma text", "0.235", p13s("GEM", L_, "knockout")["H13e"]["est"])
+check("P13 H13f Gemma image", "+0.10", p13s("GEM", A_, "knockout")["H13f"]["est"])
+check("P13 H13f 7B text", "-0.03", p13s("7B", L_, "knockout")["H13f"]["est"])
+check("P13 H13f 7B image", "-0.04", p13s("7B", A_, "knockout")["H13f"]["est"])
+for m, v in (("IVL", "0.67"), ("7B", "0.22"), ("GEM", "0.60")):
+    check(f"P13 half-depth stale {m}", v, ko13[m, L_, "q", "readout", "half"][1])
+for m in ("IVL", "GEM"):
+    assert p13s(m, L_, "knockout")["H13e"]["pass"] and p13s(m, L_, "knockout")["H13f"]["pass"]
+assert p13s("GEM", A_, "knockout")["H13e"]["pass"] and p13s("GEM", A_, "knockout")["H13f"]["pass"]
+assert not any(p13s(m, A_, "knockout")[h]["pass"] for m in ("IVL", "7B") for h in ("H13e", "H13f"))
+
 # --------------------------------------------------------------------------------------------- text snippets
 for s in ["$+0.218$ $[+0.180, +0.260]$"]:
     intex(s)
