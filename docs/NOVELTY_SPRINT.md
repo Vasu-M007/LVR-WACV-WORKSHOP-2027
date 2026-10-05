@@ -115,3 +115,157 @@ it is answered by explicit-update data (Phase III check).
    can fail. Both are worth the GPU time.
 5. Different hypothesis to test instead: H14 (wrong render images) and H12 (pruning) are the best non-state-tracking
    alternatives; not run unless P14 yields nothing.
+
+---------------------------------------------------------------------------------------------------------------------
+# FINAL RESEARCH MEMO (6 Oct 2026, ~05:15 IST)
+
+All P14 numbers: registered tests of Amendment 26, fresh grids 520–579, four models, families pooled unless stated,
+grid bootstrap 95% intervals (`results/p14_report.txt`, `results/p14_registered.json`). Validity: an independent
+validator (`analysis/p14_validate.py`) rebuilt every item's answers from the generator and re-scored all 4 × 31,680 rows
+(0 mismatches), confirmed completeness, prefills, option mass and readback (0.91–1.00): ALL CHECKS PASS. One
+implementation error occurred and is disclosed in the registration log (corrupted prefill in three jobs; those runs
+are discarded and were rerun unchanged). Model order below: InternVL / 7B / Gemma / 32B.
+
+## 1. New literature map (only papers that move the novelty line)
+- Prakash et al., *Lookbacks* (2505.14685 v3): pointer/address/payload in text; patching the pointer fetches the
+  payload at the new location. Correct items only.
+- Assouel et al., *Visual symbolic mechanisms* (2506.15871 v2): content-independent spatial position IDs in VLMs
+  (Qwen2.5-VL 7B/32B among seven), on static 3×3 grids; ID-retrieval, ID-selection, feature-retrieval heads; patching
+  IDs steers which object's feature is retrieved.
+- Oh & Demberg (2606.08644 v2): retrieval-conditioned rebinding, text, one update, causal.
+- Biran et al., *Hopping Too Late* (EMNLP 2024) and Venhoff et al., *Too Late to Recall* (2512.03276): late first hops
+  break latent two-hop composition (text factual; VLM factual recall); back-patching rescues some failures.
+- FlipSet (2602.15892 v2): components succeed alone, composition fails; ~75% of errors reproduce the camera view
+  (behaviour only).
+- Wang et al. (2606.07641), MindEdit-Bench (2607.00491): fallback to the original under rotation / photo edits.
+
+## 2. Novelty collision table
+| Candidate | Prior paper | Overlap | Remaining gap | Verdict |
+|---|---|---|---|---|
+| Address × payload factorization | Prakash; Assouel; our P12 | pointer/payload recombination (text); spatial-ID → feature (static VLM); computed address from another grid recombined with the target's colours (P12) | only "where the payload lives" | **already known / incremental — not run** |
+| Where vs what (source-coordinate task) | FlipSet; Biran/Venhoff | composition failures; late hops | in-context source computation vs lookup, same items, text vs image | **run; result is a refinement, not a new phenomenon** |
+| Explicit source (hint) + knockout | Assouel (retrieval by location) | named location retrieves its own feature | resistance of that retrieval to a stated redirection, by format | **run; new measurement, mechanism largely predicted by Assouel** |
+| Address arrives too late (back-patching) | Biran; Venhoff | method and claim | in-context | **not run: registered gate not met** |
+| Answer-interface timing | Wong; Testa; MCQ order effects | format effects | — | **run; no consistent effect — discard** |
+| Temporal provenance | Recompute-or-Reuse; our repaints (P8) | explicit new values resolved | — | **already answered — not run** |
+
+## 3. Top 3 new hypotheses (as registered)
+C1 where vs what + explicit source; C2 too-late composition (gated); C3 interface position. Proof obligations in
+Phase II above.
+
+## 4. Experimental results (registered, Amendment 26)
+- **H14a where vs what** (coord − payload accuracy): text +0.074, +0.142, +0.062, +0.092; image +0.080, +0.233,
+  +0.196, +0.161 (all intervals > 0). Coordinate accuracy itself is low: text 0.28 / 0.19 / 0.36 / 0.41, image 0.27 /
+  0.27 / 0.40 / 0.41 (payload: text 0.20 / 0.05 / 0.29 / 0.32). Largest dissociation: one swap with images (source named
+  0.71 / 0.77 / 0.93 / 0.97 vs colour 0.47 / 0.14 / 0.64 / 0.68; per-family, secondary).
+- **H14b identity default in the source answer:** text +0.259, +0.065, +0.197 pass, 32B +0.002 fails; image +0.070,
+  +0.056, +0.073 pass, 32B −0.062 fails. **3 of 4 models; not general.**
+- **H14c explicit source:** hint − payload text +0.768, +0.526, +0.351, +0.674; image +0.302, +0.160, +0.326, +0.582;
+  wrong source followed text 0.95 / 0.62 / 0.61 / 0.99, image 0.47 / 0.24 / 0.42 / 0.80 (chance 0.11). **Passes in all
+  eight arms.** Hint accuracy: text 0.97 / 0.57 / 0.64 / 0.99; image 0.50 / 0.20 / 0.53 / 0.83; readback of the same
+  source cell: text 1.00 everywhere, image 0.95 / 0.91 / 0.92 / 1.00.
+- **H14d image-specific residual** [(readback − hint) image − text]: +0.42, +0.29, +0.03 (fails), +0.15. **3 of 4.**
+- **H14e the queried image entry competes with a stated source** (hint, queried entry vs control entry hidden from the
+  read-out, images): +0.056, +0.039, +0.121, 32B −0.001 (fails; positive control passes); stale answers removed
+  +0.19, +0.17, +0.30, +0.01. **3 of 4.** In text (reported, not a registered image claim): +0.20 (7B) and +0.28 (Gemma);
+  InternVL and the 32B are at ceiling under the hint.
+- **H14f interface position:** effects in both directions (InternVL: more stale answers with either move, +0.07 to
+  +0.12; the 7B's images and the 32B's images: fewer, −0.03 to −0.04; Gemma: question-first +0.06 to +0.08; the rest
+  null). **No consistent effect.**
+- Back-patching: **not run** (registered gate: H14a > +0.15 in text in ≥2 models; observed maximum +0.142).
+
+## 5. Falsification results (what did not work)
+- "The model computes where but fails at what" (the premise of C2): **false in text.** Naming the source is only
+  0.06–0.14 better than the colour, and source accuracy is 0.19–0.41. The failure is mostly upstream, in computing where.
+- "The default is image-specific": **false as stated.** In the 7B and Gemma the queried text line also competes with a
+  stated source (knockout +0.20, +0.28); the image gap fails in Gemma (H14d).
+- "An identity default in every model": the 32B's wrong source answers are not the queried cell (H14b fails both formats).
+- "Interface timing decides the winner": no consistent sign across models.
+- Exploratory: within items, getting the source right barely predicts getting the colour right (e.g. one swap, image:
+  colour 0.16 vs 0.09 in the 7B; text, one swap: 0.82 vs 0.91 in the 32B). Not a claim.
+
+## 6. Strongest new discovery (one paragraph)
+When a VLM is told in the prompt exactly where the queried tile came from, and can read that cell's colour almost
+perfectly when asked about it directly (0.91–1.00), it still often answers with the queried cell's own colour if the
+state is an image (correct 0.20–0.83 against readback 0.91–1.00; in 3 of 4 models the loss is larger than with text),
+and hiding the queried cell's own patches from the answer positions raises accuracy and removes stale answers (3 of 4
+models). The location named in the question anchors the lookup, and a stated redirection only partly overrides it.
+
+## 7. Why this is not already known — and why it may be
+Not shown before: Assouel et al. study static scenes with no redirection; Prakash et al. patch a pointer in text,
+where (consistent with our text results in InternVL and the 32B, 0.97–0.99) redirection works; FlipSet and MindEdit
+are behavioural without a stated source or a knockout. **But** the mechanism is what Assouel's position-ID retrieval
+predicts: the question names cell q, retrieval by q's spatial index returns q's feature, and a textual "it came from
+y" is a weaker cue than the index. The finding is a new measurement of how strongly that retrieval resists
+redirection, by format and model, not a new mechanism.
+
+## 8. Causal evidence (what the interventions establish)
+- Input intervention (stating the correct or a wrong source): the stated source changes answers in every arm (H14c),
+  so the computation can use an explicit address; how much it uses it depends on format and model.
+- Attention knockout under the stated source: hiding the queried cell's own entry from the code list, question and
+  answer positions, against a size-matched control cell, raises accuracy and removes stale answers (images, 3 of 4).
+  This identifies the queried entry's route to the answer as a cause of the residual stale answers. It does not identify
+  heads, a variable, or why images resist more. Positive control: hiding the stated source's entry collapses accuracy in
+  every arm (32B images only to 0.58: that model reaches the source by another route too).
+- The coordinate task is behavioural (no intervention); its identity errors show the default in the source answer
+  itself (3 of 4), without any colour retrieval.
+
+## 9. Generality
+Models: InternVL3.5-8B, Qwen2.5-VL-7B, Gemma-3-27B (non-Qwen), Qwen2.5-VL-32B. Formats: labelled text and image.
+Tasks: one swap, three swaps, eight global operations. Holds in all 4: where > what (small), explicit source helps,
+wrong source followed above chance. Holds in 3 of 4: identity default in the source answer (not the 32B); larger
+image loss under a stated source (not Gemma); queried-patch competition (not the 32B). Fails or mixed: interface
+timing. Synthetic grids only; no LVR-trained model.
+
+## 10. Claims we are forbidden to make
+- that address/payload factorization is new, or that we show it beyond P12;
+- that models compute the source but fail to use it ("too late", "knowing where") — false in text, untested causally;
+- that the stale default is image-specific, or present in all four models' source answers;
+- that answer-interface timing changes which pathway wins;
+- that a stated source and the internal address are the same variable, or that the knockout localises a circuit;
+- that the failure is a temporal-provenance conflict;
+- "novel mechanism" for the redirection result (Assouel predicts it).
+
+## 11. New paper thesis
+- Conservative: silent update failures in VLMs are mostly failures to compute where the queried content came from;
+  the default is the queried location itself, visible even when the model is asked for the source cell directly
+  (3 of 4 models), and a stated source repairs most text answers.
+- Balanced: the above, plus: the queried location's own entry keeps competing with any redirection, and image states
+  resist an explicit redirection more than text states (3 of 4 models, causal knockout).
+- Ambitious: VLM state tracking is governed by a location-anchored retrieval default that neither a computed nor a
+  stated address fully overrides.
+**Chosen: conservative** for the paper (the balanced result goes in as a qualified secondary finding; the ambitious
+thesis is not supported in InternVL's and the 32B's text arms, and its mechanism is not new).
+
+## 12. Reviewer attack (five strongest novelty objections)
+1. "The source-cell task just shows the model can't do the update — already the paper's claim and Tang/Li-Guo-Andreas'."
+2. "The hint result is Assouel's position-ID retrieval: the question names q, so q's features come back."
+3. "Text hints are followed in two of four models' text arms; the 'image resists redirection' story is model-specific."
+4. "Knockout of the queried entry trivially removes stale answers (P3c/P13 again)."
+5. "Interface timing is a format effect, and inconsistent."
+
+## 13. Responses (established evidence only)
+1. Agreed in substance: P14 confirms the default lies upstream and adds a payload-free test (identity in source answers,
+   3 of 4). We claim no more.
+2. Agreed that the mechanism is predicted; the contribution is the measurement: readback of the source is 0.91–1.00
+   while the hinted answer is 0.20–0.83 with images, and the knockout shows the queried entry is the competitor.
+3. Correct; we state it for 3 of 4 models and report the text-arm competition in the 7B and Gemma.
+4. Under the hint the comparison is accuracy (+0.04 to +0.12) against a size-matched control entry, with a positive
+   control; still a coarse intervention, stated as such.
+5. Agreed; reported as null/mixed.
+
+## 14. Paper changes (proposed; not applied — your decision at 10:00)
+- None to the title, abstract, contributions or central claim.
+- Optional, supplement: a P14 paragraph and table (source-cell task, hints, knockouts, interface), with the integrity note.
+- Optional, main text (needs ~3 lines of space): one sentence in §5.3 — "asked directly for the cell a tile came from,
+  three of four models give the queried cell itself, and a stated source repairs most text answers but fewer image
+  answers, where the queried cell's own patches compete (supplement)."
+- Registration table: rows 26 and the integrity note.
+
+## 15. Final verdict
+**NO NOVELTY INCREASE — KEEP CURRENT PAPER.**
+The sprint produced one valid, replicated (3 of 4 models), causally supported new measurement — stated redirections
+only partly override the queried location's own image entry — but it fails stop-condition 7: its mechanism is a
+reasonable consequence of Assouel et al.'s position-ID retrieval, and its strongest form is model-specific. The
+candidate that could have changed the paper's claim ("models know where but not what") was falsified in text. Under
+the sprint's own rules this is not a novelty increase.

@@ -871,3 +871,13 @@ logs/p12_decisions.txt and remove the \gem macro; then add P12 checks to paper/v
   page 8 (P9c percentages now only in the supplement). Supplement: P13 paragraph, per-operation table, registration rows
   24–25, dropped-experiment notes; fixed a pre-existing \cref error in the supplement build. Verifier 311/311.
 - GPU idle, runner stopped (jobs/STOP present).
+
+## 6 Oct ~05:15 IST: novelty breakthrough sprint (P14) closed
+- Amendment 26 (P14): source-cell task vs colour task on the same items, stated correct/wrong source, readback, knockouts
+  under the stated source, code-list position; fresh grids 520–579; four models. Integrity note: three generated jobs
+  had a corrupted prefill (shell glob); rerun unchanged; bad outputs kept unused. Independent validator: all rows
+  re-scored from rebuilt answers, ALL CHECKS PASS; paper verifier 311/311.
+- Outcome (docs/NOVELTY_SPRINT.md, final memo): where > what only slightly in text (+0.06 to +0.14); identity default in
+  source answers (3 of 4); stated source helps everywhere, much less with images (3 of 4); queried patches compete under
+  the stated source (3 of 4); interface timing inconsistent; back-patching not run (gate). Verdict: NO NOVELTY INCREASE —
+  KEEP CURRENT PAPER (optional supplement paragraph proposed, not applied).
