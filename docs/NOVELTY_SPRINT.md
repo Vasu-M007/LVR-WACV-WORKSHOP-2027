@@ -205,8 +205,9 @@ redirection, by format and model, not a new mechanism.
 - Attention knockout under the stated source: hiding the queried cell's own entry from the code list, question and
   answer positions, against a size-matched control cell, raises accuracy and removes stale answers (images, 3 of 4).
   This identifies the queried entry's route to the answer as a cause of the residual stale answers. It does not identify
-  heads, a variable, or why images resist more. Positive control: hiding the stated source's entry collapses accuracy in
-  every arm (32B images only to 0.58: that model reaches the source by another route too).
+  heads, a variable, or why images resist more. Positive control: hiding the stated source's entry lowers accuracy in
+  every arm, to 0.02–0.13 (from 0.20–0.99), except the 32B's images (0.83 to 0.58: that model also reaches the source
+  by another route).
 - The coordinate task is behavioural (no intervention); its identity errors show the default in the source answer
   itself (3 of 4), without any colour retrieval.
 
