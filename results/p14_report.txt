@@ -1,0 +1,536 @@
+
+## internvl3.5-8b  (n rows 31680)
+  [A_img_grid | global]
+    cbfirst   n= 960 acc 0.078 ident 0.607 inverse 0.031 partial 0.000 hint 0.000 other 0.283
+    colour    n= 960 acc 0.103 ident 0.520 inverse 0.025 partial 0.000 hint 0.000 other 0.352
+    coord     n= 960 acc 0.149 ident 0.126 inverse 0.047 partial 0.000 hint 0.000 other 0.678
+    hint      n= 960 acc 0.453 ident 0.167 inverse 0.014 partial 0.000 hint 0.000 other 0.367
+    hint_koctl n= 960 acc 0.476 ident 0.192 inverse 0.013 partial 0.000 hint 0.000 other 0.320
+    hint_koq  n= 960 acc 0.512 ident 0.002 inverse 0.013 partial 0.000 hint 0.000 other 0.473
+    hint_kosrc n= 960 acc 0.014 ident 0.239 inverse 0.027 partial 0.000 hint 0.000 other 0.721
+    payload   n= 960 acc 0.113 ident 0.494 inverse 0.029 partial 0.000 hint 0.000 other 0.365
+    qfirst    n= 960 acc 0.081 ident 0.629 inverse 0.031 partial 0.000 hint 0.000 other 0.258
+    readback  n= 960 acc 0.941 ident 0.003 inverse 0.000 partial 0.000 hint 0.000 other 0.056
+    wronghint n= 960 acc 0.050 ident 0.166 inverse 0.036 partial 0.000 hint 0.451 other 0.315
+    paired: coord - payload accuracy +0.036 [+0.008, +0.062]; payload accuracy when coord correct 0.147; stale share of payload errors when coord correct +0.525 [+0.443, +0.612]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 730, True: 122}, True: {False: 87, True: 21}}
+    hint      vs payload: acc +0.341 [+0.306, +0.373]  stale -0.327 [-0.361, -0.294]
+    qfirst    vs payload: acc -0.031 [-0.050, -0.013]  stale +0.135 [+0.107, +0.165]
+    cbfirst   vs payload: acc -0.034 [-0.053, -0.018]  stale +0.114 [+0.084, +0.143]
+    colour    vs payload: acc -0.009 [-0.034, +0.016]  stale +0.026 [-0.022, +0.073]
+    wrong hint followed +0.451 [+0.418, +0.485] (chance 1/9)
+  [A_img_grid | swap1]
+    cbfirst   n= 240 acc 0.308 ident 0.471 inverse 0.000 partial 0.000 hint 0.000 other 0.221
+    colour    n= 240 acc 0.396 ident 0.438 inverse 0.000 partial 0.000 hint 0.000 other 0.167
+    coord     n= 240 acc 0.713 ident 0.283 inverse 0.000 partial 0.000 hint 0.000 other 0.004
+    hint      n= 240 acc 0.592 ident 0.212 inverse 0.000 partial 0.000 hint 0.000 other 0.196
+    hint_koctl n= 240 acc 0.608 ident 0.217 inverse 0.000 partial 0.000 hint 0.000 other 0.175
+    hint_koq  n= 240 acc 0.742 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.258
+    hint_kosrc n= 240 acc 0.021 ident 0.425 inverse 0.000 partial 0.000 hint 0.000 other 0.554
+    payload   n= 240 acc 0.467 ident 0.312 inverse 0.000 partial 0.000 hint 0.000 other 0.221
+    qfirst    n= 240 acc 0.346 ident 0.396 inverse 0.000 partial 0.000 hint 0.000 other 0.258
+    readback  n= 240 acc 0.958 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.042
+    wronghint n= 240 acc 0.154 ident 0.212 inverse 0.000 partial 0.000 hint 0.483 other 0.150
+    paired: coord - payload accuracy +0.246 [+0.179, +0.312]; payload accuracy when coord correct 0.474; stale share of payload errors when coord correct +0.500 [+0.398, +0.607]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 38, True: 90}, True: {False: 31, True: 81}}
+    hint      vs payload: acc +0.125 [+0.062, +0.183]  stale -0.100 [-0.163, -0.037]
+    qfirst    vs payload: acc -0.121 [-0.179, -0.062]  stale +0.083 [+0.029, +0.142]
+    cbfirst   vs payload: acc -0.158 [-0.217, -0.100]  stale +0.158 [+0.113, +0.208]
+    colour    vs payload: acc -0.071 [-0.129, -0.013]  stale +0.125 [+0.071, +0.179]
+    wrong hint followed +0.483 [+0.412, +0.558] (chance 1/9)
+  [A_img_grid | swap3]
+    cbfirst   n= 240 acc 0.208 ident 0.321 inverse 0.000 partial 0.096 hint 0.000 other 0.375
+    colour    n= 240 acc 0.254 ident 0.329 inverse 0.000 partial 0.125 hint 0.000 other 0.292
+    coord     n= 240 acc 0.338 ident 0.125 inverse 0.000 partial 0.225 hint 0.000 other 0.312
+    hint      n= 240 acc 0.575 ident 0.150 inverse 0.000 partial 0.017 hint 0.000 other 0.258
+    hint_koctl n= 240 acc 0.583 ident 0.158 inverse 0.000 partial 0.021 hint 0.000 other 0.237
+    hint_koq  n= 240 acc 0.642 ident 0.000 inverse 0.000 partial 0.025 hint 0.000 other 0.333
+    hint_kosrc n= 240 acc 0.025 ident 0.233 inverse 0.000 partial 0.058 hint 0.000 other 0.683
+    payload   n= 240 acc 0.250 ident 0.354 inverse 0.000 partial 0.071 hint 0.000 other 0.325
+    qfirst    n= 240 acc 0.192 ident 0.429 inverse 0.000 partial 0.062 hint 0.000 other 0.317
+    readback  n= 240 acc 0.958 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.042
+    wronghint n= 240 acc 0.046 ident 0.096 inverse 0.000 partial 0.067 hint 0.550 other 0.283
+    paired: coord - payload accuracy +0.087 [+0.017, +0.154]; payload accuracy when coord correct 0.309; stale share of payload errors when coord correct +0.393 [+0.276, +0.509]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 124, True: 56}, True: {False: 35, True: 25}}
+    hint      vs payload: acc +0.325 [+0.250, +0.396]  stale -0.204 [-0.263, -0.146]
+    qfirst    vs payload: acc -0.058 [-0.100, -0.021]  stale +0.075 [+0.025, +0.125]
+    cbfirst   vs payload: acc -0.042 [-0.087, +0.000]  stale -0.033 [-0.087, +0.021]
+    colour    vs payload: acc +0.004 [-0.058, +0.071]  stale -0.025 [-0.092, +0.046]
+    wrong hint followed +0.550 [+0.483, +0.621] (chance 1/9)
+  [L_txt_labelled | global]
+    cbfirst   n= 960 acc 0.037 ident 0.848 inverse 0.015 partial 0.000 hint 0.000 other 0.100
+    colour    n= 960 acc 0.158 ident 0.644 inverse 0.025 partial 0.000 hint 0.000 other 0.173
+    coord     n= 960 acc 0.133 ident 0.375 inverse 0.040 partial 0.000 hint 0.000 other 0.452
+    hint      n= 960 acc 0.966 ident 0.003 inverse 0.002 partial 0.000 hint 0.000 other 0.029
+    hint_koctl n= 960 acc 0.968 ident 0.008 inverse 0.002 partial 0.000 hint 0.000 other 0.022
+    hint_koq  n= 960 acc 0.967 ident 0.001 inverse 0.001 partial 0.000 hint 0.000 other 0.031
+    hint_kosrc n= 960 acc 0.052 ident 0.176 inverse 0.015 partial 0.000 hint 0.000 other 0.757
+    payload   n= 960 acc 0.077 ident 0.755 inverse 0.028 partial 0.000 hint 0.000 other 0.140
+    qfirst    n= 960 acc 0.047 ident 0.850 inverse 0.024 partial 0.000 hint 0.000 other 0.079
+    readback  n= 960 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    wronghint n= 960 acc 0.008 ident 0.011 inverse 0.048 partial 0.000 hint 0.954 other 0.024
+    paired: coord - payload accuracy +0.056 [+0.032, +0.081]; payload accuracy when coord correct 0.18; stale share of payload errors when coord correct +0.810 [+0.737, +0.880]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 781, True: 105}, True: {False: 51, True: 23}}
+    hint      vs payload: acc +0.889 [+0.865, +0.910]  stale -0.752 [-0.784, -0.718]
+    qfirst    vs payload: acc -0.030 [-0.043, -0.018]  stale +0.095 [+0.067, +0.124]
+    cbfirst   vs payload: acc -0.040 [-0.053, -0.027]  stale +0.093 [+0.074, +0.114]
+    colour    vs payload: acc +0.081 [+0.060, +0.102]  stale -0.111 [-0.152, -0.070]
+    wrong hint followed +0.954 [+0.936, +0.970] (chance 1/9)
+  [L_txt_labelled | swap1]
+    cbfirst   n= 240 acc 0.550 ident 0.400 inverse 0.000 partial 0.000 hint 0.000 other 0.050
+    colour    n= 240 acc 0.821 ident 0.146 inverse 0.000 partial 0.000 hint 0.000 other 0.033
+    coord     n= 240 acc 0.758 ident 0.233 inverse 0.000 partial 0.000 hint 0.000 other 0.008
+    hint      n= 240 acc 0.996 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.004
+    hint_koctl n= 240 acc 0.988 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.013
+    hint_koq  n= 240 acc 0.992 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.008
+    hint_kosrc n= 240 acc 0.054 ident 0.400 inverse 0.000 partial 0.000 hint 0.000 other 0.546
+    payload   n= 240 acc 0.708 ident 0.254 inverse 0.000 partial 0.000 hint 0.000 other 0.037
+    qfirst    n= 240 acc 0.542 ident 0.404 inverse 0.000 partial 0.000 hint 0.000 other 0.054
+    readback  n= 240 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    wronghint n= 240 acc 0.037 ident 0.033 inverse 0.000 partial 0.000 hint 0.912 other 0.017
+    paired: coord - payload accuracy +0.050 [-0.004, +0.104]; payload accuracy when coord correct 0.769; stale share of payload errors when coord correct +0.857 [+0.750, +0.951]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 28, True: 42}, True: {False: 30, True: 140}}
+    hint      vs payload: acc +0.287 [+0.246, +0.333]  stale -0.254 [-0.296, -0.212]
+    qfirst    vs payload: acc -0.167 [-0.225, -0.113]  stale +0.150 [+0.096, +0.204]
+    cbfirst   vs payload: acc -0.158 [-0.204, -0.113]  stale +0.146 [+0.100, +0.192]
+    colour    vs payload: acc +0.113 [+0.058, +0.163]  stale -0.108 [-0.158, -0.054]
+    wrong hint followed +0.912 [+0.879, +0.942] (chance 1/9)
+  [L_txt_labelled | swap3]
+    cbfirst   n= 240 acc 0.221 ident 0.467 inverse 0.000 partial 0.163 hint 0.000 other 0.150
+    colour    n= 240 acc 0.263 ident 0.275 inverse 0.000 partial 0.271 hint 0.000 other 0.192
+    coord     n= 240 acc 0.375 ident 0.167 inverse 0.000 partial 0.279 hint 0.000 other 0.179
+    hint      n= 240 acc 0.971 ident 0.017 inverse 0.000 partial 0.000 hint 0.000 other 0.013
+    hint_koctl n= 240 acc 0.971 ident 0.021 inverse 0.000 partial 0.000 hint 0.000 other 0.008
+    hint_koq  n= 240 acc 0.983 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.017
+    hint_kosrc n= 240 acc 0.046 ident 0.392 inverse 0.000 partial 0.062 hint 0.000 other 0.500
+    payload   n= 240 acc 0.204 ident 0.588 inverse 0.000 partial 0.121 hint 0.000 other 0.087
+    qfirst    n= 240 acc 0.150 ident 0.600 inverse 0.000 partial 0.133 hint 0.000 other 0.117
+    readback  n= 240 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    wronghint n= 240 acc 0.000 ident 0.008 inverse 0.000 partial 0.054 hint 0.979 other 0.013
+    paired: coord - payload accuracy +0.171 [+0.100, +0.242]; payload accuracy when coord correct 0.256; stale share of payload errors when coord correct +0.776 [+0.660, +0.881]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 124, True: 67}, True: {False: 26, True: 23}}
+    hint      vs payload: acc +0.767 [+0.717, +0.821]  stale -0.571 [-0.629, -0.512]
+    qfirst    vs payload: acc -0.054 [-0.100, -0.008]  stale +0.013 [-0.042, +0.062]
+    cbfirst   vs payload: acc +0.017 [-0.033, +0.067]  stale -0.121 [-0.171, -0.071]
+    colour    vs payload: acc +0.058 [-0.004, +0.121]  stale -0.312 [-0.375, -0.250]
+    wrong hint followed +0.979 [+0.958, +0.996] (chance 1/9)
+
+## qwen2.5-vl-7b  (n rows 31680)
+  [A_img_grid | global]
+    cbfirst   n= 960 acc 0.017 ident 0.753 inverse 0.010 partial 0.000 hint 0.000 other 0.220
+    colour    n= 960 acc 0.082 ident 0.628 inverse 0.023 partial 0.000 hint 0.000 other 0.267
+    coord     n= 960 acc 0.157 ident 0.197 inverse 0.050 partial 0.000 hint 0.000 other 0.596
+    hint      n= 960 acc 0.202 ident 0.408 inverse 0.026 partial 0.000 hint 0.000 other 0.364
+    hint_koctl n= 960 acc 0.207 ident 0.423 inverse 0.024 partial 0.000 hint 0.000 other 0.346
+    hint_koq  n= 960 acc 0.254 ident 0.244 inverse 0.035 partial 0.000 hint 0.000 other 0.467
+    hint_kosrc n= 960 acc 0.128 ident 0.442 inverse 0.035 partial 0.000 hint 0.000 other 0.395
+    payload   n= 960 acc 0.014 ident 0.780 inverse 0.010 partial 0.000 hint 0.000 other 0.196
+    qfirst    n= 960 acc 0.014 ident 0.750 inverse 0.013 partial 0.000 hint 0.000 other 0.224
+    readback  n= 960 acc 0.902 ident 0.001 inverse 0.007 partial 0.000 hint 0.000 other 0.090
+    wronghint n= 960 acc 0.052 ident 0.378 inverse 0.042 partial 0.000 hint 0.216 other 0.327
+    paired: coord - payload accuracy +0.144 [+0.123, +0.164]; payload accuracy when coord correct 0.02; stale share of payload errors when coord correct +0.838 [+0.789, +0.888]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 799, True: 148}, True: {False: 10, True: 3}}
+    hint      vs payload: acc +0.189 [+0.158, +0.221]  stale -0.372 [-0.416, -0.326]
+    qfirst    vs payload: acc +0.000 [-0.008, +0.007]  stale -0.030 [-0.060, -0.001]
+    cbfirst   vs payload: acc +0.003 [-0.005, +0.011]  stale -0.027 [-0.052, -0.003]
+    colour    vs payload: acc +0.069 [+0.052, +0.085]  stale -0.152 [-0.189, -0.117]
+    wrong hint followed +0.216 [+0.190, +0.242] (chance 1/9)
+  [A_img_grid | swap1]
+    cbfirst   n= 240 acc 0.225 ident 0.454 inverse 0.000 partial 0.000 hint 0.000 other 0.321
+    colour    n= 240 acc 0.529 ident 0.263 inverse 0.000 partial 0.000 hint 0.000 other 0.208
+    coord     n= 240 acc 0.771 ident 0.025 inverse 0.000 partial 0.000 hint 0.000 other 0.204
+    hint      n= 240 acc 0.192 ident 0.446 inverse 0.000 partial 0.000 hint 0.000 other 0.362
+    hint_koctl n= 240 acc 0.192 ident 0.471 inverse 0.000 partial 0.000 hint 0.000 other 0.338
+    hint_koq  n= 240 acc 0.212 ident 0.325 inverse 0.000 partial 0.000 hint 0.000 other 0.463
+    hint_kosrc n= 240 acc 0.138 ident 0.467 inverse 0.000 partial 0.000 hint 0.000 other 0.396
+    payload   n= 240 acc 0.142 ident 0.533 inverse 0.000 partial 0.000 hint 0.000 other 0.325
+    qfirst    n= 240 acc 0.242 ident 0.442 inverse 0.000 partial 0.000 hint 0.000 other 0.317
+    readback  n= 240 acc 0.929 ident 0.004 inverse 0.000 partial 0.000 hint 0.000 other 0.067
+    wronghint n= 240 acc 0.042 ident 0.304 inverse 0.000 partial 0.000 hint 0.325 other 0.329
+    paired: coord - payload accuracy +0.629 [+0.567, +0.692]; payload accuracy when coord correct 0.157; stale share of payload errors when coord correct +0.590 [+0.506, +0.673]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 50, True: 156}, True: {False: 5, True: 29}}
+    hint      vs payload: acc +0.050 [+0.013, +0.092]  stale -0.087 [-0.146, -0.029]
+    qfirst    vs payload: acc +0.100 [+0.058, +0.146]  stale -0.092 [-0.150, -0.037]
+    cbfirst   vs payload: acc +0.083 [+0.050, +0.121]  stale -0.079 [-0.125, -0.033]
+    colour    vs payload: acc +0.388 [+0.329, +0.454]  stale -0.271 [-0.346, -0.196]
+    wrong hint followed +0.325 [+0.267, +0.383] (chance 1/9)
+  [A_img_grid | swap3]
+    cbfirst   n= 240 acc 0.046 ident 0.550 inverse 0.000 partial 0.058 hint 0.000 other 0.346
+    colour    n= 240 acc 0.113 ident 0.379 inverse 0.000 partial 0.146 hint 0.000 other 0.362
+    coord     n= 240 acc 0.246 ident 0.025 inverse 0.000 partial 0.212 hint 0.000 other 0.517
+    hint      n= 240 acc 0.204 ident 0.317 inverse 0.000 partial 0.029 hint 0.000 other 0.450
+    hint_koctl n= 240 acc 0.212 ident 0.329 inverse 0.000 partial 0.029 hint 0.000 other 0.429
+    hint_koq  n= 240 acc 0.237 ident 0.204 inverse 0.000 partial 0.037 hint 0.000 other 0.521
+    hint_kosrc n= 240 acc 0.129 ident 0.350 inverse 0.000 partial 0.025 hint 0.000 other 0.496
+    payload   n= 240 acc 0.050 ident 0.546 inverse 0.000 partial 0.029 hint 0.000 other 0.375
+    qfirst    n= 240 acc 0.046 ident 0.550 inverse 0.000 partial 0.025 hint 0.000 other 0.379
+    readback  n= 240 acc 0.929 ident 0.004 inverse 0.000 partial 0.008 hint 0.000 other 0.058
+    wronghint n= 240 acc 0.021 ident 0.321 inverse 0.000 partial 0.037 hint 0.279 other 0.358
+    paired: coord - payload accuracy +0.196 [+0.133, +0.263]; payload accuracy when coord correct 0.068; stale share of payload errors when coord correct +0.600 [+0.463, +0.722]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 173, True: 55}, True: {False: 8, True: 4}}
+    hint      vs payload: acc +0.154 [+0.104, +0.208]  stale -0.229 [-0.296, -0.167]
+    qfirst    vs payload: acc -0.004 [-0.037, +0.025]  stale +0.004 [-0.037, +0.050]
+    cbfirst   vs payload: acc -0.004 [-0.033, +0.021]  stale +0.004 [-0.037, +0.046]
+    colour    vs payload: acc +0.062 [+0.017, +0.108]  stale -0.167 [-0.221, -0.108]
+    wrong hint followed +0.279 [+0.225, +0.333] (chance 1/9)
+  [L_txt_labelled | global]
+    cbfirst   n= 960 acc 0.011 ident 0.972 inverse 0.004 partial 0.000 hint 0.000 other 0.013
+    colour    n= 960 acc 0.101 ident 0.743 inverse 0.033 partial 0.000 hint 0.000 other 0.123
+    coord     n= 960 acc 0.154 ident 0.198 inverse 0.053 partial 0.000 hint 0.000 other 0.595
+    hint      n= 960 acc 0.610 ident 0.306 inverse 0.001 partial 0.000 hint 0.000 other 0.082
+    hint_koctl n= 960 acc 0.611 ident 0.318 inverse 0.000 partial 0.000 hint 0.000 other 0.071
+    hint_koq  n= 960 acc 0.829 ident 0.005 inverse 0.010 partial 0.000 hint 0.000 other 0.155
+    hint_kosrc n= 960 acc 0.031 ident 0.606 inverse 0.021 partial 0.000 hint 0.000 other 0.342
+    payload   n= 960 acc 0.019 ident 0.956 inverse 0.009 partial 0.000 hint 0.000 other 0.016
+    qfirst    n= 960 acc 0.014 ident 0.922 inverse 0.003 partial 0.000 hint 0.000 other 0.061
+    readback  n= 960 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    wronghint n= 960 acc 0.031 ident 0.311 inverse 0.045 partial 0.000 hint 0.577 other 0.068
+    paired: coord - payload accuracy +0.135 [+0.115, +0.157]; payload accuracy when coord correct 0.068; stale share of payload errors when coord correct +0.971 [+0.940, +0.993]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 804, True: 138}, True: {False: 8, True: 10}}
+    hint      vs payload: acc +0.592 [+0.556, +0.625]  stale -0.650 [-0.681, -0.618]
+    qfirst    vs payload: acc -0.005 [-0.014, +0.002]  stale -0.034 [-0.053, -0.017]
+    cbfirst   vs payload: acc -0.007 [-0.015, -0.001]  stale +0.016 [+0.003, +0.029]
+    colour    vs payload: acc +0.082 [+0.065, +0.100]  stale -0.214 [-0.242, -0.186]
+    wrong hint followed +0.577 [+0.545, +0.609] (chance 1/9)
+  [L_txt_labelled | swap1]
+    cbfirst   n= 240 acc 0.275 ident 0.621 inverse 0.000 partial 0.000 hint 0.000 other 0.104
+    colour    n= 240 acc 0.704 ident 0.183 inverse 0.000 partial 0.000 hint 0.000 other 0.113
+    coord     n= 240 acc 0.392 ident 0.062 inverse 0.000 partial 0.000 hint 0.000 other 0.546
+    hint      n= 240 acc 0.608 ident 0.300 inverse 0.000 partial 0.000 hint 0.000 other 0.092
+    hint_koctl n= 240 acc 0.613 ident 0.312 inverse 0.000 partial 0.000 hint 0.000 other 0.075
+    hint_koq  n= 240 acc 0.692 ident 0.013 inverse 0.000 partial 0.000 hint 0.000 other 0.296
+    hint_kosrc n= 240 acc 0.025 ident 0.496 inverse 0.000 partial 0.000 hint 0.000 other 0.479
+    payload   n= 240 acc 0.204 ident 0.642 inverse 0.000 partial 0.000 hint 0.000 other 0.154
+    qfirst    n= 240 acc 0.083 ident 0.754 inverse 0.000 partial 0.000 hint 0.000 other 0.163
+    readback  n= 240 acc 0.996 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.004
+    wronghint n= 240 acc 0.004 ident 0.079 inverse 0.000 partial 0.000 hint 0.863 other 0.054
+    paired: coord - payload accuracy +0.188 [+0.108, +0.263]; payload accuracy when coord correct 0.191; stale share of payload errors when coord correct +0.855 [+0.775, +0.932]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 115, True: 76}, True: {False: 31, True: 18}}
+    hint      vs payload: acc +0.404 [+0.342, +0.467]  stale -0.342 [-0.408, -0.275]
+    qfirst    vs payload: acc -0.121 [-0.171, -0.075]  stale +0.113 [+0.054, +0.167]
+    cbfirst   vs payload: acc +0.071 [+0.021, +0.121]  stale -0.021 [-0.071, +0.029]
+    colour    vs payload: acc +0.500 [+0.433, +0.567]  stale -0.458 [-0.517, -0.400]
+    wrong hint followed +0.863 [+0.812, +0.908] (chance 1/9)
+  [L_txt_labelled | swap3]
+    cbfirst   n= 240 acc 0.013 ident 0.908 inverse 0.000 partial 0.037 hint 0.000 other 0.042
+    colour    n= 240 acc 0.062 ident 0.654 inverse 0.000 partial 0.175 hint 0.000 other 0.108
+    coord     n= 240 acc 0.129 ident 0.096 inverse 0.000 partial 0.087 hint 0.000 other 0.688
+    hint      n= 240 acc 0.392 ident 0.517 inverse 0.000 partial 0.000 hint 0.000 other 0.092
+    hint_koctl n= 240 acc 0.408 ident 0.508 inverse 0.000 partial 0.004 hint 0.000 other 0.079
+    hint_koq  n= 240 acc 0.679 ident 0.017 inverse 0.000 partial 0.008 hint 0.000 other 0.296
+    hint_kosrc n= 240 acc 0.017 ident 0.696 inverse 0.000 partial 0.013 hint 0.000 other 0.275
+    payload   n= 240 acc 0.008 ident 0.929 inverse 0.000 partial 0.025 hint 0.000 other 0.037
+    qfirst    n= 240 acc 0.008 ident 0.929 inverse 0.000 partial 0.021 hint 0.000 other 0.042
+    readback  n= 240 acc 0.996 ident 0.000 inverse 0.000 partial 0.004 hint 0.000 other 0.000
+    wronghint n= 240 acc 0.008 ident 0.362 inverse 0.000 partial 0.021 hint 0.571 other 0.058
+    paired: coord - payload accuracy +0.121 [+0.079, +0.163]; payload accuracy when coord correct 0.0; stale share of payload errors when coord correct +0.935 [+0.833, +1.000]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 207, True: 31}, True: {False: 2, True: 0}}
+    hint      vs payload: acc +0.383 [+0.329, +0.438]  stale -0.412 [-0.475, -0.350]
+    qfirst    vs payload: acc +0.000 [-0.013, +0.013]  stale +0.000 [-0.033, +0.029]
+    cbfirst   vs payload: acc +0.004 [+0.000, +0.013]  stale -0.021 [-0.054, +0.008]
+    colour    vs payload: acc +0.054 [+0.025, +0.083]  stale -0.275 [-0.342, -0.208]
+    wrong hint followed +0.571 [+0.512, +0.625] (chance 1/9)
+
+## gemma3-27b-4bit  (n rows 31680)
+  [A_img_grid | global]
+    cbfirst   n= 960 acc 0.103 ident 0.568 inverse 0.040 partial 0.000 hint 0.000 other 0.290
+    colour    n= 960 acc 0.134 ident 0.429 inverse 0.045 partial 0.000 hint 0.000 other 0.392
+    coord     n= 960 acc 0.285 ident 0.165 inverse 0.054 partial 0.000 hint 0.000 other 0.496
+    hint      n= 960 acc 0.464 ident 0.325 inverse 0.013 partial 0.000 hint 0.000 other 0.199
+    hint_koctl n= 960 acc 0.471 ident 0.347 inverse 0.011 partial 0.000 hint 0.000 other 0.171
+    hint_koq  n= 960 acc 0.584 ident 0.008 inverse 0.022 partial 0.000 hint 0.000 other 0.385
+    hint_kosrc n= 960 acc 0.102 ident 0.419 inverse 0.019 partial 0.000 hint 0.000 other 0.460
+    payload   n= 960 acc 0.111 ident 0.565 inverse 0.032 partial 0.000 hint 0.000 other 0.292
+    qfirst    n= 960 acc 0.098 ident 0.588 inverse 0.042 partial 0.000 hint 0.000 other 0.273
+    readback  n= 960 acc 0.911 ident 0.001 inverse 0.001 partial 0.000 hint 0.000 other 0.086
+    wronghint n= 960 acc 0.037 ident 0.373 inverse 0.037 partial 0.000 hint 0.395 other 0.175
+    paired: coord - payload accuracy +0.174 [+0.140, +0.207]; payload accuracy when coord correct 0.164; stale share of payload errors when coord correct +0.620 [+0.564, +0.679]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 624, True: 229}, True: {False: 62, True: 45}}
+    hint      vs payload: acc +0.352 [+0.318, +0.385]  stale -0.240 [-0.278, -0.200]
+    qfirst    vs payload: acc -0.014 [-0.028, +0.001]  stale +0.023 [-0.005, +0.050]
+    cbfirst   vs payload: acc -0.008 [-0.021, +0.004]  stale +0.003 [-0.018, +0.024]
+    colour    vs payload: acc +0.023 [+0.001, +0.045]  stale -0.135 [-0.173, -0.100]
+    wrong hint followed +0.395 [+0.362, +0.426] (chance 1/9)
+  [A_img_grid | swap1]
+    cbfirst   n= 240 acc 0.658 ident 0.179 inverse 0.000 partial 0.000 hint 0.000 other 0.163
+    colour    n= 240 acc 0.750 ident 0.133 inverse 0.000 partial 0.000 hint 0.000 other 0.117
+    coord     n= 240 acc 0.933 ident 0.050 inverse 0.000 partial 0.000 hint 0.000 other 0.017
+    hint      n= 240 acc 0.729 ident 0.183 inverse 0.000 partial 0.000 hint 0.000 other 0.087
+    hint_koctl n= 240 acc 0.738 ident 0.183 inverse 0.000 partial 0.000 hint 0.000 other 0.079
+    hint_koq  n= 240 acc 0.854 ident 0.013 inverse 0.000 partial 0.000 hint 0.000 other 0.133
+    hint_kosrc n= 240 acc 0.237 ident 0.412 inverse 0.000 partial 0.000 hint 0.000 other 0.350
+    payload   n= 240 acc 0.642 ident 0.138 inverse 0.000 partial 0.000 hint 0.000 other 0.221
+    qfirst    n= 240 acc 0.600 ident 0.271 inverse 0.000 partial 0.000 hint 0.000 other 0.129
+    readback  n= 240 acc 0.946 ident 0.004 inverse 0.000 partial 0.000 hint 0.000 other 0.050
+    wronghint n= 240 acc 0.071 ident 0.492 inverse 0.000 partial 0.000 hint 0.333 other 0.104
+    paired: coord - payload accuracy +0.292 [+0.225, +0.358]; payload accuracy when coord correct 0.638; stale share of payload errors when coord correct +0.395 [+0.291, +0.507]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 5, True: 81}, True: {False: 11, True: 143}}
+    hint      vs payload: acc +0.087 [+0.021, +0.150]  stale +0.046 [+0.000, +0.096]
+    qfirst    vs payload: acc -0.042 [-0.096, +0.013]  stale +0.133 [+0.087, +0.179]
+    cbfirst   vs payload: acc +0.017 [-0.033, +0.062]  stale +0.042 [-0.004, +0.087]
+    colour    vs payload: acc +0.108 [+0.054, +0.167]  stale -0.004 [-0.054, +0.046]
+    wrong hint followed +0.333 [+0.271, +0.396] (chance 1/9)
+  [A_img_grid | swap3]
+    cbfirst   n= 240 acc 0.171 ident 0.525 inverse 0.000 partial 0.104 hint 0.000 other 0.200
+    colour    n= 240 acc 0.221 ident 0.308 inverse 0.000 partial 0.121 hint 0.000 other 0.350
+    coord     n= 240 acc 0.338 ident 0.125 inverse 0.000 partial 0.325 hint 0.000 other 0.212
+    hint      n= 240 acc 0.613 ident 0.263 inverse 0.000 partial 0.008 hint 0.000 other 0.117
+    hint_koctl n= 240 acc 0.621 ident 0.258 inverse 0.000 partial 0.013 hint 0.000 other 0.108
+    hint_koq  n= 240 acc 0.775 ident 0.008 inverse 0.000 partial 0.017 hint 0.000 other 0.200
+    hint_kosrc n= 240 acc 0.133 ident 0.467 inverse 0.000 partial 0.033 hint 0.000 other 0.367
+    payload   n= 240 acc 0.150 ident 0.500 inverse 0.000 partial 0.108 hint 0.000 other 0.242
+    qfirst    n= 240 acc 0.108 ident 0.613 inverse 0.000 partial 0.096 hint 0.000 other 0.183
+    readback  n= 240 acc 0.946 ident 0.004 inverse 0.000 partial 0.000 hint 0.000 other 0.050
+    wronghint n= 240 acc 0.025 ident 0.296 inverse 0.000 partial 0.058 hint 0.596 other 0.075
+    paired: coord - payload accuracy +0.188 [+0.129, +0.246]; payload accuracy when coord correct 0.259; stale share of payload errors when coord correct +0.683 [+0.554, +0.797]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 144, True: 60}, True: {False: 15, True: 21}}
+    hint      vs payload: acc +0.463 [+0.400, +0.525]  stale -0.237 [-0.300, -0.175]
+    qfirst    vs payload: acc -0.042 [-0.079, -0.004]  stale +0.113 [+0.058, +0.171]
+    cbfirst   vs payload: acc +0.021 [-0.025, +0.067]  stale +0.025 [-0.029, +0.079]
+    colour    vs payload: acc +0.071 [+0.013, +0.125]  stale -0.192 [-0.254, -0.129]
+    wrong hint followed +0.596 [+0.533, +0.658] (chance 1/9)
+  [L_txt_labelled | global]
+    cbfirst   n= 960 acc 0.125 ident 0.605 inverse 0.044 partial 0.000 hint 0.000 other 0.226
+    colour    n= 960 acc 0.360 ident 0.059 inverse 0.046 partial 0.000 hint 0.000 other 0.534
+    coord     n= 960 acc 0.228 ident 0.318 inverse 0.041 partial 0.000 hint 0.000 other 0.414
+    hint      n= 960 acc 0.615 ident 0.361 inverse 0.002 partial 0.000 hint 0.000 other 0.022
+    hint_koctl n= 960 acc 0.591 ident 0.391 inverse 0.002 partial 0.000 hint 0.000 other 0.017
+    hint_koq  n= 960 acc 0.882 ident 0.000 inverse 0.016 partial 0.000 hint 0.000 other 0.102
+    hint_kosrc n= 960 acc 0.019 ident 0.648 inverse 0.011 partial 0.000 hint 0.000 other 0.322
+    payload   n= 960 acc 0.132 ident 0.618 inverse 0.031 partial 0.000 hint 0.000 other 0.219
+    qfirst    n= 960 acc 0.103 ident 0.692 inverse 0.030 partial 0.000 hint 0.000 other 0.175
+    readback  n= 960 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    wronghint n= 960 acc 0.015 ident 0.319 inverse 0.034 partial 0.000 hint 0.632 other 0.024
+    paired: coord - payload accuracy +0.096 [+0.067, +0.125]; payload accuracy when coord correct 0.279; stale share of payload errors when coord correct +0.614 [+0.539, +0.684]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 675, True: 158}, True: {False: 66, True: 61}}
+    hint      vs payload: acc +0.482 [+0.448, +0.518]  stale -0.256 [-0.295, -0.217]
+    qfirst    vs payload: acc -0.029 [-0.048, -0.010]  stale +0.074 [+0.049, +0.099]
+    cbfirst   vs payload: acc -0.007 [-0.029, +0.014]  stale -0.013 [-0.039, +0.013]
+    colour    vs payload: acc +0.228 [+0.198, +0.258]  stale -0.558 [-0.596, -0.520]
+    wrong hint followed +0.632 [+0.596, +0.670] (chance 1/9)
+  [L_txt_labelled | swap1]
+    cbfirst   n= 240 acc 0.929 ident 0.062 inverse 0.000 partial 0.000 hint 0.000 other 0.008
+    colour    n= 240 acc 0.992 ident 0.008 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    coord     n= 240 acc 0.850 ident 0.146 inverse 0.000 partial 0.000 hint 0.000 other 0.004
+    hint      n= 240 acc 0.900 ident 0.100 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    hint_koctl n= 240 acc 0.842 ident 0.158 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    hint_koq  n= 240 acc 0.992 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.008
+    hint_kosrc n= 240 acc 0.092 ident 0.429 inverse 0.000 partial 0.000 hint 0.000 other 0.479
+    payload   n= 240 acc 0.912 ident 0.079 inverse 0.000 partial 0.000 hint 0.000 other 0.008
+    qfirst    n= 240 acc 0.912 ident 0.087 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    readback  n= 240 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    wronghint n= 240 acc 0.054 ident 0.346 inverse 0.000 partial 0.000 hint 0.583 other 0.017
+    paired: coord - payload accuracy -0.062 [-0.117, -0.008]; payload accuracy when coord correct 0.912; stale share of payload errors when coord correct +0.889 [+0.706, +1.000]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 3, True: 18}, True: {False: 33, True: 186}}
+    hint      vs payload: acc -0.013 [-0.054, +0.029]  stale +0.021 [-0.021, +0.062]
+    qfirst    vs payload: acc +0.000 [-0.037, +0.037]  stale +0.008 [-0.029, +0.046]
+    cbfirst   vs payload: acc +0.017 [-0.013, +0.046]  stale -0.017 [-0.046, +0.008]
+    colour    vs payload: acc +0.079 [+0.046, +0.117]  stale -0.071 [-0.104, -0.037]
+    wrong hint followed +0.583 [+0.525, +0.642] (chance 1/9)
+  [L_txt_labelled | swap3]
+    cbfirst   n= 240 acc 0.317 ident 0.412 inverse 0.000 partial 0.196 hint 0.000 other 0.075
+    colour    n= 240 acc 0.425 ident 0.058 inverse 0.000 partial 0.250 hint 0.000 other 0.267
+    coord     n= 240 acc 0.367 ident 0.100 inverse 0.000 partial 0.325 hint 0.000 other 0.208
+    hint      n= 240 acc 0.500 ident 0.471 inverse 0.000 partial 0.004 hint 0.000 other 0.025
+    hint_koctl n= 240 acc 0.483 ident 0.496 inverse 0.000 partial 0.004 hint 0.000 other 0.017
+    hint_koq  n= 240 acc 0.829 ident 0.000 inverse 0.000 partial 0.037 hint 0.000 other 0.133
+    hint_kosrc n= 240 acc 0.025 ident 0.646 inverse 0.000 partial 0.062 hint 0.000 other 0.267
+    payload   n= 240 acc 0.312 ident 0.379 inverse 0.000 partial 0.212 hint 0.000 other 0.096
+    qfirst    n= 240 acc 0.204 ident 0.542 inverse 0.000 partial 0.175 hint 0.000 other 0.079
+    readback  n= 240 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    wronghint n= 240 acc 0.004 ident 0.404 inverse 0.000 partial 0.046 hint 0.571 other 0.021
+    paired: coord - payload accuracy +0.054 [-0.008, +0.117]; payload accuracy when coord correct 0.489; stale share of payload errors when coord correct +0.733 [+0.590, +0.870]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 120, True: 45}, True: {False: 32, True: 43}}
+    hint      vs payload: acc +0.188 [+0.108, +0.267]  stale +0.092 [+0.021, +0.158]
+    qfirst    vs payload: acc -0.108 [-0.150, -0.067]  stale +0.163 [+0.117, +0.212]
+    cbfirst   vs payload: acc +0.004 [-0.042, +0.050]  stale +0.033 [-0.025, +0.092]
+    colour    vs payload: acc +0.113 [+0.050, +0.175]  stale -0.321 [-0.379, -0.267]
+    wrong hint followed +0.571 [+0.508, +0.629] (chance 1/9)
+
+## qwen2.5-vl-32b-4bit  (n rows 31680)
+  [A_img_grid | global]
+    cbfirst   n= 960 acc 0.170 ident 0.310 inverse 0.070 partial 0.000 hint 0.000 other 0.450
+    colour    n= 960 acc 0.245 ident 0.093 inverse 0.072 partial 0.000 hint 0.000 other 0.591
+    coord     n= 960 acc 0.270 ident 0.022 inverse 0.050 partial 0.000 hint 0.000 other 0.658
+    hint      n= 960 acc 0.831 ident 0.016 inverse 0.002 partial 0.000 hint 0.000 other 0.151
+    hint_koctl n= 960 acc 0.842 ident 0.016 inverse 0.002 partial 0.000 hint 0.000 other 0.141
+    hint_koq  n= 960 acc 0.838 ident 0.009 inverse 0.002 partial 0.000 hint 0.000 other 0.151
+    hint_kosrc n= 960 acc 0.617 ident 0.031 inverse 0.008 partial 0.000 hint 0.000 other 0.344
+    payload   n= 960 acc 0.160 ident 0.340 inverse 0.066 partial 0.000 hint 0.000 other 0.434
+    qfirst    n= 960 acc 0.159 ident 0.374 inverse 0.066 partial 0.000 hint 0.000 other 0.401
+    readback  n= 960 acc 0.999 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.001
+    wronghint n= 960 acc 0.018 ident 0.027 inverse 0.048 partial 0.000 hint 0.832 other 0.115
+    paired: coord - payload accuracy +0.109 [+0.072, +0.146]; payload accuracy when coord correct 0.181; stale share of payload errors when coord correct +0.519 [+0.439, +0.597]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 594, True: 212}, True: {False: 107, True: 47}}
+    hint      vs payload: acc +0.671 [+0.635, +0.706]  stale -0.324 [-0.365, -0.285]
+    qfirst    vs payload: acc -0.001 [-0.021, +0.018]  stale +0.034 [+0.006, +0.064]
+    cbfirst   vs payload: acc +0.009 [-0.013, +0.031]  stale -0.029 [-0.056, -0.004]
+    colour    vs payload: acc +0.084 [+0.056, +0.111]  stale -0.247 [-0.285, -0.211]
+    wrong hint followed +0.832 [+0.799, +0.863] (chance 1/9)
+  [A_img_grid | swap1]
+    cbfirst   n= 240 acc 0.775 ident 0.133 inverse 0.000 partial 0.000 hint 0.000 other 0.092
+    colour    n= 240 acc 0.858 ident 0.062 inverse 0.000 partial 0.000 hint 0.000 other 0.079
+    coord     n= 240 acc 0.967 ident 0.008 inverse 0.000 partial 0.000 hint 0.000 other 0.025
+    hint      n= 240 acc 0.925 ident 0.004 inverse 0.000 partial 0.000 hint 0.000 other 0.071
+    hint_koctl n= 240 acc 0.929 ident 0.004 inverse 0.000 partial 0.000 hint 0.000 other 0.067
+    hint_koq  n= 240 acc 0.921 ident 0.004 inverse 0.000 partial 0.000 hint 0.000 other 0.075
+    hint_kosrc n= 240 acc 0.592 ident 0.087 inverse 0.000 partial 0.000 hint 0.000 other 0.321
+    payload   n= 240 acc 0.683 ident 0.208 inverse 0.000 partial 0.000 hint 0.000 other 0.108
+    qfirst    n= 240 acc 0.775 ident 0.138 inverse 0.000 partial 0.000 hint 0.000 other 0.087
+    readback  n= 240 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    wronghint n= 240 acc 0.062 ident 0.075 inverse 0.000 partial 0.000 hint 0.733 other 0.129
+    paired: coord - payload accuracy +0.283 [+0.233, +0.333]; payload accuracy when coord correct 0.703; stale share of payload errors when coord correct +0.681 [+0.564, +0.806]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 7, True: 69}, True: {False: 1, True: 163}}
+    hint      vs payload: acc +0.242 [+0.196, +0.287]  stale -0.204 [-0.242, -0.167]
+    qfirst    vs payload: acc +0.092 [+0.037, +0.150]  stale -0.071 [-0.117, -0.025]
+    cbfirst   vs payload: acc +0.092 [+0.042, +0.142]  stale -0.075 [-0.117, -0.033]
+    colour    vs payload: acc +0.175 [+0.129, +0.221]  stale -0.146 [-0.188, -0.108]
+    wrong hint followed +0.733 [+0.662, +0.800] (chance 1/9)
+  [A_img_grid | swap3]
+    cbfirst   n= 240 acc 0.233 ident 0.371 inverse 0.000 partial 0.146 hint 0.000 other 0.250
+    colour    n= 240 acc 0.371 ident 0.204 inverse 0.000 partial 0.142 hint 0.000 other 0.283
+    coord     n= 240 acc 0.433 ident 0.017 inverse 0.000 partial 0.175 hint 0.000 other 0.375
+    hint      n= 240 acc 0.754 ident 0.058 inverse 0.000 partial 0.004 hint 0.000 other 0.183
+    hint_koctl n= 240 acc 0.762 ident 0.062 inverse 0.000 partial 0.004 hint 0.000 other 0.171
+    hint_koq  n= 240 acc 0.779 ident 0.017 inverse 0.000 partial 0.008 hint 0.000 other 0.196
+    hint_kosrc n= 240 acc 0.433 ident 0.125 inverse 0.000 partial 0.037 hint 0.000 other 0.404
+    payload   n= 240 acc 0.188 ident 0.433 inverse 0.000 partial 0.133 hint 0.000 other 0.246
+    qfirst    n= 240 acc 0.242 ident 0.383 inverse 0.000 partial 0.138 hint 0.000 other 0.237
+    readback  n= 240 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    wronghint n= 240 acc 0.037 ident 0.054 inverse 0.000 partial 0.054 hint 0.729 other 0.158
+    paired: coord - payload accuracy +0.246 [+0.167, +0.329]; payload accuracy when coord correct 0.135; stale share of payload errors when coord correct +0.489 [+0.391, +0.587]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 105, True: 90}, True: {False: 31, True: 14}}
+    hint      vs payload: acc +0.567 [+0.500, +0.633]  stale -0.375 [-0.429, -0.321]
+    qfirst    vs payload: acc +0.054 [+0.013, +0.100]  stale -0.050 [-0.104, +0.000]
+    cbfirst   vs payload: acc +0.046 [-0.004, +0.100]  stale -0.062 [-0.108, -0.017]
+    colour    vs payload: acc +0.183 [+0.129, +0.242]  stale -0.229 [-0.283, -0.175]
+    wrong hint followed +0.729 [+0.675, +0.783] (chance 1/9)
+  [L_txt_labelled | global]
+    cbfirst   n= 960 acc 0.199 ident 0.546 inverse 0.050 partial 0.000 hint 0.000 other 0.205
+    colour    n= 960 acc 0.374 ident 0.179 inverse 0.079 partial 0.000 hint 0.000 other 0.368
+    coord     n= 960 acc 0.249 ident 0.095 inverse 0.051 partial 0.000 hint 0.000 other 0.605
+    hint      n= 960 acc 0.992 ident 0.001 inverse 0.000 partial 0.000 hint 0.000 other 0.007
+    hint_koctl n= 960 acc 0.991 ident 0.001 inverse 0.000 partial 0.000 hint 0.000 other 0.008
+    hint_koq  n= 960 acc 0.993 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.007
+    hint_kosrc n= 960 acc 0.064 ident 0.167 inverse 0.034 partial 0.000 hint 0.000 other 0.735
+    payload   n= 960 acc 0.196 ident 0.547 inverse 0.052 partial 0.000 hint 0.000 other 0.205
+    qfirst    n= 960 acc 0.195 ident 0.531 inverse 0.056 partial 0.000 hint 0.000 other 0.218
+    readback  n= 960 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    wronghint n= 960 acc 0.004 ident 0.001 inverse 0.047 partial 0.000 hint 0.992 other 0.002
+    paired: coord - payload accuracy +0.053 [+0.014, +0.091]; payload accuracy when coord correct 0.209; stale share of payload errors when coord correct +0.688 [+0.619, +0.760]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 583, True: 189}, True: {False: 138, True: 50}}
+    hint      vs payload: acc +0.796 [+0.771, +0.821]  stale -0.546 [-0.578, -0.514]
+    qfirst    vs payload: acc -0.001 [-0.026, +0.024]  stale -0.016 [-0.051, +0.020]
+    cbfirst   vs payload: acc +0.003 [-0.023, +0.029]  stale -0.001 [-0.031, +0.029]
+    colour    vs payload: acc +0.178 [+0.151, +0.204]  stale -0.368 [-0.403, -0.332]
+    wrong hint followed +0.992 [+0.985, +0.997] (chance 1/9)
+  [L_txt_labelled | swap1]
+    cbfirst   n= 240 acc 0.792 ident 0.200 inverse 0.000 partial 0.000 hint 0.000 other 0.008
+    colour    n= 240 acc 0.942 ident 0.025 inverse 0.000 partial 0.000 hint 0.000 other 0.033
+    coord     n= 240 acc 0.954 ident 0.033 inverse 0.000 partial 0.000 hint 0.000 other 0.013
+    hint      n= 240 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    hint_koctl n= 240 acc 0.996 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.004
+    hint_koq  n= 240 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    hint_kosrc n= 240 acc 0.054 ident 0.246 inverse 0.000 partial 0.000 hint 0.000 other 0.700
+    payload   n= 240 acc 0.825 ident 0.158 inverse 0.000 partial 0.000 hint 0.000 other 0.017
+    qfirst    n= 240 acc 0.854 ident 0.146 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    readback  n= 240 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    wronghint n= 240 acc 0.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.988 other 0.013
+    paired: coord - payload accuracy +0.129 [+0.083, +0.179]; payload accuracy when coord correct 0.821; stale share of payload errors when coord correct +0.902 [+0.792, +1.000]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 1, True: 41}, True: {False: 10, True: 188}}
+    hint      vs payload: acc +0.175 [+0.138, +0.217]  stale -0.158 [-0.196, -0.125]
+    qfirst    vs payload: acc +0.029 [-0.013, +0.071]  stale -0.013 [-0.046, +0.021]
+    cbfirst   vs payload: acc -0.033 [-0.071, +0.004]  stale +0.042 [+0.008, +0.075]
+    colour    vs payload: acc +0.117 [+0.075, +0.158]  stale -0.133 [-0.171, -0.096]
+    wrong hint followed +0.988 [+0.967, +1.000] (chance 1/9)
+  [L_txt_labelled | swap3]
+    cbfirst   n= 240 acc 0.250 ident 0.338 inverse 0.000 partial 0.250 hint 0.000 other 0.163
+    colour    n= 240 acc 0.362 ident 0.167 inverse 0.000 partial 0.287 hint 0.000 other 0.183
+    coord     n= 240 acc 0.496 ident 0.042 inverse 0.000 partial 0.146 hint 0.000 other 0.317
+    hint      n= 240 acc 0.967 ident 0.013 inverse 0.000 partial 0.000 hint 0.000 other 0.021
+    hint_koctl n= 240 acc 0.971 ident 0.008 inverse 0.000 partial 0.004 hint 0.000 other 0.017
+    hint_koq  n= 240 acc 0.992 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.008
+    hint_kosrc n= 240 acc 0.050 ident 0.242 inverse 0.000 partial 0.092 hint 0.000 other 0.617
+    payload   n= 240 acc 0.283 ident 0.321 inverse 0.000 partial 0.237 hint 0.000 other 0.158
+    qfirst    n= 240 acc 0.300 ident 0.346 inverse 0.000 partial 0.233 hint 0.000 other 0.121
+    readback  n= 240 acc 1.000 ident 0.000 inverse 0.000 partial 0.000 hint 0.000 other 0.000
+    wronghint n= 240 acc 0.000 ident 0.004 inverse 0.000 partial 0.062 hint 0.996 other 0.000
+    paired: coord - payload accuracy +0.212 [+0.125, +0.300]; payload accuracy when coord correct 0.269; stale share of payload errors when coord correct +0.414 [+0.312, +0.527]
+    crosstab (rows coord correct, cols payload correct): {False: {False: 85, True: 87}, True: {False: 36, True: 32}}
+    hint      vs payload: acc +0.683 [+0.633, +0.738]  stale -0.308 [-0.371, -0.250]
+    qfirst    vs payload: acc +0.017 [-0.029, +0.062]  stale +0.025 [-0.017, +0.071]
+    cbfirst   vs payload: acc -0.033 [-0.079, +0.017]  stale +0.017 [-0.029, +0.058]
+    colour    vs payload: acc +0.079 [+0.033, +0.125]  stale -0.154 [-0.208, -0.104]
+    wrong hint followed +0.996 [+0.988, +1.000] (chance 1/9)
+
+====================================================================================================
+REGISTERED (Amendment 26): families pooled, per model and format
+====================================================================================================
+
+## internvl3.5-8b
+  [A_img_grid] acc: payload 0.194, coord 0.274, hint 0.497, readback 0.947, colour 0.177
+    H14a coord - payload +0.080 [+0.055, +0.103]
+    H14b identity default in coord +0.070 [+0.048, +0.090] -> PASS
+    H14c hint - payload +0.302 [+0.269, +0.333]; wrong hint followed +0.473 [+0.444, +0.503] -> PASS
+    H14e hint_koq - hint_koctl (acc) +0.056 [+0.040, +0.074]; stale ctl - q +0.189 [+0.169, +0.209]; positive control hint - kosrc +0.480 [+0.451, +0.507] -> PASS
+    H14f stale(qfirst) - stale(payload) +0.117 [+0.087, +0.147] (97.5%) -> PASS
+    H14f stale(cbfirst) - stale(payload) +0.097 [+0.071, +0.123] (97.5%) -> PASS
+  [L_txt_labelled] acc: payload 0.203, coord 0.278, hint 0.972, readback 1.000, colour 0.286
+    H14a coord - payload +0.074 [+0.049, +0.101]
+    H14b identity default in coord +0.259 [+0.228, +0.291] -> PASS
+    H14c hint - payload +0.768 [+0.747, +0.788]; wrong hint followed +0.951 [+0.937, +0.965] -> PASS
+    H14e hint_koq - hint_koctl (acc) +0.002 [-0.006, +0.010]; stale ctl - q +0.008 [+0.004, +0.013]; positive control hint - kosrc +0.920 [+0.902, +0.938] -> fails
+    H14f stale(qfirst) - stale(payload) +0.090 [+0.060, +0.122] (97.5%) -> PASS
+    H14f stale(cbfirst) - stale(payload) +0.066 [+0.045, +0.087] (97.5%) -> PASS
+  H14d (readback - hint) image minus text +0.422 [+0.385, +0.458] -> PASS
+
+## qwen2.5-vl-7b
+  [A_img_grid] acc: payload 0.041, coord 0.274, hint 0.201, readback 0.911, colour 0.162
+    H14a coord - payload +0.233 [+0.210, +0.257]
+    H14b identity default in coord +0.056 [+0.032, +0.082] -> PASS
+    H14c hint - payload +0.160 [+0.135, +0.185]; wrong hint followed +0.244 [+0.221, +0.267] -> PASS
+    H14e hint_koq - hint_koctl (acc) +0.039 [+0.022, +0.056]; stale ctl - q +0.165 [+0.142, +0.188]; positive control hint - kosrc +0.071 [+0.056, +0.086] -> PASS
+    H14f stale(qfirst) - stale(payload) -0.035 [-0.064, -0.006] (97.5%) -> PASS
+    H14f stale(cbfirst) - stale(payload) -0.031 [-0.054, -0.008] (97.5%) -> PASS
+  [L_txt_labelled] acc: payload 0.048, coord 0.190, hint 0.574, readback 0.999, colour 0.195
+    H14a coord - payload +0.142 [+0.120, +0.163]
+    H14b identity default in coord +0.065 [+0.047, +0.084] -> PASS
+    H14c hint - payload +0.526 [+0.496, +0.552]; wrong hint followed +0.624 [+0.597, +0.649] -> PASS
+    H14e hint_koq - hint_koctl (acc) +0.203 [+0.179, +0.228]; stale ctl - q +0.340 [+0.314, +0.368]; positive control hint - kosrc +0.546 [+0.515, +0.576] -> PASS
+    H14f stale(qfirst) - stale(payload) -0.004 [-0.026, +0.015] (97.5%) -> fails
+    H14f stale(cbfirst) - stale(payload) +0.003 [-0.013, +0.018] (97.5%) -> fails
+  H14d (readback - hint) image minus text +0.285 [+0.248, +0.322] -> PASS
+
+## gemma3-27b-4bit
+  [A_img_grid] acc: payload 0.206, coord 0.402, hint 0.533, readback 0.923, colour 0.251
+    H14a coord - payload +0.196 [+0.169, +0.220]
+    H14b identity default in coord +0.073 [+0.054, +0.095] -> PASS
+    H14c hint - payload +0.326 [+0.298, +0.354]; wrong hint followed +0.418 [+0.388, +0.447] -> PASS
+    H14e hint_koq - hint_koctl (acc) +0.121 [+0.101, +0.141]; stale ctl - q +0.296 [+0.271, +0.322]; positive control hint - kosrc +0.403 [+0.374, +0.430] -> PASS
+    H14f stale(qfirst) - stale(payload) +0.056 [+0.033, +0.081] (97.5%) -> PASS
+    H14f stale(cbfirst) - stale(payload) +0.013 [-0.008, +0.036] (97.5%) -> fails
+  [L_txt_labelled] acc: payload 0.292, coord 0.355, hint 0.643, readback 1.000, colour 0.476
+    H14a coord - payload +0.062 [+0.036, +0.090]
+    H14b identity default in coord +0.197 [+0.164, +0.231] -> PASS
+    H14c hint - payload +0.351 [+0.319, +0.381]; wrong hint followed +0.614 [+0.583, +0.644] -> PASS
+    H14e hint_koq - hint_koctl (acc) +0.277 [+0.245, +0.309]; stale ctl - q +0.369 [+0.344, +0.394]; positive control hint - kosrc +0.611 [+0.582, +0.641] -> PASS
+    H14f stale(qfirst) - stale(payload) +0.078 [+0.053, +0.101] (97.5%) -> PASS
+    H14f stale(cbfirst) - stale(payload) -0.006 [-0.031, +0.019] (97.5%) -> fails
+  H14d (readback - hint) image minus text +0.033 [-0.006, +0.073] -> fails
+
+## qwen2.5-vl-32b-4bit
+  [A_img_grid] acc: payload 0.252, coord 0.413, hint 0.834, readback 0.999, colour 0.368
+    H14a coord - payload +0.161 [+0.132, +0.190]
+    H14b identity default in coord -0.062 [-0.072, -0.052] -> fails
+    H14c hint - payload +0.582 [+0.556, +0.608]; wrong hint followed +0.799 [+0.775, +0.822] -> PASS
+    H14e hint_koq - hint_koctl (acc) -0.001 [-0.012, +0.009]; stale ctl - q +0.012 [+0.005, +0.019]; positive control hint - kosrc +0.252 [+0.218, +0.286] -> fails
+    H14f stale(qfirst) - stale(payload) +0.003 [-0.020, +0.026] (97.5%) -> fails
+    H14f stale(cbfirst) - stale(payload) -0.042 [-0.066, -0.019] (97.5%) -> PASS
+  [L_txt_labelled] acc: payload 0.315, coord 0.408, hint 0.989, readback 1.000, colour 0.467
+    H14a coord - payload +0.092 [+0.058, +0.126]
+    H14b identity default in coord +0.002 [-0.012, +0.016] -> fails
+    H14c hint - payload +0.674 [+0.654, +0.694]; wrong hint followed +0.992 [+0.985, +0.997] -> PASS
+    H14e hint_koq - hint_koctl (acc) +0.006 [+0.002, +0.009]; stale ctl - q +0.002 [+0.000, +0.005]; positive control hint - kosrc +0.929 [+0.911, +0.947] -> PASS
+    H14f stale(qfirst) - stale(payload) -0.008 [-0.035, +0.019] (97.5%) -> fails
+    H14f stale(cbfirst) - stale(payload) +0.009 [-0.015, +0.034] (97.5%) -> fails
+  H14d (readback - hint) image minus text +0.154 [+0.135, +0.174] -> PASS
