@@ -1,21 +1,23 @@
-# Session handoff — LVR @ WACV 2027 paper (state at Tue 6 Oct 2026, 22:40 IST)
+# Session handoff — LVR @ WACV 2027 paper (state at Wed 7 Oct 2026, 00:45 IST)
 
 Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HANDOFF.md and continue."
 
 ## 0. First five minutes in a new session
 1. `cd /home/vasu/Desktop/lvr && git log --oneline | head -15 && git status --short` (expect clean apart from untracked
    smoke files; last commits are the escape-sprint checkpoint, 6 Oct afternoon).
-2. `PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py | tail -3` — expect **311 / 311 numeric checks pass**.
+2. `PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py | tail -3` — expect **422 / 422 numeric checks pass**.
 3. `tail -2 logs/runner.log` — the queue is stopped (`jobs/STOP` present); GPU idle. P15 (Amendment 27) ran 16:28–19:06
-   IST through the runner (jobs `107_p15_*`), all steps exit 0.
+   IST through the runner (jobs `107_p15_*`), all steps exit 0; P16 (Amendment 28) ran 22:56–00:03 IST (jobs
+   `108_p16_*`), all exit 0.
 4. Read this file, then `docs/ESCAPE_SPRINT.md` (running log of the 6 Oct afternoon sprint, C12–C16, G1), then
    `docs/NOVELTY_SPRINT.md` and the end of `docs/PROGRESS.md`. Do not re-run experiments "to check": every result is
    committed, and P13/P14 have validators (P15 has `analysis/p15_validate.py`).
-5. Ask the user the open decisions in §6 before touching the paper.
+5. The main draft (6–7 Oct night) already contains P15 and P16; read `docs/POSITIONING.md` for the framing and §6.
 
 ## 1. Who, what, where
 - User: vasu (vasumahajan343@gmail.com), works in IST. Archival 8-page paper for the LVR workshop @ WACV 2027.
-- Title: **From State Update to Stale Lookup: Diagnosing Silent State Tracking in Vision-Language Models**.
+- Title (changed 6 Oct night): **Re-addressing, Not Updating: Stale and Over-Updated Answers in Vision-Language
+  Models** (previously "From State Update to Stale Lookup: Diagnosing Silent State Tracking in VLMs").
 - Repo: `/home/vasu/Desktop/lvr` (GitHub `Vasu-M007/LVR-WACV-WORKSHOP-2027`, branch `main`), on a GCP a2-highgpu-1g
   VM (1× A100 40 GB; one model on the GPU at a time).
 - Deadlines: story freeze Tue 6 Oct 12:00 IST (**passed**); target submission **Fri 9 Oct 18:00 IST**; hard deadline
@@ -45,15 +47,21 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
   `pdflatex main && bibtex main && pdflatex main && pdflatex main`, then the same for `supplementary` (needs `main.aux`).
 - **Page limit is exactly met**: the body (through the Conclusion) ends at the bottom of page 8; references start on
   page 9. Check with `pdftotext -f 9 -l 9 -layout main.pdf - | head` (must start with References). Any addition needs
-  an equal cut. main.pdf = 10 pages, supplementary.pdf = 10 pages, both build with 0 errors.
-- Outline: 1 Intro · 2 Related work (incl. "Imagined transformations": Wang et al. 2606.07641, MindEdit-Bench 2607.00491)
-  · 3 Task and protocol · 4 Behaviour (4.1 stale errors; 4.2 image–text sign flip) · 5 Mechanism (5.1 knockouts;
-  5.2 address via interchange, Table 2, Fig. 6; 5.3 default address; **5.4 one global operation, Table 3**; 5.5 photos
-  and query position) · 6 Written reasoning · 7 Discussion and limitations · 8 Conclusion.
+  an equal cut (about two lines of slack left). main.pdf = 10 pages, supplementary.pdf = 16 pages, both build with
+  0 errors and 0 undefined references.
+- Outline: 1 Intro · 2 Related work (state tracking; **Binding**: Feng, Dai, Saravanan, Assouel, Kang, Campbell, Xu
+  (InstaBind-Lite), Haputhanthri, Kahneman object files; VLM reading; images vs text + imagined transformations; LVR)
+  · 3 Task and protocol · 4 Behaviour (4.1 stale errors, with a "Written reasoning" paragraph; 4.2 image–text sign flip)
+  · 5 Mechanism (5.1 knockouts; 5.2 address via interchange, Table 2, Fig. 4 at 0.78 width; 5.3 default address;
+  5.4 one global operation; 5.5 photos and query position) · **6 Over-updates (P15 + P16, Table 3)** · 7 Discussion and
+  limitations · 8 Conclusion. Moved to the supplement to make room: Fig. paint (now S-fig), Fig. sign flip, the P13
+  summary table, the "earlier colour" error share, P13 colour-word accuracy.
 - Tables come from `figures/make_tables.py` → `figures/table_*.tex`; copy into `paper/` with minus signs typeset:
   `sed -E 's/(^| )-([0-9])/\1$-$\2/g' ../figures/table_p13.tex > table_p13.tex`.
 - `paper/verify_paper.py` recomputes every number in main.tex, Figure 1 and key supplement numbers from raw results:
-  311/311. Extend it whenever a number is added.
+  422/422 (P15 and P16 blocks recompute from raw rows; `intex` checks that each new range appears in the text).
+  Extend it whenever a number is added. P15/P16 tables: `figures/make_table_p15.py` (main Table 3),
+  `figures/make_table_s_p15.py` (supplement), `paper/table_s_p16.tex` (written from results/p16_registered.json).
 - Supplement fix already applied: `\let\cref\relax` before `\externaldocument[M-]{main}`.
 
 ## 4. What the paper claims (one line each; numbers are in the paper and verified)
@@ -78,7 +86,7 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
   520–579 (P14). Escape-sprint pilots (practice only, not for claims): grids 0–19 and 900–919, people/box sets 0–59,
   COCO val photos 0–101. **Used by P15 (Amendment 27): feature grids 580–619, photo-frame
   grids 640–679, people and box sets 1000–1119; fresh COCO photos in `experiments/escape/coco_candidates_train.json`.
-  Next free grid block after that: 680+.**
+  Used by P16 (Amendment 28): feature grids 680–719. Next free grid block: 720+.**
 - Models and prefills: `internvl3.5-8b` "Answer: **", `qwen2.5-vl-7b` "Answer:", `gemma3-27b-4bit` "Answer: **",
   `qwen2.5-vl-32b-4bit` "Answer: **".
 - Results: `results/<model>/*.jsonl` (committed); reports `results/phase2_report.txt`, `results/p13_report.txt`,
@@ -105,9 +113,17 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
   the 32B grid text, Gemma/32B photo text, images except InternVL), no new conjunctions H27f (2/4), possessions boundary
   H27i (3/4; the 7B leaks). Claim allowed: "over-update" (not "feature-blind"). Killed candidates: C12, C13, C14, C15,
   G1 (behaviour only).
-- **Second open decision:** whether P15 enters the paper (proposed: new §5.4 "The address points to whole objects",
-  one table, about a third of a page of cuts; option of a new title such as "Re-pointing, Not Updating") or the
-  supplement. Not applied; the paper and verifier are unchanged (311/311).
+- **Decided by the user's request for the main draft (6 Oct night):** P15 is in the paper as §6 with Table 3; P14 is in
+  the supplement (paragraph + registration row 26); title changed (above).
+- **P16 (Amendment 28; registered 22:55 IST = 9afdbfb, pushed 22:55:59, first data 22:56:35; label fix c3cced8):**
+  interchange on over-updates, fresh feature grids 680–719, labelled text, codes, four models. Validator: 78,720 rows,
+  0 errors. All registered tests pass in all four: positive control; H28a (one-feature source asked about the
+  untouched feature carries the partner's address: +0.23/+0.45/+0.40/+0.38 over a control source, at 0.6–0.8 depth);
+  H28b (address, not content); H28c (over-updating vs correct sources +0.28 to +0.48). Over-updating sources move
+  targets about as much as sources whose feature really moved. Exploratory (post hoc, disclosed): same-item coupling in
+  P15 (over-update 0.44–0.79 when the moved feature is right, 0.00–0.15 when stale), `results/p15_coupling.json`.
+- External "novelty positioning" workflow evaluated: `docs/POSITIONING.md` (what was used and not, collision table,
+  claim labels, must-not-claim list, verdict MODERATE, stronger with P16).
 
 ## 7. Infrastructure cheat-sheet
 - Environment: `cd /home/vasu/Desktop/lvr; export HF_HOME=$PWD/hf_cache PYTHONPATH=$PWD TRANSFORMERS_VERBOSITY=error
@@ -140,14 +156,11 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
   the positive control fails; use pixel-level masking instead.
 
 ## 9. Next steps
-0. Ask the user the P15 paper decision (§6). If yes: write §5.4 + table from `results/p15_registered.json`, add
-   registration row 27 to the supplement, extend `paper/verify_paper.py`, cut to keep the body on page 8.
-1. Ask the user: P14 into the supplement (and §5.3 sentence) — yes/no. If yes: add a P14 paragraph + table generated
-   from `results/p14_registered.json`, registration row 26 (+ integrity note) in `tab:s-reg`, verifier checks; rebuild;
-   keep page 8.
-2. Small supplement fix to propose: the grid-block table (`supplementary.tex`, around line 100) lacks P13 (460–519)
-   and, if added, P14 (520–579).
-3. Co-author read: abstract, intro findings, §5.2–5.4, Tables 2–3, Fig. 1(b), Fig. 6.
-4. Pre-submission checklist: anonymity (no names, repo URL, hashes, acknowledgements), WACV kit compliance, every
+0. Done 6–7 Oct night: P15 in the paper (§6, Table 3), P14 and P16 in the supplement and registration log (rows 26–28),
+   grid-block table completed (P13–P16), literature refined (binding paragraph), title changed, verifier 422/422.
+1. Co-author read of the new draft: title, abstract, intro findings (v) and contributions, §2 "Binding", §6 and Table 3,
+   §7 discussion; supplement P15/P16/P14 paragraphs and Tables S6–S7. Decide whether to keep the new title.
+2. Optional (needs space): Figure 1 has no over-update panel; a small (d) panel would need a cut elsewhere.
+3. Pre-submission checklist: anonymity (no names, repo URL, hashes, acknowledgements), WACV kit compliance, every
    citation verified, verifier passes, supplement builds, body ends on page 8; submit on OpenReview by Fri 9 Oct 18:00 IST.
-5. After the deadline: revoke the HF token; stop the VM.
+4. After the deadline: revoke the HF token; stop the VM.

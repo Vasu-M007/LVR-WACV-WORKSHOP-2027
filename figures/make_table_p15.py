@@ -1,0 +1,55 @@
+"""Table for the over-update section (P15, amendment 27; P16, amendment 28; coupling, exploratory).
+Reads results/p15_registered.json, results/<model>/esc_featctl_conf.jsonl, results/p15_coupling.json and, if present,
+results/p16_registered.json. Writes figures/table_p15.tex (copy into paper/ with typeset minus signs)."""
+import json
+import os
+
+MODELS = ["internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-4bit", "qwen2.5-vl-32b-4bit"]
+R = json.load(open("results/p15_registered.json"))
+C = json.load(open("results/p15_coupling.json"))
+P16 = json.load(open("results/p16_registered.json")) if os.path.exists("results/p16_registered.json") else None
+f2 = lambda x: f"{x:.2f}".replace("0.", ".", 1) if x >= 0 else f"-{-x:.2f}".replace("0.", ".", 1)
+s2 = lambda x: ("+" if x >= 0 else "") + f2(x)
+
+
+def task(key):
+    out = []
+    for m in MODELS:
+        d = R[m][key]
+        leak, moved = d["leak"][0], d["moved"][0]
+        cell = (f"\\textbf{{{f2(leak)}}}" if d["measurable"] and d["b_pass"] else f2(leak)) + f"/{f2(moved)}"
+        out.append(cell if d["measurable"] else f"({cell})")
+    return out
+
+
+def ko():
+    out = []
+    for m in MODELS:
+        K = [json.loads(l) for l in open(f"results/{m}/esc_featctl_conf.jsonl")]
+        K = [r for r in K if r["part"] == "ko" and not r["changed"]]
+        mean = lambda arm: sum(r["leak"] for r in K if r["arm"] == arm) / sum(r["arm"] == arm for r in K)
+        out.append(f"{f2(mean('ko_control'))}$\\to${f2(mean('ko_partner'))}")
+    return out
+
+
+rows = [("\\multicolumn{5}{l}{\\emph{over-update / moved feature correct (one exchange)}}", None),
+        ("grid, text", task("grid L")), ("grid, image", task("grid A")), ("boxes, text", task("boxes")),
+        ("framed photos, text", task("photo L")), ("framed photos, image", task("photo A")),
+        ("\\midrule\\multicolumn{5}{l}{\\emph{grid, text}}", None),
+        ("partner entry hidden", ko()),
+        ("``changed?'' $\\to$ no", [f2(R[m]["H27d"]["est"][0]) for m in MODELS]),
+        ("re-addressed / stale\\expl", [f"{f2(C[m]['all_correct']['est'])}/{f2(C[m]['all_stale']['est'])}" for m in MODELS]),
+        ("possessions $-$ bystander", [s2(R[m]["H27i"]["est"][0]) for m in MODELS])]
+if P16:
+    def p16(m):
+        d = P16[m]
+        best = max(d["by_layer"].values(), key=lambda v: v["H28a_lk_minus_sf"][0])
+        return s2(best["H28a_lk_minus_sf"][0]) + ("" if d["H28a"] else "$^\\times$")
+    rows.append(("interchange: address\\reg", [p16(m) for m in MODELS]))
+lines = ["\\begin{tabular}{@{}l@{\\hspace{4pt}}cccc@{}}", "\\toprule",
+         " & InternVL & 7B & Gemma & 32B \\\\", "\\midrule"]
+for name, vals in rows:
+    lines.append(name + " \\\\" if vals is None else name + " & " + " & ".join(vals) + " \\\\")
+lines += ["\\bottomrule", "\\end{tabular}"]
+open("figures/table_p15.tex", "w").write("\n".join(lines) + "\n")
+print("\n".join(lines))

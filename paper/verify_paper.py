@@ -589,8 +589,150 @@ for m in ("IVL", "GEM"):
 assert p13s("GEM", A_, "knockout")["H13e"]["pass"] and p13s("GEM", A_, "knockout")["H13f"]["pass"]
 assert not any(p13s(m, A_, "knockout")[h]["pass"] for m in ("IVL", "7B") for h in ("H13e", "H13f"))
 
+
+# --------------------------------------------------------------------------------------------- P15 over-updates
+import random as _random
+from experiments.escape.boxes_swap import COLS as _BCOLS, KINDS as _BKINDS
+from experiments.escape.people_swap import NAMES as _PN, HATS as _PH, PETS as _PP
+
+
+def _rows(m, f):
+    return [json.loads(l) for l in open(f"{R}/{MOD[m]}/{f}.jsonl")]
+
+
+def _present(task, st, feat):
+    g = _random.Random(f"{task}-{st}")
+    if task == "people":
+        g.sample(_PN, 4)
+        return {"hat": set(g.sample(_PH, 4)), "pet": set(g.sample(_PP, 4))}[feat]
+    return {"color": set(g.sample(_BCOLS, 4)), "kind": set(g.sample(_BKINDS, 4))}[feat]
+
+
+def p15(m, f, ops, cond=None, task="grid"):
+    """(leak, moved, readback, bystander) of one arm, one operation, recomputed from the raw rows."""
+    rs = [r for r in _rows(m, f) if cond is None or r.get("cond") == cond]
+    one = [r for r in rs if r.get("depth", "n1") == "n1" and r["op"] in ops]
+    unt = [r for r in one if not r["changed"]]
+    chg = [r for r in one if r["changed"]]
+    rb = [r for r in rs if r.get("depth") == "readback" or r["op"] in ("readback", "none")]
+    if task in ("grid", "photo"):
+        by = [float(r["pred"] not in (r["orig"], r["partner"], r["target"])) / 7 for r in unt]
+    else:
+        by = []
+        for r in unt:
+            pres = _present(task, r["set"], r["feat"]) - {r["orig"], r["partner"], r["target"]}
+            by.append(float(r["pred"] in pres) / max(len(pres), 1))
+    mean = lambda x: float(np.mean(x)) if len(x) else float("nan")
+    return mean([r["leak"] for r in unt]), mean([r["correct"] for r in chg]), mean([r["correct"] for r in rb]), mean(by)
+
+
+M4 = ("IVL", "7B", "GEM", "32B")
+gL = {m: p15(m, "esc_feature_conf", ("col", "shp"), "L") for m in M4}
+gA = {m: p15(m, "esc_feature_conf", ("col", "shp"), "A") for m in M4}
+bx = {m: p15(m, "esc_boxes_conf", ("col", "knd"), task="boxes") for m in M4}
+pL = {m: p15(m, "esc_photoframe_conf", ("frm", "pho"), "L", "photo") for m in M4}
+pA = {m: p15(m, "esc_photoframe_conf", ("frm", "pho"), "A", "photo") for m in M4}
+pp = {m: p15(m, "esc_people_conf", ("hat", "pet"), task="people") for m in M4}
+check("P15 grid text leak min", "0.40", min(v[0] for v in gL.values()))
+check("P15 grid text leak max", "0.58", max(v[0] for v in gL.values()))
+check("P15 grid text bystander max", "0.01", max(v[3] for v in gL.values()))
+check("P15 grid image leak min (measurable)", "0.22", min(gA[m][0] for m in ("IVL", "GEM", "32B")))
+check("P15 grid image leak max", "0.40", max(gA[m][0] for m in ("IVL", "GEM", "32B")))
+assert gA["7B"][1] < 0.25 and all(gA[m][1] >= 0.25 for m in ("IVL", "GEM", "32B"))   # measurability
+check("P15 readback min", "0.89", min(min(gL[m][2], gA[m][2]) for m in M4))
+check("P15 readback max", "1.00", max(max(gL[m][2], gA[m][2]) for m in M4))
+check("P15 boxes leak min", "0.37", min(v[0] for v in bx.values()))
+check("P15 boxes leak max", "0.61", max(v[0] for v in bx.values()))
+check("P15 photo text leak min", "0.29", min(v[0] for v in pL.values()))
+check("P15 photo text leak max", "0.50", max(v[0] for v in pL.values()))
+check("P15 photo image leak min", "0.09", min(v[0] for v in pA.values()))
+check("P15 photo image leak max", "0.40", max(v[0] for v in pA.values()))
+check("P15 bystander max, all arms (caption)", "0.05", max(v[3] for d in (gL, gA, bx, pL, pA) for v in d.values()))
+check("P15 people 7B leak - bystander", "+0.14", pp["7B"][0] - pp["7B"][3])
+for m in ("IVL", "GEM", "32B"):
+    check(f"P15 people {m} leak - bystander (<= 0.01)", "0.01", max(0.01, pp[m][0] - pp[m][3]))
+for name, d, i in (("grid text", gL, 0), ("grid image", gA, 1), ("boxes", bx, 2), ("photo text", pL, 3), ("photo image", pA, 4)):
+    for m in M4:   # every cell of Table 3 (top)
+        check(f"P15 table {name} {m} leak", f"{d[m][0]:.2f}", d[m][0]); check(f"P15 table {name} {m} moved", f"{d[m][1]:.2f}", d[m][1])
+w3 = {m: [r for r in _rows(m, "esc_feature_conf") if r["cond"] == "L" and r["depth"] == "n3" and r["op"] in ("col", "shp")] for m in M4}
+check("P15 three ops moved min", "0.02", min(np.mean([r["correct"] for r in w3[m] if r["changed"]]) for m in M4))
+check("P15 three ops moved max", "0.33", max(np.mean([r["correct"] for r in w3[m] if r["changed"]]) for m in M4))
+check("P15 three ops leak min", "0.01", min(np.mean([r["leak"] for r in w3[m] if not r["changed"]]) for m in M4))
+check("P15 three ops leak max", "0.07", max(np.mean([r["leak"] for r in w3[m] if not r["changed"]]) for m in M4))
+wd = {m: p15(m, "esc_feature_word_conf", ("col", "shp"), "L") for m in M4}
+check("P15 word leak min", "0.25", min(v[0] for v in wd.values()))
+check("P15 word leak max", "0.79", max(v[0] for v in wd.values()))
+ctl = {m: _rows(m, "esc_featctl_conf") for m in M4}
+probe = {m: np.mean([r["correct"] for r in ctl[m] if r["part"] == "probe" and not r["changed"]]) for m in M4}
+check("P15 probe min", "0.94", min(probe.values())); check("P15 probe max", "1.00", max(probe.values()))
+for m in M4:
+    check(f"P15 table probe {m}", f"{probe[m]:.2f}", probe[m])
+kc = {m: np.mean([r["leak"] for r in ctl[m] if r["part"] == "ko" and r["arm"] == "ko_control" and not r["changed"]]) for m in M4}
+kp = {m: np.mean([r["leak"] for r in ctl[m] if r["part"] == "ko" and r["arm"] == "ko_partner" and not r["changed"]]) for m in M4}
+check("P15 KO control leak min", "0.53", min(kc.values())); check("P15 KO control leak max", "0.73", max(kc.values()))
+check("P15 KO partner leak min", "0.00", min(kp.values())); check("P15 KO partner leak max", "0.04", max(kp.values()))
+mn = {m: np.mean([r["leak"] for r in _rows(m, "esc_featmention_conf")]) for m in M4}
+check("P15 mention max", "0.002", max(mn.values()))
+nv = {}
+for m in M4:
+    rr = [r for r in _rows(m, "esc_featnovel_conf") if not r["changed"]]
+    nv[m] = np.mean([r["correct"] for r in rr if r["op"].endswith("novel")]) - np.mean([r["correct"] for r in rr if r["op"].endswith("exist")])
+check("P15 novel - existing min", "+0.21", min(nv.values())); check("P15 novel - existing max", "+0.63", max(nv.values()))
+CP = json.load(open(f"{R}/p15_coupling.json"))
+check("P15 coupling correct min", "0.44", min(CP[MOD[m]]["all_correct"]["est"] for m in M4))
+check("P15 coupling correct max", "0.79", max(CP[MOD[m]]["all_correct"]["est"] for m in M4))
+check("P15 coupling stale min", "0.00", min(CP[MOD[m]]["all_stale"]["est"] for m in M4))
+check("P15 coupling stale max", "0.15", max(CP[MOD[m]]["all_stale"]["est"] for m in M4))
+# coupling recomputed from the raw rows (independent of p15_coupling.py)
+for m in M4:
+    items = {}
+    for r in _rows(m, "esc_feature_conf"):
+        if r["cond"] == "L" and r["depth"] == "n1" and r["op"] in ("col", "shp"):
+            items.setdefault((r["grid"], tuple(r["net"]), r["q"], r["op"]), {})[r["feat"]] = r
+    mv = {"col": "color", "shp": "shape"}
+    c_ = [v["shape" if k[3] == "col" else "color"]["leak"] for k, v in items.items() if v[mv[k[3]]]["correct"]]
+    check(f"P15 coupling raw {m}", f"{CP[MOD[m]]['all_correct']['est']:.3f}", float(np.mean(c_)))
+
+
+# --------------------------------------------------------------------------------------------- P16 interchange on over-updates
+P16J = json.load(open(f"{R}/p16_registered.json"))
+
+
+def p16(m):
+    rows = _rows(m, "esc_p16_conf")
+    tg = [r for r in rows if not r["stype"].startswith("source")]
+    none = {r["id"].rsplit("|", 2)[0]: r for r in tg if r["stype"] == "none"}
+    L = int(max(P16J[MOD[m]]["by_layer"].items(), key=lambda kv: kv[1]["H28a_lk_minus_sf"][0])[0])
+    def eff(st, cond=lambda r: True):
+        d = [int(r["partner"]) - int(none[r["id"].rsplit("|", 2)[0]]["partner"]) for r in tg
+             if r["stype"] == st and r["layer"] == L and cond(r)]
+        return float(np.mean(d))
+    acc = float(np.mean([r["correct"] for r in none.values()]))
+    return dict(L=L, depth=L / tg[0]["n_layers"], a=eff("lk") - eff("sf"), over=eff("lk", lambda r: r["s_leak"]),
+                corr=eff("lk", lambda r: r["s_correct"]), mv=eff("mv", lambda r: r["s_correct"]), acc=acc,
+                last=[eff(st) for st in ("ob", "sf", "lk")] if False else None)
+
+
+P16V = {m: p16(m) for m in M4}
+assert all(P16J[MOD[m]][h] for m in M4 for h in ("measurable", "H28a", "H28b", "H28c"))
+check("P16 H28a min", "+0.23", min(v["a"] for v in P16V.values())); check("P16 H28a max", "+0.45", max(v["a"] for v in P16V.values()))
+for m in M4:
+    check(f"P16 table H28a {m}", f"{P16J[MOD[m]]['by_layer'][str(P16V[m]['L'])]['H28a_lk_minus_sf'][0]:+.2f}", P16V[m]["a"])
+check("P16 depth min", "0.6", min(v["depth"] for v in P16V.values())); check("P16 depth max", "0.8", max(v["depth"] for v in P16V.values()))
+check("P16 over-updated min", "+0.44", min(v["over"] for v in P16V.values())); check("P16 over-updated max", "+0.65", max(v["over"] for v in P16V.values()))
+check("P16 moved min", "+0.40", min(v["mv"] for v in P16V.values())); check("P16 moved max", "+0.68", max(v["mv"] for v in P16V.values()))
+check("P16 H28c min", "+0.28", min(v["over"] - v["corr"] for v in P16V.values()))
+check("P16 H28c max", "+0.48", max(v["over"] - v["corr"] for v in P16V.values()))
+check("P16 correct sources min", "+0.11", min(v["corr"] for v in P16V.values())); check("P16 correct sources max", "+0.29", max(v["corr"] for v in P16V.values()))
+check("P16 no-patch acc min", "0.96", min(v["acc"] for v in P16V.values())); check("P16 no-patch acc max", "1.00", max(v["acc"] for v in P16V.values()))
+for m, o, mv in (("IVL", "+0.44", "+0.40"), ("7B", "+0.65", "+0.68"), ("GEM", "+0.59", "+0.68"), ("32B", "+0.63", "+0.68")):
+    check(f"P16 supp over-updated {m}", o, P16V[m]["over"]); check(f"P16 supp moved {m}", mv, P16V[m]["mv"])
+
 # --------------------------------------------------------------------------------------------- text snippets
-for s in ["$+0.218$ $[+0.180, +0.260]$"]:
+for s in ["$+0.218$ $[+0.180, +0.260]$", "0.40--0.58", "0.37--0.61", "0.29--0.50", "0.09--0.40", "0.44--0.79",
+          "0.00--0.15", "$+0.23$ to $+0.45$", "$+0.44$ to $+0.65$", "$+0.40$ to $+0.68$", "$+0.28$ to $+0.48$",
+          "0.53--0.73", "0.00--0.04", "$+0.21$ to $+0.63$", "0.94--1.00", "0.89--1.00", "0.25--0.79", "0.02--0.33",
+          "0.01--0.07", "0.22--0.40", "$+0.11$ to $+0.29$", "0.6--0.8 of depth", "at most 0.002", "($+0.14$ above"]:
     intex(s)
 
 print(f"{sum(c[3] for c in checks)} / {len(checks)} numeric checks pass")

@@ -1,4 +1,4 @@
-\begin{thebibliography}{2}
+\begin{thebibliography}{3}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -18,5 +18,12 @@ Jeremy Howard.
 \newblock {Imagenette}: A subset of 10 easily classified classes from
   {ImageNet}.
 \newblock \url{https://github.com/fastai/imagenette}, 2019.
+
+\bibitem[Li et~al.(2025)Li, Sun, Liu, Wang, Wu, Yu, Chen, Barsoum, Chen, and
+  Liu]{li2025lvr}
+Bangzheng Li, Ximeng Sun, Jiang Liu, Ze Wang, Jialian Wu, Xiaodong Yu, Hao
+  Chen, Emad Barsoum, Muhao Chen, and Zicheng Liu.
+\newblock {Latent Visual Reasoning}.
+\newblock arXiv:2509.24251, 2025.
 
 \end{thebibliography}

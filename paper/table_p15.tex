@@ -1,0 +1,18 @@
+\begin{tabular}{@{}l@{\hspace{4pt}}cccc@{}}
+\toprule
+ & InternVL & 7B & Gemma & 32B \\
+\midrule
+\multicolumn{5}{l}{\emph{over-update / moved feature correct (one exchange)}} \\
+grid, text & \textbf{.50}/.54 & \textbf{.53}/.53 & \textbf{.58}/.92 & .40/.88 \\
+grid, image & \textbf{.40}/.46 & (.17/.24) & .22/.55 & .33/.76 \\
+boxes, text & \textbf{.37}/.46 & \textbf{.47}/.60 & \textbf{.50}/.82 & \textbf{.61}/.94 \\
+framed photos, text & \textbf{.50}/.91 & \textbf{.29}/.42 & .40/.95 & .38/.99 \\
+framed photos, image & \textbf{.30}/.49 & .09/.30 & .34/.65 & .40/.83 \\
+\midrule\multicolumn{5}{l}{\emph{grid, text}} \\
+partner entry hidden & .57$\to$.01 & .73$\to$.04 & .61$\to$.04 & .53$\to$.00 \\
+``changed?'' $\to$ no & .94 & 1.00 & 1.00 & 1.00 \\
+re-addressed / stale\expl & .79/.14 & .77/.14 & .62/.00 & .44/.15 \\
+possessions $-$ bystander & +.01 & +.14 & +.00 & +.01 \\
+interchange: address\reg & +.23 & +.45 & +.40 & +.38 \\
+\bottomrule
+\end{tabular}

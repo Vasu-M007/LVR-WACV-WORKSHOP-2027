@@ -1,0 +1,32 @@
+\begin{tabular}{@{}l cccc@{}}
+\toprule
+ & InternVL3.5-8B & Qwen2.5-VL-7B & Gemma-3-27B & Qwen2.5-VL-32B \\
+\midrule
+grid, text: over-update / moved & 0.50 / 0.54 & 0.53 / 0.53 & 0.58 / 0.92 & 0.40 / 0.88 \\
+\quad H27a over-update $-$ bystander & +0.49 [+0.46, +0.52] \checkmark & +0.52 [+0.47, +0.56] \checkmark & +0.58 [+0.52, +0.63] \checkmark & +0.40 [+0.36, +0.44] \checkmark \\
+\quad H27b over-update $-$ moved/2 & +0.23 [+0.21, +0.25] \checkmark & +0.26 [+0.23, +0.28] \checkmark & +0.12 [+0.07, +0.17] \checkmark & $-$0.04 [$-$0.07, $-$0.01] $\times$ \\
+grid, image: over-update / moved & 0.40 / 0.46 & 0.17 / 0.24$^\dagger$ & 0.22 / 0.55 & 0.33 / 0.76 \\
+\quad H27a over-update $-$ bystander & +0.36 [+0.31, +0.42] \checkmark & +0.15 [+0.11, +0.18] \checkmark & +0.20 [+0.16, +0.24] \checkmark & +0.32 [+0.29, +0.35] \checkmark \\
+\quad H27b over-update $-$ moved/2 & +0.17 [+0.13, +0.20] \checkmark & +0.05 [+0.03, +0.07] \checkmark & $-$0.06 [$-$0.09, $-$0.02] $\times$ & $-$0.05 [$-$0.08, $-$0.02] $\times$ \\
+grid, text, words: over-update / moved & 0.54 / 0.82 & 0.25 / 0.38 & 0.79 / 0.98 & 0.43 / 0.99 \\
+\quad H27a over-update $-$ bystander & +0.54 [+0.50, +0.58] \checkmark & +0.24 [+0.20, +0.28] \checkmark & +0.78 [+0.75, +0.82] \checkmark & +0.43 [+0.40, +0.45] \checkmark \\
+\quad H27b over-update $-$ moved/2 & +0.13 [+0.09, +0.17] \checkmark & +0.06 [+0.02, +0.09] \checkmark & +0.30 [+0.26, +0.33] \checkmark & $-$0.07 [$-$0.09, $-$0.05] $\times$ \\
+boxes, text: over-update / moved & 0.37 / 0.46 & 0.47 / 0.60 & 0.50 / 0.82 & 0.61 / 0.94 \\
+\quad H27a over-update $-$ bystander & +0.37 [+0.35, +0.40] \checkmark & +0.47 [+0.44, +0.51] \checkmark & +0.49 [+0.45, +0.54] \checkmark & +0.61 [+0.57, +0.65] \checkmark \\
+\quad H27b over-update $-$ moved/2 & +0.14 [+0.12, +0.17] \checkmark & +0.17 [+0.15, +0.20] \checkmark & +0.08 [+0.05, +0.12] \checkmark & +0.14 [+0.10, +0.18] \checkmark \\
+framed photos, text: over-update / moved & 0.50 / 0.91 & 0.29 / 0.42 & 0.40 / 0.95 & 0.38 / 0.99 \\
+\quad H27a over-update $-$ bystander & +0.49 [+0.47, +0.52] \checkmark & +0.28 [+0.24, +0.32] \checkmark & +0.40 [+0.35, +0.45] \checkmark & +0.37 [+0.32, +0.42] \checkmark \\
+\quad H27b over-update $-$ moved/2 & +0.04 [+0.02, +0.07] \checkmark & +0.08 [+0.05, +0.11] \checkmark & $-$0.08 [$-$0.12, $-$0.03] $\times$ & $-$0.12 [$-$0.16, $-$0.08] $\times$ \\
+framed photos, image: over-update / moved & 0.30 / 0.49 & 0.09 / 0.30 & 0.34 / 0.65 & 0.40 / 0.83 \\
+\quad H27a over-update $-$ bystander & +0.25 [+0.21, +0.29] \checkmark & +0.05 [+0.02, +0.08] \checkmark & +0.30 [+0.26, +0.35] \checkmark & +0.38 [+0.32, +0.43] \checkmark \\
+\quad H27b over-update $-$ moved/2 & +0.05 [+0.02, +0.08] \checkmark & $-$0.06 [$-$0.08, $-$0.04] $\times$ & +0.01 [$-$0.03, +0.05] $\times$ & $-$0.01 [$-$0.05, +0.03] $\times$ \\
+H27c knockout: control $-$ partner & +0.56 [+0.52, +0.59] \checkmark & +0.68 [+0.64, +0.72] \checkmark & +0.57 [+0.52, +0.62] \checkmark & +0.53 [+0.49, +0.56] \checkmark \\
+\quad positive control (moved feature) & +0.73 [+0.69, +0.76] & +0.73 [+0.68, +0.77] & +0.89 [+0.86, +0.92] & +0.93 [+0.90, +0.95] \\
+H27d ``changed?'' answered no & 0.94 [0.92, 0.96] \checkmark & 1.00 [1.00, 1.00] \checkmark & 1.00 [0.99, 1.00] \checkmark & 1.00 [0.99, 1.00] \checkmark \\
+H27e novel $-$ existing value & +0.63 [+0.59, +0.67] \checkmark & +0.59 [+0.54, +0.63] \checkmark & +0.21 [+0.17, +0.25] \checkmark & +0.33 [+0.30, +0.36] \checkmark \\
+H27f existing tile $-$ correct new & +0.54 [+0.48, +0.60] \checkmark & +0.83 [+0.77, +0.88] \checkmark & +0.65 [+0.59, +0.70] $\times$ & $-$0.00 [$-$0.09, +0.09] $\times$ \\
+\quad control: partner tile after a tile swap & 0.46 & 0.39 & 0.16 & 0.71 \\
+mention only: partner rate & 0.000 & 0.002 & 0.000 & 0.000 \\
+H27i possessions: over-update $-$ bystander & +0.01 [$-$0.01, +0.03] \checkmark & +0.14 [+0.09, +0.18] $\times$ & +0.00 [+0.00, +0.00] \checkmark & +0.01 [$-$0.01, +0.02] \checkmark \\
+\bottomrule
+\end{tabular}
