@@ -13,8 +13,19 @@ set_record() measures, without changing anything, how much attention chosen quer
 
 Implemented by wrapping the "sdpa" attention function: only text-decoder attention modules (TEXT_ATTN) with
 layer_idx >= CTRL.layer are affected."""
+import warnings
+
 import torch
+import transformers
 from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
+
+# The wrapper relies on the signature and mask conventions of the sdpa attention function, which are library internals.
+# Every result was produced with transformers 5.18.0 (pinned in pyproject.toml); the CPU checks of the mask code are
+# docs/reviews/validation_2026_10_07/mask_checks.py.
+TESTED_TRANSFORMERS = "5.18.0"
+if transformers.__version__ != TESTED_TRANSFORMERS:
+    warnings.warn(f"gridsim.interventions was tested with transformers {TESTED_TRANSFORMERS}, found "
+                  f"{transformers.__version__}: re-run the mask checks before trusting knockouts or patches")
 
 
 class _Ctrl:

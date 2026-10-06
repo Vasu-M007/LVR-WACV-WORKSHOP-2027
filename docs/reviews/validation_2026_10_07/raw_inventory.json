@@ -1,0 +1,1830 @@
+{
+  "files": [
+    {
+      "file": "results/gemma3-12b/swap_pilot.jsonl",
+      "rows": 8960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-12b/swap_pilot_boldprefix.jsonl",
+      "rows": 8960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_boxes_conf.jsonl",
+      "rows": 3840,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_boxes_pilot.jsonl",
+      "rows": 1920,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_featconj_conf.jsonl",
+      "rows": 960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_featconj_pilot.jsonl",
+      "rows": 480,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_featctl_conf.jsonl",
+      "rows": 2880,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_featctl_pilot.jsonl",
+      "rows": 4800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_featmention_conf.jsonl",
+      "rows": 960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_featmention_pilot.jsonl",
+      "rows": 480,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_featnovel_conf.jsonl",
+      "rows": 1920,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_featnovel_pilot.jsonl",
+      "rows": 1920,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_feature_conf.jsonl",
+      "rows": 7200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_feature_pilot.jsonl",
+      "rows": 3600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_feature_word_conf.jsonl",
+      "rows": 2880,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_feature_word_pilot.jsonl",
+      "rows": 2880,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_featwording_conf.jsonl",
+      "rows": 3840,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_p16_conf.jsonl",
+      "rows": 19680,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_people_conf.jsonl",
+      "rows": 3840,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_people_pilot.jsonl",
+      "rows": 1920,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_photoframe_conf.jsonl",
+      "rows": 4320,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/esc_photoframe_pilot.jsonl",
+      "rows": 2160,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p10_behaviour.jsonl",
+      "rows": 3480,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p10_behaviour_pilot.jsonl",
+      "rows": 1160,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p10_knockout.jsonl",
+      "rows": 22800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p10_knockout_smoke.jsonl",
+      "rows": 76,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p11_items.jsonl",
+      "rows": 2400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p11_split.jsonl",
+      "rows": 15600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p12_address.jsonl",
+      "rows": 61200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p13_behaviour.jsonl",
+      "rows": 13680,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p13_knockout.jsonl",
+      "rows": 19200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p14_compose.jsonl",
+      "rows": 31680,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p14_compose_badprefix.jsonl",
+      "rows": 2272,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p1_labelled.jsonl",
+      "rows": 35520,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p3c_knockout.jsonl",
+      "rows": 45600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p3c_knockout_smoke.jsonl",
+      "rows": 160,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p3e_items.jsonl",
+      "rows": 2400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p3e_knockout.jsonl",
+      "rows": 8400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p3e_transfer.jsonl",
+      "rows": 2400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p3f_pointer.jsonl",
+      "rows": 21600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p5b_cot_labelled.jsonl",
+      "rows": 160,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p8_paint.jsonl",
+      "rows": 4200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p8_paint_smoke.jsonl",
+      "rows": 20,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p9_query_first.jsonl",
+      "rows": 4800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p9_query_first_smoke.jsonl",
+      "rows": 16,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p9b_position.jsonl",
+      "rows": 4800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p9b_position_smoke.jsonl",
+      "rows": 16,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/p9c_anchor.jsonl",
+      "rows": 3600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/pilot_L.jsonl",
+      "rows": 1480,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/swap_pilot.jsonl",
+      "rows": 6400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/gemma3-27b-4bit/swap_pilot_boldprefix.jsonl",
+      "rows": 6400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_boxes_conf.jsonl",
+      "rows": 3840,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_boxes_pilot.jsonl",
+      "rows": 1920,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_coco_pilot.jsonl",
+      "rows": 2448,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_cocomask_pilot.jsonl",
+      "rows": 2183,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_featconj_conf.jsonl",
+      "rows": 960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_featconj_pilot.jsonl",
+      "rows": 480,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_featctl_conf.jsonl",
+      "rows": 2880,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_featctl_pilot.jsonl",
+      "rows": 8640,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_featmention_conf.jsonl",
+      "rows": 960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_featmention_pilot.jsonl",
+      "rows": 480,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_featnovel_conf.jsonl",
+      "rows": 1920,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_featnovel_pilot.jsonl",
+      "rows": 1920,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_feature_conf.jsonl",
+      "rows": 7200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_feature_pilot.jsonl",
+      "rows": 3600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_feature_word_conf.jsonl",
+      "rows": 2880,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_feature_word_pilot.jsonl",
+      "rows": 2880,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_featwording_conf.jsonl",
+      "rows": 3840,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_opsfirst_pilot.jsonl",
+      "rows": 2400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_p16_conf.jsonl",
+      "rows": 19680,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_p16_pilot.jsonl",
+      "rows": 9840,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_people_conf.jsonl",
+      "rows": 3840,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_people_pilot.jsonl",
+      "rows": 1920,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_photoframe_conf.jsonl",
+      "rows": 4320,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_photoframe_pilot.jsonl",
+      "rows": 2160,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_pilot.jsonl",
+      "rows": 1560,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_pilot_tmpl-q3.jsonl",
+      "rows": 1560,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_stepsko_pilot.jsonl",
+      "rows": 3200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/esc_twostate_pilot.jsonl",
+      "rows": 1200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p10_behaviour.jsonl",
+      "rows": 3480,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p10_behaviour_pilot.jsonl",
+      "rows": 1160,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p10_knockout.jsonl",
+      "rows": 22800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p10_knockout_smoke.jsonl",
+      "rows": 76,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p11_items.jsonl",
+      "rows": 2400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p11_split.jsonl",
+      "rows": 15600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p12_address.jsonl",
+      "rows": 122400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p13_behaviour.jsonl",
+      "rows": 13680,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p13_behaviour_pilot.jsonl",
+      "rows": 4560,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p13_inverse_pilot.jsonl",
+      "rows": 320,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p13_knockout.jsonl",
+      "rows": 19200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p13_knockout_pilot.jsonl",
+      "rows": 5760,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p14_compose.jsonl",
+      "rows": 31680,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p14_compose_badprefix.jsonl",
+      "rows": 31680,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p14_compose_pilot.jsonl",
+      "rows": 6720,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p1_labelled.jsonl",
+      "rows": 35520,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3_hidden_meta.jsonl",
+      "rows": 3600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3_line_mask.jsonl",
+      "rows": 38400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3_line_mask_smoke.jsonl",
+      "rows": 64,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3c_knockout.jsonl",
+      "rows": 88800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3c_knockout_colour.jsonl",
+      "rows": 44400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3c_knockout_colour_smoke.jsonl",
+      "rows": 80,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3c_knockout_smoke.jsonl",
+      "rows": 160,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3e_items.jsonl",
+      "rows": 2400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3e_items_smoke.jsonl",
+      "rows": 32,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3e_knockout.jsonl",
+      "rows": 8400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3e_knockout_smoke.jsonl",
+      "rows": 48,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3e_transfer.jsonl",
+      "rows": 2400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3e_transfer_smoke.jsonl",
+      "rows": 80,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3f_pointer.jsonl",
+      "rows": 21600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3f_pointer_colour.jsonl",
+      "rows": 10800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p3f_pointer_smoke.jsonl",
+      "rows": 36,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p5b_cot_labelled.jsonl",
+      "rows": 160,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p7_shapes.jsonl",
+      "rows": 5220,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p8_paint.jsonl",
+      "rows": 4200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p8_paint_smoke.jsonl",
+      "rows": 20,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p9_query_first.jsonl",
+      "rows": 4800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p9_query_first_smoke.jsonl",
+      "rows": 16,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p9b_position.jsonl",
+      "rows": 4800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p9b_position_smoke.jsonl",
+      "rows": 16,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/p9c_anchor.jsonl",
+      "rows": 3600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/swap_confirm.jsonl",
+      "rows": 44400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/swap_pilot.jsonl",
+      "rows": 6400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/internvl3.5-8b/swap_pilot_boldprefix.jsonl",
+      "rows": 6400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/lvr-7b/esc_lvr_controls_pilot.jsonl",
+      "rows": 4060,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/lvr-7b/esc_lvr_pilot.jsonl",
+      "rows": 1477,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/lvr-7b/esc_lvr_smoke.jsonl",
+      "rows": 78,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-7b-instruct/esc_pilot.jsonl",
+      "rows": 1560,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-7b-instruct/esc_pilot_tmpl-vl25.jsonl",
+      "rows": 1560,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/E0p/results.jsonl",
+      "rows": 8360,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/diag_swap_v2_prefix.jsonl",
+      "rows": 2600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/esc_boxes_conf.jsonl",
+      "rows": 3840,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/esc_featconj_conf.jsonl",
+      "rows": 960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/esc_featctl_conf.jsonl",
+      "rows": 2880,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/esc_featmention_conf.jsonl",
+      "rows": 960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/esc_featnovel_conf.jsonl",
+      "rows": 1920,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/esc_feature_conf.jsonl",
+      "rows": 7200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/esc_feature_word_conf.jsonl",
+      "rows": 2880,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/esc_featwording_conf.jsonl",
+      "rows": 3840,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/esc_p16_conf.jsonl",
+      "rows": 19680,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/esc_people_conf.jsonl",
+      "rows": 3840,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/esc_photoframe_conf.jsonl",
+      "rows": 4320,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p10_behaviour.jsonl",
+      "rows": 3480,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p10_behaviour_pilot.jsonl",
+      "rows": 1160,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p10_knockout.jsonl",
+      "rows": 26400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p10_knockout_smoke.jsonl",
+      "rows": 64,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p12_address.jsonl",
+      "rows": 30600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p13_behaviour.jsonl",
+      "rows": 13680,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p13_knockout.jsonl",
+      "rows": 19200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p14_compose.jsonl",
+      "rows": 31680,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p1_labelled.jsonl",
+      "rows": 35520,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p3_hidden_meta.jsonl",
+      "rows": 3600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p3e_items.jsonl",
+      "rows": 1200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p3e_knockout.jsonl",
+      "rows": 0,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p7_shapes.jsonl",
+      "rows": 5220,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p8_paint.jsonl",
+      "rows": 4200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p8_paint_smoke.jsonl",
+      "rows": 20,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p9_query_first.jsonl",
+      "rows": 4800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p9_query_first_smoke.jsonl",
+      "rows": 16,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p9b_position.jsonl",
+      "rows": 4800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/p9b_position_smoke.jsonl",
+      "rows": 16,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/swap_confirm.jsonl",
+      "rows": 44400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/swap_cot.jsonl",
+      "rows": 240,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/swap_cot_confirm.jsonl",
+      "rows": 80,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/swap_pilot.jsonl",
+      "rows": 8960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-32b-4bit/swap_pilot_boldprefix.jsonl",
+      "rows": 8960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/E0/results.jsonl",
+      "rows": 25080,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/E0b_2x2/results.jsonl",
+      "rows": 4160,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/E0p/results.jsonl",
+      "rows": 8360,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/diag_swap.jsonl",
+      "rows": 2000,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/diag_swap_v2.jsonl",
+      "rows": 2600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/diag_swap_v2_prefix.jsonl",
+      "rows": 2600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_boxes_conf.jsonl",
+      "rows": 3840,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_boxes_pilot.jsonl",
+      "rows": 1920,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_cocomask_pilot.jsonl",
+      "rows": 2183,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_featconj_conf.jsonl",
+      "rows": 960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_featconj_pilot.jsonl",
+      "rows": 480,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_featctl_conf.jsonl",
+      "rows": 2880,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_featctl_pilot.jsonl",
+      "rows": 8640,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_featmention_conf.jsonl",
+      "rows": 960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_featmention_pilot.jsonl",
+      "rows": 480,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_featnovel_conf.jsonl",
+      "rows": 1920,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_featnovel_pilot.jsonl",
+      "rows": 1920,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_feature_conf.jsonl",
+      "rows": 7200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_feature_pilot.jsonl",
+      "rows": 3600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_feature_word_conf.jsonl",
+      "rows": 2880,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_feature_word_pilot.jsonl",
+      "rows": 2880,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_featwording_conf.jsonl",
+      "rows": 3840,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_lvr_pilot.jsonl",
+      "rows": 1560,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_p16_conf.jsonl",
+      "rows": 19680,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_people_conf.jsonl",
+      "rows": 3840,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_people_pilot.jsonl",
+      "rows": 1920,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_photoframe_conf.jsonl",
+      "rows": 4320,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_photoframe_pilot.jsonl",
+      "rows": 2160,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_pilot.jsonl",
+      "rows": 1560,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_pilot_tmpl-q25.jsonl",
+      "rows": 1560,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/esc_twostate_pilot.jsonl",
+      "rows": 1200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/h8_mask.jsonl",
+      "rows": 46800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p10_behaviour.jsonl",
+      "rows": 3480,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p10_behaviour_pilot.jsonl",
+      "rows": 1160,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p11_items.jsonl",
+      "rows": 1200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p11_split.jsonl",
+      "rows": 7800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p12_address.jsonl",
+      "rows": 122400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p13_behaviour.jsonl",
+      "rows": 13680,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p13_knockout.jsonl",
+      "rows": 19200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p14_compose.jsonl",
+      "rows": 31680,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p1_labelled.jsonl",
+      "rows": 35520,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p3c_knockout.jsonl",
+      "rows": 44400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p3c_knockout_colour.jsonl",
+      "rows": 44400,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p3c_knockout_colour_smoke.jsonl",
+      "rows": 80,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p3c_knockout_smoke.jsonl",
+      "rows": 80,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p3e_items.jsonl",
+      "rows": 1200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p3e_knockout.jsonl",
+      "rows": 4200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p3f_pointer.jsonl",
+      "rows": 10800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p3f_pointer_colour.jsonl",
+      "rows": 10800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p5b_cot_labelled.jsonl",
+      "rows": 160,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p8_paint.jsonl",
+      "rows": 4200,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p8_paint_smoke.jsonl",
+      "rows": 20,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p9_query_first.jsonl",
+      "rows": 4800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p9_query_first_smoke.jsonl",
+      "rows": 16,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p9b_position.jsonl",
+      "rows": 4800,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p9b_position_smoke.jsonl",
+      "rows": 16,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/p9c_anchor.jsonl",
+      "rows": 3600,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/swap_confirm.jsonl",
+      "rows": 31080,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/swap_pilot.jsonl",
+      "rows": 8960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen2.5-vl-7b/swap_pilot_boldprefix.jsonl",
+      "rows": 8960,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen3-8b/esc_pilot.jsonl",
+      "rows": 1560,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen3-8b/esc_pilot_tmpl-ivl.jsonl",
+      "rows": 1560,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    },
+    {
+      "file": "results/qwen3-vl-8b/E0/results.jsonl",
+      "rows": 8360,
+      "invalid_json": 0,
+      "duplicate_ids": 0,
+      "flag_mismatch": 0,
+      "example": []
+    }
+  ],
+  "python_parsed": 97,
+  "total_rows": 2057465
+}

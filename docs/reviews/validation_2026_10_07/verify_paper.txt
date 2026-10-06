@@ -1,0 +1,2 @@
+written-grid json keys: ['internvl3.5-8b', 'qwen2.5-vl-7b', 'gemma3-27b-4bit']
+422 / 422 numeric checks pass

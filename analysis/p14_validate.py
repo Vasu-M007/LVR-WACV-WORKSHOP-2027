@@ -10,6 +10,7 @@ import json
 import os
 import random
 import re
+import sys
 
 import numpy as np
 import pandas as pd
@@ -111,3 +112,4 @@ for m, (job, prefix) in MODELS.items():
 print("\nPROBLEMS:" if problems else "\nALL CHECKS PASS")
 for x in problems:
     print("  -", x)
+sys.exit(1 if problems else 0)

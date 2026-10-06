@@ -42,3 +42,7 @@ photo frames 4320 rows), job files carry the registered prefills, readback 0.89-
 mass < 0.5 in 26 of 28,800 feature-task rows (0.09%). Mean option mass over all confirmatory rows: InternVL 0.951,
 7B 0.947, Gemma 0.994, 32B 0.980; >= 0.96 in every registered primary; lower only in the secondary word-answer arm
 (0.656-0.969), which is reported with that caveat.
+
+Re-run on 7 Oct 2026 (IST) after the validator was changed to separate structural errors from warnings (checks
+unchanged): "0 structural errors; 26 warnings (option mass < 0.5; rows kept, disclosed)", ALL CHECKS PASS, exit status 0.
+The word-answer caveat is now stated in the supplement (shape words: median option mass 0.24-1.00 per model).

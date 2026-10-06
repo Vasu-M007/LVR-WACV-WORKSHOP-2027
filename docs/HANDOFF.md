@@ -1,14 +1,17 @@
-# Session handoff — LVR @ WACV 2027 paper (state at Wed 7 Oct 2026, 00:45 IST)
+# Session handoff — LVR @ WACV 2027 paper (state at Wed 7 Oct 2026, ~03:30 IST, after the review fixes)
 
 Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HANDOFF.md and continue."
 
 ## 0. First five minutes in a new session
 1. `cd /home/vasu/Desktop/lvr && git log --oneline | head -15 && git status --short` (expect clean apart from untracked
    smoke files; last commits are the escape-sprint checkpoint, 6 Oct afternoon).
-2. `PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py | tail -3` — expect **422 / 422 numeric checks pass**.
+2. `PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py | tail -3` — expect **861 / 861 checks pass (639 raw,
+   143 summary, 7 arrays, 44 report, 28 text)** and exit status 0 (it exits 1 on any failure; it parses Tables 1-3 and
+   S-P16 cell by cell).
 3. `tail -2 logs/runner.log` — the queue is stopped (`jobs/STOP` present); GPU idle. P15 (Amendment 27) ran 16:28–19:06
-   IST through the runner (jobs `107_p15_*`), all steps exit 0; P16 (Amendment 28) ran 22:56–00:03 IST (jobs
-   `108_p16_*`), all exit 0.
+   IST through the runner (jobs `107_p15_*`); P16 (Amendment 28) ran 22:56–00:03 IST (jobs `108_p16_*`). **The old
+   runner's "exit 0" in END lines was meaningless** (always 0; fixed 7 Oct); success of P14–P16 rests on the
+   validators (0 errors) and on job logs without errors.
 4. Read this file, then `docs/ESCAPE_SPRINT.md` (running log of the 6 Oct afternoon sprint, C12–C16, G1), then
    `docs/NOVELTY_SPRINT.md` and the end of `docs/PROGRESS.md`. Do not re-run experiments "to check": every result is
    committed, and P13/P14 have validators (P15 has `analysis/p15_validate.py`).
@@ -16,8 +19,10 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
 
 ## 1. Who, what, where
 - User: vasu (vasumahajan343@gmail.com), works in IST. Archival 8-page paper for the LVR workshop @ WACV 2027.
-- Title (changed 6 Oct night): **Re-addressing, Not Updating: Stale and Over-Updated Answers in Vision-Language
-  Models** (previously "From State Update to Stale Lookup: Diagnosing Silent State Tracking in VLMs").
+- Title (changed 7 Oct after the review, the reviewer's suggestion): **Re-addressing Original States: Stale Answers and
+  Feature Over-Updates in Vision-Language Models** (6 Oct night: "Re-addressing, Not Updating: Stale and Over-Updated
+  Answers in Vision-Language Models"; before: "From State Update to Stale Lookup: Diagnosing Silent State Tracking in
+  VLMs"). The user/co-author may revert; change it in both main.tex and supplementary.tex.
 - Repo: `/home/vasu/Desktop/lvr` (GitHub `Vasu-M007/LVR-WACV-WORKSHOP-2027`, branch `main`), on a GCP a2-highgpu-1g
   VM (1× A100 40 GB; one model on the GPU at a time).
 - Deadlines: story freeze Tue 6 Oct 12:00 IST (**passed**); target submission **Fri 9 Oct 18:00 IST**; hard deadline
@@ -46,22 +51,24 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
 ## 3. Paper status
 - Files: `paper/main.tex` (+ `refs.bib`, `table_*.tex`, `figs/`), `paper/supplementary.tex`. Build (from `paper/`):
   `pdflatex main && bibtex main && pdflatex main && pdflatex main`, then the same for `supplementary` (needs `main.aux`).
-- **Page limit is exactly met**: the body (through the Conclusion) ends at the bottom of page 8; references start on
-  page 9. Check with `pdftotext -f 9 -l 9 -layout main.pdf - | head` (must start with References). Any addition needs
-  an equal cut (about two lines of slack left). main.pdf = 10 pages, supplementary.pdf = 16 pages, both build with
+- **Page limit is met**: the body (through the Conclusion) ends on page 8 and the references start in the right column
+  of page 8 (check `pdftotext -f 8 -l 8 -layout main.pdf - | grep -n "Conclusion\|References"`). The abstract fits on
+  page 1 exactly (page 2 must start with "1. Introduction"). Any addition needs an equal cut. main.pdf = 10 pages, supplementary.pdf = 16 pages, both build with
   0 errors and 0 undefined references.
 - Outline: 1 Intro · 2 Related work (state tracking; **Binding**: Feng, Dai, Saravanan, Assouel, Kang, Campbell, Xu
   (InstaBind-Lite), Haputhanthri, Kahneman object files; VLM reading; images vs text + imagined transformations; LVR)
-  · 3 Task and protocol · 4 Behaviour (4.1 stale errors, with a "Written reasoning" paragraph; 4.2 image–text sign flip)
+  · 3 Task and protocol · 4 Behaviour (4.1 stale errors, with a "Written reasoning" paragraph; 4.2 image–text gap
+  depends on the text format)
   · 5 Mechanism (5.1 knockouts; 5.2 address via interchange, Table 2, Fig. 4 at 0.78 width; 5.3 default address;
   5.4 one global operation; 5.5 photos and query position) · **6 Over-updates (P15 + P16, Table 3)** · 7 Discussion and
   limitations · 8 Conclusion. Moved to the supplement to make room: Fig. paint (now S-fig), Fig. sign flip, the P13
   summary table, the "earlier colour" error share, P13 colour-word accuracy.
 - Tables come from `figures/make_tables.py` → `figures/table_*.tex`; copy into `paper/` with minus signs typeset:
   `sed -E 's/(^| )-([0-9])/\1$-$\2/g' ../figures/table_p13.tex > table_p13.tex`.
-- `paper/verify_paper.py` recomputes every number in main.tex, Figure 1 and key supplement numbers from raw results:
-  422/422 (P15 and P16 blocks recompute from raw rows; `intex` checks that each new range appears in the text).
-  Extend it whenever a number is added. P15/P16 tables: `figures/make_table_p15.py` (main Table 3),
+- `paper/verify_paper.py` checks every number in main.tex, Figure 1 and the supplement: 861/861, tagged by source
+  (raw rows / saved summaries / local attention arrays / report strings / paper text) and exit status 1 on any failure;
+  Tables 1–3 and S-P16 are parsed from the .tex files cell by cell (the old P15 table checks compared a value with its
+  own rounding). It is a consistency check, not an independent re-analysis. Extend it whenever a number is added. P15/P16 tables: `figures/make_table_p15.py` (main Table 3),
   `figures/make_table_s_p15.py` (supplement), `paper/table_s_p16.tex` (written from results/p16_registered.json).
 - Supplement fix already applied: `\let\cref\relax` before `\externaldocument[M-]{main}`.
 
@@ -70,14 +77,18 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
    number of swaps at a fixed net effect, in four VLMs: Qwen2.5-VL-32B (4-bit), InternVL3.5-8B, Qwen2.5-VL-7B,
    Gemma-3-27B (4-bit). Repaints that state the new colour rarely produce stale answers.
 2. Attention knockouts: the answer is fetched from the **original entries** (text lines or image patches); with code
-   answers the code list fetches them; heads are shared across text and images.
+   answers the code list fetches them; heads are shared across text and images (InternVL and Gemma, the two tested).
 3. Interchange at the question tokens (P12): the question carries an **address** (which original cell to read), not
    the colour (labelled text, all four models; images: InternVL only, colour also transfers in the 7B and Gemma).
 4. A stale answer is the read-out with the **default address** (the queried cell itself); a correct address rescues.
 5. (P13, §5.4) With code answers, one whole-grid rotation/flip/reflection/shift almost never redirects it: stale
    0.57–0.90 in labelled text (one swap: 0.05–0.43); knockout signature general in all four models; with colour words
    Gemma (text) and the 32B mostly do not fall back.
-6. Images beat row-list text but tie or lose to labelled text (the sign of the image–text gap depends on text format).
+6. Images beat row-list text in all four models but tie (InternVL) or lose (three models) to labelled text: the
+   image–text gap depends on the text format (not "changes sign in all four").
+7. Over-updates (P15/P16, §6): see §6 below. Scope after the review: "in these silent tasks the interventions support
+   re-addressing"; the paper no longer says the models "do not update" (a changed mapping into unchanged entries is
+   itself a state), and it credits Oh & Demberg's address-vs-content heads (their §4.2) as the text precedent.
 
 ## 5. Experiment ledger
 - Registered amendments 1–26 in `docs/PREREG.md` (+ integrity notes). Latest: 22–23 P12 interchange; 24–25 P13 global
@@ -130,8 +141,15 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
 - Environment: `cd /home/vasu/Desktop/lvr; export HF_HOME=$PWD/hf_cache PYTHONPATH=$PWD TRANSFORMERS_VERBOSITY=error
   HF_HUB_DISABLE_PROGRESS_BARS=1; PY=.venv/bin/python`.
 - Job queue: put `jobs/queue/NN_name.sh` (smoke test first, then the run); start the runner with
-  `tmux new -d -s runner "bash jobs/runner.sh >> logs/runner.log 2>&1"`; jobs move to `jobs/done/`, logs to
+  `tmux new -d -s runner "bash jobs/runner.sh >> logs/runner.log 2>&1"`; a job sits in `jobs/running/`, then moves
+  to `jobs/done/` (exit 0) or `jobs/failed/`; END lines carry the real exit status (jobs run with pipefail); logs in
   `logs/NN_name.log`; with `jobs/STOP` present the runner exits when the queue is empty.
+- Reproducibility: model revisions pinned in `gridsim/harness.py` (`MODEL_REVISIONS`, the only cached snapshots);
+  versions pinned in `pyproject.toml` and `requirements-lock.txt` (transformers 5.18.0, torch 2.9.1+cu129);
+  `gridsim/interventions.py` warns on another transformers version; `tools/make_manifest.py` → `results/MANIFEST.json`
+  (every committed result file: rows, SHA-256, first/last commit; jobs with runner times; Imagenette tree hash).
+- Post-hoc checks (7 Oct): `analysis/pair_sensitivity.py` (P12/P16 with source–target pair resampling; no decision
+  changes) and `analysis/option_mass.py` (answer validity per condition).
 - Interventions: `gridsim/interventions.py` (`set_knockout(layer, [(query_pos, key_pos)])`, `clear()`),
   `gridsim/positions.py` (`positions`, `pick_control`), P12 interchange `experiments/mechanism/p12_address.py`,
   P13 `experiments/phase2/p13_transforms.py`, P14 `experiments/phase2/p14_compose.py`.
@@ -157,6 +175,21 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
   the positive control fails; use pixel-level masking instead.
 
 ## 9. Next steps
+-1. Done 7 Oct (~01:00–03:30 IST), review `docs/reviews/REVIEW_2026_10_07.md` (7/10; every number in it reproduced):
+   title and conclusion scoped (no "not updating"; discussion says a changed mapping is itself a state; the
+   "independent of the original entries" criterion became a set of tests); Oh & Demberg §4.2 credited (address vs
+   content) in intro, related work and contributions; format result worded as "depends on" (InternVL ties); shared
+   heads scoped to InternVL/Gemma; §6 "cannot be followed exactly" → conditional on a feature-blind address; probe and
+   coupling marked as separate prompts; P16 effect marked as best of five layers; word answers relabelled (colour
+   words 0.26–0.90; shape words have low option mass, now in the supplement); novel value = one per feature;
+   limitations extended (cropped photos, precision, contextual image tokens, repaints not difficulty-matched); block
+   sizes (60/40/120 sets), 95%/99% intervals, the option-mass sentence (one code condition at 0.81) and the result
+   count (2.05 M committed rows, not independent items) corrected; supplement: pair-resampling sensitivity, P16 layer
+   profiles, adaptive-sequence and local-timestamp statements; abstract and teaser caption shortened (abstract now on
+   page 1); §5.4 and colour-word interchange details trimmed. Repo: verifier rewritten (see §3), validators exit 1 on
+   errors, runner fixed, versions and revisions pinned, manifest, READMEs updated, PREREG integrity note (7 Oct).
+   Not done (need new registered GPU runs): P16 on image arms, entry-order/label shuffles, subspace patching, mixed
+   feature operations, bf16 vs NF4 on one checkpoint, counterbalanced novel values.
 0. Done 6–7 Oct night: P15 in the paper (§6, Table 3), P14 and P16 in the supplement and registration log (rows 26–28),
    grid-block table completed (P13–P16), literature refined (binding paragraph), title changed, verifier 422/422.
 1. Co-author read of the new draft: title, abstract, intro findings (v) and contributions, §2 "Binding", §6 and Table 3,

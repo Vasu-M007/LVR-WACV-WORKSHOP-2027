@@ -1,0 +1,5 @@
+internvl3.5-8b: 19680 rows, layers [0, 9, 14, 18, 22, 25, 29, 32, 35]; errors: none; option mass < 0.5 in 4 rows (flag only)
+qwen2.5-vl-7b: 19680 rows, layers [0, 7, 11, 14, 17, 20, 22, 25, 27]; errors: none; option mass < 0.5 in 24 rows (flag only)
+gemma3-27b-4bit: 19680 rows, layers [0, 16, 25, 31, 37, 43, 50, 56, 61]; errors: none; option mass < 0.5 in 78 rows (flag only)
+qwen2.5-vl-32b-4bit: 19680 rows, layers [0, 16, 26, 32, 38, 45, 51, 58, 63]; errors: none; option mass < 0.5 in 4 rows (flag only)
+ALL CHECKS PASSED

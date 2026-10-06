@@ -744,6 +744,18 @@ not "address". Analysis `analysis/p16_analysis.py` (registered estimates, `resul
 `results/p16_registered.json`); independent validator `analysis/p16_validate.py` (rebuilds every grid, operation and
 answer from the seeds; completeness; layer-0 identity).
 
+**Integrity note (Wed 7 Oct 2026, IST; after the external review of 7 Oct, no new data).** (1) The job runner's END
+lines have always read "exit 0": the status was taken after a command substitution in the same echo had reset it, and
+jobs were moved to `jobs/done/` before they ran. Neither is evidence that a job succeeded. For P14-P16 success and
+completeness rest on the validators (every answer rebuilt from the seeds; row counts complete) and on the job logs (no
+errors). The runner now logs the real status and separates `done/` from `failed/`. (2) Post-hoc analyses added after
+the review, not registered and not used for any decision: `analysis/pair_sensitivity.py` re-runs the registered P12
+and P16 decision code with source-target pair resampling (and, for P12, letter scoring among all offered letters). No
+registered decision changes; one P12 passing layer is lost (InternVL, codes, text, H12d). `analysis/option_mass.py`
+reports answer validity per condition. The P15 shape-word answers (secondary) give the options a median of only
+0.24-1.00 of the probability; this is now stated in the supplement. (3) The P15 validator now reports the 26 rows
+with low option mass as warnings rather than failures; its checks are unchanged.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

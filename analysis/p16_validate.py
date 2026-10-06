@@ -2,6 +2,7 @@
 without the experiment script, and checks every target and source row, completeness, and the layer-0 identity.
 Usage: PYTHONPATH=$PWD python analysis/p16_validate.py [--tag conf] [--grids 680-719]"""
 import argparse
+import sys
 import json
 import random
 from collections import Counter
@@ -116,3 +117,4 @@ lines.append("ALL CHECKS PASSED" if bad == 0 else f"CHECKS FAILED ({bad})")
 print("\n".join(lines))
 if a.tag == "conf":
     open(a.out, "w").write("\n".join(lines) + "\n")
+sys.exit(1 if bad else 0)

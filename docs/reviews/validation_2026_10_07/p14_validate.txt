@@ -1,0 +1,22 @@
+
+## internvl3.5-8b: 31680 rows, 0 duplicate ids, grids 520-579 (60), prefill ['Answer: **']
+   rows re-scored: 31680 ok, 0 bad; option mass median min 0.809 (('coord', 'L_txt_labelled'))
+   [L_txt_labelled] payload 0.203, coord 0.278, hint 0.972, wronghint 0.012, qfirst 0.147, cbfirst 0.153, colour 0.286, readback 1.000, hint_koq 0.974, hint_koctl 0.972, hint_kosrc 0.051
+   [A_img_grid] payload 0.194, coord 0.274, hint 0.497, wronghint 0.067, qfirst 0.144, cbfirst 0.138, colour 0.177, readback 0.947, hint_koq 0.572, hint_koctl 0.516, hint_kosrc 0.017
+
+## qwen2.5-vl-7b: 31680 rows, 0 duplicate ids, grids 520-579 (60), prefill ['Answer:']
+   rows re-scored: 31680 ok, 0 bad; option mass median min 0.967 (('cbfirst', 'A_img_grid'))
+   [L_txt_labelled] payload 0.048, coord 0.190, hint 0.574, wronghint 0.023, qfirst 0.024, cbfirst 0.056, colour 0.195, readback 0.999, hint_koq 0.781, hint_koctl 0.578, hint_kosrc 0.028
+   [A_img_grid] payload 0.041, coord 0.274, hint 0.201, wronghint 0.045, qfirst 0.057, cbfirst 0.056, colour 0.162, readback 0.911, hint_koq 0.244, hint_koctl 0.206, hint_kosrc 0.130
+
+## gemma3-27b-4bit: 31680 rows, 0 duplicate ids, grids 520-579 (60), prefill ['Answer: **']
+   rows re-scored: 31680 ok, 0 bad; option mass median min 1.000 (('coord', 'L_txt_labelled'))
+   [L_txt_labelled] payload 0.292, coord 0.355, hint 0.643, wronghint 0.019, qfirst 0.255, cbfirst 0.291, colour 0.476, readback 1.000, hint_koq 0.892, hint_koctl 0.615, hint_kosrc 0.032
+   [A_img_grid] payload 0.206, coord 0.402, hint 0.533, wronghint 0.041, qfirst 0.183, cbfirst 0.207, colour 0.251, readback 0.923, hint_koq 0.661, hint_koctl 0.540, hint_kosrc 0.130
+
+## qwen2.5-vl-32b-4bit: 31680 rows, 0 duplicate ids, grids 520-579 (60), prefill ['Answer: **']
+   rows re-scored: 31680 ok, 0 bad; option mass median min 0.986 (('cbfirst', 'L_txt_labelled'))
+   [L_txt_labelled] payload 0.315, coord 0.408, hint 0.989, wronghint 0.003, qfirst 0.322, cbfirst 0.306, colour 0.467, readback 1.000, hint_koq 0.994, hint_koctl 0.988, hint_kosrc 0.060
+   [A_img_grid] payload 0.252, coord 0.413, hint 0.834, wronghint 0.028, qfirst 0.276, cbfirst 0.281, colour 0.368, readback 0.999, hint_koq 0.842, hint_koctl 0.843, hint_kosrc 0.582
+
+ALL CHECKS PASS

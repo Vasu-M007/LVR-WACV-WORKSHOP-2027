@@ -5,7 +5,7 @@ registered result files, re-scores `correct` / `stale` / `leak` from `pred`, che
 per grid/set), unique items, answer-option mass, readback sanity, and that the job files carry the registered prefill.
 
 Usage: PYTHONPATH=$PWD .venv/bin/python analysis/p15_validate.py"""
-import collections, json, os, random, re
+import collections, json, os, random, re, sys
 
 from gridsim.grid import PALETTE
 from gridsim.items import grid_colours
@@ -15,7 +15,8 @@ SHAPES = ["circle", "square", "triangle", "star", "heart", "cross", "diamond", "
 MODELS = {"internvl3.5-8b": "Answer: **", "qwen2.5-vl-7b": "Answer:", "gemma3-27b-4bit": "Answer: **",
           "qwen2.5-vl-32b-4bit": "Answer: **"}
 GRIDS, PF_GRIDS, SETS = range(580, 620), range(640, 680), range(1000, 1120)
-problems = []
+problems = []   # structural errors (wrong answers, missing or duplicate rows, wrong prefill): exit status 1
+warnings = []   # low option mass: kept and disclosed, not an error
 
 
 def bad(msg):
@@ -78,7 +79,7 @@ for m, prefix in MODELS.items():
     for r in fs:
         rescore(r, *expect_feature(r), f"{m} feature")
         if r["option_mass"] < 0.5:
-            bad(f"{m}: low option mass {r['option_mass']:.2f}")
+            warnings.append(f"{m}: low option mass {r['option_mass']:.2f}")
     rb = [r for r in fs if r["depth"] == "readback"]
     for cond in ("L", "A"):
         acc = sum(r["correct"] for r in rb if r["cond"] == cond) / max(1, sum(r["cond"] == cond for r in rb))
@@ -155,7 +156,10 @@ for m, prefix in MODELS.items():
                 if r["target"] != tgt or r["partner"] != vals[r["p"]]:
                     bad(f"{m} {name}: wording target rebuilt differently")
 
-print(f"{len(problems)} problems")
+print(f"{len(problems)} structural errors; {len(warnings)} warnings (option mass < 0.5; rows kept, disclosed)")
 for p in problems[:40]:
-    print(" -", p)
+    print(" - ERROR", p)
+for w in warnings[:40]:
+    print(" - warning", w)
 print("ALL CHECKS PASS" if not problems else "CHECKS FAILED")
+sys.exit(1 if problems else 0)

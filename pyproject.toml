@@ -7,8 +7,10 @@ name = "gridsim"
 version = "0.2.0"
 description = "Silent state tracking in vision-language models: the GridSim task, evaluation harness and analyses"
 requires-python = ">=3.10"
-dependencies = ["torch", "transformers>=4.57", "accelerate", "bitsandbytes", "pillow", "numpy", "pandas", "scipy",
-                "scikit-learn", "statsmodels", "joblib"]
+# Versions that produced every result (installed 2 Oct 2026; full list in requirements-lock.txt). transformers is pinned
+# exactly because gridsim/interventions.py wraps its attention internals.
+dependencies = ["torch==2.9.1", "transformers==5.18.0", "accelerate==1.15.0", "bitsandbytes==0.50.2", "pillow",
+                "numpy==2.2.6", "pandas==2.3.3", "scipy==1.15.3", "scikit-learn", "statsmodels", "joblib"]
 
 [tool.setuptools]
 packages = ["gridsim"]

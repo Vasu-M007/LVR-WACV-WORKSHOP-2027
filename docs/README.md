@@ -5,8 +5,8 @@
 1. [../README.md](../README.md): the question, the current findings, the repository map.
 2. [PROGRESS.md](PROGRESS.md): the dated lab notebook (**newest entries first**). Every observed number, with the
    result file it came from. Entries are labelled **[Observed]**, **[Decision]**, **[Interpretation]**, **[Plan]**.
-3. [PREREG.md](PREREG.md): the pre-registration (frozen 2 Oct) and Amendments 1–9 (dated). Hypotheses H1–H10, primary
-   contrasts and decision rules live here. **Its text is never edited after registration**; it still uses the old file
+3. [PREREG.md](PREREG.md): the registration (internal: committed to git before the data, not an external registry;
+   frozen 2 Oct) and Amendments 1–28 (dated). Hypotheses, primary contrasts and decision rules live here. **Its text is never edited after registration**; it still uses the old file
    names (see the map below).
 4. [reviews/INDEPENDENT_REVIEW.md](reviews/INDEPENDENT_REVIEW.md): the most recent critical review (every number
    re-computed, the pre-registration timeline audited).
@@ -16,7 +16,9 @@
 | File | What it is | When |
 |---|---|---|
 | [PROGRESS.md](PROGRESS.md) | Lab notebook: every run, result, decision | 2–3 Oct, ongoing |
-| [PREREG.md](PREREG.md) | Pre-registration + Amendments 1–9 | frozen 2 Oct; amendments 2–3 Oct |
+| [PREREG.md](PREREG.md) | Registration (internal) + Amendments 1–28 | frozen 2 Oct; amendments 2–6 Oct |
+| [HANDOFF.md](HANDOFF.md) | Current state, standing rules, experiment ledger, next steps | updated 7 Oct |
+| [reviews/REVIEW_2026_10_07.md](reviews/REVIEW_2026_10_07.md) | Independent review of the full draft and repository, with validation scripts (`reviews/validation_2026_10_07/`) | 7 Oct |
 | [DESIGN_ORIGINAL.md](DESIGN_ORIGINAL.md) | The original design (D4 rotations, the "visual depth tax" hypothesis); superseded | 2 Oct |
 | [reviews/RETHINK.md](reviews/RETHINK.md) | Rethink after the D4 task failed: the pivot to tile swaps | 2 Oct |
 | [reviews/REVIEW2_VALIDATION.md](reviews/REVIEW2_VALIDATION.md) | Validation of an external review: literature checks, the format-compliance threat (M1) | 2 Oct |

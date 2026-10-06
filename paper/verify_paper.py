@@ -1,12 +1,25 @@
-"""Recompute every number quoted in paper/main.tex (and figs/fig1_teaser.tex) from the raw result files.
+"""Check the numbers quoted in paper/main.tex, figs/fig1_teaser.tex and paper/supplementary.tex against the results.
 
-Each check: (where, the value as printed in the paper, the value recomputed here, decimals). A check passes if the
-printed value equals the recomputed value rounded to the printed precision. Bootstrap intervals are checked against
-results/phase2_report.txt (computed by the registered analyses from the same files).
+Each numeric check: (where, the value as printed in the paper, the value computed here, decimals). It passes if the
+printed value equals the computed value rounded to the printed precision. Every check is tagged with its source, and
+the totals are printed by source, because they are not equally independent:
+  raw      recomputed here from the per-item result rows (results/<model>/*.jsonl)
+  summary  read from a saved summary written by an analysis script (results/p12_summary.json, p13_summary.json,
+           p16_registered.json, p15_coupling.json, p3e head scores, option_mass.json, pair_sensitivity.json); these
+           repeat the analysis's arithmetic rather than recomputing it
+  arrays   recomputed from local attention arrays (results/*/*.npy; not in git, so not reproducible from the repository)
+  report   a bootstrap interval or rule outcome that must appear verbatim in results/phase2_report.txt (written by the
+           registered analyses); intervals are not recomputed here
+  text     a string that must appear in the paper sources
+Table cells (Tables 1-3 and S-P16) are parsed from the .tex files and compared cell by cell. Bootstrap intervals are
+recomputed only where noted. Exit status 1 if any check fails.
 
 Usage (repository root): PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py"""
 import json
 import re
+import subprocess
+import sys
+from collections import Counter
 
 import numpy as np
 import pandas as pd
@@ -18,6 +31,38 @@ TEX = open("paper/main.tex").read() + open("paper/figs/fig1_teaser.tex").read() 
 REPORT = open("results/phase2_report.txt").read()
 P = ["minimal", "noncancel3"]
 checks, fails = [], []
+_READ = set()   # data sources touched while computing the value of the next check
+
+
+class _Summary(dict):
+    """A saved analysis summary: reading it marks the next check as 'summary'."""
+    def __getitem__(self, k):
+        _READ.add("summary")
+        return dict.__getitem__(self, k)
+
+
+def summary_json(path):
+    _READ.add("summary")
+    j = json.load(open(path))
+    return _Summary(j) if isinstance(j, dict) else j
+
+
+def summary_fn(f):
+    def g(*a, **k):
+        _READ.add("summary")
+        return f(*a, **k)
+    return g
+
+
+_np_load = np.load
+
+
+def _arrays_load(*a, **k):
+    _READ.add("arrays")
+    return _np_load(*a, **k)
+
+
+np.load = _arrays_load
 
 
 def load(m, f):
@@ -30,22 +75,47 @@ def load(m, f):
     return d
 
 
+def _src():
+    s = "arrays" if "arrays" in _READ else "summary" if "summary" in _READ else "raw"
+    _READ.clear()
+    return s
+
+
 def check(where, printed, value, nd=None):
     """printed: the string as it appears in the paper (sign included)."""
     p = float(printed.replace("$", "").replace("−", "-"))
     nd = nd if nd is not None else (len(printed.split(".")[1]) if "." in printed else 0)
     ok = round(value + 1e-12, nd) == round(p, nd) or abs(value - p) < 0.5 * 10 ** -nd + 1e-9
-    checks.append((where, printed, round(value, 4), ok))
+    checks.append((where, printed, round(value, 4), ok, _src()))
     if not ok:
         fails.append((where, printed, value))
 
 
+def check_a(*a, **k):
+    """A check whose value was computed from the local attention arrays."""
+    _READ.add("arrays")
+    check(*a, **k)
+
+
+def flag(where, expected, value, ok):
+    """A non-numeric check (a sign, a count, a pass/fail decision)."""
+    checks.append((where, expected, value, bool(ok), _src()))
+    if not ok:
+        fails.append((where, expected, value))
+
+
+TEXN = re.sub(r"\s+", " ", TEX)
+
+
 def intex(s):
-    if s not in TEX:
+    ok = re.sub(r"\s+", " ", s) in TEXN   # line breaks in the .tex do not matter
+    checks.append(("text", s, None, ok, "text"))
+    if not ok:
         fails.append(("text missing", s, None))
 
 
 def inreport(s):
+    checks.append(("report", s, None, s in REPORT, "report"))
     if s not in REPORT:
         fails.append(("report missing", s, None))
 
@@ -101,9 +171,7 @@ for m, cond, a, b in (("7B", "L_txt_labelled", "0.82", "0.07"), ("GEM", "L_txt_l
     check(f"P3c {m} {cond} question KO stale", b, rate(ko(m, cond, "source", "readout"), "capture"))
 for m, cond in (("IVL", "L_txt_labelled"), ("IVL", "A_img_grid"), ("7B", "L_txt_labelled"), ("GEM", "L_txt_labelled"), ("GEM", "A_img_grid")):
     v = rate(ko(m, cond, "target", "readout"))
-    checks.append((f"P3c {m} {cond} correct entry hidden from question: acc", "about zero", round(v, 3), v < 0.05))
-    if v >= 0.05:
-        fails.append((f"P3c {m} {cond} correct entry hidden from question: acc (paper: about zero)", "~0", v))
+    flag(f"P3c {m} {cond} correct entry hidden from question: acc (about zero)", "< 0.05", round(v, 3), v < 0.05)
 # registered rule numbers (route all) from the report
 inreport("noncancel3 l>= 0 all    : acc(src) - acc(ctl) +0.218 [+0.180, +0.260]")
 inreport("non-stale correct under src knockout 0.329 [0.287, 0.372]  <- PRIMARY")
@@ -141,7 +209,7 @@ check("7B stale effect kept from half depth (share)", "0.4", e14 / e0, 1)
 
 # --------------------------------------------------------------------------------------------- P3e heads
 def head_scores(m):
-    hs = json.load(open(f"{R}/{MOD[m]}/p3e_head_scores.json"))
+    hs = summary_json(f"{R}/{MOD[m]}/p3e_head_scores.json")
     return np.array(hs["L_txt_labelled"]["lookup"]), np.array(hs["A_img_grid"]["lookup"])
 
 
@@ -149,8 +217,8 @@ for m, rho, ov, nh in (("IVL", "0.85", 11, 1152), ("GEM", "0.90", 11, 1984), ("3
     T, I = head_scores(m)
     check(f"P3e {m} rho", rho, spearmanr(T.ravel(), I.ravel()).correlation)
     o = len(set(np.argsort(-T, axis=None)[:16]) & set(np.argsort(-I, axis=None)[:16]))
-    checks.append((f"P3e {m} top-16 overlap", str(ov), o, o == ov)); (o == ov) or fails.append((f"P3e {m} overlap", ov, o))
-    checks.append((f"P3e {m} n heads", str(nh), T.size, T.size == nh)); (T.size == nh) or fails.append((f"P3e {m} heads", nh, T.size))
+    _READ.add("summary"); flag(f"P3e {m} top-16 overlap", ov, o, o == ov)
+    _READ.add("summary"); flag(f"P3e {m} n heads", nh, T.size, T.size == nh)
 
 
 def head_red(m, cond, kind, k, src="p3e_knockout"):
@@ -175,8 +243,8 @@ check("transfer GEM text <- image 64", "+0.113", head_red("GEM", "L_txt_labelled
 check("GEM text own 64", "+0.077", head_red("GEM", "L_txt_labelled", "top", 64))
 g_t = head_red("GEM", "L_txt_labelled", "top", 64) / head_red("GEM", "L_txt_labelled", "all", None)
 g_i = head_red("GEM", "A_img_grid", "top", 64) / head_red("GEM", "A_img_grid", "all", None)
-checks.append(("GEM text top-64 share of all-heads (a sixth)", "1/6", round(g_t, 3), 0.12 < g_t < 0.22))
-checks.append(("GEM image top-64 share of all-heads (nearly all)", "~1", round(g_i, 3), g_i > 0.85))
+flag("GEM text top-64 share of all-heads (a sixth)", "1/6", round(g_t, 3), 0.12 < g_t < 0.22)
+flag("GEM image top-64 share of all-heads (nearly all)", "~1", round(g_i, 3), g_i > 0.85)
 inreport("A_img noncancel3, k=64: stale reduction with the other arm's heads +0.253 [+0.213, +0.290]") if "+0.253 [+0.213, +0.290]" in TEX else None
 
 # --------------------------------------------------------------------------------------------- P8 repaints
@@ -293,9 +361,9 @@ for m in ("IVL", "GEM", "32B"):
     rs.append(spearmanr(T["spec"].ravel(), I["spec"].ravel()).correlation)
     top = np.argsort(-T["look"], axis=None)[:64]
     rat.append(np.median((T["look"].ravel()[top] / 2) / T["ctl"].ravel()[top]))
-check("control-cell rho min", "0.84", min(rc)); check("control-cell rho max", "0.90", max(rc))
-check("specificity rho min", "0.25", min(rs)); check("specificity rho max", "0.36", max(rs))
-check("queried/control attention ratio (median, top-64)", "1.1", float(np.median(rat)))
+check_a("control-cell rho min", "0.84", min(rc)); check_a("control-cell rho max", "0.90", max(rc))
+check_a("specificity rho min", "0.25", min(rs)); check_a("specificity rho max", "0.36", max(rs))
+check_a("queried/control attention ratio (median, top-64)", "1.1", float(np.median(rat)))
 
 # --------------------------------------------------------------------------------------------- review fixes and amendment 21 (4 Oct evening)
 # colour-word answers: image minus labelled text (all four negative), image minus row lists (two beat, two tie)
@@ -323,7 +391,7 @@ check("P9b IVL image after (more stale)", "0.08", -benefit("IVL", "A_img_grid", 
 for m, sign in (("32B", 1), ("IVL", 1), ("7B", 1), ("GEM", -1)):
     d = load(m, "p1_labelled"); d = d[(d["mode"] == "code") & (d.family == "noncancel3")]
     v = rate(d[d.cond == "L_txt_labelled"], "capture") - rate(d[d.cond == "A_img_grid"], "capture")
-    checks.append((f"H10c sign {m}", sign, round(v, 3), np.sign(v) == sign)); (np.sign(v) == sign) or fails.append(("H10c sign", m, v))
+    flag(f"H10c sign {m}", sign, round(v, 3), np.sign(v) == sign)
 
 # P11a: the read-out split (code list vs question)
 def s11(m, cond, key, route=None, layer=0):
@@ -386,7 +454,7 @@ for m in ("IVL", "GEM"):
         A = np.load(f"{R}/{MOD[m]}/p11_attention_{cond}.npy").astype(np.float32).mean(0)
         top = sel[cond]["64"]["top"]
         rr.append(np.mean([A[l, h, 0, 0] + A[l, h, 0, 1] for l, h in top]) / np.mean([A[l, h, 1, 0] + A[l, h, 1, 1] for l, h in top]))
-check("code list / question attention in top-64 heads: min", "1.8", min(rr)); check("... max", "5.9", max(rr))
+check_a("code list / question attention in top-64 heads: min", "1.8", min(rr)); check_a("... max", "5.9", max(rr))
 for s_ in ("median (q+src)/2 : ctl = 0.98", "median (q+src)/2 : ctl = 1.01", "median (q+src)/2 : ctl = 1.39",
            "median (q+src)/2 : ctl = 1.89", "codelist: rho(q+src) 0.85", "codelist: rho(q+src) 0.91",
            "question: rho(q+src) 0.75", "question: rho(q+src) 0.87", "rho(q+src - 2 ctl) 0.62", "rho(q+src - 2 ctl) 0.47"):
@@ -397,7 +465,7 @@ check("Fig1b TL entry hidden from code list", "0.03", rate(s11("IVL", "L_txt_lab
 check("Fig1b steps hidden from question", "1.00", rate(s11("IVL", "L_txt_labelled", "steps", "question"), "capture"))
 
 # --------------------------------------------------------------------------------------------- P12 interchange (amendment 22)
-P12 = {(a["model"], a["mode"], a["cond"]): a for a in json.load(open("results/p12_summary.json"))}
+P12 = _Summary({(a["model"], a["mode"], a["cond"]): a for a in json.load(open("results/p12_summary.json"))})
 
 
 def p12(m, mode, cond, key, layer_frac, col):
@@ -503,6 +571,7 @@ check("P12 Gemma image xdiff best", "+0.27", p12_best("GEM", "code", A_, X, "add
 check("P12 self Gemma code image", "+0.51", p12_best("GEM", "code", A_, SELF, "stale", "H12b"))
 check("P12 rescue Gemma code image", "0.22", p12_best("GEM", "code", A_, RES, "acc", "H12c"))
 assert all(a["H12b"] and a["H12c"] for a in P12.values()), "H12b/H12c must pass in every arm (text says 'in every arm')"
+_READ.clear()
 
 check("P12 32B address 0.7", "+0.17", p12("32B", "code", L_, D, 0.7, "address"))
 check("P12 32B address 0.8", "+0.64", p12("32B", "code", L_, D, 0.8, "address"))
@@ -514,7 +583,7 @@ check("P12 rescue 32B stale", "-0.28", _b["profiles"][RES][str(max(_b["H12c"], k
 
 # --------------------------------------------------------------------------------------------- P13: one global operation
 P13S = json.load(open("results/p13_summary.json"))
-p13s = lambda m, c, kind, mode="code": next(x for x in P13S if (x["model"], x["cond"], x["kind"], x["mode"]) == (MOD[m], c, kind, mode))
+p13s = summary_fn(lambda m, c, kind, mode="code": next(x for x in P13S if (x["model"], x["cond"], x["kind"], x["mode"]) == (MOD[m], c, kind, mode)))
 P13M = ["IVL", "7B", "GEM"] + (["32B"] if any(x["model"] == MOD["32B"] and x["kind"] == "knockout" for x in P13S) else [])
 st13, ko13 = {}, {}
 for m in P13M:
@@ -536,6 +605,7 @@ for m in P13M:
             z = y[(y.key == kk) & (y.layer == l) & ((y.route == r) if r else y.route.isna())]
             assert len(z) == 960, (m, c, kk, r, l, len(z))
             ko13[m, c, kk, r, "half" if l == half else l] = (rate(z), rate(z, "capture"))
+_READ.clear()   # the loop above asserts agreement with p13_summary.json; the values below are raw
 code_txt = [st13[m, "code", L_][1] for m in P13M]
 check("P13 stale text min", "0.63" if "32B" not in P13M else "0.57", min(code_txt))
 check("P13 stale text max", "0.90", max(code_txt))
@@ -544,6 +614,7 @@ for m in P13M:   # text arms: the registered tests that the main text calls gene
 for m in ("IVL", "GEM", "32B"):
     check(f"P13 H13f {m} text", "+0.06", p13s(m, L_, "knockout")["H13f"]["est"])
 assert not p13s("7B", L_, "knockout")["H13f"]["pass"] and not p13s("7B", L_, "knockout")["H13e"]["pass"]
+_READ.clear()
 # images agree except in the 7B: the read-out knockout removes most stale answers elsewhere, not in the 7B
 for m in P13M:
     if (m, A_, "none", None, -1) in ko13:
@@ -571,6 +642,7 @@ for m, a, b in (("7B", "0.75", "0.60"), ("32B", "0.36", "0.20")):
     check(f"P13 {m} image none stale", a, ko13[m, A_, "none", None, -1][1]); check(f"P13 {m} image read-out KO stale", b, ko13[m, A_, "q", "readout", 0][1])
 assert all(p13s("32B", c, "behaviour")["H13a"] for c in (L_, A_))
 assert all(p13s("32B", c, "knockout")[h]["pass"] for c in (L_, A_) for h in ("H13b", "H13c", "H13d", "H13e", "H13f"))
+_READ.clear()
 check("P13 colour IVL text stale", "0.62", st13["IVL", "colour", L_][1])
 check("P13 colour 7B text stale", "0.72", st13["7B", "colour", L_][1])
 check("P13 colour image stale min", "0.42", min(st13[m, "colour", A_][1] for m in ("IVL", "7B", "GEM")))
@@ -588,6 +660,7 @@ for m in ("IVL", "GEM"):
     assert p13s(m, L_, "knockout")["H13e"]["pass"] and p13s(m, L_, "knockout")["H13f"]["pass"]
 assert p13s("GEM", A_, "knockout")["H13e"]["pass"] and p13s("GEM", A_, "knockout")["H13f"]["pass"]
 assert not any(p13s(m, A_, "knockout")[h]["pass"] for m in ("IVL", "7B") for h in ("H13e", "H13f"))
+_READ.clear()
 
 
 # --------------------------------------------------------------------------------------------- P15 over-updates
@@ -651,9 +724,32 @@ check("P15 bystander max, all arms (caption)", "0.05", max(v[3] for d in (gL, gA
 check("P15 people 7B leak - bystander", "+0.14", pp["7B"][0] - pp["7B"][3])
 for m in ("IVL", "GEM", "32B"):
     check(f"P15 people {m} leak - bystander (<= 0.01)", "0.01", max(0.01, pp[m][0] - pp[m][3]))
-for name, d, i in (("grid text", gL, 0), ("grid image", gA, 1), ("boxes", bx, 2), ("photo text", pL, 3), ("photo image", pA, 4)):
-    for m in M4:   # every cell of Table 3 (top)
-        check(f"P15 table {name} {m} leak", f"{d[m][0]:.2f}", d[m][0]); check(f"P15 table {name} {m} moved", f"{d[m][1]:.2f}", d[m][1])
+
+def table_rows(path):
+    """{row label: [cell strings]} of a LaTeX tabular (formatting stripped; minus signs normalised)."""
+    out = {}
+    for line in open(path).read().splitlines():
+        if "&" not in line or line.lstrip().startswith(("\\multicolumn", "\\begin")):
+            continue
+        cells = [c.strip() for c in line.rstrip().rstrip("\\").split("&")]
+        clean = lambda c: re.sub(r"\\textbf\{([^}]*)\}", r"\1", c).replace("$-$", "-").replace("$", "").replace("\\,", " ").strip()
+        out.setdefault(clean(cells[0]), [clean(c) for c in cells[1:]])
+    return out
+
+
+T15 = table_rows("paper/table_p15.tex")
+P15J = json.load(open(f"{R}/p15_registered.json"))   # used only for the bold (H27b) and parenthesis (measurable) marks
+for name, d, key in (("grid, text", gL, "grid L"), ("grid, image", gA, "grid A"), ("boxes, text", bx, "boxes"),
+                     ("framed photos, text", pL, "photo L"), ("framed photos, image", pA, "photo A")):
+    raw_cells = open("paper/table_p15.tex").read().split(name + " &")[1].split("\\\\")[0].split("&")
+    for m, cell, raw_cell in zip(M4, T15[name], raw_cells):   # every cell of Table 3 (top), parsed from the .tex
+        a_, b_ = cell.strip("()").split("/")
+        check(f"P15 table cell {name} {m} over-update", a_, d[m][0]); check(f"P15 table cell {name} {m} moved", b_, d[m][1])
+        reg = P15J[MOD[m]][key]
+        flag(f"P15 table {name} {m} bold = H27b passes", reg["b_pass"] and reg["measurable"], "\\textbf" in raw_cell,
+             ("\\textbf" in raw_cell) == (reg["b_pass"] and reg["measurable"]))
+        flag(f"P15 table {name} {m} parentheses = not measurable", not reg["measurable"], cell.startswith("("),
+             cell.startswith("(") == (not reg["measurable"]))
 w3 = {m: [r for r in _rows(m, "esc_feature_conf") if r["cond"] == "L" and r["depth"] == "n3" and r["op"] in ("col", "shp")] for m in M4}
 check("P15 three ops moved min", "0.02", min(np.mean([r["correct"] for r in w3[m] if r["changed"]]) for m in M4))
 check("P15 three ops moved max", "0.33", max(np.mean([r["correct"] for r in w3[m] if r["changed"]]) for m in M4))
@@ -665,8 +761,8 @@ check("P15 word leak max", "0.79", max(v[0] for v in wd.values()))
 ctl = {m: _rows(m, "esc_featctl_conf") for m in M4}
 probe = {m: np.mean([r["correct"] for r in ctl[m] if r["part"] == "probe" and not r["changed"]]) for m in M4}
 check("P15 probe min", "0.94", min(probe.values())); check("P15 probe max", "1.00", max(probe.values()))
-for m in M4:
-    check(f"P15 table probe {m}", f"{probe[m]:.2f}", probe[m])
+for m, cell in zip(M4, T15["``changed?'' \\to no"]):
+    check(f"P15 table cell probe {m}", cell, probe[m])
 kc = {m: np.mean([r["leak"] for r in ctl[m] if r["part"] == "ko" and r["arm"] == "ko_control" and not r["changed"]]) for m in M4}
 kp = {m: np.mean([r["leak"] for r in ctl[m] if r["part"] == "ko" and r["arm"] == "ko_partner" and not r["changed"]]) for m in M4}
 check("P15 KO control leak min", "0.53", min(kc.values())); check("P15 KO control leak max", "0.73", max(kc.values()))
@@ -678,7 +774,7 @@ for m in M4:
     rr = [r for r in _rows(m, "esc_featnovel_conf") if not r["changed"]]
     nv[m] = np.mean([r["correct"] for r in rr if r["op"].endswith("novel")]) - np.mean([r["correct"] for r in rr if r["op"].endswith("exist")])
 check("P15 novel - existing min", "+0.21", min(nv.values())); check("P15 novel - existing max", "+0.63", max(nv.values()))
-CP = json.load(open(f"{R}/p15_coupling.json"))
+CP = summary_json(f"{R}/p15_coupling.json")
 check("P15 coupling correct min", "0.44", min(CP[MOD[m]]["all_correct"]["est"] for m in M4))
 check("P15 coupling correct max", "0.79", max(CP[MOD[m]]["all_correct"]["est"] for m in M4))
 check("P15 coupling stale min", "0.00", min(CP[MOD[m]]["all_stale"]["est"] for m in M4))
@@ -695,7 +791,7 @@ for m in M4:
 
 
 # --------------------------------------------------------------------------------------------- P16 interchange on over-updates
-P16J = json.load(open(f"{R}/p16_registered.json"))
+P16J = summary_json(f"{R}/p16_registered.json")
 
 
 def p16(m):
@@ -728,6 +824,153 @@ check("P16 no-patch acc min", "0.96", min(v["acc"] for v in P16V.values())); che
 for m, o, mv in (("IVL", "+0.44", "+0.40"), ("7B", "+0.65", "+0.68"), ("GEM", "+0.59", "+0.68"), ("32B", "+0.63", "+0.68")):
     check(f"P16 supp over-updated {m}", o, P16V[m]["over"]); check(f"P16 supp moved {m}", mv, P16V[m]["mv"])
 
+_READ.clear()   # the layer choice above reads p16_registered.json; the values are recomputed from rows
+
+# --------------------------------------------------------------------------------------------- Table 3 (bottom rows)
+fr = lambda c: [x.strip() for x in c.replace("\\to", "→").split("→")]
+for m, cell in zip(M4, T15["partner entry hidden"]):
+    a_, b_ = fr(cell)
+    check(f"P15 table cell KO control {m}", a_, kc[m]); check(f"P15 table cell KO partner {m}", b_, kp[m])
+for m, cell in zip(M4, T15["re-addressed / stale\\expl"]):
+    a_, b_ = cell.split("/")
+    check(f"P15 table cell coupling correct {m}", a_, CP[MOD[m]]["all_correct"]["est"])
+    check(f"P15 table cell coupling stale {m}", b_, CP[MOD[m]]["all_stale"]["est"])
+for m, cell in zip(M4, T15["possessions - bystander"]):
+    check(f"P15 table cell possessions {m}", cell, pp[m][0] - pp[m][3])
+for m, cell in zip(M4, T15["interchange: address\\reg"]):
+    check(f"P15 table cell interchange {m}", cell, P16V[m]["a"])
+
+# --------------------------------------------------------------------------------------------- Table S-P16 (parsed)
+TS16 = table_rows("paper/table_s_p16.tex")
+for m, cell in zip(M4, TS16["layer (depth)"]):
+    flag(f"P16 table layer {m}", cell, f"{P16V[m]['L']} ({P16V[m]['depth']:.2f})", cell == f"{P16V[m]['L']} ({P16V[m]['depth']:.2f})")
+iv = lambda c: [float(x) for x in re.findall(r"[+-]?\d+\.\d+", c)]
+for row, key in (("PC whole-tile source", "ob"), ("H28a one feature - control", "H28a_lk_minus_sf"),
+                 ("H28b address - content", "H28b"), ("H28c over-updated - correct", "H28c")):
+    for m, cell in zip(M4, TS16[row]):
+        v = P16J[MOD[m]]["by_layer"][str(P16V[m]["L"])][key]
+        for printed, val, what in zip(iv(cell), v, ("est", "lo", "hi")):
+            check(f"P16 table {key} {m} {what}", f"{printed:+.2f}", val)
+for m, cell in zip(M4, TS16["over-update rate of \\emph{lk} sources"]):
+    check(f"P16 table lk over-update rate {m}", cell, float(np.mean([r["leak"] for r in _rows(m, "esc_p16_conf") if r["stype"] == "source:lk"])))
+_READ.clear()
+
+# --------------------------------------------------------------------------------------------- Table 1 (parsed)
+from gridsim.stats import Boot as _Boot
+T1 = table_rows("paper/table_summary.tex")
+T1N = {"32B": "Qwen2.5-VL-32B", "IVL": "InternVL3.5-8B", "7B": "Qwen2.5-VL-7B", "GEM": "Gemma-3-27B"}
+for m, name in T1N.items():
+    c = T1[name]
+    d = load(m, "p1_labelled"); d = d[d["mode"] == "code"]
+    B1 = _Boot(d)
+    for i, other in ((0, "B_txt_rows"), (1, "L_txt_labelled")):
+        v = B1.rate("A_img_grid", P) - B1.rate(other, P)
+        lo_, hi_ = np.percentile(v[1:], [2.5, 97.5])
+        check(f"Table 1 {m} image - {other}", c[i].replace("^\\ast", ""), v[0])
+        flag(f"Table 1 {m} image - {other} star = interval excludes 0", lo_ > 0 or hi_ < 0, "^\\ast" in c[i], ("^\\ast" in c[i]) == (lo_ > 0 or hi_ < 0))
+    l3 = d[(d.cond == "L_txt_labelled") & (d.family == "noncancel3")]
+    check(f"Table 1 {m} acc 3 swaps", c[2], rate(l3)); check(f"Table 1 {m} stale 3 swaps", c[3], rate(l3, "capture"))
+    check(f"Table 1 {m} image stale 3 swaps", c[4], rate(d[(d.cond == "A_img_grid") & (d.family == "noncancel3")], "capture"))
+    if m == "32B":
+        flag("Table 1 32B knockout cells empty", "--", c[5:], all(x == "--" for x in c[5:]))
+        continue
+    a_, b_ = fr(c[5])
+    check(f"Table 1 {m} read-out none", a_, rate(ko(m, "L_txt_labelled", "none", None), "capture"))
+    check(f"Table 1 {m} read-out queried hidden", b_, rate(ko(m, "L_txt_labelled", "source", "readout"), "capture"))
+    check(f"Table 1 {m} code list", c[6], rate(s11(m, "L_txt_labelled", "q", "codelist"), "capture"))
+    check(f"Table 1 {m} question", c[7], rate(s11(m, "L_txt_labelled", "q", "question"), "capture"))
+    check(f"Table 1 {m} steps from question", c[8], rate(s11(m, "L_txt_labelled", "steps", "question"), "capture"))
+    cc = load(m, "p5b_cot_labelled"); cc = cc[(cc.cond == "L_txt_labelled") & (cc.family == "noncancel3")]
+    check(f"Table 1 {m} written stale", c[9], cc.capture.mean())
+
+# --------------------------------------------------------------------------------------------- Table 2 (parsed; P12 summary)
+T2 = table_rows("paper/table_p12.tex")
+T2N = {"IVL": "InternVL", "7B": "Qwen-7B", "GEM": "Gemma", "32B": "Qwen-32B"}
+for (mm, mode, cond), a in P12.items():
+    m = next(k for k, v in MOD.items() if v == mm)
+    label = f"{T2N[m]}, {mode}, {'text' if cond[0] == 'L' else 'image'}"
+    c = T2[label]
+    pr_, W_ = a["profiles"], a["window"]
+    best = lambda key, col, ok: max(pr_[key][str(l)][col] for l in (ok or W_))
+    for i, key, col, h in ((0, "diff->minimal", "address", "H12a"), (2, "self->minimal", "stale", "H12b"),
+                           (3, "same->noncancel3", "acc", "H12c"), (4, "xdiff->minimal", "address", "H12d")):
+        num, mark = c[i].split(" ")[0], c[i].split(" ")[-1]
+        check(f"Table 2 {label} {h}", num, best(key, col, a[h]))
+        flag(f"Table 2 {label} {h} mark", bool(a[h]), mark, (mark == "\\checkmark") == bool(a[h]))
+    lbest = max(a["H12a"] or W_, key=lambda l: pr_["diff->minimal"][str(l)]["address"])
+    check(f"Table 2 {label} content same layer", c[1], pr_["diff->minimal"][str(lbest)]["content"])
+    dep = ",".join(f"{l / a['n_layers']:.1f}" for l in a["H12a"]) or "--"
+    flag(f"Table 2 {label} depth", dep, c[5], c[5] == dep)
+_READ.clear()
+
+# --------------------------------------------------------------------------------------------- additions after the 7 Oct review
+# block sizes (Sec. 3): 60 grids per block; 40 in P15/P16; 120 box and people sets
+for m in M4:
+    for f, n in (("p1_labelled", 60), ("p13_behaviour", 60), ("p14_compose", 60), ("esc_feature_conf", 40),
+                 ("esc_photoframe_conf", 40), ("esc_p16_conf", 40)):
+        g = {r["grid"] for r in _rows(m, f) if r.get("grid") is not None and not str(r.get("stype", "")).startswith("source")}
+        flag(f"block size {m} {f}", n, len(g), len(g) == n)
+    for f in ("esc_boxes_conf", "esc_people_conf"):
+        n_ = len({r["set"] for r in _rows(m, f)})
+        flag(f"set count {m} {f}", 120, n_, n_ == 120)
+# answer validity (main Sec. 3, supplement): recomputed from rows where stated; the rest from results/option_mass.json
+import statistics as _st
+check("option mass: P14 InternVL source-cell task (median)", "0.81",
+      _st.median(r["option_mass"] for r in _rows("IVL", "p14_compose") if r["cond"] == "L_txt_labelled" and r["task"] == "coord"))
+OM = summary_json(f"{R}/option_mass.json")["summary"]
+flag("option mass: the only code condition below 0.96 without interventions is P14 coord (InternVL)",
+     1, len(OM["unpatched_code_below_096"]), len(OM["unpatched_code_below_096"]) == 1 and OM["unpatched_code_below_096"][0]["task"] == "coord")
+flag("option mass: colour words median >= 0.97 without interventions", ">= 0.97", round(OM["unpatched_colour_words_min"]["median"], 3),
+     OM["unpatched_colour_words_min"]["median"] >= 0.97)
+check("option mass: interventions lowest median", "0.87", OM["patched_min"]["median"])
+check("option mass: share of intervention conditions below 0.96 (%)", "5", 100 * OM["patched_share_below_096"])
+_READ.clear()
+wrd = {m: [r for r in _rows(m, "esc_feature_word_conf") if r["cond"] == "L"] for m in M4}
+shp_med = [_st.median(r["option_mass"] for r in wrd[m] if r["feat"] == "shape") for m in M4]
+col_med = [_st.median(r["option_mass"] for r in wrd[m] if r["feat"] == "color") for m in M4]
+check("word answers: shape median min", "0.24", min(shp_med)); check("word answers: shape median max", "1.00", max(shp_med))
+flag("word answers: colour median >= 0.97 in every model", ">= 0.97", round(min(col_med), 3), min(col_med) >= 0.97)
+one_w = lambda m, feat: [r["leak"] for r in wrd[m] if r.get("depth") == "n1" and r["op"] in ("col", "shp") and not r["changed"] and r["feat"] == feat]
+check("word answers: colour over-update min", "0.26", min(np.mean(one_w(m, "color")) for m in M4))
+check("word answers: colour over-update max", "0.90", max(np.mean(one_w(m, "color")) for m in M4))
+check("word answers: shape over-update min (32B)", "0.01", np.mean(one_w("32B", "shape")))
+check("word answers: shape over-update max", "0.67", max(np.mean(one_w(m, "shape")) for m in M4))
+# P16: H28a at the five window layers (supplement), recomputed from rows; must equal the registered summary
+def p16_layer(m, L):
+    rows = _rows(m, "esc_p16_conf")
+    tg = [r for r in rows if not r["stype"].startswith("source")]
+    none = {r["id"].rsplit("|", 2)[0]: r for r in tg if r["stype"] == "none"}
+    e = lambda st: float(np.mean([int(r["partner"]) - int(none[r["id"].rsplit("|", 2)[0]]["partner"]) for r in tg if r["stype"] == st and r["layer"] == L]))
+    return e("lk") - e("sf")
+
+
+PROF = {"IVL": "+0.02 +0.16 +0.23 +0.12 +0.03", "7B": "+0.01 +0.03 +0.41 +0.45 +0.09",
+        "GEM": "+0.01 +0.40 +0.33 +0.20 +0.06", "32B": "+0.00 +0.00 +0.20 +0.38 +0.03"}
+for m in M4:
+    W16 = sorted(int(l) for l in P16J[MOD[m]]["by_layer"])
+    _READ.clear()
+    for L, printed in zip(W16, PROF[m].split()):
+        v = p16_layer(m, L)
+        check(f"P16 profile {m} layer {L}", printed, v)
+        flag(f"P16 profile {m} layer {L} equals registered summary", round(v, 6), round(P16J[MOD[m]]["by_layer"][str(L)]["H28a_lk_minus_sf"][0], 6),
+             abs(v - P16J[MOD[m]]["by_layer"][str(L)]["H28a_lk_minus_sf"][0]) < 1e-9)
+for m, name in (("IVL", "InternVL"), ("7B", "7B"), ("GEM", "Gemma"), ("32B", "32B")):
+    intex(", ".join(f"${v}$" for v in PROF[m].split()) + f" ({name}")
+# pair resampling (supplement, post hoc): no registered decision changes; lowest H28a lower bound at the reported layers
+PS = summary_json(f"{R}/pair_sensitivity.json")
+flag("pair resampling: P12 decisions unchanged", [], PS["summary"]["p12_decision_changes"], PS["summary"]["p12_decision_changes"] == [])
+flag("pair resampling: P16 decisions unchanged", [], PS["summary"]["p16_decision_changes"], PS["summary"]["p16_decision_changes"] == [])
+flag("pair resampling: only InternVL code text changes its passing layers", ["internvl3.5-8b|code|L_txt_labelled"],
+     PS["summary"]["p12_layer_set_changes"], PS["summary"]["p12_layer_set_changes"] == ["internvl3.5-8b|code|L_txt_labelled"])
+_iv = PS["P12"]["internvl3.5-8b|code|L_txt_labelled"]
+flag("pair resampling: InternVL code text H12d passes at 0.6 depth only", [22], _iv["pair"]["H12d"], _iv["pair"]["H12d"] == [22] and _iv["grid"]["H12d"] == [22, 25])
+check("pair resampling: lowest H28a lower bound at the reported layers", "+0.16",
+      min(PS["P16"][MOD[m]]["pair"]["by_layer"][str(P16V[m]["L"])]["H28a_lk_minus_sf"][1] for m in M4))
+_READ.clear()
+# committed result rows (supplement: 2.05 million scored forward passes)
+_files = [f for f in subprocess.check_output(["git", "ls-files", "results"]).decode().split() if f.endswith(".jsonl")]
+check("committed result rows (millions)", "2.05", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
+
 # --------------------------------------------------------------------------------------------- text snippets
 for s in ["$+0.218$ $[+0.180, +0.260]$", "0.40--0.58", "0.37--0.61", "0.29--0.50", "0.09--0.40", "0.44--0.79",
           "0.00--0.15", "$+0.23$ to $+0.45$", "$+0.44$ to $+0.65$", "$+0.40$ to $+0.68$", "$+0.28$ to $+0.48$",
@@ -735,6 +978,9 @@ for s in ["$+0.218$ $[+0.180, +0.260]$", "0.40--0.58", "0.37--0.61", "0.29--0.50
           "0.01--0.07", "0.22--0.40", "$+0.11$ to $+0.29$", "0.6--0.8 of depth", "at most 0.002", "($+0.14$ above"]:
     intex(s)
 
-print(f"{sum(c[3] for c in checks)} / {len(checks)} numeric checks pass")
+by = Counter(c[4] for c in checks)
+print(f"{sum(c[3] for c in checks)} / {len(checks)} checks pass ("
+      + ", ".join(f"{by[k]} {k}" for k in ("raw", "summary", "arrays", "report", "text") if by[k]) + ")")
 for f in fails:
     print("FAIL", f)
+sys.exit(1 if fails else 0)

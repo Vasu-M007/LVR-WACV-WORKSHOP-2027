@@ -15,5 +15,8 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
   real rendered inputs of one test item (`figs/assets/`, from `gridsim`), its numbers from `results/phase2_report.txt`.
 - `supplementary.tex` / `supplementary.pdf`: protocol, prompts, models, knockout details, statistics, the full
   registration log with every outcome, extra figures, dropped experiments (build after `main`, it reads `main.aux`).
-- `verify_paper.py`: recomputes every number quoted in `main.tex` and Figure 1 from the raw result files
-  (`PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py` from the repository root; 138/138 on 4 Oct).
+- `verify_paper.py`: checks every number quoted in `main.tex`, Figure 1 and the supplement, and parses the cells of
+  Tables 1-3 and S-P16 (`PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py` from the repository root; exit
+  status 1 on any failure). It reports its checks by source: recomputed from raw rows, read from saved analysis
+  summaries, from local attention arrays (not in git), report strings, paper text. On 7 Oct: 861/861 (639 raw,
+  143 summary, 7 arrays, 44 report, 28 text). It is a consistency check, not an independent re-analysis.

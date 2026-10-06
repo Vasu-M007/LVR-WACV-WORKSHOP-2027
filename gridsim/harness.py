@@ -20,6 +20,12 @@ MODEL_IDS = {"qwen2.5-vl-7b": "Qwen/Qwen2.5-VL-7B-Instruct", "qwen2.5-vl-3b": "Q
              "qwen2.5-vl-32b-4bit": "Qwen/Qwen2.5-VL-32B-Instruct",   # *-4bit: NF4 language model, bf16 vision
              "internvl3.5-8b": "OpenGVLab/InternVL3_5-8B-HF", "gemma3-12b": "google/gemma-3-12b-it",
              "gemma3-27b-4bit": "google/gemma-3-27b-it"}
+# Hub snapshots used for every result in the paper (the only snapshot of each in the local cache, downloaded on 2 Oct
+# 2026 before any confirmatory run); loading by hash keeps reruns on the same weights, processor and chat template.
+MODEL_REVISIONS = {"qwen2.5-vl-7b": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+                   "qwen2.5-vl-32b-4bit": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+                   "internvl3.5-8b": "741a7d03020411e666c6109218ab71e08151ef86",
+                   "gemma3-27b-4bit": "005ad3404e59d6023443cb575daa05336842228a"}
 # modules kept in bf16 when the language model is loaded in 4-bit (vision encoder, projector, output head)
 SKIP_4BIT = {"gemma3": ["vision_tower", "multi_modal_projector", "lm_head"]}
 
@@ -29,8 +35,8 @@ class Scorer:
         """answer_prefix: text pre-filled at the start of the assistant turn (e.g. "Answer:"); the answer is then
         scored at the next token, using the space-prefixed forms of the answer words."""
         self.answer_prefix = answer_prefix
-        mid = MODEL_IDS[model]
-        self.processor = AutoProcessor.from_pretrained(mid)
+        mid, rev = MODEL_IDS[model], MODEL_REVISIONS.get(model)
+        self.processor = AutoProcessor.from_pretrained(mid, revision=rev)
         self.tok = self.processor.tokenizer
         self.tok.padding_side = "left"
         family = ("qwen3-vl" if model.startswith("qwen3") else "internvl" if model.startswith("internvl")
@@ -40,7 +46,7 @@ class Scorer:
             from transformers import BitsAndBytesConfig
             quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16,
                                        llm_int8_skip_modules=SKIP_4BIT.get(family, ["visual", "lm_head"]))
-        self.model = AutoModelForImageTextToText.from_pretrained(mid, dtype=torch.bfloat16, attn_implementation=attn,
+        self.model = AutoModelForImageTextToText.from_pretrained(mid, revision=rev, dtype=torch.bfloat16, attn_implementation=attn,
                                                                  device_map=device, quantization_config=quant).eval()
         self.device = device
         self.family = family

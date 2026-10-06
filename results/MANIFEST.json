@@ -1,0 +1,2094 @@
+{
+ "environment": {
+  "python": "3.10.12",
+  "platform": "Linux-6.8.0-1070-gcp-x86_64-with-glibc2.35",
+  "torch": "2.9.1+cu129",
+  "transformers": "5.18.0",
+  "accelerate": "1.15.0",
+  "bitsandbytes": "0.50.2",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "Pillow": "12.3.0",
+  "gpu": "NVIDIA A100-SXM4-40GB"
+ },
+ "models": {
+  "qwen2.5-vl-7b": {
+   "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+   "cached_snapshots": [
+    "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+   ],
+   "cached_matches_pin": true
+  },
+  "qwen2.5-vl-32b-4bit": {
+   "repo": "Qwen/Qwen2.5-VL-32B-Instruct",
+   "revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+   "cached_snapshots": [
+    "7cfb30d71a1f4f49a57592323337a4a4727301da"
+   ],
+   "cached_matches_pin": true
+  },
+  "internvl3.5-8b": {
+   "repo": "OpenGVLab/InternVL3_5-8B-HF",
+   "revision": "741a7d03020411e666c6109218ab71e08151ef86",
+   "cached_snapshots": [
+    "741a7d03020411e666c6109218ab71e08151ef86"
+   ],
+   "cached_matches_pin": true
+  },
+  "gemma3-27b-4bit": {
+   "repo": "google/gemma-3-27b-it",
+   "revision": "005ad3404e59d6023443cb575daa05336842228a",
+   "cached_snapshots": [
+    "005ad3404e59d6023443cb575daa05336842228a"
+   ],
+   "cached_matches_pin": true
+  }
+ },
+ "data": {
+  "imagenette2-320": {
+   "source": "https://github.com/fastai/imagenette (imagenette2-320)",
+   "files": 13395,
+   "per_split": {
+    "noisy_imagenette.csv": 1,
+    "train": 9469,
+    "val": 3925
+   },
+   "tree_sha256": "137011ba2c71064db42ef583cf452a04249492a22f7b4507bed30d3a737b8607"
+  }
+ },
+ "results": [
+  {
+   "path": "results/gemma3-12b/swap_pilot.jsonl",
+   "rows": 8960,
+   "sha256": "76e20f48a1fae7c981b3f9033bdc72cb7b568307dde29fecc724d9ab45cf1494",
+   "category": "pilot",
+   "first_commit": "63094ab 2026-10-02T17:59:50+00:00",
+   "last_commit": "63094ab 2026-10-02T17:59:50+00:00"
+  },
+  {
+   "path": "results/gemma3-12b/swap_pilot_boldprefix.jsonl",
+   "rows": 8960,
+   "sha256": "8bcc8ed25739dd42b46f00efd1c433d0bb94dd2826882aaf54f031d1034e538e",
+   "category": "pilot",
+   "first_commit": "63094ab 2026-10-02T17:59:50+00:00",
+   "last_commit": "63094ab 2026-10-02T17:59:50+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_boxes_conf.jsonl",
+   "rows": 3840,
+   "sha256": "4fe515abbb80ae612213350b70c299580a03327201e6bc4f3015d609d127cbbb",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_boxes_pilot.jsonl",
+   "rows": 1920,
+   "sha256": "6aa09e7f96422660790bef5b5e7960bbfea95b492bfcc36fc42f0ccb8db5c7a7",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_featconj_conf.jsonl",
+   "rows": 960,
+   "sha256": "f6bfddf15d8c52359000078e6c38e405a91b8e3182c6f231d9ba53feb87b0a75",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_featctl_conf.jsonl",
+   "rows": 2880,
+   "sha256": "15d7fcf60e9712a96f2c40af10d8da4ee848de4b1a59267b1b8cbafd62177f96",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_featctl_pilot.jsonl",
+   "rows": 4800,
+   "sha256": "2fbf4d48b79df942bd70478336b18a8ba8836f3d451cd7e8e3ab66f34de0f9c2",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_featmention_conf.jsonl",
+   "rows": 960,
+   "sha256": "518590be5b80f8f257f31632b4d50d38d93e3fe0c1bc512c523b889e2012d77f",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_featnovel_conf.jsonl",
+   "rows": 1920,
+   "sha256": "a1eb0742390ae364e127cb682ea08c5158d5c8e29969f6df23d3e20d172c8367",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_featnovel_pilot.jsonl",
+   "rows": 1920,
+   "sha256": "9854dc1e6b9c7b0fe8fc8f0867c32aeb5f6f6580e21b1bff060e3e440fb66361",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_feature_conf.jsonl",
+   "rows": 7200,
+   "sha256": "4c62149e1237c385f6a025292b20d935b1eae0fcf872f22bbfc933ad5638fa2a",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_feature_pilot.jsonl",
+   "rows": 3600,
+   "sha256": "58f2cdfeb1eb72c3bba5b1f7a1e7a75adcd46d80a7c25cf7702047b9d0424f1f",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_feature_word_conf.jsonl",
+   "rows": 2880,
+   "sha256": "f1dd4294b5ee61f35af8b833e83609f48cdaa40452164b0d9efa4be4e1eb8c18",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_feature_word_pilot.jsonl",
+   "rows": 2880,
+   "sha256": "3127b7c7b40fa701faac7d4b44695b400aca67e5eb8c537d54723963c8a7b2fa",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_featwording_conf.jsonl",
+   "rows": 3840,
+   "sha256": "08ed10ed452d94e9b403724da3f83136ae1a6af68978110db095c26ec9ceb73b",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_p16_conf.jsonl",
+   "rows": 19680,
+   "sha256": "5c8c5b6ebd1b4cc1df2ea101205a456da2b44526ca5ddecec9d2effce6ba34c6",
+   "category": "study",
+   "first_commit": "f69d890 2026-10-06T18:51:01+00:00",
+   "last_commit": "f69d890 2026-10-06T18:51:01+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_people_conf.jsonl",
+   "rows": 3840,
+   "sha256": "a7a1f0f925a9f44f9dd8f79afcdcf7d7b400d60000806939c902cd5c996ceb75",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_people_pilot.jsonl",
+   "rows": 1920,
+   "sha256": "5ca51cb2ab979625762e85cdef36fbf4fd7658df2de22b5e6b10bf477b1bdb95",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/esc_photoframe_conf.jsonl",
+   "rows": 4320,
+   "sha256": "b18b11906f9e30509cda2586a8fd3482ab05fac95032e817861a1bbc4a091b28",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p10_behaviour.jsonl",
+   "rows": 3480,
+   "sha256": "77d36c2d94f356e279a81595e744d70285f630d036c330acdb841260b5ac9fb7",
+   "category": "study",
+   "first_commit": "a90e719 2026-10-03T23:19:24+00:00",
+   "last_commit": "a90e719 2026-10-03T23:19:24+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p10_behaviour_pilot.jsonl",
+   "rows": 1160,
+   "sha256": "abe4429900054d44dd64cadc970a15a12d69b34defc2ecaac4eb79bcdae7c01e",
+   "category": "pilot",
+   "first_commit": "abb1480 2026-10-03T21:12:55+00:00",
+   "last_commit": "abb1480 2026-10-03T21:12:55+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p10_knockout.jsonl",
+   "rows": 22800,
+   "sha256": "6cdfdd8a78960f3f8ceec10bb24087552b314c282bc77a5be36421dc072e5f4e",
+   "category": "study",
+   "first_commit": "a90e719 2026-10-03T23:19:24+00:00",
+   "last_commit": "a90e719 2026-10-03T23:19:24+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p10_knockout_smoke.jsonl",
+   "rows": 76,
+   "sha256": "422dd36c1c51532da4d727cdeae8be2ba5e8dd0bf7c026dbf5539f88834957b0",
+   "category": "smoke",
+   "first_commit": "a90e719 2026-10-03T23:19:24+00:00",
+   "last_commit": "a90e719 2026-10-03T23:19:24+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p11_items.jsonl",
+   "rows": 2400,
+   "sha256": "9e35233be0474cdea719f4d118fdf383236d82e4e6209cacecf04094bcab3fdb",
+   "category": "study",
+   "first_commit": "ea2aa78 2026-10-04T16:59:32+00:00",
+   "last_commit": "ea2aa78 2026-10-04T16:59:32+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p11_split.jsonl",
+   "rows": 15600,
+   "sha256": "7d6488e4c7c4c99138cb8c476ab3f58d0b16610f354d5caa48295c33810f241c",
+   "category": "study",
+   "first_commit": "ea2aa78 2026-10-04T16:59:32+00:00",
+   "last_commit": "ea2aa78 2026-10-04T16:59:32+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p12_address.jsonl",
+   "rows": 61200,
+   "sha256": "8d5d58d54f1e1879f375472b13f35c1dfebe7b6371174d0350060d598cafe653",
+   "category": "study",
+   "first_commit": "8de8b8a 2026-10-04T22:42:50+00:00",
+   "last_commit": "8de8b8a 2026-10-04T22:42:50+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p13_behaviour.jsonl",
+   "rows": 13680,
+   "sha256": "0756b0b40eb3c04ddcff846ed006bacf92242c2b9f15dd347ffbfd416f2b9ce1",
+   "category": "study",
+   "first_commit": "c9b6e0a 2026-10-05T18:23:25+00:00",
+   "last_commit": "c9b6e0a 2026-10-05T18:23:25+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p13_knockout.jsonl",
+   "rows": 19200,
+   "sha256": "d30f05392ef0035c170da40c989ace78733520bb46fbb8b5ae530736581552ee",
+   "category": "study",
+   "first_commit": "c9b6e0a 2026-10-05T18:23:25+00:00",
+   "last_commit": "c9b6e0a 2026-10-05T18:23:25+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p14_compose.jsonl",
+   "rows": 31680,
+   "sha256": "6d212ae5ef38bada34e6cec011390d9d7597e4bbdfd9e0458b8f83306865939c",
+   "category": "study",
+   "first_commit": "dd3e811 2026-10-05T23:28:04+00:00",
+   "last_commit": "dd3e811 2026-10-05T23:28:04+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p14_compose_badprefix.jsonl",
+   "rows": 2272,
+   "sha256": "bc342a74bac40c975098ca24d4bcbc91c309ab49121a9d63506c8857e02fa31c",
+   "category": "unused (P14 prefill accident; see the registration log)",
+   "first_commit": "1b0cfe7 2026-10-05T20:51:15+00:00",
+   "last_commit": "1b0cfe7 2026-10-05T20:51:15+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p1_labelled.jsonl",
+   "rows": 35520,
+   "sha256": "6eddcc61fcbb25dca3d7acae8a46b3e063e667915a632a2fc418b9b59fb79083",
+   "category": "study",
+   "first_commit": "1fedfc0 2026-10-03T10:59:19+00:00",
+   "last_commit": "1fedfc0 2026-10-03T10:59:19+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p3c_knockout.jsonl",
+   "rows": 45600,
+   "sha256": "b7323d6af677d84db081fe175843fb838836afb68215a88b4f862788d6e57e5c",
+   "category": "study",
+   "first_commit": "72f91ff 2026-10-03T15:53:59+00:00",
+   "last_commit": "72f91ff 2026-10-03T15:53:59+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p3c_knockout_smoke.jsonl",
+   "rows": 160,
+   "sha256": "432845d39001fa8425469bdae19865d028832f3b480408d0048110d05c5adcd0",
+   "category": "smoke",
+   "first_commit": "72f91ff 2026-10-03T15:53:59+00:00",
+   "last_commit": "72f91ff 2026-10-03T15:53:59+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p3e_items.jsonl",
+   "rows": 2400,
+   "sha256": "df493d708ff7d3ca73efca322f1299729a5835acadd8cfba6798e02c27d7ce27",
+   "category": "study",
+   "first_commit": "6ba8386 2026-10-03T18:21:41+00:00",
+   "last_commit": "6ba8386 2026-10-03T18:21:41+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p3e_knockout.jsonl",
+   "rows": 8400,
+   "sha256": "29b3f5896c9dbd74804e46134690898d4e94b9a9ae5ce7a6da192eb934261efe",
+   "category": "study",
+   "first_commit": "6ba8386 2026-10-03T18:21:41+00:00",
+   "last_commit": "6ba8386 2026-10-03T18:21:41+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p3e_transfer.jsonl",
+   "rows": 2400,
+   "sha256": "c9e95c0131273dae5e07bbcfbfeec051c1d640b0b86a0fb9518aa9c2e9702933",
+   "category": "study",
+   "first_commit": "809d31d 2026-10-03T19:19:03+00:00",
+   "last_commit": "809d31d 2026-10-03T19:19:03+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p3f_pointer.jsonl",
+   "rows": 21600,
+   "sha256": "114db3760e43d2ad5f50cf4a5c8aa7a00e74708d7617597c75404cdd011ea636",
+   "category": "study",
+   "first_commit": "809d31d 2026-10-03T19:19:03+00:00",
+   "last_commit": "809d31d 2026-10-03T19:19:03+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p5b_cot_labelled.jsonl",
+   "rows": 160,
+   "sha256": "998c250633d4d58af1cc729f4b29a53d930a8abd94bcb0768f97b35acd2e9d96",
+   "category": "study",
+   "first_commit": "d4f584c 2026-10-03T16:57:38+00:00",
+   "last_commit": "d4f584c 2026-10-03T16:57:38+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p8_paint.jsonl",
+   "rows": 4200,
+   "sha256": "e8c378482943fbb5dfcc8412fa984b3f716cee6d80bf9ed73667c684a85c3cb9",
+   "category": "study",
+   "first_commit": "0986a1f 2026-10-03T19:44:58+00:00",
+   "last_commit": "0986a1f 2026-10-03T19:44:58+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p9_query_first.jsonl",
+   "rows": 4800,
+   "sha256": "9d2c3a5ea08c70929bc58b0d9eca5e646efe1559b2bfbf2da9b10d60b94f255b",
+   "category": "study",
+   "first_commit": "5a19ed0 2026-10-03T20:19:59+00:00",
+   "last_commit": "5a19ed0 2026-10-03T20:19:59+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p9b_position.jsonl",
+   "rows": 4800,
+   "sha256": "64437ddc09e66c3cb06ddd441db8a33fbf90f6e45bc40b0bfbf98727e7da5142",
+   "category": "study",
+   "first_commit": "92fd0c7 2026-10-03T20:59:47+00:00",
+   "last_commit": "92fd0c7 2026-10-03T20:59:47+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p9c_anchor.jsonl",
+   "rows": 3600,
+   "sha256": "0c865bda130cc20575be3c5e31d8b79c7429bc4de229e8d33836594b5cbeea10",
+   "category": "study",
+   "first_commit": "ea2aa78 2026-10-04T16:59:32+00:00",
+   "last_commit": "ea2aa78 2026-10-04T16:59:32+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/pilot_L.jsonl",
+   "rows": 1480,
+   "sha256": "f576e03d754d6ae550f66a4d4f7fef4bb9abb67ef4ee6764a0315a5a7812030a",
+   "category": "pilot",
+   "first_commit": "8156273 2026-10-03T10:05:56+00:00",
+   "last_commit": "8156273 2026-10-03T10:05:56+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/swap_pilot.jsonl",
+   "rows": 6400,
+   "sha256": "51816aa10e313a05adb2b0ae2f15f5bec3e3bdc3b3a8afca50ec50eb82583323",
+   "category": "pilot",
+   "first_commit": "8156273 2026-10-03T10:05:56+00:00",
+   "last_commit": "8156273 2026-10-03T10:05:56+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/swap_pilot_boldprefix.jsonl",
+   "rows": 6400,
+   "sha256": "7b516bdc394caa61ebe7c00ac41e0935bd59a5e6d9e4818ae4e7ac174c380247",
+   "category": "pilot",
+   "first_commit": "8156273 2026-10-03T10:05:56+00:00",
+   "last_commit": "8156273 2026-10-03T10:05:56+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_boxes_conf.jsonl",
+   "rows": 3840,
+   "sha256": "2d2ba53fe948a60118ddd9959e1bb96ba4f73594a5881dc618f0fdc7b63dd330",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_boxes_pilot.jsonl",
+   "rows": 1920,
+   "sha256": "822cf44672bb0a05dafaa7f273f76f59ee8660cb56d5f3f3a01b20723035cbe8",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_coco_pilot.jsonl",
+   "rows": 2448,
+   "sha256": "c009bd0aa7c32eb7fd8da5da3a15e5309dbba2419777d9af29fae32142fe174d",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_cocomask_pilot.jsonl",
+   "rows": 2183,
+   "sha256": "34ea0b7fa8ba3a06afe94c760ad16cd1ce10efc3a8a1d7d4e5d1293c63629ad4",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_featconj_conf.jsonl",
+   "rows": 960,
+   "sha256": "f26d90216ff2a1c8861cef4b6a57a9e3092725157ff04b701c2f267d1e007c17",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_featconj_pilot.jsonl",
+   "rows": 480,
+   "sha256": "acc8b58aacfa46238d0271d563f464a3948f55fa20252e55a74660e03ce35b81",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_featctl_conf.jsonl",
+   "rows": 2880,
+   "sha256": "f9716a2de0653ee561911aa2ffcf4ad4645595b78b871a782b75cfc9d5e4b429",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_featctl_pilot.jsonl",
+   "rows": 8640,
+   "sha256": "ad94435b7c371e3d2d5c08bab2e166e845df9c2df5375f75aa58ecf341b9e96c",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_featmention_conf.jsonl",
+   "rows": 960,
+   "sha256": "db462cc0e5b98919035399d0d94644a4df7e45ae4fb8a4c9f6477c726c180e6c",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_featmention_pilot.jsonl",
+   "rows": 480,
+   "sha256": "3c4c2e8c16441ba8b9583b7d6b5e4b6c273c3bf2a5e2f1066cfa39d948db701e",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_featnovel_conf.jsonl",
+   "rows": 1920,
+   "sha256": "7d8c19584eab98db089ca73161be7d07e71d63ab1afbbfdc18fd684a07851615",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_featnovel_pilot.jsonl",
+   "rows": 1920,
+   "sha256": "f6b6a556793dba56299b06715492116e3a3b5547e3759270b4d270f3397f980d",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_feature_conf.jsonl",
+   "rows": 7200,
+   "sha256": "e69cc9a4ea53529358771334a77903dbfb986f15075b8b96f8bbc43884fabbde",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_feature_pilot.jsonl",
+   "rows": 3600,
+   "sha256": "4ead1bbe8e618d080fb222354c8b65b9e7f41442896b34b5beaeea8957f4c860",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_feature_word_conf.jsonl",
+   "rows": 2880,
+   "sha256": "9e1b07ab6e65525f9b293fb5e689e0c96ad2402a7e697fbda0fb4e881d743e56",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_feature_word_pilot.jsonl",
+   "rows": 2880,
+   "sha256": "f8432a379739c0d20dfbaf5c4edd165a00ab0d418fcbb9f862f9e497ee2e0a29",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_featwording_conf.jsonl",
+   "rows": 3840,
+   "sha256": "21ab4dbd84ea0f1a8ceedecf8d8fbb14aededc4426b9f2a7c857876b586ce464",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_opsfirst_pilot.jsonl",
+   "rows": 2400,
+   "sha256": "7ae6b242bcb06db771f64f82e29268502297889d888c22ed9e58adec110c3d60",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_p16_conf.jsonl",
+   "rows": 19680,
+   "sha256": "aab18cb45a5808d07e00241de179f49858d346e98598f4e2528d489f853fade3",
+   "category": "study",
+   "first_commit": "f69d890 2026-10-06T18:51:01+00:00",
+   "last_commit": "f69d890 2026-10-06T18:51:01+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_p16_pilot.jsonl",
+   "rows": 9840,
+   "sha256": "1af345af5c94271f974db58b57fc392f82722917017e0bcee17b95abb3a6469d",
+   "category": "pilot",
+   "first_commit": "9afdbfb 2026-10-06T17:25:57+00:00",
+   "last_commit": "9afdbfb 2026-10-06T17:25:57+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_people_conf.jsonl",
+   "rows": 3840,
+   "sha256": "e994095b61d41bdb2c3ea18b002f77613d8e5b9fa5290f8d9ee4a03906b2f1ac",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_people_pilot.jsonl",
+   "rows": 1920,
+   "sha256": "c1ccf7b4463471f107bd797d9095028806af733aed538b3147ef83797a5bd702",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_photoframe_conf.jsonl",
+   "rows": 4320,
+   "sha256": "b8e5f0b134d3712e99082618e7c5a95401c11dd48cf4268948283bf54707ef41",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_photoframe_pilot.jsonl",
+   "rows": 2160,
+   "sha256": "c2a231b0a892afe77524d55e5713fefe206e5104f7b19dcd8965999608356e29",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_pilot.jsonl",
+   "rows": 1560,
+   "sha256": "e0e57b1741200e1110cb1b6676a0239910ecdd48389821ef0df5785c77b15672",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_pilot_tmpl-q3.jsonl",
+   "rows": 1560,
+   "sha256": "3b2762187d3e7e41125734961f4f8264ace7f4051de3544e82dca7a23596831e",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_stepsko_pilot.jsonl",
+   "rows": 3200,
+   "sha256": "ff2b56b7b149fe79fa8cc5bf93d4e4c2a667e97874ed9aa88340677dd1029b95",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/esc_twostate_pilot.jsonl",
+   "rows": 1200,
+   "sha256": "fa80cdc0f1bcd573ba22e908c5e9a1a8641b40347e33adeaa393b466c34d3abb",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p10_behaviour.jsonl",
+   "rows": 3480,
+   "sha256": "d80d5bbd38c5f54d324c73e4eeb1bc95ee8b31c7ed67712ecf929b3d81309677",
+   "category": "study",
+   "first_commit": "0348d31 2026-10-03T23:41:58+00:00",
+   "last_commit": "0348d31 2026-10-03T23:41:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p10_behaviour_pilot.jsonl",
+   "rows": 1160,
+   "sha256": "11bc21f7b3da190822e13692a9e6f2d609890aa8713fb4931a1f589ca2413488",
+   "category": "pilot",
+   "first_commit": "abb1480 2026-10-03T21:12:55+00:00",
+   "last_commit": "abb1480 2026-10-03T21:12:55+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p10_knockout.jsonl",
+   "rows": 22800,
+   "sha256": "e92972d9f17747df58cbea0800e77cb9ccbb11c41c92e6621600890b3fc570e6",
+   "category": "study",
+   "first_commit": "0348d31 2026-10-03T23:41:58+00:00",
+   "last_commit": "0348d31 2026-10-03T23:41:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p10_knockout_smoke.jsonl",
+   "rows": 76,
+   "sha256": "f809a1f324693d585d1e11b7c61b9dc5f2988da112b56dc54441c79d53da20e1",
+   "category": "smoke",
+   "first_commit": "0348d31 2026-10-03T23:41:58+00:00",
+   "last_commit": "0348d31 2026-10-03T23:41:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p11_items.jsonl",
+   "rows": 2400,
+   "sha256": "281827c710713162c86783d14d40553d7de7638d381f3baf2e75ad56b1050d7e",
+   "category": "study",
+   "first_commit": "ea2aa78 2026-10-04T16:59:32+00:00",
+   "last_commit": "ea2aa78 2026-10-04T16:59:32+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p11_split.jsonl",
+   "rows": 15600,
+   "sha256": "cb415ac0b03a41c1c90393390bc04f8d105ab6f186749d2e135d60248327cb88",
+   "category": "study",
+   "first_commit": "ea2aa78 2026-10-04T16:59:32+00:00",
+   "last_commit": "ea2aa78 2026-10-04T16:59:32+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p12_address.jsonl",
+   "rows": 122400,
+   "sha256": "c74298c1f42c2fc432907ae09496674d9cf77ffb40d68df1ee3ca23b311bf66c",
+   "category": "study",
+   "first_commit": "a1d178a 2026-10-04T20:01:03+00:00",
+   "last_commit": "a1d178a 2026-10-04T20:01:03+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p13_behaviour.jsonl",
+   "rows": 13680,
+   "sha256": "3b1ffa0ee62db0e5d3d97d5a763dac7a949ef0b1138cf308e80ad37be89cd101",
+   "category": "study",
+   "first_commit": "c9b6e0a 2026-10-05T18:23:25+00:00",
+   "last_commit": "c9b6e0a 2026-10-05T18:23:25+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p13_behaviour_pilot.jsonl",
+   "rows": 4560,
+   "sha256": "5ec2522e6b932a8c814bf4f3716d0720e98a529b5459f916340ba4ae7615f01c",
+   "category": "pilot",
+   "first_commit": "c9b6e0a 2026-10-05T18:23:25+00:00",
+   "last_commit": "c9b6e0a 2026-10-05T18:23:25+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p13_inverse_pilot.jsonl",
+   "rows": 320,
+   "sha256": "593aca01e045b30f46d00797a9d059f636bce7630f2de1ade07341b0f1ed12ce",
+   "category": "pilot",
+   "first_commit": "c9b6e0a 2026-10-05T18:23:25+00:00",
+   "last_commit": "c9b6e0a 2026-10-05T18:23:25+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p13_knockout.jsonl",
+   "rows": 19200,
+   "sha256": "1ad43d613184054534a39853dd0b480ad57238da998636d32a31a84b3c82cdc3",
+   "category": "study",
+   "first_commit": "c9b6e0a 2026-10-05T18:23:25+00:00",
+   "last_commit": "c9b6e0a 2026-10-05T18:23:25+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p13_knockout_pilot.jsonl",
+   "rows": 5760,
+   "sha256": "7e6eeeccc0112aefc214c413e10bfef5330b6f601e4370fc3b1f1f1306641e99",
+   "category": "pilot",
+   "first_commit": "c9b6e0a 2026-10-05T18:23:25+00:00",
+   "last_commit": "c9b6e0a 2026-10-05T18:23:25+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p14_compose.jsonl",
+   "rows": 31680,
+   "sha256": "8e47f6b4583a1415dccf21cc5bdb24b1db696f29416b5d8b383f8055a367e87f",
+   "category": "study",
+   "first_commit": "dd3e811 2026-10-05T23:28:04+00:00",
+   "last_commit": "dd3e811 2026-10-05T23:28:04+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p14_compose_badprefix.jsonl",
+   "rows": 31680,
+   "sha256": "0cfd283cfaf9928fb82e23f31eb5e2a96f2f663f932d171373e193ef5b126ac0",
+   "category": "unused (P14 prefill accident; see the registration log)",
+   "first_commit": "1b0cfe7 2026-10-05T20:51:15+00:00",
+   "last_commit": "1b0cfe7 2026-10-05T20:51:15+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p14_compose_pilot.jsonl",
+   "rows": 6720,
+   "sha256": "f840cb9a325a89d172028802bbc4ca1bae4c7b2de01e25d7f1319198e19ad34a",
+   "category": "pilot",
+   "first_commit": "1731ffc 2026-10-05T20:06:13+00:00",
+   "last_commit": "1731ffc 2026-10-05T20:06:13+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p1_labelled.jsonl",
+   "rows": 35520,
+   "sha256": "20e11043965077b146d3c2ff75a69237853c494bdb0a85edc099753b1b609e4c",
+   "category": "study",
+   "first_commit": "7249e1b 2026-10-03T09:29:20+00:00",
+   "last_commit": "7249e1b 2026-10-03T09:29:20+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3_hidden_meta.jsonl",
+   "rows": 3600,
+   "sha256": "0c8f46d432b6fe2e2a6c24564c4e6048e4f735459dff3297db0e8e66f74b571f",
+   "category": "study",
+   "first_commit": "29855d4 2026-10-03T11:38:29+00:00",
+   "last_commit": "29855d4 2026-10-03T11:38:29+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3_line_mask.jsonl",
+   "rows": 38400,
+   "sha256": "c1f623c50f0878cc9db17c216d0180810d23383ed593c1ff41a9360cc74f3acc",
+   "category": "study",
+   "first_commit": "29855d4 2026-10-03T11:38:29+00:00",
+   "last_commit": "29855d4 2026-10-03T11:38:29+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3_line_mask_smoke.jsonl",
+   "rows": 64,
+   "sha256": "a235d59216a05e1940a341a5dbbcaf7b8dff61a56eeb813c9bc5eb7b25ec8425",
+   "category": "smoke",
+   "first_commit": "29855d4 2026-10-03T11:38:29+00:00",
+   "last_commit": "29855d4 2026-10-03T11:38:29+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3c_knockout.jsonl",
+   "rows": 88800,
+   "sha256": "438cc0deb9f2c9b7e94d0576cbc694e19c40407ccdcaad9886a84d80438008bb",
+   "category": "study",
+   "first_commit": "29855d4 2026-10-03T11:38:29+00:00",
+   "last_commit": "99c113e 2026-10-03T12:46:57+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3c_knockout_colour.jsonl",
+   "rows": 44400,
+   "sha256": "0ca382a3134106b4741ffdd95ee039493d7e1c0698f3e218f70cbe33aad91ba2",
+   "category": "study",
+   "first_commit": "12f2c2f 2026-10-03T13:42:07+00:00",
+   "last_commit": "12f2c2f 2026-10-03T13:42:07+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3c_knockout_colour_smoke.jsonl",
+   "rows": 80,
+   "sha256": "9f5b8670de1d99b8d300741cdacd8744978d84f07035bb73a65b24286c9693e8",
+   "category": "smoke",
+   "first_commit": "12f2c2f 2026-10-03T13:42:07+00:00",
+   "last_commit": "12f2c2f 2026-10-03T13:42:07+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3c_knockout_smoke.jsonl",
+   "rows": 160,
+   "sha256": "e62b76f716352523a8d5d123def769aef57af7dfc1288aa8da2d12f0898e8fe1",
+   "category": "smoke",
+   "first_commit": "29855d4 2026-10-03T11:38:29+00:00",
+   "last_commit": "29855d4 2026-10-03T11:38:29+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3e_items.jsonl",
+   "rows": 2400,
+   "sha256": "1d8d4404bd30daa4481753283dad46cfb3dedf055b92e8ae08206490e05a883e",
+   "category": "study",
+   "first_commit": "c37b61e 2026-10-03T17:48:37+00:00",
+   "last_commit": "c37b61e 2026-10-03T17:48:37+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3e_items_smoke.jsonl",
+   "rows": 32,
+   "sha256": "6b8d11d38aa5cb0ebe6ab811f5eb91d6aea0bcd9926a54fdfe3455d53784b3b3",
+   "category": "smoke",
+   "first_commit": "f07379a 2026-10-03T17:22:03+00:00",
+   "last_commit": "f07379a 2026-10-03T17:22:03+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3e_knockout.jsonl",
+   "rows": 8400,
+   "sha256": "4fb1826393c5866262cc4aea890dbaa2142f8e350e5e1c7afda82dc1402d4e01",
+   "category": "study",
+   "first_commit": "c37b61e 2026-10-03T17:48:37+00:00",
+   "last_commit": "c37b61e 2026-10-03T17:48:37+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3e_knockout_smoke.jsonl",
+   "rows": 48,
+   "sha256": "2bd224571e55956b3870c47f9a1204b34337dce4c28295e67192c0f2558f8a7e",
+   "category": "smoke",
+   "first_commit": "f07379a 2026-10-03T17:22:03+00:00",
+   "last_commit": "f07379a 2026-10-03T17:22:03+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3e_transfer.jsonl",
+   "rows": 2400,
+   "sha256": "da84e590a095299b92eb765257b6dc969a239784956e94bae872fc7aa5fac8b7",
+   "category": "study",
+   "first_commit": "c37b61e 2026-10-03T17:48:37+00:00",
+   "last_commit": "c37b61e 2026-10-03T17:48:37+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3e_transfer_smoke.jsonl",
+   "rows": 80,
+   "sha256": "d19e113e64ef0d652b36085f76eacd3361d5d4ef5431f9d64ff0b659a53f760e",
+   "category": "smoke",
+   "first_commit": "0adce62 2026-10-03T17:34:40+00:00",
+   "last_commit": "0adce62 2026-10-03T17:34:40+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3f_pointer.jsonl",
+   "rows": 21600,
+   "sha256": "495f824f419c2310dbf79734eeedddbc64f7e46f140751c8bb36c713a4c22ce3",
+   "category": "study",
+   "first_commit": "c37b61e 2026-10-03T17:48:37+00:00",
+   "last_commit": "c37b61e 2026-10-03T17:48:37+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3f_pointer_colour.jsonl",
+   "rows": 10800,
+   "sha256": "aa150feb60a7818ea81b83eb164aaf1ac7de1f7c8ec646ae1baa4013280def92",
+   "category": "study",
+   "first_commit": "ea2aa78 2026-10-04T16:59:32+00:00",
+   "last_commit": "ea2aa78 2026-10-04T16:59:32+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p3f_pointer_smoke.jsonl",
+   "rows": 36,
+   "sha256": "04952fb27a14d8f1d29f9dd3db18d002437b01a212c9bf391cf3779b002bf5a1",
+   "category": "smoke",
+   "first_commit": "f07379a 2026-10-03T17:22:03+00:00",
+   "last_commit": "f07379a 2026-10-03T17:22:03+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p5b_cot_labelled.jsonl",
+   "rows": 160,
+   "sha256": "2523f634ff5c9f6e6817a9b9180cdc13d618d7b6c972d5f6466377f969d429fb",
+   "category": "study",
+   "first_commit": "23fbb4a 2026-10-03T13:05:43+00:00",
+   "last_commit": "23fbb4a 2026-10-03T13:05:43+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p7_shapes.jsonl",
+   "rows": 5220,
+   "sha256": "15ff0d81866fa713925caa8bee14fa0cf1fbc71450b918783b715ddcc8652f2b",
+   "category": "study",
+   "first_commit": "00025cd 2026-10-03T13:04:50+00:00",
+   "last_commit": "00025cd 2026-10-03T13:04:50+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p8_paint.jsonl",
+   "rows": 4200,
+   "sha256": "25dec3f422044e8f1651bf908b67d4f60eda15d42385123cdfa7b23647ec5518",
+   "category": "study",
+   "first_commit": "0986a1f 2026-10-03T19:44:58+00:00",
+   "last_commit": "0986a1f 2026-10-03T19:44:58+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p9_query_first.jsonl",
+   "rows": 4800,
+   "sha256": "cc9c8d62eb72ba8485087a11b52ece0319f6178583e9f0b2ffe4f7fa340dda8a",
+   "category": "study",
+   "first_commit": "5a19ed0 2026-10-03T20:19:59+00:00",
+   "last_commit": "5a19ed0 2026-10-03T20:19:59+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p9b_position.jsonl",
+   "rows": 4800,
+   "sha256": "4efb40777cc91b1b31f51cacaa4eef8edc3aa63d5528bdb0a05d553719a28db9",
+   "category": "study",
+   "first_commit": "92fd0c7 2026-10-03T20:59:47+00:00",
+   "last_commit": "92fd0c7 2026-10-03T20:59:47+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p9c_anchor.jsonl",
+   "rows": 3600,
+   "sha256": "84ef0039ae1b8aa69d21b0e0fc863922a32c22875abf60a2d86f1e274bb1c927",
+   "category": "study",
+   "first_commit": "ea2aa78 2026-10-04T16:59:32+00:00",
+   "last_commit": "ea2aa78 2026-10-04T16:59:32+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/swap_confirm.jsonl",
+   "rows": 44400,
+   "sha256": "921e93093ec18e446d9df2574a7a9a2983cab6095db795d99d0d4adcf396199f",
+   "category": "study",
+   "first_commit": "2f22105 2026-10-02T16:27:53+00:00",
+   "last_commit": "f0a4967 2026-10-02T17:35:32+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/swap_pilot.jsonl",
+   "rows": 6400,
+   "sha256": "ce135154cc9b422f93f6499d67b4f604d574994f520874777b3578d97fa75538",
+   "category": "pilot",
+   "first_commit": "5d2b8f2 2026-10-02T16:16:07+00:00",
+   "last_commit": "5d2b8f2 2026-10-02T16:16:07+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/swap_pilot_boldprefix.jsonl",
+   "rows": 6400,
+   "sha256": "fcfaaeb97cd3cfd04234ba51216da75ec89aa08921f3fdcb74c71ae0322974bd",
+   "category": "pilot",
+   "first_commit": "5d2b8f2 2026-10-02T16:16:07+00:00",
+   "last_commit": "5d2b8f2 2026-10-02T16:16:07+00:00"
+  },
+  {
+   "path": "results/lvr-7b/esc_lvr_controls_pilot.jsonl",
+   "rows": 4060,
+   "sha256": "797a1c9c478d319bb30f52c94589147959e91f1558ee520bf3c532da1c52b67d",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/lvr-7b/esc_lvr_pilot.jsonl",
+   "rows": 1477,
+   "sha256": "889e487b1adad90878812624037b3c43f71a6da16793bf61c92d25b9e0fb1fd0",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/lvr-7b/esc_lvr_smoke.jsonl",
+   "rows": 78,
+   "sha256": "7214c82c1c6caf9b68ae84ab2faa97eecc1bf72f6918d0c970a7049b08b5c9d8",
+   "category": "smoke",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/qwen2.5-7b-instruct/esc_pilot.jsonl",
+   "rows": 1560,
+   "sha256": "3436ece59924c7557e349976a797d60ffaf0e04cbc6ad1cd82aecdeb482bba0f",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/qwen2.5-7b-instruct/esc_pilot_tmpl-vl25.jsonl",
+   "rows": 1560,
+   "sha256": "7c13f54b2cdbbc12f4c380118abac0a4e29bb931169c108b501cb2a1ed0d8354",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/E0p/results.jsonl",
+   "rows": 8360,
+   "sha256": "aba8db0f3f9cbd29d181fdbff957453f93e49884707e23ea071fcc40330dfc05",
+   "category": "pilot",
+   "first_commit": "87b3937 2026-10-02T12:56:17+00:00",
+   "last_commit": "87b3937 2026-10-02T12:56:17+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/diag_swap_v2_prefix.jsonl",
+   "rows": 2600,
+   "sha256": "0d37a4b2eb3098bc4a622cd4caeafb782b01f729e1c3e3dbfa8f7ce0ca506880",
+   "category": "study",
+   "first_commit": "16efc1c 2026-10-02T13:00:51+00:00",
+   "last_commit": "16efc1c 2026-10-02T13:00:51+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/esc_boxes_conf.jsonl",
+   "rows": 3840,
+   "sha256": "034465b0f859761733b49ad76ff30354bf426ef6135c0b7fd082da23e442da63",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/esc_featconj_conf.jsonl",
+   "rows": 960,
+   "sha256": "1123c0d0448c23b00bd09534f3deac5674e7a5ac3cd309f626e9e98bb4758ae1",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/esc_featctl_conf.jsonl",
+   "rows": 2880,
+   "sha256": "3ff41bb61c85cace5a4bc6ec2a11b47728f8bdaa3cc8b186a3909a2a7c221924",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/esc_featmention_conf.jsonl",
+   "rows": 960,
+   "sha256": "4536056f3764ef29b9f8b0e3c7454f76e2ed61b0a550c8989cb9aa3b4cf4ad17",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/esc_featnovel_conf.jsonl",
+   "rows": 1920,
+   "sha256": "9eb759359bddb48484456dad4286e52ce55f64e57591b3c1df580f3bafb625fc",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/esc_feature_conf.jsonl",
+   "rows": 7200,
+   "sha256": "bedac2041fde97e24feaf0ae7b75429d0ce74592c16f5bb7a6eb247a506fdd23",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/esc_feature_word_conf.jsonl",
+   "rows": 2880,
+   "sha256": "3f60ca303f376f3cbb5b6c868b8af659bf255f3061e41a93c9a92536214ba752",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/esc_featwording_conf.jsonl",
+   "rows": 3840,
+   "sha256": "2d4157259703c083908d040a529c53e869b0ae733bd009844ed92deda063544b",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/esc_p16_conf.jsonl",
+   "rows": 19680,
+   "sha256": "8fff8b291eb3c26db718725ba2c8e3fecb8396a2b2de80444eb1dae441a77e4b",
+   "category": "study",
+   "first_commit": "f69d890 2026-10-06T18:51:01+00:00",
+   "last_commit": "f69d890 2026-10-06T18:51:01+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/esc_people_conf.jsonl",
+   "rows": 3840,
+   "sha256": "1ccb2474d60f773631991130608aaa647938c12796830f0c072a46ebbc593bac",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/esc_photoframe_conf.jsonl",
+   "rows": 4320,
+   "sha256": "c91da1a01f2c52df403a7dd8ad111088047bc7333b4cb2757f68ebdc77a9d5ab",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p10_behaviour.jsonl",
+   "rows": 3480,
+   "sha256": "097153f4f5c480253150dd6cffc4c6a250fdecdee3fe786cb8e86c18ce196e90",
+   "category": "study",
+   "first_commit": "e2f1eb2 2026-10-03T22:09:14+00:00",
+   "last_commit": "e2f1eb2 2026-10-03T22:09:14+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p10_behaviour_pilot.jsonl",
+   "rows": 1160,
+   "sha256": "a9208224bed14bd2b70c86012699b06fbeb1ba284ba035859fc76393e03eeae6",
+   "category": "pilot",
+   "first_commit": "abb1480 2026-10-03T21:12:55+00:00",
+   "last_commit": "abb1480 2026-10-03T21:12:55+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p10_knockout.jsonl",
+   "rows": 26400,
+   "sha256": "ca3d93d6647a8bc9e0deca3b0a6c4cba7e76e9b0adda367f61a56c4b4e8e95c5",
+   "category": "study",
+   "first_commit": "e2f1eb2 2026-10-03T22:09:14+00:00",
+   "last_commit": "945ee19 2026-10-04T00:15:52+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p10_knockout_smoke.jsonl",
+   "rows": 64,
+   "sha256": "85a8a2fa2181aa412b73a5081e237388135c9a27b5396ec281b7ae5d627807b4",
+   "category": "smoke",
+   "first_commit": "e2f1eb2 2026-10-03T22:09:14+00:00",
+   "last_commit": "e2f1eb2 2026-10-03T22:09:14+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p12_address.jsonl",
+   "rows": 30600,
+   "sha256": "659eecbdb3b972cc77cedf2c8c745d7cd830201252544a792c446fc3a9fe5f5e",
+   "category": "study",
+   "first_commit": "7a9f3fa 2026-10-04T23:30:50+00:00",
+   "last_commit": "7a9f3fa 2026-10-04T23:30:50+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p13_behaviour.jsonl",
+   "rows": 13680,
+   "sha256": "29a7a64ef2412f9d084c884d640f715c1b02d33edc0b047b5c73f966e1f00557",
+   "category": "study",
+   "first_commit": "0a722fe 2026-10-05T19:38:09+00:00",
+   "last_commit": "0a722fe 2026-10-05T19:38:09+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p13_knockout.jsonl",
+   "rows": 19200,
+   "sha256": "203b26ca21d0690dd2fea2567112e7d65d581dc2701db6935ccc713a03ca290c",
+   "category": "study",
+   "first_commit": "0a722fe 2026-10-05T19:38:09+00:00",
+   "last_commit": "0a722fe 2026-10-05T19:38:09+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p14_compose.jsonl",
+   "rows": 31680,
+   "sha256": "2789d2b23b9aba29d6804d067a6f45b7f243f8aee7cacdd8f908d7bfda58d692",
+   "category": "study",
+   "first_commit": "dd3e811 2026-10-05T23:28:04+00:00",
+   "last_commit": "dd3e811 2026-10-05T23:28:04+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p1_labelled.jsonl",
+   "rows": 35520,
+   "sha256": "c1305f4dc55820665e1fdf8206d36ed5a5141758ba1aa0deb2a7433c85319ed6",
+   "category": "study",
+   "first_commit": "eadf6e2 2026-10-03T08:56:54+00:00",
+   "last_commit": "eadf6e2 2026-10-03T08:56:54+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p3_hidden_meta.jsonl",
+   "rows": 3600,
+   "sha256": "0d8fbf1e4ab8b6f34d1ff318555fe35507600cc7f153fa9badec2326e2174e50",
+   "category": "study",
+   "first_commit": "29855d4 2026-10-03T11:38:29+00:00",
+   "last_commit": "29855d4 2026-10-03T11:38:29+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p3e_items.jsonl",
+   "rows": 1200,
+   "sha256": "25035dda68d2ea4b828fdf61c38aacab9d377831af204d1a951d331466335163",
+   "category": "study",
+   "first_commit": "1f416f6 2026-10-03T23:59:45+00:00",
+   "last_commit": "1f416f6 2026-10-03T23:59:45+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p7_shapes.jsonl",
+   "rows": 5220,
+   "sha256": "50a2e19d41aef9f2b52cc5f56157d6852a464aed1049b6bada6386bad4ee33df",
+   "category": "study",
+   "first_commit": "00025cd 2026-10-03T13:04:50+00:00",
+   "last_commit": "00025cd 2026-10-03T13:04:50+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p8_paint.jsonl",
+   "rows": 4200,
+   "sha256": "5df98f1c469e8067e30453066a9d6b0d2af6ee13e83bad719e35b38376b2e458",
+   "category": "study",
+   "first_commit": "0986a1f 2026-10-03T19:44:58+00:00",
+   "last_commit": "0986a1f 2026-10-03T19:44:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p9_query_first.jsonl",
+   "rows": 4800,
+   "sha256": "3caa3be60c7f1ddaf6e72e6ec16a66de52ff867a3f900113cbdd020e4aa74288",
+   "category": "study",
+   "first_commit": "5a19ed0 2026-10-03T20:19:59+00:00",
+   "last_commit": "5a19ed0 2026-10-03T20:19:59+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p9b_position.jsonl",
+   "rows": 4800,
+   "sha256": "1ab45d9e8fa6f3fa327497a557fb9c584cbcbe94f3bf9c8874c6e5bd5db45921",
+   "category": "study",
+   "first_commit": "92fd0c7 2026-10-03T20:59:47+00:00",
+   "last_commit": "92fd0c7 2026-10-03T20:59:47+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/swap_confirm.jsonl",
+   "rows": 44400,
+   "sha256": "f5acae75bbb89551682ed167b8165dc58910618b88c1671e770d61d8ecbf54d1",
+   "category": "study",
+   "first_commit": "5d2b8f2 2026-10-02T16:16:07+00:00",
+   "last_commit": "f0a4967 2026-10-02T17:35:32+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/swap_cot.jsonl",
+   "rows": 240,
+   "sha256": "689fe7c38f8eca54339f628d841575624f2e91f8d5049a81c169cb1a0d9dd3d8",
+   "category": "study",
+   "first_commit": "1bf9139 2026-10-02T13:46:40+00:00",
+   "last_commit": "1bf9139 2026-10-02T13:46:40+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/swap_cot_confirm.jsonl",
+   "rows": 80,
+   "sha256": "8e92bdc916240f44229028db1d85eef0b8014df3f71fdcd77b5ab62bab240b20",
+   "category": "study",
+   "first_commit": "5d2b8f2 2026-10-02T16:16:07+00:00",
+   "last_commit": "5d2b8f2 2026-10-02T16:16:07+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/swap_pilot.jsonl",
+   "rows": 8960,
+   "sha256": "e40d424bfb44bac98fb177e622e352998ad05e8c35b9e942c236e9edc92d6649",
+   "category": "pilot",
+   "first_commit": "a4339c7 2026-10-02T13:28:08+00:00",
+   "last_commit": "a4339c7 2026-10-02T13:28:08+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/swap_pilot_boldprefix.jsonl",
+   "rows": 8960,
+   "sha256": "33f69c7ab5f0e691f940dd3cdd4fd338d676c0d9d0fc5b3ec49b144467aa87f4",
+   "category": "pilot",
+   "first_commit": "337bd15 2026-10-02T13:59:32+00:00",
+   "last_commit": "5d2b8f2 2026-10-02T16:16:07+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/E0/results.jsonl",
+   "rows": 25080,
+   "sha256": "8982bb25fae9e8178d212601101226e07fe61568ffcb9b943a635dbe2af8d751",
+   "category": "pilot",
+   "first_commit": "a18de5b 2026-10-02T12:29:59+00:00",
+   "last_commit": "a18de5b 2026-10-02T12:29:59+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/E0b_2x2/results.jsonl",
+   "rows": 4160,
+   "sha256": "850b68c1336c91219c0378b1ee379bbc06ece908def95952f7cba01071bf9e99",
+   "category": "pilot",
+   "first_commit": "a18de5b 2026-10-02T12:29:59+00:00",
+   "last_commit": "a18de5b 2026-10-02T12:29:59+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/E0p/results.jsonl",
+   "rows": 8360,
+   "sha256": "209e6b28409a55f7b7266de8891998ff8aefe8e86785e29fa945d993e7e91c7d",
+   "category": "pilot",
+   "first_commit": "d78b61a 2026-10-02T13:06:46+00:00",
+   "last_commit": "d78b61a 2026-10-02T13:06:46+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/diag_swap.jsonl",
+   "rows": 2000,
+   "sha256": "d1272f5490bd1e1291b9b298b415f4ae87678bb0a514692e91dc768c8678694a",
+   "category": "study",
+   "first_commit": "030ff18 2026-10-02T12:32:49+00:00",
+   "last_commit": "030ff18 2026-10-02T12:32:49+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/diag_swap_v2.jsonl",
+   "rows": 2600,
+   "sha256": "22ba1e6cb3723278d573877c65b5e852a4d577bfb2b2b30473bfc3b54c4257dd",
+   "category": "study",
+   "first_commit": "32d5994 2026-10-02T12:37:09+00:00",
+   "last_commit": "32d5994 2026-10-02T12:37:09+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/diag_swap_v2_prefix.jsonl",
+   "rows": 2600,
+   "sha256": "cf08461d5c5992ffa465350df84f3c0e8b2b7982872aae710cad0868b92aeef3",
+   "category": "study",
+   "first_commit": "d78b61a 2026-10-02T13:06:46+00:00",
+   "last_commit": "d78b61a 2026-10-02T13:06:46+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_boxes_conf.jsonl",
+   "rows": 3840,
+   "sha256": "559eb4169a73a9976687cc5e1c19941d89f9f1e13b901a2d936329bd34eff8f9",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_boxes_pilot.jsonl",
+   "rows": 1920,
+   "sha256": "1f3ec91bfedf47e5f32f799478712b318c69ec0e8c2fa99dcb0e42a5af92d2a1",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_cocomask_pilot.jsonl",
+   "rows": 2183,
+   "sha256": "1b9b8f76b3a10242c605a11ee5197ae34a9d1715ec47730584c70621e8aa7f6a",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_featconj_conf.jsonl",
+   "rows": 960,
+   "sha256": "3c1327701619072896e69dbcbb326b588733b7ca16ea531951e6d26c17ec7cf8",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_featconj_pilot.jsonl",
+   "rows": 480,
+   "sha256": "318e626ff7de406dea5372b32419d401a5cba1e5bfecd6afaf1bd20215bb05e0",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_featctl_conf.jsonl",
+   "rows": 2880,
+   "sha256": "2f9a425c3b3f66730e8783ca845be6a67906d6380c88dd58ff0f9e03c16b6263",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_featctl_pilot.jsonl",
+   "rows": 8640,
+   "sha256": "929f3154e4c191e999b0a33602df06706f3f7bc75ce34cc481a7d147c8ece8bd",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_featmention_conf.jsonl",
+   "rows": 960,
+   "sha256": "b3b829aa945d2b54081828b47777db51e4a52066353ff1907268767e2f7d9bc7",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_featmention_pilot.jsonl",
+   "rows": 480,
+   "sha256": "16099908dbcf8a222c3031852d1f2fe9b7bd5cc6969e23a09b5a40b30cde04ed",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_featnovel_conf.jsonl",
+   "rows": 1920,
+   "sha256": "aa7df7fbb93af5c3718f506ea7257b68b4807f82edc5071d5b3ffa4b0080406f",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_featnovel_pilot.jsonl",
+   "rows": 1920,
+   "sha256": "8c3c4486d9e12cfc2f5b14efcc234380e7173c45560835277b329df5ed0204a3",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_feature_conf.jsonl",
+   "rows": 7200,
+   "sha256": "2636b60b2e9c5a7406a6670cf1e647e37d38143c43128713f4baa10840108aba",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_feature_pilot.jsonl",
+   "rows": 3600,
+   "sha256": "d6133bff57823bf0d38de9aa4bb7eab77fe5f63a25db546a1cf47d39a08febb6",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_feature_word_conf.jsonl",
+   "rows": 2880,
+   "sha256": "861d5a1215948a43974154093b93f24bd899fd97c0f1fbaebb83730a1ea04add",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_feature_word_pilot.jsonl",
+   "rows": 2880,
+   "sha256": "f18ec11160536407b4beecbcd8507310fd56e604be2cd653cfcfaec1af9c1fab",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_featwording_conf.jsonl",
+   "rows": 3840,
+   "sha256": "6e5a4d8132711a6ab82ab5377775a2a453993cd9942b6c943efb97afa5b225b9",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_lvr_pilot.jsonl",
+   "rows": 1560,
+   "sha256": "6a362f638c406ea7c2097d572281b9c15c02b171b2866028f280b417985487d8",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_p16_conf.jsonl",
+   "rows": 19680,
+   "sha256": "49d605504a7fc722940a22b493e7e8b2870cc9f7d4b630965c9fd9397f95a5a4",
+   "category": "study",
+   "first_commit": "f69d890 2026-10-06T18:51:01+00:00",
+   "last_commit": "f69d890 2026-10-06T18:51:01+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_people_conf.jsonl",
+   "rows": 3840,
+   "sha256": "2b1e8419d09ee5c31eca42990cae129198271d92c6d48d8b88aa88fda5faf80f",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_people_pilot.jsonl",
+   "rows": 1920,
+   "sha256": "ce74bfc782ebbdd3cbe5694b3f218148f3b85b3391bd013f3d7518ac59ca676e",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_photoframe_conf.jsonl",
+   "rows": 4320,
+   "sha256": "a631bf7a4113580b81833a7695096084757903ad8dfd67d007f6383eb9f44a1b",
+   "category": "study",
+   "first_commit": "b01996e 2026-10-06T16:49:58+00:00",
+   "last_commit": "b01996e 2026-10-06T16:49:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_photoframe_pilot.jsonl",
+   "rows": 2160,
+   "sha256": "94194c86543ca6ee054b39286f033fd5a6d10c8873459da683c651bf67427510",
+   "category": "pilot",
+   "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
+   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_pilot.jsonl",
+   "rows": 1560,
+   "sha256": "4709dbe11efaa3f64fbc07842dada69c61ea7ea0d20f69f493a4bb8e62a83ab3",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_pilot_tmpl-q25.jsonl",
+   "rows": 1560,
+   "sha256": "85a15d50c166eb09907ef4686bc9e5d7b0e40c39268bd9fff936dc43e483b490",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/esc_twostate_pilot.jsonl",
+   "rows": 1200,
+   "sha256": "b5a10e72c9579028509671b93f8d1f43a431c2f2f7de133de954f97ec6a56455",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/h8_mask.jsonl",
+   "rows": 46800,
+   "sha256": "186f8d3d5b7a96627d27a30dd9547de25b601c50d2c8c7194d2cf7c781f139bf",
+   "category": "study",
+   "first_commit": "665717c 2026-10-02T16:52:23+00:00",
+   "last_commit": "665717c 2026-10-02T16:52:23+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p10_behaviour.jsonl",
+   "rows": 3480,
+   "sha256": "ea11f38ef56c6d0e0fb45f7be24cf58235e9abcab3b88d36d1eaf809aad95cbd",
+   "category": "study",
+   "first_commit": "0348d31 2026-10-03T23:41:58+00:00",
+   "last_commit": "0348d31 2026-10-03T23:41:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p10_behaviour_pilot.jsonl",
+   "rows": 1160,
+   "sha256": "671263d7424450cbacba9a5b49bd1437f85dbecbb0544eb37154b511e16c6068",
+   "category": "pilot",
+   "first_commit": "abb1480 2026-10-03T21:12:55+00:00",
+   "last_commit": "abb1480 2026-10-03T21:12:55+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p11_items.jsonl",
+   "rows": 1200,
+   "sha256": "46ba0f0b0cafc6676a7c265b7bc1366f10546bb4ed73f27dcf8c6ef5befa0558",
+   "category": "study",
+   "first_commit": "ea2aa78 2026-10-04T16:59:32+00:00",
+   "last_commit": "ea2aa78 2026-10-04T16:59:32+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p11_split.jsonl",
+   "rows": 7800,
+   "sha256": "f6dd17177b5d657935a38cb2e7a066be7d42854188d87f5107e25a48db1579cc",
+   "category": "study",
+   "first_commit": "ea2aa78 2026-10-04T16:59:32+00:00",
+   "last_commit": "ea2aa78 2026-10-04T16:59:32+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p12_address.jsonl",
+   "rows": 122400,
+   "sha256": "46caa9d98c57dea2f49c2736e9d2233d075b2b4bb45971031ce19c0fe7427068",
+   "category": "study",
+   "first_commit": "6c1df3f 2026-10-04T21:18:38+00:00",
+   "last_commit": "6c1df3f 2026-10-04T21:18:38+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p13_behaviour.jsonl",
+   "rows": 13680,
+   "sha256": "8721767ec984cffefbc932b1e1cc8fc7eeda73d636e696b41d2c043e8960a5c6",
+   "category": "study",
+   "first_commit": "c9b6e0a 2026-10-05T18:23:25+00:00",
+   "last_commit": "c9b6e0a 2026-10-05T18:23:25+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p13_knockout.jsonl",
+   "rows": 19200,
+   "sha256": "88f7bfcb08237e2eb9835fec38283a82a41eeff04b2a5c8edb30cb76dd44d4be",
+   "category": "study",
+   "first_commit": "c9b6e0a 2026-10-05T18:23:25+00:00",
+   "last_commit": "c9b6e0a 2026-10-05T18:23:25+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p14_compose.jsonl",
+   "rows": 31680,
+   "sha256": "e5b9500c4a81e137b24e219dfd1b20df590f25252bfb10d4771c2c8616b56499",
+   "category": "study",
+   "first_commit": "1b0cfe7 2026-10-05T20:51:15+00:00",
+   "last_commit": "1b0cfe7 2026-10-05T20:51:15+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p1_labelled.jsonl",
+   "rows": 35520,
+   "sha256": "35931e3549a91de5acd7f98392ab061f78fbecfc25ab94a42e247e5771ddd508",
+   "category": "study",
+   "first_commit": "7249e1b 2026-10-03T09:29:20+00:00",
+   "last_commit": "7249e1b 2026-10-03T09:29:20+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p3c_knockout.jsonl",
+   "rows": 44400,
+   "sha256": "160f863901c6dcd91a6bd637bb0828d0271dc10945d18209a1fe777ed40fb1a1",
+   "category": "study",
+   "first_commit": "c1dd18c 2026-10-03T14:03:25+00:00",
+   "last_commit": "c1dd18c 2026-10-03T14:03:25+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p3c_knockout_colour.jsonl",
+   "rows": 44400,
+   "sha256": "acef40f78dba9c4672ba61548d2921ea5c64b33652c9001065310f1bf71088a9",
+   "category": "study",
+   "first_commit": "c1dd18c 2026-10-03T14:03:25+00:00",
+   "last_commit": "0b6c12f 2026-10-03T14:12:16+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p3c_knockout_colour_smoke.jsonl",
+   "rows": 80,
+   "sha256": "1f602256b1453f6f4ac72f997b99054a684e0cddeea2a1b20c79466d9a7d9647",
+   "category": "smoke",
+   "first_commit": "c1dd18c 2026-10-03T14:03:25+00:00",
+   "last_commit": "c1dd18c 2026-10-03T14:03:25+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p3c_knockout_smoke.jsonl",
+   "rows": 80,
+   "sha256": "a24991f227c6c7c538307651a99429bb62fd05459bd4240a7fad02ed7d734843",
+   "category": "smoke",
+   "first_commit": "c1dd18c 2026-10-03T14:03:25+00:00",
+   "last_commit": "c1dd18c 2026-10-03T14:03:25+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p3e_items.jsonl",
+   "rows": 1200,
+   "sha256": "d9618e8a2b9febb5f4430520136bda34940fc9c48db92c62c1fb15940ab9d917",
+   "category": "study",
+   "first_commit": "466b62d 2026-10-03T17:57:27+00:00",
+   "last_commit": "466b62d 2026-10-03T17:57:27+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p3e_knockout.jsonl",
+   "rows": 4200,
+   "sha256": "e1b104c3a6ff70979f8d528f2fad42223138c6846e502f4d1e88812a7d697b78",
+   "category": "study",
+   "first_commit": "466b62d 2026-10-03T17:57:27+00:00",
+   "last_commit": "466b62d 2026-10-03T17:57:27+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p3f_pointer.jsonl",
+   "rows": 10800,
+   "sha256": "c479e650384cab60bc00f86b7cb7c405ca4ffa081c090494f53d1a959886afe9",
+   "category": "study",
+   "first_commit": "466b62d 2026-10-03T17:57:27+00:00",
+   "last_commit": "466b62d 2026-10-03T17:57:27+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p3f_pointer_colour.jsonl",
+   "rows": 10800,
+   "sha256": "0cb920e998f570b5cfb76cf24b9d04511754df3d19d468dbe9fee8592a3b52f9",
+   "category": "study",
+   "first_commit": "ea2aa78 2026-10-04T16:59:32+00:00",
+   "last_commit": "ea2aa78 2026-10-04T16:59:32+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p5b_cot_labelled.jsonl",
+   "rows": 160,
+   "sha256": "dff569982b2a73fa5472117b5882765cfac4837db40e42260a29b6ab1196f2bc",
+   "category": "study",
+   "first_commit": "d4f584c 2026-10-03T16:57:38+00:00",
+   "last_commit": "d4f584c 2026-10-03T16:57:38+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p8_paint.jsonl",
+   "rows": 4200,
+   "sha256": "2465a951910f684743ba5f339c5c2e2e7e385eaab5a2668ea20f38856c75d1d3",
+   "category": "study",
+   "first_commit": "0986a1f 2026-10-03T19:44:58+00:00",
+   "last_commit": "0986a1f 2026-10-03T19:44:58+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p9_query_first.jsonl",
+   "rows": 4800,
+   "sha256": "992440aed61921b482ee2869cdf021e91ec8fd1b3066c3174ae0ca9acf5e5bb9",
+   "category": "study",
+   "first_commit": "5a19ed0 2026-10-03T20:19:59+00:00",
+   "last_commit": "5a19ed0 2026-10-03T20:19:59+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p9b_position.jsonl",
+   "rows": 4800,
+   "sha256": "149ac088484d525b73ee34c93a39967830e62b1fe42011b0fe2eb7575b845ea6",
+   "category": "study",
+   "first_commit": "92fd0c7 2026-10-03T20:59:47+00:00",
+   "last_commit": "92fd0c7 2026-10-03T20:59:47+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p9c_anchor.jsonl",
+   "rows": 3600,
+   "sha256": "99946b9f054d11087f657841ec9890ea9d9a3741b16d8396da28c3726ccd94a1",
+   "category": "study",
+   "first_commit": "ea2aa78 2026-10-04T16:59:32+00:00",
+   "last_commit": "ea2aa78 2026-10-04T16:59:32+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/swap_confirm.jsonl",
+   "rows": 31080,
+   "sha256": "cf8c00f96761b045848a8cefd4f5c0758e3720a62d8dd5a491e8476d3512c88f",
+   "category": "study",
+   "first_commit": "5d2b8f2 2026-10-02T16:16:07+00:00",
+   "last_commit": "5d2b8f2 2026-10-02T16:16:07+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/swap_pilot.jsonl",
+   "rows": 8960,
+   "sha256": "e77aa44a04d06dcec577dec1aca76132b1a1a46b21ef5dc206257139a1a96cba",
+   "category": "pilot",
+   "first_commit": "5d2b8f2 2026-10-02T16:16:07+00:00",
+   "last_commit": "5d2b8f2 2026-10-02T16:16:07+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/swap_pilot_boldprefix.jsonl",
+   "rows": 8960,
+   "sha256": "4cfe952f9055ae4ec13467a85d84ded2d8feca751a72eaa7636bbe578baa9c48",
+   "category": "pilot",
+   "first_commit": "5d2b8f2 2026-10-02T16:16:07+00:00",
+   "last_commit": "5d2b8f2 2026-10-02T16:16:07+00:00"
+  },
+  {
+   "path": "results/qwen3-8b/esc_pilot.jsonl",
+   "rows": 1560,
+   "sha256": "0b9c424ff7f230a4a1f6c2908fdf054dca1eb373923fe19df82e380619cac36b",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/qwen3-8b/esc_pilot_tmpl-ivl.jsonl",
+   "rows": 1560,
+   "sha256": "e35b03141aa246eab2c6e26a4c5c21b1f57dda0c29044546d4ecc40edc526367",
+   "category": "pilot",
+   "first_commit": "3ece076 2026-10-06T09:32:55+00:00",
+   "last_commit": "3ece076 2026-10-06T09:32:55+00:00"
+  },
+  {
+   "path": "results/qwen3-vl-8b/E0/results.jsonl",
+   "rows": 8360,
+   "sha256": "43439f72fde91fb49b104a76920767a61c4843ee10c3e4496fbecc3c3afcbafa",
+   "category": "pilot",
+   "first_commit": "a18de5b 2026-10-02T12:29:59+00:00",
+   "last_commit": "a18de5b 2026-10-02T12:29:59+00:00"
+  }
+ ],
+ "jobs": [
+  {
+   "job": "jobs/done/101_p13_internvl.sh",
+   "sha256": "dcd79dfd199faaa3701ffde97af4a65f1f56a2acf5e65e5648feadb66f38c421",
+   "start": "2026-10-05 16:33:25 UTC",
+   "end": "2026-10-05 16:52:19 UTC"
+  },
+  {
+   "job": "jobs/done/102_p13_7b.sh",
+   "sha256": "5b01f274115ffea32d3674b64bf9bb80a37dec9eb1c8489430f519734df8cbd2",
+   "start": "2026-10-05 16:52:19 UTC",
+   "end": "2026-10-05 17:10:34 UTC"
+  },
+  {
+   "job": "jobs/done/103_p13_gemma.sh",
+   "sha256": "e5b398431c76dbea98fb621a04ce7cddb51bf5d70f21210f6707599eadcf1078",
+   "start": "2026-10-05 17:10:34 UTC",
+   "end": "2026-10-05 18:20:21 UTC"
+  },
+  {
+   "job": "jobs/done/104_p13_32b.sh",
+   "sha256": "a9c01df1d988f756336af1f9828900ccc2c4c7764d24105d6529398275a4d4ef",
+   "start": "2026-10-05 18:25:32 UTC",
+   "end": "2026-10-05 19:30:30 UTC"
+  },
+  {
+   "job": "jobs/done/105_p14_a_internvl.sh",
+   "sha256": "2185332ea0c3694bef4d4cd41417cfea4fc04dc065a12da6472cbc8b40f53ebd",
+   "start": "2026-10-05 20:06:20 UTC",
+   "end": "2026-10-05 20:26:21 UTC"
+  },
+  {
+   "job": "jobs/done/105_p14_b_7b.sh",
+   "sha256": "71437b816e402cd32586156d8216c8468c37b57c36aaeab46f2384137a4aacbc",
+   "start": "2026-10-05 20:26:21 UTC",
+   "end": "2026-10-05 20:44:11 UTC"
+  },
+  {
+   "job": "jobs/done/105_p14_c_gemma.sh",
+   "sha256": "e0a851c082fe855e90190ec4109391783358024eaaf085f98af4a1d7eb2101cc",
+   "start": "2026-10-05 20:44:11 UTC",
+   "end": "2026-10-05 20:50:52 UTC"
+  },
+  {
+   "job": "jobs/done/106_p14_a_internvl.sh",
+   "sha256": "acd72dfdee5b4b0b6587659e3abd86490873426174a4483310ac2031a4f56900",
+   "start": "2026-10-05 20:51:19 UTC",
+   "end": "2026-10-05 21:10:28 UTC"
+  },
+  {
+   "job": "jobs/done/106_p14_c_gemma.sh",
+   "sha256": "92e7fd5f54ca884e1254e2577f1ddbfba7c2f00ef216c006b668424fba9e4938",
+   "start": "2026-10-05 21:10:28 UTC",
+   "end": "2026-10-05 22:18:45 UTC"
+  },
+  {
+   "job": "jobs/done/106_p14_d_32b.sh",
+   "sha256": "a2db3ec848400823e6a3376c95d262a276ae4c62a1fd657dc56c6a35d4918418",
+   "start": "2026-10-05 22:18:45 UTC",
+   "end": "2026-10-05 23:23:52 UTC"
+  },
+  {
+   "job": "jobs/done/107_p15_0_internvl3.5-8b.sh",
+   "sha256": "ea9fc249d166547b84c94f6236db26a9797209ec5619ceaef74a46b7d41e97a2",
+   "start": "2026-10-06 10:58:06 UTC",
+   "end": "2026-10-06 11:13:44 UTC"
+  },
+  {
+   "job": "jobs/done/107_p15_1_qwen2.5-vl-7b.sh",
+   "sha256": "8329557f2da208e04fe5ed5201e18d877032f390573f07412c808de47855f20c",
+   "start": "2026-10-06 11:13:44 UTC",
+   "end": "2026-10-06 11:39:16 UTC"
+  },
+  {
+   "job": "jobs/done/107_p15_2_gemma3-27b-4bit.sh",
+   "sha256": "7ec4baceae1efab0d2b2390d5a4c205db7feeee53dab21b726b31201d19c317e",
+   "start": "2026-10-06 11:39:16 UTC",
+   "end": "2026-10-06 12:32:52 UTC"
+  },
+  {
+   "job": "jobs/done/107_p15_3_qwen2.5-vl-32b-4bit.sh",
+   "sha256": "5b8129f4f6e5dd1a0b32e06b562d979c5bb2bdaa44c5132c41e46520c04444a9",
+   "start": "2026-10-06 12:32:52 UTC",
+   "end": "2026-10-06 13:36:24 UTC"
+  },
+  {
+   "job": "jobs/done/108_p16_0_internvl3.5-8b.sh",
+   "sha256": "6798841bc1b8159e46286f195fef85330c96909d003fbd99038772c0725943b3",
+   "start": "2026-10-06 17:26:03 UTC",
+   "end": "2026-10-06 17:32:55 UTC"
+  },
+  {
+   "job": "jobs/done/108_p16_1_qwen2.5-vl-7b.sh",
+   "sha256": "30946a2428d9f0234d8c9d62e87aad66c81d856ac3065d5d44188b13d42558d2",
+   "start": "2026-10-06 17:32:55 UTC",
+   "end": "2026-10-06 17:40:12 UTC"
+  },
+  {
+   "job": "jobs/done/108_p16_2_gemma3-27b-4bit.sh",
+   "sha256": "244699efd41c8d738afd6a14adedba00d57c589dc749038ebe9d6202149e40f3",
+   "start": "2026-10-06 17:40:12 UTC",
+   "end": "2026-10-06 18:06:39 UTC"
+  },
+  {
+   "job": "jobs/done/108_p16_3_qwen2.5-vl-32b-4bit.sh",
+   "sha256": "b987a1e1c007199fa8fa20b8d684f24dbfe2a7bd98f30abf03dbb41e201b2e50",
+   "start": "2026-10-06 18:06:39 UTC",
+   "end": "2026-10-06 18:33:37 UTC"
+  },
+  {
+   "job": "jobs/done/10_g27_pilot.sh",
+   "sha256": "b977648558cbf96b6144ee240994c2658499202dd407e3075e875dbc98123ba8",
+   "start": "2026-10-03 09:27:06 UTC",
+   "end": "2026-10-03 09:56:19 UTC"
+  },
+  {
+   "job": "jobs/done/15_g27_p1.sh",
+   "sha256": "8ee9967cefef4c3250b387c9721af18889ec23297a1d1500975866f05d0d4b26",
+   "start": "2026-10-03 09:56:19 UTC",
+   "end": "2026-10-03 10:54:39 UTC"
+  },
+  {
+   "job": "jobs/done/31_p3_dump.sh",
+   "sha256": "2781113689b99dc1f417da8afb52bb8987abec8170a1579dfa6af8781bc3bb86",
+   "start": "2026-10-03 10:54:43 UTC",
+   "end": "2026-10-03 11:04:37 UTC"
+  },
+  {
+   "job": "jobs/done/32_p3_dump_internvl.sh",
+   "sha256": "b64751cc899d0bc73ffeb02a42b2e70a8736a568ce2fef1e59bbf0064cb74100",
+   "start": "2026-10-03 11:04:37 UTC",
+   "end": "2026-10-03 11:07:24 UTC"
+  },
+  {
+   "job": "jobs/done/33_p3_line_mask.sh",
+   "sha256": "ab9f28882809e80d6eedd2773c5437ad02c27f7decb775638d0af3e6491b1e7f",
+   "start": "2026-10-03 11:07:24 UTC",
+   "end": "2026-10-03 11:37:08 UTC"
+  },
+  {
+   "job": "jobs/done/35_p3c_internvl.sh",
+   "sha256": "a9c2f50980852868ef98e4219ded4ca971fe2fe10ca84843f0e45fe9405ff957",
+   "start": "2026-10-03 11:37:08 UTC",
+   "end": "2026-10-03 12:46:08 UTC"
+  },
+  {
+   "job": "jobs/done/40_p7_shapes.sh",
+   "sha256": "2e6336ef8f6f37913aecb65afe20b9f0e714e89a719d7b4687b1add98e76d9f9",
+   "start": "2026-10-03 12:46:08 UTC",
+   "end": "2026-10-03 13:00:42 UTC"
+  },
+  {
+   "job": "jobs/done/50_p5_cot.sh",
+   "sha256": "a28b5748741c7955c86cd795439580107bca62559fef766c24c90def0c178d0f",
+   "start": "2026-10-03 13:00:42 UTC",
+   "end": "2026-10-03 13:04:44 UTC"
+  },
+  {
+   "job": "jobs/done/61_p3c_internvl_colour.sh",
+   "sha256": "d4af8cfc2a4b04de558f3e60e7493057d5bd18887d55f4ca13ad87afe5c8e2be",
+   "start": "2026-10-03 13:25:44 UTC",
+   "end": "2026-10-03 13:39:51 UTC"
+  },
+  {
+   "job": "jobs/done/62_p3c_7b_code.sh",
+   "sha256": "1ad8d1b95e11a67e0bb3dc548edacd95ef4ad3ec53e1bfad220966d8e68d58a6",
+   "start": "2026-10-03 13:39:51 UTC",
+   "end": "2026-10-03 13:55:54 UTC"
+  },
+  {
+   "job": "jobs/done/63_p3c_7b_colour.sh",
+   "sha256": "e89515a64303f6ddd93b1d6fb6a2fdaa1cb48072bedc3a61428be192939331be",
+   "start": "2026-10-03 13:55:54 UTC",
+   "end": "2026-10-03 14:08:56 UTC"
+  },
+  {
+   "job": "jobs/done/64_p3c_gemma_code.sh",
+   "sha256": "ac3ef2db8ba2eade5dc73729ac46bec56797b8982da7059df5ec97f48cadbf31",
+   "start": "2026-10-03 14:08:56 UTC",
+   "end": "2026-10-03 15:52:22 UTC"
+  },
+  {
+   "job": "jobs/done/70_p5_cot_7b.sh",
+   "sha256": "29e7bf45a50ecf77cdd21c07d5bc50980f3274ed938f634cce7e69717eecf63c",
+   "start": "2026-10-03 16:43:23 UTC",
+   "end": "2026-10-03 16:45:45 UTC"
+  },
+  {
+   "job": "jobs/done/71_p5_cot_gemma.sh",
+   "sha256": "024db8a418dda2ff9773cbc1aa7a5525a2b1bdefb8f4c9e2af42eefd31310016",
+   "start": "2026-10-03 16:45:45 UTC",
+   "end": "2026-10-03 16:55:38 UTC"
+  },
+  {
+   "job": "jobs/done/805_transfer_internvl.sh",
+   "sha256": "2c66423455fe46ecd7b720c2f2cdf051f3662dcdd0ca489c208cfb8377f0a15f",
+   "start": "2026-10-03 17:43:48 UTC",
+   "end": "2026-10-03 17:45:32 UTC"
+  },
+  {
+   "job": "jobs/done/80_mech_internvl.sh",
+   "sha256": "30f7528d4d94c28f44f50bfda53fc9248f73b59b5df5c07c9cea2465f6cc07eb",
+   "start": "2026-10-03 17:22:38 UTC",
+   "end": "2026-10-03 17:43:48 UTC"
+  },
+  {
+   "job": "jobs/done/81_mech_7b.sh",
+   "sha256": "e0ebe0613dec381b82f8fc1cb3c23237558a9efaf76e2431331f96cc5462a155",
+   "start": "2026-10-03 17:45:32 UTC",
+   "end": "2026-10-03 17:52:05 UTC"
+  },
+  {
+   "job": "jobs/done/82_mech_gemma.sh",
+   "sha256": "e4d5af77e390faa275468f6ab88cbbaa2a441cec57505818bbb785baedfc5710",
+   "start": "2026-10-03 17:52:05 UTC",
+   "end": "2026-10-03 19:06:18 UTC"
+  },
+  {
+   "job": "jobs/done/83_transfer_gemma.sh",
+   "sha256": "716a6fbcdf262e998aa98ae4566ce74bcd5994ada9a346b8c6ad1d4204a32a9a",
+   "start": "2026-10-03 19:06:18 UTC",
+   "end": "2026-10-03 19:12:06 UTC"
+  },
+  {
+   "job": "jobs/done/84_p8_paint.sh",
+   "sha256": "1378fc57df88e70b139ad77479705b78c0be59ea341e61ded389e3f7874c1fb4",
+   "start": "2026-10-03 19:12:06 UTC",
+   "end": "2026-10-03 19:40:34 UTC"
+  },
+  {
+   "job": "jobs/done/85_p9_query_first.sh",
+   "sha256": "cb25b34d7b5439c7c4f740b50618b77197436851bbdc6946319fdb7e6ab2b9d2",
+   "start": "2026-10-03 19:40:34 UTC",
+   "end": "2026-10-03 20:16:22 UTC"
+  },
+  {
+   "job": "jobs/done/86_p9b_position.sh",
+   "sha256": "5b58f8cf5d9a79ceeabbdda1e2be073d9ee6fd1656582571131190036255983d",
+   "start": "2026-10-03 20:20:22 UTC",
+   "end": "2026-10-03 20:56:06 UTC"
+  },
+  {
+   "job": "jobs/done/87_p10_pilot.sh",
+   "sha256": "fe1d6d2e4dcb6c74d329a6cf41d90884bd90c92f158178d40831ef26f960af06",
+   "start": "2026-10-03 20:56:06 UTC",
+   "end": "2026-10-03 21:11:20 UTC"
+  },
+  {
+   "job": "jobs/done/88_p10_photo.sh",
+   "sha256": "3105d0181a37a1366b67c2d83d9df2bd2a49217dcf60ec17aa02b60f9f5e8912",
+   "start": "2026-10-03 21:13:20 UTC",
+   "end": "2026-10-03 23:37:59 UTC"
+  },
+  {
+   "job": "jobs/done/89_p10_heads_32b.sh",
+   "sha256": "44b516e513185717cd4fdb420e3aa14124af3d101745c2e1ce48edfb79c957d4",
+   "start": "2026-10-03 23:37:59 UTC",
+   "end": "2026-10-03 23:56:01 UTC"
+  },
+  {
+   "job": "jobs/done/90_p10_dose_32b.sh",
+   "sha256": "73182c8e05fbb44fe5738daa54a1afe27f8ae73a1cc6cc676c29fdb73b1e1445",
+   "start": "2026-10-04 00:01:02 UTC",
+   "end": "2026-10-04 00:12:25 UTC"
+  },
+  {
+   "job": "jobs/done/91_p11_internvl.sh",
+   "sha256": "2d4843f87feb1cef7ff738bdd2a4a4de2bbaca86f8be1a8779fd3487a85d61a1",
+   "start": "2026-10-04 13:01:31 UTC",
+   "end": "2026-10-04 13:23:11 UTC"
+  },
+  {
+   "job": "jobs/done/92_p11_7b.sh",
+   "sha256": "25c0bc42fe5f7cc3aa2c15ebe73f5781cedcbd3ba0f7011c991f66503299bf2a",
+   "start": "2026-10-04 13:23:11 UTC",
+   "end": "2026-10-04 13:35:16 UTC"
+  },
+  {
+   "job": "jobs/done/93_p11_gemma.sh",
+   "sha256": "6d8e2ef2a681d610f1d540d8860ea379ba1527c92758ca50626a8e8ff6aa72c4",
+   "start": "2026-10-04 13:35:16 UTC"
+  },
+  {
+   "job": "jobs/done/94_p11_gemma_resume.sh",
+   "sha256": "bae1816712a1918f1ddb720215ea50f675a5012389a18fcfdd82db1675f35630",
+   "start": "2026-10-04 16:11:02 UTC",
+   "end": "2026-10-04 16:47:06 UTC"
+  },
+  {
+   "job": "jobs/done/95_p12_internvl.sh",
+   "sha256": "c8d08bd68e832a13737d60510cc9cf6dbba976eaada9fdfc8faf6ab23543efa3",
+   "start": "2026-10-04 18:14:21 UTC",
+   "end": "2026-10-04 19:18:27 UTC"
+  },
+  {
+   "job": "jobs/done/96_p12_7b.sh",
+   "sha256": "46c7c7f7522c22dbc7e7fbdda819df2899213d6fda3eee147be3a4929fcece07",
+   "start": "2026-10-04 19:18:27 UTC",
+   "end": "2026-10-04 20:21:47 UTC"
+  },
+  {
+   "job": "jobs/done/97_p12_gemma.sh",
+   "sha256": "1e47dc67d9894c2047402820891f5612232c6f7410a7fbb45b870e4795a934ce",
+   "start": "2026-10-04 20:21:47 UTC",
+   "end": "2026-10-04 22:32:58 UTC"
+  },
+  {
+   "job": "jobs/done/98_p12_report.sh",
+   "sha256": "befdbcbcd644b756b8adf391d1504773a70e0cb9f078a5713c4c611585b57bed",
+   "start": "2026-10-04 22:32:58 UTC",
+   "end": "2026-10-04 22:39:28 UTC"
+  },
+  {
+   "job": "jobs/done/99_p12_32b.sh",
+   "sha256": "397439afa39352cd93ed0ba4a06ced7eba1b12ecce0067d77a202daa001785df",
+   "start": "2026-10-04 22:39:28 UTC",
+   "end": "2026-10-04 23:20:47 UTC"
+  },
+  {
+   "job": "jobs/done/99_zz_p12_report.sh",
+   "sha256": "c643a33f5fdd323cdd26b318b07c475c65b6f739a16ffb33d0ca2d5ceccbbb1b",
+   "start": "2026-10-04 23:20:47 UTC",
+   "end": "2026-10-04 23:27:28 UTC"
+  }
+ ],
+ "totals": {
+  "result_files": 212,
+  "rows": 2054137,
+  "rows_by_category": {
+   "pilot": 266431,
+   "smoke": 1114,
+   "study": 1752640,
+   "unused (P14 prefill accident; see the registration log)": 33952
+  }
+ }
+}

@@ -18,7 +18,7 @@ records the exact command used for each result. Hypothesis IDs refer to [../docs
 | Script | What it does | Output | Status |
 |---|---|---|---|
 | `swap_pilot.py` | Pilot on grids 0–19: conditions A/B/H/G/E (colour) and A/B (code). Args: `model n_grids prefix [all\|colour]` | `swap_pilot.jsonl` (prefill `Answer:`) / `swap_pilot_boldprefix.jsonl` (`Answer: **`) | Done for 32B, 7B, InternVL, Gemma-12B (failed competence), Gemma-27B (passed) |
-| `choose_prefix.py` | The pre-registered **prefill rule**: of the two prefills, take the one with the higher minimum option mass over the colour conditions on the pilot. `--report` prints masses and 1-swap accuracy | stdout | Used for every model |
+| `choose_prefix.py` | The registered **prefill rule**: of the two prefills, take the one with the higher minimum option mass over the colour conditions on the pilot. `--report` prints masses and 1-swap accuracy | stdout | Used for every model |
 | `swap_confirm.py` | **The general runner.** Any grid range, conditions, answer modes; all six families; readback. Args: `--model --prefix --grids --conds --modes --code-conds --exp` | `results/<model>/<exp>.jsonl` | Used for H1–H9 (`--exp swap_confirm`, grids 100–159) and P1 (`--exp p1_labelled`, grids 160–219) |
 | `swap_cot.py` | Pilot chain-of-thought check (32B, grids 0–19) | `swap_cot.jsonl` | Done (superseded by H7) |
 | `swap_cot_confirm.py` | **H7**: chain-of-thought on 40 paired 5-swap items (32B) | `swap_cot_confirm.jsonl` | Done: ceiling (inconclusive) |

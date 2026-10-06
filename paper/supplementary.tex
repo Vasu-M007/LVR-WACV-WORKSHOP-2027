@@ -21,7 +21,7 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \newcommand{\pt}[1]{\texttt{\small #1}}
 
-\title{Re-addressing, Not Updating:\\Stale and Over-Updated Answers in Vision-Language Models\\[4pt]
+\title{Re-addressing Original States:\\Stale Answers and Feature Over-Updates in Vision-Language Models\\[4pt]
 \large Supplementary Material}
 \author{Anonymous submission}
 
@@ -129,7 +129,7 @@ measure perception.
   2 & H8 & 7B, answer-position mask on the row-list state & guard triggered: access necessary for any answer \\
   3 & H9 & code answers magnify the image advantage via capture & holds (pilot-derived for the 32B) \\
   4, 9 & models & non-Qwen language model; competence rule & Gemma-3-12B fails the rule; Gemma-3-27B admitted \\
-  5 & P1 & image minus labelled text, fresh grids & image advantage explained by text format (all four models) \\
+  5 & P1 & image minus labelled text, fresh grids & no image advantage over labelled text (InternVL ties, three models lose) \\
   6 & -- & P2, P4, P6 and a Gemma rerun dropped before data & (\cref{sec:s-dropped}) \\
   7 & H10, P5$'$ & depth cost of labelled text; silent vs written & H10a holds; H10b, H10c fail in Gemma; P5$'$ holds (InternVL) \\
   8 & P3a$'$ & answer-position mask on one cell's line & positive control fails: no conclusion \\
@@ -193,8 +193,9 @@ Qwen/Qwen2.5-VL-7B-Instruct (bf16), Qwen/Qwen2.5-VL-32B-Instruct (language model
 vision encoder and output head in bf16), OpenGVLab/InternVL3\_5-8B-HF (bf16; Qwen3 language model) and
 google/gemma-3-27b-it (4-bit NF4, as the 32B), loaded with Hugging Face Transformers and PyTorch scaled-dot-product
 attention on one 40\,GB A100. All runs are zero-shot single forward passes, except the written-reasoning runs (greedy
-generation, then the last letter parsed; parse rates 0.96--1.00). Across all studies and pilots the evaluation scored
-about 0.96 million items.
+generation, then the last letter parsed; parse rates 0.96--1.00). The committed result files hold 2.05 million scored
+forward passes (every study, pilot, smoke test and unused run; every condition, layer and intervention counted). They
+are not independent items: each grid enters many conditions; \cref{tab:s-counts} gives the items per study.
 
 % ======================================================================================================================
 \section{Attention knockout and head analyses}
@@ -218,19 +219,30 @@ are evaluated on grids 250--279. Transfer (P3e-transfer) applies the other forma
 \section{Statistics}
 \label{sec:s-stats}
 
-All intervals are 95\% percentile intervals from a grid-clustered paired bootstrap with 4000 resamples: grids are
-resampled with replacement and every condition of a resampled grid enters with the same weight, so differences are
-paired. Rates are ratios of sums within each resample. The statistic $U$ of P3c is the share of correct answers among
+Unless stated otherwise, intervals are 95\% percentile intervals from a paired bootstrap with 4000 resamples that
+resamples grids (sets in the box and people tasks) with replacement; every condition of a resampled grid enters with the
+same weight, so differences are paired. The interchange tests (P12, P16) use 99\% intervals, Bonferroni over the five
+window layers; corrections hold within a test, not across the project's tests, and effects reported at the best passing
+layer are selected (\cref{sec:s-results} gives the profiles). Rates are ratios of sums within each resample. The statistic $U$ of P3c is the share of correct answers among
 non-stale answers (chance $1/8$). Item-level bootstraps are used for the 40-item written-reasoning comparison. Within an
 experiment, secondary contrasts are reported with their intervals and are not used for claims unless marked.
+
+\paragraph{Resampling unit (post hoc).} In P12 and P16 each grid is a target and also the source grid of its partner
+(30 or 20 ids away), so one source--target pair enters two target clusters. Re-running the registered decision code
+with the 30 (P12) or 20 (P16) grid pairs as the resampling unit, and, for P12, also scoring every prediction among all
+offered letters (the registered analysis scores among the target's nine codes unless a prediction is a source letter),
+changes no registered decision in any arm. One passing layer is lost (InternVL, codes, text, H12d: 0.6 depth only), and
+P16's H28a intervals at the reported layers stay above zero (lowest lower bound $+0.16$). This check was added after an
+external review and was not registered.
 
 % ======================================================================================================================
 \section{Registration log}
 \label{sec:s-reg}
 
 The plan and every amendment were committed to a git repository, each with its decision rule, before the data it
-governs; commit timestamps are retained (hashes withheld for anonymity, released after review). This is an internal
-registration, not an external registry. \Cref{tab:s-reg} lists every registered test and its outcome. Two integrity
+governs; local commit timestamps are retained (hashes withheld for anonymity, released after review). This is an
+internal registration, not an external registry. The studies were designed in sequence, each after the results and
+pilots before it: registration fixes each study's tests and rules, not the choice of studies. \Cref{tab:s-reg} lists every registered test and its outcome. Integrity
 notes: H9 was committed after the 32B's codebook data were generated and is therefore treated as pilot-derived for the
 32B; the 7B's H10 data generation started before H10 was committed, so H10 is confirmatory only for Gemma. For P12 the
 analysis was run once on an incomplete file (half of InternVL's labelled-text code arm) because a monitoring script
@@ -260,7 +272,7 @@ source's own answer, in cell $a$ of the source grid: the target's colour in cell
 colour (\emph{content}); the source's code letter (\emph{letter}; scored as an extra option when it is not one of the
 target's codes); and the target code listed where the source's code was listed (\emph{index}). Effects are changes in
 the share of answers equal to a prediction, relative to the unpatched target, on the items whose predictions differ
-(about 350 of 600 with codes, 550 with colour words); intervals resample target grids. The window of depths
+(about 350 of 600 with codes, 550 with colour words); intervals resample target grids (pairs: \cref{sec:s-stats}). The window of depths
 $\tfrac12$--$0.9$, the Bonferroni correction (99\% intervals) and the decision rules were fixed before the data.
 Controls: at $\ell=0$ the patch replaces identical embeddings and changed no answer in any arm; a source asking the same
 cell with the same swap on another grid leaves accuracy unchanged in the window; at the last layer every arm's answers
@@ -354,7 +366,7 @@ InternVL; exploratory).
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figs/fig_signflip.pdf}
-  \caption{\textbf{The sign of the image--text gap depends on the text format (P1).} Accuracy, image minus text, 1 and 3
+  \caption{\textbf{The image--text gap depends on the text format (P1).} Accuracy, image minus text, 1 and 3
   swaps pooled, fresh grids, 95\% grid-bootstrap intervals; left: code answers, right: colour-word answers.}
   \label{fig:s-signflip}
 \end{figure*}
@@ -367,7 +379,8 @@ the shape code of each of the two cells; labelled text (``top-left: red circle''
 colours and shapes; readback of both features of all nine cells. \emph{Controls} (text, one operation): the
 comprehension probe (``Has the shape of the tile in the X cell changed? yes/no''); the partner's or a control cell's
 line hidden from the read-out from layer 0; two further wordings and explicit values; a one-sided change to another
-tile's value (``The shape in the X cell is now blue.'') or to a value no tile holds (gray; for shapes, a ring);
+tile's value (``The shape in the X cell is now blue.'') or to a value no tile holds (gray; for shapes, a ring; one
+fixed novel value per feature, added to the codes as a tenth option);
 mention only (``The tiles in the X and Y cells stay where they are.''; ``Compare the colors and shapes \ldots; nothing
 moves.''); and a choice among four whole tiles (original, partner, the two new combinations). \emph{Boxes} (text; sets
 1000--1119): four boxes, each holding one object with a colour and a kind (``Box B contains a red ball.''); swap the
@@ -378,8 +391,10 @@ only photos; text (``top-left: dog photo in a red frame'') and image. The bystan
 values present that are neither the original nor the partner's (seven in grids and frames, two in boxes and people); an
 arm is measurable if readback $\ge 0.80$ and the moved feature is answered correctly $\ge 0.25$ of the time.
 \Cref{tab:s-p15} gives every registered estimate. With three operations the moved feature is rarely correct in labelled
-text (0.08, 0.02, 0.33, 0.20) and over-updates are rare (0.03, 0.01, 0.07, 0.05). Exploratory: on the same item the
-untouched feature is reported from the partner 0.79, 0.77, 0.62 and 0.44 of the time when the moved feature is answered
+text (0.08, 0.02, 0.33, 0.20) and over-updates are rare (0.03, 0.01, 0.07, 0.05). Word answers (secondary, text): with
+colour words the options take nearly all the probability (median at least 0.97) and over-updates are 0.26--0.90; shape
+words take less (median 0.24--1.00 per model) and over-update 0.01--0.67, the 32B's not at all. Exploratory: on the same
+item (the moved and the untouched feature asked in separate prompts) the untouched feature is reported from the partner 0.79, 0.77, 0.62 and 0.44 of the time when the moved feature is answered
 correctly, and 0.14, 0.14, 0.00 and 0.15 when it is stale (InternVL, 7B, Gemma, 32B; labelled text); the 32B over-updates
 mainly after shape exchanges (0.67 vs.\ 0.18 after colour exchanges, among items whose moved feature is correct).
 
@@ -403,8 +418,10 @@ question after one operation: \emph{lk}, only the other feature of $q$ and its p
 untouched); \emph{mv}, only $f$ is exchanged; \emph{ob}, the whole tiles are swapped (positive control); \emph{sf}, the
 whole tiles of two other cells are swapped (control). The outcome is the share of target answers equal to the target's
 own value of $f$ in $p$, minus the same share without the patch. \Cref{tab:s-p16} gives the registered estimates at
-the layer where H28a is largest. In every model the effects appear in the same window as the address of P12 (0.6--0.8
-of depth) and fade by the last layer, where every source type moves answers by about 0.1. At that layer the effect of
+the layer where H28a is largest. Across the five window layers (0.5 to 0.9 of depth) H28a is $+0.02$, $+0.16$,
+$+0.23$, $+0.12$, $+0.03$ (InternVL), $+0.01$, $+0.03$, $+0.41$, $+0.45$, $+0.09$ (7B), $+0.01$, $+0.40$, $+0.33$,
+$+0.20$, $+0.06$ (Gemma) and $+0.00$, $+0.00$, $+0.20$, $+0.38$, $+0.03$ (32B): the effects appear in the same window as
+the address of P12 (0.6--0.8 of depth) and fade by the last layer, where every source type moves answers by about 0.1. At that layer the effect of
 over-updating \emph{lk} sources is close to that of \emph{mv} sources that answered correctly, whose feature really
 moved (InternVL $+0.44$ vs.\ $+0.40$; 7B $+0.65$ vs.\ $+0.68$; Gemma $+0.59$ vs.\ $+0.68$; 32B $+0.63$ vs.\ $+0.68$), and
 \emph{lk} sources that answered correctly still move answers to $p$ ($+0.11$ to $+0.29$): the untouched-feature
@@ -452,7 +469,7 @@ the read-out to the queried and source entries correlates between labelled text 
 (InternVL, 1152 heads), $0.90$ (Gemma, 1984 heads) and $0.88$ (32B, 2560 heads); 11 of the top 16 heads are shared in
 InternVL and Gemma, and 8 in the 32B (fewer than one expected by chance). In these heads the code list attends to the
 entries 1.8 to 5.9 times as strongly per token as the question; as it reads every cell, the heads are not cell-specific.
-The sharing is causal (\cref{fig:s-heads-ivl}): 64 text-selected heads remove $+0.253$ $[+0.213, +0.290]$ of InternVL's
+The sharing is causal in the two models tested (\cref{fig:s-heads-ivl}): 64 text-selected heads remove $+0.253$ $[+0.213, +0.290]$ of InternVL's
 image stale answers (own top-64: $+0.217$), image-selected heads remove $+0.283$ in text (own: $+0.310$), layer-matched
 random heads nothing ($-0.007$, $-0.010$); in Gemma, 16 text-selected heads remove $+0.257$ of the image stale answers
 (own: $+0.253$) and 64 image-selected heads $+0.113$ in text (own: $+0.077$). The read-out is not sparse: 64 heads (3--8\%
@@ -576,8 +593,11 @@ heads prefer the queried and correct cells (1.4--1.9). In the P3e top-64 heads t
 $\rho = 0.85$ and 0.91, question 0.75 and 0.87; InternVL and Gemma); only the question's cell preference also correlates
 (0.62 and 0.47 vs.\ 0.18 and 0.13).
 
-\paragraph{Answer validity.} The nine options receive a median of at least 0.96 of the next-token probability in every
-condition where this was recorded (0.97--1.00 in most).
+\paragraph{Answer validity.} Per condition (study, model, format, answer type and task; each intervention separately),
+the median probability on the answer options, without interventions, is at least 0.96 with codes in every condition but
+InternVL naming the source cell in P14 (0.81), and at least 0.97 with colour words; P15's shape words take less (median
+0.24--1.00). Interventions bring it below 0.96 in 5\% of their conditions (lowest median 0.87, last-layer patches in
+P12).
 
 % ======================================================================================================================
 \section{Robustness checks}
@@ -634,8 +654,8 @@ result also holds with colour words in InternVL and the 7B (registered, Amendmen
 
 \paragraph{Order or addressability?} Labelled lines in a fixed shuffled order (code, 1 and 3 swaps) still beat the image
 in three models (image minus shuffled: 32B $-0.120$ $[-0.148, -0.091]$, 7B $-0.106$, Gemma $-0.276$) and trail it slightly
-in InternVL ($+0.055$); shuffled lines are within 0.07 of ordered lines in every model. Naming each cell in its line, not
-the reading order, makes text addressable.
+in InternVL ($+0.055$); shuffled lines are within 0.07 of ordered lines in every model. This suggests that naming each
+cell in its line, not the reading order, makes text addressable.
 
 \paragraph{Are the shared heads specific to the queried cell?} No (\cref{tab:s-heads}). Per-head attention from the
 read-out to an uninvolved cell correlates across formats as strongly as attention to the queried and correct cells, and

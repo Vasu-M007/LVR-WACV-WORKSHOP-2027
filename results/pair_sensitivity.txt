@@ -1,0 +1,39 @@
+P12 (H12a-H12e: layers passing in the registered window; grid = registered analysis, reproduced exactly)
+  internvl3.5-8b|code|A_img_grid                   grid: H12a [22], H12b [18, 22], H12c [22], H12d [] | pair: H12a [22], H12b [18, 22], H12c [22], H12d [] | top: H12a [22], H12b [18, 22], H12c [22], H12d [] | pair+top: H12a [22], H12b [18, 22], H12c [22], H12d []
+  internvl3.5-8b|code|L_txt_labelled               grid: H12a [22], H12b [18, 22, 25], H12c [22, 25, 29], H12d [22, 25] | pair: H12a [22], H12b [18, 22, 25], H12c [22, 25, 29], H12d [22] | top: H12a [22], H12b [18, 22, 25], H12c [22, 25, 29], H12d [22, 25] | pair+top: H12a [22], H12b [18, 22, 25], H12c [22, 25, 29], H12d [22]  <- CHANGED
+  internvl3.5-8b|colour|A_img_grid                 grid: H12a [22], H12b [18, 22], H12c [22, 25], H12d [22] | pair: H12a [22], H12b [18, 22], H12c [22, 25], H12d [22] | top: H12a [22], H12b [18, 22], H12c [22, 25], H12d [22] | pair+top: H12a [22], H12b [18, 22], H12c [22, 25], H12d [22]
+  internvl3.5-8b|colour|L_txt_labelled             grid: H12a [22, 25], H12b [18, 22, 25], H12c [22, 25], H12d [22] | pair: H12a [22, 25], H12b [18, 22, 25], H12c [22, 25], H12d [22] | top: H12a [22, 25], H12b [18, 22, 25], H12c [22, 25], H12d [22] | pair+top: H12a [22, 25], H12b [18, 22, 25], H12c [22, 25], H12d [22]
+  qwen2.5-vl-7b|code|A_img_grid                    grid: H12a [], H12b [14, 17], H12c [20, 22], H12d [] | pair: H12a [], H12b [14, 17], H12c [20, 22], H12d [] | top: H12a [], H12b [14, 17], H12c [20, 22], H12d [] | pair+top: H12a [], H12b [14, 17], H12c [20, 22], H12d []
+  qwen2.5-vl-7b|code|L_txt_labelled                grid: H12a [20, 22], H12b [14, 17, 20, 22], H12c [20, 22, 25], H12d [] | pair: H12a [20, 22], H12b [14, 17, 20, 22], H12c [20, 22, 25], H12d [] | top: H12a [20, 22], H12b [14, 17, 20, 22], H12c [20, 22, 25], H12d [] | pair+top: H12a [20, 22], H12b [14, 17, 20, 22], H12c [20, 22, 25], H12d []
+  qwen2.5-vl-7b|colour|A_img_grid                  grid: H12a [20, 22], H12b [14, 17, 20, 22], H12c [20, 22], H12d [20, 22] | pair: H12a [20, 22], H12b [14, 17, 20, 22], H12c [20, 22], H12d [20, 22] | top: H12a [20, 22], H12b [14, 17, 20, 22], H12c [20, 22], H12d [20, 22] | pair+top: H12a [20, 22], H12b [14, 17, 20, 22], H12c [20, 22], H12d [20, 22]
+  qwen2.5-vl-7b|colour|L_txt_labelled              grid: H12a [20, 22], H12b [14, 17, 20, 22], H12c [20, 22], H12d [20, 22] | pair: H12a [20, 22], H12b [14, 17, 20, 22], H12c [20, 22], H12d [20, 22] | top: H12a [20, 22], H12b [14, 17, 20, 22], H12c [20, 22], H12d [20, 22] | pair+top: H12a [20, 22], H12b [14, 17, 20, 22], H12c [20, 22], H12d [20, 22]
+  gemma3-27b-4bit|code|A_img_grid                  grid: H12a [], H12b [31, 37, 43], H12c [31, 37, 43], H12d [37] | pair: H12a [], H12b [31, 37, 43], H12c [31, 37, 43], H12d [37] | top: H12a [], H12b [31, 37, 43], H12c [31, 37, 43], H12d [37] | pair+top: H12a [], H12b [31, 37, 43], H12c [31, 37, 43], H12d [37]
+  gemma3-27b-4bit|code|L_txt_labelled              grid: H12a [37, 43], H12b [31, 37, 43, 50, 56], H12c [31, 37, 43], H12d [31, 37, 43] | pair: H12a [37, 43], H12b [31, 37, 43, 50, 56], H12c [31, 37, 43], H12d [31, 37, 43] | top: H12a [37, 43], H12b [31, 37, 43, 50, 56], H12c [31, 37, 43], H12d [31, 37, 43] | pair+top: H12a [37, 43], H12b [31, 37, 43, 50, 56], H12c [31, 37, 43], H12d [31, 37, 43]
+  qwen2.5-vl-32b-4bit|code|L_txt_labelled          grid: H12a [45, 51], H12b [38, 45, 51, 58], H12c [45, 51], H12d [45, 51] | pair: H12a [45, 51], H12b [38, 45, 51, 58], H12c [45, 51], H12d [45, 51] | top: H12a [45, 51], H12b [38, 45, 51, 58], H12c [45, 51], H12d [45, 51] | pair+top: H12a [45, 51], H12b [38, 45, 51, 58], H12c [45, 51], H12d [45, 51]
+  arms whose pass/fail decision changes under any scheme: none; arms whose set of passing layers changes: ['internvl3.5-8b|code|L_txt_labelled']
+P16 (decisions; H28a per window layer: estimate [99% interval]; grid = registered analysis, reproduced exactly)
+  internvl3.5-8b: grid (True, True, True, True) | pair (True, True, True, True)
+    layer 18: H28a +0.017 grid [+0.000, +0.037] pair [-0.002, +0.037]
+    layer 22: H28a +0.162 grid [+0.123, +0.206] pair [+0.119, +0.212]
+    layer 25: H28a +0.233 grid [+0.177, +0.290] pair [+0.160, +0.304]
+    layer 29: H28a +0.123 grid [+0.071, +0.177] pair [+0.056, +0.194]
+    layer 32: H28a +0.025 grid [-0.017, +0.065] pair [-0.021, +0.067]
+  qwen2.5-vl-7b: grid (True, True, True, True) | pair (True, True, True, True)
+    layer 14: H28a +0.008 grid [+0.000, +0.021] pair [+0.000, +0.019]
+    layer 17: H28a +0.031 grid [+0.008, +0.056] pair [+0.010, +0.054]
+    layer 20: H28a +0.410 grid [+0.346, +0.477] pair [+0.348, +0.473]
+    layer 22: H28a +0.454 grid [+0.381, +0.523] pair [+0.396, +0.513]
+    layer 25: H28a +0.090 grid [+0.044, +0.140] pair [+0.033, +0.148]
+  gemma3-27b-4bit: grid (True, True, True, True) | pair (True, True, True, True)
+    layer 31: H28a +0.013 grid [-0.002, +0.031] pair [-0.002, +0.031]
+    layer 37: H28a +0.402 grid [+0.342, +0.467] pair [+0.346, +0.460]
+    layer 43: H28a +0.333 grid [+0.267, +0.400] pair [+0.252, +0.408]
+    layer 50: H28a +0.198 grid [+0.146, +0.252] pair [+0.137, +0.256]
+    layer 56: H28a +0.065 grid [+0.023, +0.106] pair [+0.017, +0.115]
+  qwen2.5-vl-32b-4bit: grid (True, True, True, True) | pair (True, True, True, True)
+    layer 32: H28a +0.000 grid [+0.000, +0.000] pair [+0.000, +0.000]
+    layer 38: H28a +0.002 grid [+0.000, +0.008] pair [+0.000, +0.008]
+    layer 45: H28a +0.196 grid [+0.148, +0.246] pair [+0.154, +0.246]
+    layer 51: H28a +0.375 grid [+0.325, +0.423] pair [+0.333, +0.419]
+    layer 58: H28a +0.031 grid [+0.000, +0.062] pair [-0.002, +0.065]
+  models whose decisions change under pair resampling: none
