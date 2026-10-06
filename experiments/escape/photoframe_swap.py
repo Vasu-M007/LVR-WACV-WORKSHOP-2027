@@ -76,7 +76,8 @@ if __name__ == "__main__":
                     head = (["The image shows a 3x3 grid of tiles; each tile shows a photo of one object inside a colored frame."]
                             if cond == "A" else ["Here is a 3x3 grid of tiles; each tile shows a photo of one object inside a colored frame:", lab])
                     pr = "\n".join(head + (["Apply the following operation to the grid.", "1. " + step] if step else []) + [codeline, ques])
-                    items.append(dict(cond=cond, grid=g, op=op, feat=feat, q=q, target=target, orig=vals[q],
+                    items.append(dict(cond=cond, grid=g, op=op, feat=feat, q=q, net=(list(net) if net else None),
+                                      target=target, orig=vals[q],
                                       partner=(vals[p_] if step else None), changed=target != vals[q],
                                       pair=(img if cond == "A" else None, pr), key=("pf", g), opts={cb[v]: v for v in order}))
     out = f"results/{a.model}/{a.exp}.jsonl"
@@ -89,7 +90,7 @@ if __name__ == "__main__":
                 res, _ = sc.score_pairs([it["pair"] for it in ch], [it["key"] for it in ch], [it["opts"] for it in ch],
                                         [it["target"] for it in ch], [str(j) for j in range(len(ch))], use_vis_cache=False)
                 for it, r in zip(ch, res):
-                    row = {k: it[k] for k in ("cond", "grid", "op", "feat", "q", "target", "orig", "partner", "changed")}
+                    row = {k: it[k] for k in ("cond", "grid", "op", "feat", "q", "net", "target", "orig", "partner", "changed")}
                     row.update(pred=r["pred"], correct=r["correct"], stale=r["pred"] == it["orig"],
                                leak=it["partner"] is not None and r["pred"] == it["partner"], option_mass=r["option_mass"])
                     fh.write(json.dumps(row) + "\n")

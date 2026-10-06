@@ -177,3 +177,40 @@ no): text 0.904, image 0.738; touched feature (yes): 1.000.
 Reading: the operation's feature argument is ignored; its cell arguments re-point the question to the partner tile and
 every feature is read from there. The model can say which feature an operation changes, but its silent answer does not
 use it. At three operations nothing is re-pointed (stale default) and the leak disappears with the accuracy.
+
+Collision checks for C16 (opened this sprint): Guo et al. 2609.38866 (stale binding under value overwrites; their
+"negligible cross-variable leakage" is between independent variables, not attributes of exchanged entities); Tang et
+al. ICML 2026 (PUT/REMOVE/MOVE, one attribute); Oh & Demberg 2606.08644 (box-object rebinding, one attribute);
+Bogdan & Lindsey 2604.21139 "Slot Machines" (static multi-entity slots); Steele et al. 2607.10248 (router over mental
+spaces); Buzeta et al. 2602.15183 (static retrieval; visual training reduces positional binding shortcuts); Campbell et
+al. NeurIPS 2024 and 2506.22146 (static illusory conjunctions); knowledge-editing specificity (parametric facts;
+in-context editing of stored facts, not exchanges between in-context entities). None tests feature-specific exchanges
+between in-context objects or reports reading the partner's untouched feature.
+
+G1, 7B pixel masks (accuracy / stale): none: one swap 0.314 / 0.608, three swaps 0.279 / 0.686; mask_q: 0.245 / 0.676,
+0.299 / 0.632 (readback 0.858 -> 0.333); mask_s: 0.412 / 0.534, 0.373 / 0.598. Lure removal does not help the 7B, and
+masking the correct object raises accuracy in both models. **G1 verdict: behavioural generalisation of the stale
+default to real photographs only; no consistent causal signature. Not part of the novelty claim.**
+
+C16 pilot, more models (one operation; leak / acc moved / selectivity):
+- Qwen2.5-VL-7B image: 0.158 / 0.217 / +0.058 (below the measurability floor). Wording, 7B text: w1 0.758 / 0.762 /
+  +0.004; w2 0.662 / 0.721; w3 0.654 / 0.658; explicit 0.567 / 0.900. 7B knockout: partner 0.042 vs control 0.688
+  (positive control 0.046 vs 0.746). 7B probe: untouched "changed?" -> no: 1.000 (text and image); touched -> yes 0.967.
+- Gemma-3-27B text: 0.537 [0.467, 0.608] / 0.929 / +0.392; image: 0.301 / 0.660 / +0.359; readback 1.000.
+  Gemma updates the moved feature almost always and still carries the partner's untouched feature half the time:
+  over-update holds in all three families; complete feature-blindness (leak ~ success) in InternVL and the 7B only.
+- Gemma controls (one operation; leak / acc moved): wording text w1 0.650 / 0.975, w2 0.733 / 0.925, w3 0.667 / 0.938,
+  explicit 0.308 / 0.954; image w1 0.367 / 0.746, w2 0.329 / 0.562, w3 0.463 / 0.679, explicit 0.463 / 0.979. Knockout:
+  partner 0.029 vs control 0.604 (positive control 0.104 vs 0.975).
+- **People task (possessions), Gemma: leak 0.000**, hat/pet moved 0.808. Hats and pets are separate objects, so "swap
+  hats" moves objects, not properties: the object-level account predicts no leak here, and the result also argues
+  against co-mention attraction (both people are named, nothing leaks). The non-spatial test of the account needs
+  properties of ONE object: boxes task (experiments/escape/boxes_swap.py: "Box A contains a red ball"; swap colours /
+  kinds / objects), queued for all models.
+- Gemma controls (one operation; leak / acc moved): wording text w1 0.650 / 0.975, w2 0.733 / 0.925, w3 0.667 / 0.938,
+  explicit 0.308 / 0.954; image w1 0.367 / 0.746, w2 0.329 / 0.562, w3 0.463 / 0.679, explicit 0.463 / 0.979. Knockout:
+  partner 0.029 vs control 0.604 (positive control 0.104 vs 0.975).
+- **People task (possessions), Gemma: leak 0.000**, hat/pet moved 0.808. Hats and pets are separate objects, so "swap
+  hats" moves objects, not properties: the object-level account predicts no leak here, and the result also argues
+  against co-mention attraction (both people are named, nothing leaks). The non-spatial test of the account needs
+  properties of ONE object: boxes task (experiments/escape/boxes_swap.py), queued for all models.

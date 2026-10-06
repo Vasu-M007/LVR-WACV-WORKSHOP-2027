@@ -43,6 +43,35 @@ def boot_diff(rows, cluster, a_num, a_den, b_num, b_den):
     return obs, *np.percentile(v, [2.5, 97.5])
 
 
+def people_present(set_id):
+    """The four people's hats and pets for a people-task set (same seeding as experiments/escape/people_swap.py)."""
+    import random as _r
+    from experiments.escape.people_swap import NAMES as PN, HATS, PETS
+    g = _r.Random(f"people-{set_id}")
+    g.sample(PN, 4)
+    return {"hat": set(g.sample(HATS, 4)), "pet": set(g.sample(PETS, 4))}
+
+
+def boxes_present(set_id):
+    import random as _r
+    from experiments.escape.boxes_swap import COLS as BC, KINDS as BK
+    g = _r.Random(f"boxes-{set_id}")
+    return {"color": set(g.sample(BC, 4)), "kind": set(g.sample(BK, 4))}
+
+
+def bystander(r):
+    """Share of one bystander option: 1 if the prediction is a present value other than the original and the
+    partner's, divided by the number of such values (7 in the grid tasks, 2 in the people task)."""
+    if r.get("task") == "boxes":
+        pres = boxes_present(r["set"])[r["feat"]]
+    elif "set" in r:
+        pres = people_present(r["set"])[r["feat"]]
+    else:
+        return float(r["pred"] not in (r["orig"], r["partner"], r["target"])) / 7
+    by = pres - {r["orig"], r["partner"], r["target"]}
+    return float(r["pred"] in by) / max(len(by), 1)
+
+
 f3 = lambda t: "n/a" if t is None else f"{t[0]:.3f} [{t[1]:.3f}, {t[2]:.3f}] (n={t[3]})"
 fd = lambda t: f"{t[0]:+.3f} [{t[1]:+.3f}, {t[2]:+.3f}]" + ("  *" if t[1] > 0 or t[2] < 0 else "")
 
@@ -57,9 +86,9 @@ def grid_task(rows, label, opa=("col", "shp"), cluster=lambda r: r["grid"], dept
         accc = boot(R, cluster, lambda r: r["correct"], chg)
         acco = boot(R, cluster, lambda r: r["correct"], lambda r: r["op"] in ("obj", "both"))
         sel = boot_diff(R, cluster, lambda r: r["correct"], chg, lambda r: r["leak"], unt)
-        lch = boot_diff(R, cluster, lambda r: r["leak"], unt, lambda r: 1 / 9, unt)
+        lch = boot_diff(R, cluster, lambda r: r["leak"], unt, bystander, unt)
         print(f"  {label} {cond}: leak {f3(leak)} | acc changed {f3(accc)} | acc whole-object {f3(acco)}")
-        print(f"      selectivity (acc changed - leak) {fd(sel)} | leak - 1/9 {fd(lch)}")
+        print(f"      selectivity (acc changed - leak) {fd(sel)} | leak - bystander {fd(lch)}")
 
 
 for model in [m for m in sys.argv[1:] if not m.startswith("--")]:
@@ -76,8 +105,9 @@ for model in [m for m in sys.argv[1:] if not m.startswith("--")]:
     if fw:
         grid_task(fw, "grid, WORD answers, 1 op")
     ctl = load(f"results/{model}/esc_featctl_{tag}.jsonl")
+    wrd = ctl + load(f"results/{model}/esc_featwording_{tag}.jsonl")   # the confirmatory run writes wording apart
     for wv in ("w1", "w2", "w3", "explicit"):
-        R = [r for r in ctl if r["part"] == "wording" and r["wording"] == wv]
+        R = [r for r in wrd if r["part"] == "wording" and r["wording"] == wv]
         if R:
             grid_task([dict(r, depth="n1") for r in R], f"wording {wv}")
     K = [r for r in ctl if r["part"] == "ko"]
@@ -112,8 +142,34 @@ for model in [m for m in sys.argv[1:] if not m.startswith("--")]:
         pp = [dict(r, cond="text", grid=r["set"]) for r in pp]
         grid_task(pp, "people hat x pet, 1 op", opa=("hat", "pet"), cluster=lambda r: r["set"])
         grid_task(pp, "people hat x pet, 3 ops", opa=("hat", "pet"), cluster=lambda r: r["set"], depth="n3")
+    bx = load(f"results/{model}/esc_boxes_{tag}.jsonl")
+    if bx:
+        bx = [dict(r, cond="text", grid=r["set"]) for r in bx]
+        grid_task(bx, "boxes colour x kind, 1 op", opa=("col", "knd"), cluster=lambda r: r["set"])
+        grid_task(bx, "boxes colour x kind, 3 ops", opa=("col", "knd"), cluster=lambda r: r["set"], depth="n3")
     pf = load(f"results/{model}/esc_photoframe_{tag}.jsonl")
     if pf:
         grid_task([dict(r, depth="n1") for r in pf if r["op"] != "readback"], "photo x frame, 1 op", opa=("frm", "pho"))
         for cond in sorted({r["cond"] for r in pf}):
             print(f"  photo-frame readback {cond}: {f3(boot([r for r in pf if r['op'] == 'readback' and r['cond'] == cond], lambda r: r['grid'], lambda r: r['correct'], lambda r: True))}")
+
+# conjunction task (which whole tile is in the cell now? options: orig, partner, new_cp, new_pc)
+for model in [m for m in sys.argv[1:] if not m.startswith("--")]:
+    tag = "conf" if "--conf" in sys.argv else "pilot"
+    cj = load(f"results/{model}/esc_featconj_{tag}.jsonl")
+    if not cj:
+        continue
+    print(f"===== {model} conjunction task ({tag})")
+    for cond in sorted({r["cond"] for r in cj}):
+        for op in ("none", "obj", "col", "shp"):
+            R = [r for r in cj if r["cond"] == cond and r["op"] == op]
+            if not R:
+                continue
+            sh = {k: boot(R, lambda r: r["grid"], lambda r, k=k: r["pred"] == k, lambda r: True)[0]
+                  for k in ("orig", "partner", "new_cp", "new_pc")}
+            print(f"  {cond} op={op:4s} target={R[0]['target']:8s} " + " ".join(f"{k}={v:.3f}" for k, v in sh.items()))
+        F = [r for r in cj if r["cond"] == cond and r["op"] in ("col", "shp")]
+        if F:
+            ex = boot_diff(F, lambda r: r["grid"], lambda r: r["pred"] in ("orig", "partner"), lambda r: True,
+                           lambda r: r["correct"], lambda r: True)
+            print(f"  {cond} feature-only exchanges: P(existing tile) - P(correct new conjunction) {fd(ex)}")
