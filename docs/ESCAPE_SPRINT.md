@@ -214,3 +214,142 @@ C16 pilot, more models (one operation; leak / acc moved / selectivity):
   hats" moves objects, not properties: the object-level account predicts no leak here, and the result also argues
   against co-mention attraction (both people are named, nothing leaks). The non-spatial test of the account needs
   properties of ONE object: boxes task (experiments/escape/boxes_swap.py), queued for all models.
+
+---------------------------------------------------------------------------------------------------------------------
+# FINAL ESCAPE-SPRINT MEMO (Tue 6 Oct 2026, 22:30 IST)
+
+All confirmatory numbers: PREREG Amendment 27 (registered 16:24 IST, commit f6506ed, before any of its data), fresh
+feature grids 580–619, photo-frame grids 640–679, people/box sets 1000–1119; four models; grid/set bootstrap 95%
+intervals; `results/p15_report.txt`, `results/p15_registered.json`. Validity: `results/p15_validation.txt` (every row
+rebuilt from the seeds independently, 0 mismatches; complete; registered prefills; option-mass flags in 26 of 28,800
+feature rows, disclosed). Model order: InternVL3.5-8B / Qwen2.5-VL-7B / Gemma-3-27B / Qwen2.5-VL-32B.
+
+## 1. New research direction
+From "which value does a failed update return?" to "at what grain does a silent update act?". When an operation moves
+one feature of two objects, models re-point the question to the whole partner object, so the feature the operation
+left in place is reported from the partner: an over-update, the opposite of the stale answer.
+
+## 2. Why the old direction was saturated
+Address x payload (Prakash et al.; Assouel et al.; our P12); re-read at retrieval (Oh & Demberg 2026); non-incremental
+tracking (Tang et al., ICML 2026); stale values under overwrites (Guo et al. 2609.38866; Wang & Sun 2025); fallback to
+the visible state (Wang et al. 2606.07641, MindEdit-Bench, FlipSet, VET-Bench); intermediate states ignored (Yang et
+al., EMNLP 2026; FaithEyes); LVR latents input-independent (Li et al., ICML 2026; Viveiros et al.; Park et al.).
+
+## 3. New literature neighbourhood
+Object files and feature binding (Kahneman, Treisman & Gibbs 1992; Campbell et al., NeurIPS 2024), binding IDs (Feng &
+Steinhardt ICLR 2024; Dai et al. EMNLP 2024; Slot Machines 2604.21139), reasoning about actions (ActionReasoningBench),
+conservation (ConservationBench), data association / shell game (VET-Bench, CAPTURE), counterfactual VQA, knowledge
+editing specificity, VLM vs base-LLM degradation, pause tokens and hybrid-thinking modes, LVR checkpoints (LVR, Monet,
+CoVT, DeepSketcher), real-photo counterfactual benchmarks. Full list in section "Literature" of the running log above.
+
+## 4. Candidate hypotheses considered (16)
+C12 multimodal training installs the default; C13 operations before the state; C14 two complete states; C15 LVR
+latents imagine the update; G1 stale default in real photos (COCO); C16 update granularity; error geometry; one-hop
+shortcut; identity queries; relation invariance; operator vectors; perceived (video) updates; in-context prior
+(few-shot); filler tokens; prefilled reasoning; LoRA transfer across representations.
+
+## 5. Rejected candidates
+C12 killed by its template control (a 4-token empty think block moves Qwen3-8B's 1-swap stale rate 0.17 -> 0.67; the
+VLM-LLM gap reverses with matched templates). C13 premise-order effect (known). C14 proactive interference (known).
+C15 item-independent latent push, no imagery, one base model (incremental to Li et al. / Viveiros et al.). G1
+behaviour only: token knockouts fail their positive control in photos; pixel lure removal inconsistent across models.
+Error geometry and the one-hop shortcut: minor, predicted. Remaining ideas: answered by prior work or lower
+information per GPU hour (not run; scripts kept).
+
+## 6. Winning hypothesis
+When an operation exchanges one feature (colour, shape, kind, frame colour) between two objects, VLMs report the
+partner's value for the feature the operation leaves in place far above any other value, because the update re-points
+the read-out to the partner's entry; they do this while correctly stating, when asked, that the feature is unchanged.
+
+## 7. Novelty collision audit
+| Paper | Overlap | Missing |
+|---|---|---|
+| Feng & Steinhardt 2024; Dai et al. 2024 | entity-attribute binding vectors; patching re-binds attributes | no updates; predicts attribute-level re-binding (contradicted) |
+| Oh & Demberg 2606.08644 | swap applied at retrieval by re-binding | one attribute; no feature-only exchange |
+| Assouel et al. 2506.15871; Prakash et al. 2505.14685 | position-ID / pointer retrieval returns an object's features | static scenes / beliefs; no operation on one feature |
+| Guo et al. 2609.38866; Tang et al. ICML 2026 | stale binding; non-incremental tracking | single-attribute values; no over-update |
+| Campbell et al. NeurIPS 2024 | VLM binding errors | static perception |
+| Knowledge-editing specificity | an edit disturbs other attributes | stored facts; not an in-context exchange; no partner-value error; no causal read-out test |
+
+## 8. Causal identification
+Attribute-level binding predicts a feature-only exchange re-binds that feature only (leak ~ bystander); a stale /
+static default predicts no leak (the untouched feature is right by default); an object-level pointer predicts the
+untouched feature is read from the partner. The partner-entry knockout separates them: it removes the leak and restores
+the untouched feature, while a control-entry knockout does not; the positive control (the moved feature collapses)
+shows the knockout bites.
+
+## 9. Experiments
+Registered design (Amendment 27): grid task (9 colours x 9 shapes; swap tiles / colours only / shapes only; one or three
+operations; text and image; codes), controls (probe, partner vs control knockout, wordings, explicit and novel values,
+mention-only, conjunctions), boxes (colour x kind of one object, text), people (two possessions, boundary), photos in
+coloured frames (text and image). Measurability rule: readback >= 0.80 and moved >= 0.25.
+
+## 10. Results (one operation; leak / moved)
+| | InternVL | 7B | Gemma | 32B |
+|---|---|---|---|---|
+| grid, text | 0.500 / 0.537 | 0.525 / 0.533 | 0.579 / 0.919 | 0.402 / 0.879 |
+| grid, image | 0.398 / 0.458 | 0.173 / 0.244 (not measurable) | 0.219 / 0.548 | 0.329 / 0.762 |
+| H27a leak - bystander, text | +0.490 [+0.455, +0.522] | +0.515 [+0.472, +0.558] | +0.577 [+0.524, +0.628] | +0.400 [+0.364, +0.436] |
+| H27b leak - 0.5 moved, text | +0.231 pass | +0.258 pass | +0.120 pass | -0.037 fail |
+| H27c knockout (control - partner) | +0.556 [+0.519, +0.594] | +0.683 [+0.642, +0.723] | +0.573 [+0.523, +0.621] | +0.525 [+0.487, +0.560] |
+| positive control | +0.729 | +0.727 | +0.892 | +0.925 |
+| H27d probe (untouched -> "no") | 0.940 | 1.000 | 0.998 | 0.998 |
+| H27e novel - existing value | +0.629 | +0.590 | +0.206 | +0.331 |
+| H27f existing - new conjunction | +0.542 pass | +0.829 pass | +0.648 (control 0.163: fail) | -0.004 fail |
+| mention-only partner rate | 0.000 | 0.002 | 0.000 | 0.000 |
+| word answers, leak (secondary) | 0.544 | 0.246 | 0.785 | 0.427 |
+Three operations (text): leak 0.033 / 0.006 / 0.073 / 0.046 with moved 0.081 / 0.021 / 0.327 / 0.200 (nothing re-pointed,
+nothing carried). Wordings (text leak, w1 / w2 / w3 / explicit): InternVL 0.60 / 0.34 / 0.67 / 0.41; 7B 0.75 / 0.70 /
+0.68 / 0.57; Gemma 0.69 / 0.74 / 0.66 / 0.31; 32B 0.54 / 0.60 / 0.84 / 0.47.
+
+## 11. Generalization
+| task | InternVL | 7B | Gemma | 32B |
+|---|---|---|---|---|
+| boxes (one object's colour x kind), leak / moved | 0.373 / 0.463 | 0.475 / 0.600 | 0.496 / 0.825 | 0.613 / 0.938 |
+| photos in frames, text | 0.498 / 0.912 | 0.292 / 0.425 | 0.398 / 0.948 | 0.375 / 0.990 |
+| photos in frames, image | 0.300 / 0.494 | 0.092 / 0.304 | 0.340 / 0.650 | 0.404 / 0.833 |
+| people (possessions), leak - bystander (H27i, boundary) | +0.010 pass | +0.135 fail | +0.000 pass | +0.008 pass |
+H27a holds in every measurable arm of every task (grid text 4/4, grid image 3/3, boxes 4/4, photo frames text 4/4 and
+image 4/4). H27b holds in boxes 4/4, grid text 3/4, photo-frame text 2/4, images in InternVL only.
+
+## 12. Adversarial falsification
+Tried to kill it with: co-mention (mention-only: 0.000–0.002, killed alternative); misreading the instruction (probe
+0.94–1.00; explicit values without "swap" still leak 0.31–0.57); the code list (word answers leak 0.25–0.79); one
+phrasing (three wordings, all leak); competence (readback 0.89–1.00); a grid/spatial artefact (boxes, no space: 0.37–0.61);
+synthetic colours (photos in frames); scale (the 32B: leak 0.40 with moved 0.88 — weaker but present).
+
+## 13. Alternative explanations
+Eliminated: co-mention attraction (mention-only), instruction misreading (probe, wordings), code-list effect (word
+answers), static/stale default (it predicts no leak; the leak tracks successful updates and vanishes at three
+operations), attribute-level binding (predicts no leak). Not eliminated: why the 32B and Gemma are partly selective
+(they update the moved feature 0.88–0.92 and leak 0.40–0.58), and why possessions leak a little in the 7B.
+
+## 14. Reviewer attack
+"This is the paper's own address account applied to a new item type; of course a cell-level pointer carries every
+feature. The 'feature-blind' version fails in the strongest model, the conjunction claim fails in two of four, the
+boundary fails in one, and the novelty is an error type, not a mechanism."
+
+## 15. Response
+The address account did not fix the grain, and the published binding accounts of language models predict the opposite
+(attribute-level re-binding). The over-update is a new, registered, causally localised error type that holds in all four
+models and three tasks, including the classic text box task with no space; the knockout shows its source; the probe
+shows it is not a comprehension failure. We claim "over-update", not "feature-blind", exactly as the registered narrowing
+rule requires; feature-blindness is reported where it holds (InternVL, the 7B; boxes in all four).
+
+## 16. Exact paper contribution
+"Silent updates re-point whole objects. When told to exchange only one feature of two objects (their colours, shapes,
+kinds or frames), all four VLMs report the partner's value for the feature that did not move far more often than any
+other value (leak 0.40–0.58 in grid text; 0.37–0.61 in a text box-tracking task; 0.29–0.50 with photos in frames),
+although they state correctly that it did not change (0.94–1.00). Hiding the partner's entry from the read-out removes
+the leak in every model. The stale answer and the over-update are two faces of one mechanism: the question re-points to
+an original object, and every feature is read from there."
+
+## 17. New title/abstract direction
+Justified as an option, not a necessity: e.g. "Re-pointing, Not Updating: Silent State Updates in Vision-Language
+Models". Abstract would add one sentence on the over-update and the knockout. Decision is the user's.
+
+## 18. Final novelty verdict
+**MODERATE NOVELTY INCREASE.** Both gates pass for the over-update claim (new phenomenon, competing predictions,
+causal test, four families, three tasks and two representations, not explained by format, wording, co-mention or
+competence). Not MAJOR: the strongest form (feature-blind) and two secondary claims (no new conjunctions; the
+possessions boundary) are not general, and the result extends rather than replaces the paper's address account.
