@@ -640,7 +640,7 @@ included (InternVL: 0.10–0.13), and are kept, unused, as `results/<model>/p14_
 started. All three are rerun with the registered prefill on the same grids (jobs `106_p14_*`); nothing in the design,
 tests or analysis changed. The 7B's prefill ("Answer:") was unaffected; its run stands.
 
-## Amendment 27 (Tue 6 Oct 2026, ~16:40 IST, before any of its data): feature-blind updates (P15)
+## Amendment 27 (Tue 6 Oct 2026, 16:24 IST = commit f6506ed, before any of its data): feature-blind updates (P15)
 **Why (escape sprint, `docs/ESCAPE_SPRINT.md`, candidate C16).** The address account (P12) says the question re-points
 to an original cell; it does not say at what grain. Attribute-level binding (binding IDs, Feng & Steinhardt, ICLR 2024;
 ordering IDs, Dai et al., EMNLP 2024) predicts that an operation moving one feature of two objects re-binds only that
