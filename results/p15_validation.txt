@@ -1,0 +1,44 @@
+internvl3.5-8b readback L: 0.999
+internvl3.5-8b readback A: 0.978
+qwen2.5-vl-7b readback L: 0.993
+qwen2.5-vl-7b readback A: 0.886
+gemma3-27b-4bit readback L: 1.000
+gemma3-27b-4bit readback A: 0.921
+qwen2.5-vl-32b-4bit readback L: 1.000
+qwen2.5-vl-32b-4bit readback A: 0.999
+26 problems
+ - internvl3.5-8b: low option mass 0.43
+ - internvl3.5-8b: low option mass 0.47
+ - internvl3.5-8b: low option mass 0.45
+ - internvl3.5-8b: low option mass 0.44
+ - qwen2.5-vl-7b: low option mass 0.11
+ - qwen2.5-vl-7b: low option mass 0.19
+ - qwen2.5-vl-7b: low option mass 0.19
+ - qwen2.5-vl-7b: low option mass 0.26
+ - qwen2.5-vl-7b: low option mass 0.26
+ - qwen2.5-vl-7b: low option mass 0.27
+ - qwen2.5-vl-7b: low option mass 0.39
+ - qwen2.5-vl-7b: low option mass 0.13
+ - qwen2.5-vl-7b: low option mass 0.37
+ - gemma3-27b-4bit: low option mass 0.02
+ - gemma3-27b-4bit: low option mass 0.11
+ - gemma3-27b-4bit: low option mass 0.26
+ - gemma3-27b-4bit: low option mass 0.03
+ - gemma3-27b-4bit: low option mass 0.01
+ - gemma3-27b-4bit: low option mass 0.34
+ - gemma3-27b-4bit: low option mass 0.06
+ - gemma3-27b-4bit: low option mass 0.01
+ - gemma3-27b-4bit: low option mass 0.01
+ - gemma3-27b-4bit: low option mass 0.02
+ - gemma3-27b-4bit: low option mass 0.29
+ - gemma3-27b-4bit: low option mass 0.49
+ - gemma3-27b-4bit: low option mass 0.00
+CHECKS FAILED
+
+Summary (written after the run): every row of every registered file was rebuilt from the seeds with zero mismatches
+(answers, originals, partners; correct / stale / leak re-scored), all files complete (per model: feature 7200, word
+answers 2880, probe + knockout 2880, wordings 3840, novel 1920, mention 960, conjunctions 960, boxes 3840, people 3840,
+photo frames 4320 rows), job files carry the registered prefills, readback 0.89-1.00. The only flags are answer-option
+mass < 0.5 in 26 of 28,800 feature-task rows (0.09%). Mean option mass over all confirmatory rows: InternVL 0.951,
+7B 0.947, Gemma 0.994, 32B 0.980; >= 0.96 in every registered primary; lower only in the secondary word-answer arm
+(0.656-0.969), which is reported with that caveat.
