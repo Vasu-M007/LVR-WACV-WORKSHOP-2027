@@ -700,6 +700,50 @@ measurable text arms: the claim is "over-update", not "feature-blind". H27g fail
 grids. H27i failing in ≥ 2 models: no boundary claim. Analysis: `analysis/esc_c16.py --conf` (registered estimates)
 and `analysis/p15_validate.py` (independent validator).
 
+## Amendment 28 (Tue 6 Oct 2026, 22:58 IST, committed and pushed before any of its data): does the over-update ride on the question's address? (P16)
+**Why.** P15 shows that after a feature-only exchange models report the partner's value for the untouched feature, and
+that hiding the partner's entry from the read-out removes it; P12 shows that after whole-tile swaps the question
+carries an *address* (which original cell to read). Whether stale answers and over-updates are two outcomes of the same
+address is so far an inference. Two pieces of evidence motivate this test and are disclosed here. (1) An exploratory,
+post-hoc analysis of the P15 confirmatory data (labelled text, one operation, codes; not registered): on the same item,
+when the moved feature is answered correctly the untouched feature is reported from the partner 0.61–0.83 of the time
+(InternVL, 7B, Gemma; the 32B 0.18 after colour exchanges, 0.67 after shape exchanges), and when the moved feature is
+answered stale it is reported from the partner 0.00–0.19 of the time. (2) A pilot of this design on practice grids
+0–19 (InternVL only; `results/internvl3.5-8b/esc_p16_pilot.jsonl`; not used for any claim), which fixed the primaries
+below: at 0.69 depth the `ob` positive control moved +0.38 of answers to the partner cell, `lk` sources +0.33, the
+`sf` control +0.06; among `lk` sources that over-updated, the address beat the content (+0.35).
+**Design** (`experiments/escape/p16_interchange.py`; fresh feature grids **680–719**, never used; P15 grids, colours,
+shapes and code books; labelled text, code answers; four models and prefills as P15). Per target grid g, three cell
+pairs (seed `p16pairs-g`), both cells q of each pair (partner p) and both features f: 480 target groups per model. The
+**target** asks the code of f in q after one whole-tile swap of two cells other than q and p (correct: its own value at
+q). Its residual stream at the question positions (from "After all the operations" to the answer position, chat tail
+and prefill included; tokens asserted identical) is replaced, at the input of one text-decoder layer ℓ, by that of a
+**source** on the grid 20 ids away in the block, which asks the identical question after one operation: `lk` exchange
+only the other feature of q and p (f untouched: correct = q's value, over-update = p's value); `mv` exchange only f
+(correct = p's value); `ob` swap the whole tiles (correct = p's value; positive control, as P12); `sf` whole-tile swap
+of two cells other than q and p (correct = q's value; control). Layers ℓ: 0, ¼, 0.4, ½, 0.6, 0.7, 0.8, 0.9 of depth
+(rounded) and the last; one no-patch pass. Jobs `jobs/queue/108_p16_*.sh` (`jobs/make_p16_jobs.py`).
+**Measures.** Partner share = share of target answers equal to the target's own value of f at p. Address = the target's
+value at the cell whose value the source reported; content = the source's reported value. Effect = patched share −
+no-patch share on the same targets. Grid-clustered bootstrap over target grids (4000 resamples); window **W** = {½, 0.6,
+0.7, 0.8, 0.9} of depth (5 layers, Bonferroni: 99% intervals), as in P12.
+**Positive control (per model):** `ob` partner-share effect ≥ 0.10 with its 99% interval above 0 at some ℓ ∈ W; a model
+failing it is not measurable and nothing below is interpreted there. At ℓ = 0 any change is a bug (stop).
+**Primaries (per model).**
+- **H28a the untouched-feature question carries the partner's address:** at some ℓ ∈ W, `lk` partner-share effect −
+  `sf` partner-share effect has a 99% interval above 0, and the `lk` effect ≥ 0.10.
+- **H28b address, not content:** among `lk` sources that over-updated, at some ℓ ∈ W, address effect − content effect
+  has a 99% interval above 0 (analysis set: address, content and the target's own value pairwise distinct).
+- **H28c (secondary) the item's outcome is in the question:** at some ℓ ∈ W, the partner-share effect of `lk` sources that
+  over-updated minus that of `lk` sources that answered correctly has a 99% interval above 0.
+"General" = passes in every measurable model and in at least three. Reported, not tested: `mv` (correct sources), the
+ratio of the `lk` to the `ob` effect, all layers.
+**Kill / narrow.** H28a failing in ≥ 2 measurable models: the paper does not claim that over-updates use the address;
+it reports the knockout and the (exploratory) item-level coupling only. H28b failing in ≥ 2: "partner information",
+not "address". Analysis `analysis/p16_analysis.py` (registered estimates, `results/p16_report.txt`,
+`results/p16_registered.json`); independent validator `analysis/p16_validate.py` (rebuilds every grid, operation and
+answer from the seeds; completeness; layer-0 identity).
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
