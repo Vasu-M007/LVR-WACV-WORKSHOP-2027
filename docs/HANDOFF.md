@@ -23,7 +23,8 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
 - Deadlines: story freeze Tue 6 Oct 12:00 IST (**passed**); target submission **Fri 9 Oct 18:00 IST**; hard deadline
   **Sun 11 Oct 17:29 IST** (10 Oct AoE), OpenReview. CFP: https://chenliu-1996.github.io/LVR-WACV2027/ (archival:
   8 pages with the WACV 2027 kit, references extra; notification 30 Oct; camera-ready 20 Nov).
-- Briefing page for the user (private): https://claude.ai/artifact/R19QG9b5oVxeXeUtKiKSNW
+- Briefing page: the old link (claude.ai/artifact/R19QG9b5oVxeXeUtKiKSNW) no longer works (deleted or access withdrawn,
+  found 7 Oct 00:55 IST); an updated version can be published as a new page on request.
 
 ## 2. Standing rules from the user (all still in force)
 1. Never add Claude as co-author or mention Claude/Anthropic in commits, PRs or repo files. Commit with
