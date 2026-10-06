@@ -84,8 +84,8 @@ for m, prefix in MODELS.items():
         acc = sum(r["correct"] for r in rb if r["cond"] == cond) / max(1, sum(r["cond"] == cond for r in rb))
         print(f"{m} readback {cond}: {acc:.3f}")
     fw = load(f"results/{m}/esc_feature_word_conf.jsonl") or []
-    if len(fw) != 40 * 144:
-        bad(f"{m}: word-answer rows {len(fw)} (expected 5760)")
+    if len(fw) != 40 * 72:
+        bad(f"{m}: word-answer rows {len(fw)} (expected 2880, text only)")
     for r in fw:
         rescore(r, *expect_feature(r), f"{m} word")
     # people task
@@ -106,6 +106,22 @@ for m, prefix in MODELS.items():
         p = y if r["q"] == x else x
         moved = r["op"] in (r["feat"], "both")
         rescore(r, vals[p] if moved else vals[r["q"]], vals[r["q"]], vals[p], f"{m} people")
+    # boxes task
+    bx = load(f"results/{m}/esc_boxes_conf.jsonl") or []
+    if sorted({r['set'] for r in bx}) != list(SETS) or len(bx) != 120 * 32:
+        bad(f"{m}: boxes rows {len(bx)} (expected 3840)")
+    from experiments.escape.boxes_swap import COLS as BC, KINDS as BK
+    for r in bx:
+        g = random.Random(f"boxes-{r['set']}")
+        cols = g.sample(BC, 4); kinds = g.sample(BK, 4)
+        vals = cols if r["feat"] == "color" else kinds
+        if r["depth"] == "readback":
+            rescore(r, vals[r["q"]], vals[r["q"]], None, f"{m} boxes"); continue
+        g.sample(list("BDFGHJKLMNPQRSTVWXZ"), 18); c2, k2 = BC[:], BK[:]; g.shuffle(c2); g.shuffle(k2)
+        x, y = g.sample(range(4), 2)
+        p = y if r["q"] == x else x
+        moved = r["op"] == "obj" or (r["op"] == "col" and r["feat"] == "color") or (r["op"] == "knd" and r["feat"] == "kind")
+        rescore(r, vals[p] if moved else vals[r["q"]], vals[r["q"]], vals[p], f"{m} boxes")
     # photo frames
     pf = load(f"results/{m}/esc_photoframe_conf.jsonl") or []
     if sorted({r['grid'] for r in pf}) != list(PF_GRIDS):

@@ -640,6 +640,66 @@ included (InternVL: 0.10–0.13), and are kept, unused, as `results/<model>/p14_
 started. All three are rerun with the registered prefill on the same grids (jobs `106_p14_*`); nothing in the design,
 tests or analysis changed. The 7B's prefill ("Answer:") was unaffected; its run stands.
 
+## Amendment 27 (Tue 6 Oct 2026, ~16:40 IST, before any of its data): feature-blind updates (P15)
+**Why (escape sprint, `docs/ESCAPE_SPRINT.md`, candidate C16).** The address account (P12) says the question re-points
+to an original cell; it does not say at what grain. Attribute-level binding (binding IDs, Feng & Steinhardt, ICLR 2024;
+ordering IDs, Dai et al., EMNLP 2024) predicts that an operation moving one feature of two objects re-binds only that
+feature. An object-level pointer (position-ID retrieval, Assouel et al.; lookbacks, Prakash et al.) predicts that it
+re-points the whole object, so the feature the operation leaves in place is reported from the partner: an
+over-update, the opposite of a stale answer. A static/stale default predicts no such leak. Pilots on practice data
+only (grids 0–19 and 900–919, sets 0–59; InternVL, 7B, Gemma; not used for any claim) motivated the design, the
+bystander baseline and the measurability rule below.
+**Design** (fresh blocks never used: feature grids **580–619**, photo-frame grids **640–679**, people and box sets
+**1000–1119**). Models and prefills as P14: InternVL3.5-8B ("Answer: **"), Qwen2.5-VL-7B ("Answer:"), Gemma-3-27B
+(4-bit, "Answer: **"), Qwen2.5-VL-32B (4-bit, "Answer: **"). One-letter codes unless stated.
+- *Grid task* (`experiments/escape/feature_swap.py`): nine colours x nine shapes, each a permutation per grid; three
+  random cell pairs per grid; operations obj (swap tiles), col (swap colours, "the shapes do not move"), shp (swap
+  shapes, "the colors do not move"); one operation (n1) and three operations of one kind composing to the same net
+  exchange (n3); queries: colour code and shape code of each of the two cells; labelled text (L) and image (A);
+  readback of both features of all nine cells. Word answers (`--mode word`), text only, secondary.
+- *Controls* (`experiments/escape/feature_controls.py`, one operation, same grids, text unless stated): comprehension
+  probe ("has the <feature> of the tile in X changed? yes/no"; text); partner-entry vs control-entry knockout from the
+  read-out (code list + question + answer, all layers from 0; text); wordings w2, w3 and explicit values (secondary);
+  one-sided explicit update with another tile's value vs a novel value (gray / ring); mention-only (both cells named,
+  nothing moves); conjunction task (which whole tile is in X: original, partner, or one of the two new combinations).
+- *Boxes task* (`experiments/escape/boxes_swap.py`, text): four boxes, each holding one object with a colour and a kind;
+  swap objects / colours / kinds; n1 and n3.
+- *People task* (`experiments/escape/people_swap.py`, text): four people, each with a hat and a pet (two possessions);
+  swap hats / pets / both; n1 and n3. Registered as the boundary.
+- *Photo-frame task* (`experiments/escape/photoframe_swap.py`): Imagenette photos in coloured frames; swap tiles / frame
+  colours / photos; one operation; L and A.
+Jobs: `jobs/queue/107_p15_*.sh`, written by `jobs/make_p15_jobs.py`.
+**Measures** (one operation unless stated). leak = P(the partner's value | the queried feature is not moved);
+moved = P(correct | the queried feature is moved); selectivity = moved − leak; bystander = the rate of one particular
+other value present in the state that is neither the original nor the partner's (7 such values in the grid and
+photo-frame tasks, 2 in the people and box tasks). Grid (set) bootstrap, 4000 resamples, 95% intervals.
+**Measurability rule (fixed now).** A model x task x format enters H27a–b, H27g–h only if readback ≥ 0.80 and moved
+≥ 0.25 (otherwise it rarely updates and a leak cannot be measured); every arm is reported regardless.
+**Primaries.**
+- **H27a over-update:** leak − bystander > 0 (lower bound > 0).
+- **H27b feature-blind:** leak − 0.5 x moved > 0 (the untouched feature comes from the partner at least half as often
+  as the moved feature is updated; a feature-specific updater gives leak ≈ bystander).
+- **H27c source:** leak(control-entry knockout) − leak(partner-entry knockout) > 0, interpretable only if
+  moved(control) − moved(partner) > 0 (positive control). Text.
+- **H27d knows but does not use:** probe accuracy on the untouched feature ("no") > 0.5 (lower bound), in a model and
+  format where H27a passes. Text.
+- **H27e value-keyed retrieval:** in the one-sided explicit update, untouched-feature accuracy with a novel value minus
+  with another tile's value > 0.
+- **H27f no new conjunctions:** after a feature-only exchange, P(an existing tile: original or partner) − P(the correct
+  new combination) > 0; control: after a whole-tile swap the partner tile is chosen above 1/4.
+- **H27g second text task (boxes):** H27a and H27b.
+- **H27h second visual encoding (photo frames):** H27a and H27b.
+- **H27i boundary (people, possessions):** leak − bystander < 0.10 (upper bound), i.e. no substantial over-update when the
+  two features are separate objects.
+"General" = passes in every model that meets the measurability rule, and in at least three models; image claims need
+≥ 2 measurable models. Secondary (reported, not tested): wordings, word answers, mention-only partner rate,
+three-operation leak, per-feature results.
+**Kill / narrow.** Mention-only partner rate above 0.5 x leak in ≥ 2 models: C16 is co-mention attraction and is
+dropped. Word answers without a leak (H27a fails) in ≥ 2 models: narrowed to code answers. H27b failing in ≥ 2
+measurable text arms: the claim is "over-update", not "feature-blind". H27g failing in all models: restricted to
+grids. H27i failing in ≥ 2 models: no boundary claim. Analysis: `analysis/esc_c16.py --conf` (registered estimates)
+and `analysis/p15_validate.py` (independent validator).
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

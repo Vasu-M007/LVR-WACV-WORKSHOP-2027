@@ -14,12 +14,13 @@ PY=.venv/bin/python
 RUNS = [
     ("smoke", "experiments/escape/feature_swap.py --grids 0-0 --conds L --no_readback --exp esc_feature_smoke"),
     ("feature", "experiments/escape/feature_swap.py --grids 580-619 --exp esc_feature_conf"),
-    ("feature_word", "experiments/escape/feature_swap.py --grids 580-619 --mode word --exp esc_feature_word_conf"),
-    ("ctl", "experiments/escape/feature_controls.py --grids 580-619 --parts probe ko --exp esc_featctl_conf"),
+    ("feature_word", "experiments/escape/feature_swap.py --grids 580-619 --mode word --conds L --exp esc_feature_word_conf"),
+    ("ctl", "experiments/escape/feature_controls.py --grids 580-619 --conds L --parts probe ko --exp esc_featctl_conf"),
     ("wording", "experiments/escape/feature_controls.py --grids 580-619 --conds L --parts wording --exp esc_featwording_conf"),
     ("novel", "experiments/escape/feature_controls.py --grids 580-619 --conds L --parts novel --exp esc_featnovel_conf"),
     ("mention", "experiments/escape/feature_controls.py --grids 580-619 --conds L --parts mention --exp esc_featmention_conf"),
     ("conj", "experiments/escape/feature_controls.py --grids 580-619 --conds L --parts conj --exp esc_featconj_conf"),
+    ("boxes", "experiments/escape/boxes_swap.py --sets 1000-1119 --exp esc_boxes_conf"),
     ("people", "experiments/escape/people_swap.py --sets 1000-1119 --exp esc_people_conf"),
     ("photoframe", "experiments/escape/photoframe_swap.py --grids 640-679 --exp esc_photoframe_conf"),
 ]
