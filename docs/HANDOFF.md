@@ -1,4 +1,4 @@
-# Session handoff — LVR @ WACV 2027 paper (state at Tue 6 Oct 2026, 16:20 IST)
+# Session handoff — LVR @ WACV 2027 paper (state at Tue 6 Oct 2026, 22:40 IST)
 
 Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HANDOFF.md and continue."
 
@@ -6,9 +6,8 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
 1. `cd /home/vasu/Desktop/lvr && git log --oneline | head -15 && git status --short` (expect clean apart from untracked
    smoke files; last commits are the escape-sprint checkpoint, 6 Oct afternoon).
 2. `PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py | tail -3` — expect **311 / 311 numeric checks pass**.
-3. GPU work in progress is NOT in `jobs/` yet: escape-sprint pilots run from `logs/esc_queue*.sh` (check
-   `tail logs/esc_queue9.log`; `jobs/STOP` is still present, the runner is idle). Confirmatory P15 jobs are written by
-   `jobs/make_p15_jobs.py` only after Amendment 27 is committed and pushed.
+3. `tail -2 logs/runner.log` — the queue is stopped (`jobs/STOP` present); GPU idle. P15 (Amendment 27) ran 16:28–19:06
+   IST through the runner (jobs `107_p15_*`), all steps exit 0.
 4. Read this file, then `docs/ESCAPE_SPRINT.md` (running log of the 6 Oct afternoon sprint, C12–C16, G1), then
    `docs/NOVELTY_SPRINT.md` and the end of `docs/PROGRESS.md`. Do not re-run experiments "to check": every result is
    committed, and P13/P14 have validators (P15 has `analysis/p15_validate.py`).
@@ -77,7 +76,7 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
 - Grid blocks used: practice 0–19 (P13 pilot), 900–919 (P10 pilot), 960–979 (P14 pilot); confirmatory 160–219 (P1,
   P7, P5′), 220–279 (P3c/P3e/P3f), 280–339 (P8/P9/P9b), 340–399 (P12), 400–459 (P10 photos), 460–519 (P13),
   520–579 (P14). Escape-sprint pilots (practice only, not for claims): grids 0–19 and 900–919, people/box sets 0–59,
-  COCO val photos 0–101. **Reserved for P15 (Amendment 27, not yet registered): feature grids 580–619, photo-frame
+  COCO val photos 0–101. **Used by P15 (Amendment 27): feature grids 580–619, photo-frame
   grids 640–679, people and box sets 1000–1119; fresh COCO photos in `experiments/escape/coco_candidates_train.json`.
   Next free grid block after that: 680+.**
 - Models and prefills: `internvl3.5-8b` "Answer: **", `qwen2.5-vl-7b` "Answer:", `gemma3-27b-4bit` "Answer: **",
@@ -96,22 +95,19 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
   The memo lists claims we are **forbidden** to make (e.g. "knows where but not what", "image-specific", "too late").
 - **Open decision for the user** (story freeze has passed): add P14 to the paper or not? Proposed, not applied:
   a supplement paragraph + table and registration row 26, and optionally one sentence in §5.3 (needs ~3 lines of cuts).
-- **Escape sprint (6 Oct, 13:50 IST onward; `docs/ESCAPE_SPRINT.md`).** Brief from the user: find a genuinely new,
-  general contribution outside the saturated family, with a novelty gate and a generalisation gate. Killed or
-  incremental: C12 (VLM vs base LLM: template effect as large as the gap), C13 (operations before the state: premise
-  order), C14 (two states: proactive interference), C15 (LVR-7B latents: item-independent push, no imagery, one base
-  model), G1 (COCO photo swaps: stale default holds behaviourally, no consistent causal signature).
-  **Leading candidate C16, feature-blind updates (pilots only, practice data):** when told to swap only the colours
-  (or only the shapes) of two tiles, models also report the partner's untouched feature (leak 0.40–0.54 in text, vs a
-  bystander rate near 0.01), about as often as they update the moved feature in InternVL and the 7B (selectivity
-  ~0); Gemma updates the moved feature ~0.93 and still leaks ~0.54. Hiding the partner's entry from the read-out
-  removes the leak (0.61→0.01, 0.69→0.04, 0.60→0.03). Models state the rule correctly when asked (0.74–1.00). Holds
-  with word answers, three wordings, explicit values, a novel value removes it (untouched accuracy 0.98–0.99 vs
-  0.36–0.43), mention-only gives no leak (0.00), new conjunctions are almost never chosen (0.03–0.18), the classic box
-  task leaks too (0.39–0.53), possessions (people with hats and pets) do not (0.00–0.19): the update re-points whole
-  objects. Draft registration: scratch draft summarised in the sprint log (H27a–h, measurability rule, kill rules).
-- **Second open decision:** after the registered P15 run, whether C16 enters the paper (proposed: new §5.4 "The
-  address points to whole objects", one table, cuts elsewhere; possibly a new title) or stays in the supplement.
+- **Escape sprint (6 Oct; `docs/ESCAPE_SPRINT.md`, final memo at the end).** Verdict: **MODERATE NOVELTY INCREASE.**
+  P15 (Amendment 27, registered 16:24 IST, commit f6506ed; fresh grids 580–619 / 640–679, sets 1000–1119; four models;
+  validator 0 mismatches): when an operation exchanges only one feature of two objects, models report the partner's
+  value for the untouched feature far above any other value (H27a general: grid text 4/4, grid image 3/3 measurable,
+  text box task 4/4, photos in frames 4/4 text and image; leak 0.40–0.58 in grid text). Hiding the partner's entry from
+  the read-out removes it (H27c 4/4); models state the rule (probe 0.94–1.00, H27d 4/4); a novel value removes it (H27e
+  4/4); mention-only gives no leak (0.000–0.002); word answers leak too. Not general: feature-blind form H27b (fails in
+  the 32B grid text, Gemma/32B photo text, images except InternVL), no new conjunctions H27f (2/4), possessions boundary
+  H27i (3/4; the 7B leaks). Claim allowed: "over-update" (not "feature-blind"). Killed candidates: C12, C13, C14, C15,
+  G1 (behaviour only).
+- **Second open decision:** whether P15 enters the paper (proposed: new §5.4 "The address points to whole objects",
+  one table, about a third of a page of cuts; option of a new title such as "Re-pointing, Not Updating") or the
+  supplement. Not applied; the paper and verifier are unchanged (311/311).
 
 ## 7. Infrastructure cheat-sheet
 - Environment: `cd /home/vasu/Desktop/lvr; export HF_HOME=$PWD/hf_cache PYTHONPATH=$PWD TRANSFORMERS_VERBOSITY=error
@@ -144,10 +140,8 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
   the positive control fails; use pixel-level masking instead.
 
 ## 9. Next steps
-0. Escape sprint: let `logs/esc_queue9.sh` finish (Gemma novel/mention/conj/photo-frame; 32B feature + boxes);
-   finalise Amendment 27 from the draft (fresh blocks above), commit and push it, generate the P15 jobs with
-   `jobs/make_p15_jobs.py`, run them through `jobs/runner.sh` (about 4 h for four models), then
-   `analysis/esc_c16.py --conf` and `analysis/p15_validate.py`; write the final escape-sprint memo with a verdict.
+0. Ask the user the P15 paper decision (§6). If yes: write §5.4 + table from `results/p15_registered.json`, add
+   registration row 27 to the supplement, extend `paper/verify_paper.py`, cut to keep the body on page 8.
 1. Ask the user: P14 into the supplement (and §5.3 sentence) — yes/no. If yes: add a P14 paragraph + table generated
    from `results/p14_registered.json`, registration row 26 (+ integrity note) in `tab:s-reg`, verifier checks; rebuild;
    keep page 8.
