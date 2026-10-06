@@ -700,7 +700,7 @@ measurable text arms: the claim is "over-update", not "feature-blind". H27g fail
 grids. H27i failing in ≥ 2 models: no boundary claim. Analysis: `analysis/esc_c16.py --conf` (registered estimates)
 and `analysis/p15_validate.py` (independent validator).
 
-## Amendment 28 (Tue 6 Oct 2026, 22:58 IST, committed and pushed before any of its data): does the over-update ride on the question's address? (P16)
+## Amendment 28 (Tue 6 Oct 2026, 22:55 IST = commit 9afdbfb, committed and pushed before any of its data): does the over-update ride on the question's address? (P16)
 **Why.** P15 shows that after a feature-only exchange models report the partner's value for the untouched feature, and
 that hiding the partner's entry from the read-out removes it; P12 shows that after whole-tile swaps the question
 carries an *address* (which original cell to read). Whether stale answers and over-updates are two outcomes of the same
