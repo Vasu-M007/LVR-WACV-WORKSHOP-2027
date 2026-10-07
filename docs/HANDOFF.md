@@ -5,9 +5,10 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
 ## 0. First five minutes in a new session
 1. `cd /home/vasu/Desktop/lvr && git log --oneline | head -15 && git status --short` (expect clean apart from untracked
    smoke files; last commits are the escape-sprint checkpoint, 6 Oct afternoon).
-2. `PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py | tail -3` — expect **861 / 861 checks pass (639 raw,
-   143 summary, 7 arrays, 44 report, 28 text)** and exit status 0 (it exits 1 on any failure; it parses Tables 1-3 and
-   S-P16 cell by cell).
+2. `PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py | tail -3` — expect **967 / 967 checks pass (531 raw,
+   355 summary, 7 arrays, 44 report, 30 text)** and exit status 0 (it exits 1 on any failure; it parses Tables 1-3, the
+   full P12 table and S-P16 cell by cell). Then `PYTHONPATH=$PWD .venv/bin/python paper/check_submission.py`: only
+   the paper-ID check should fail until the OpenReview number is in `paper/paperid.tex`.
 3. `tail -2 logs/runner.log` — the queue is stopped (`jobs/STOP` present); GPU idle. P15 (Amendment 27) ran 16:28–19:06
    IST through the runner (jobs `107_p15_*`); P16 (Amendment 28) ran 22:56–00:03 IST (jobs `108_p16_*`). **The old
    runner's "exit 0" in END lines was meaningless** (always 0; fixed 7 Oct); success of P14–P16 rests on the
@@ -26,7 +27,8 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
 - Repo: `/home/vasu/Desktop/lvr` (GitHub `Vasu-M007/LVR-WACV-WORKSHOP-2027`, branch `main`), on a GCP a2-highgpu-1g
   VM (1× A100 40 GB; one model on the GPU at a time).
 - Deadlines: story freeze Tue 6 Oct 12:00 IST (**passed**); target submission **Fri 9 Oct 18:00 IST**; hard deadline
-  **Sun 11 Oct 17:29 IST** (10 Oct AoE), OpenReview. CFP: https://chenliu-1996.github.io/LVR-WACV2027/ (archival:
+  **Sun 11 Oct 16:30 IST**, the OpenReview form's due time (11:00 UTC; it stops accepting at 17:00 IST; the
+  workshop site's 10 Oct AoE would be 17:29 IST, but the form closes first). CFP: https://chenliu-1996.github.io/LVR-WACV2027/ (archival:
   8 pages with the WACV 2027 kit, references extra; notification 30 Oct; camera-ready 20 Nov).
 - Co-author briefing (for reading): **https://claude.ai/artifact/QtE8mZjMdGgZJiftbJhAzu**, the 6 Oct briefing
   "The Answer Was There" brought up to the state after the review (7 Oct 13:30 IST; same sections, updated text,
@@ -67,7 +69,16 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
   summary table, the "earlier colour" error share, P13 colour-word accuracy.
 - Tables come from `figures/make_tables.py` → `figures/table_*.tex`; copy into `paper/` with minus signs typeset:
   `sed -E 's/(^| )-([0-9])/\1$-$\2/g' ../figures/table_p13.tex > table_p13.tex`.
-- `paper/verify_paper.py` checks every number in main.tex, Figure 1 and the supplement: 861/861, tagged by source
+- Submission-format review (7 Oct afternoon) applied: the OpenReview paper ID now lives in `paper/paperid.tex` (both
+  PDFs `\input` it; still `*****`); main Table 2 is a compact one-column table at 8 pt (`paper/table_p12_main.tex`
+  from `figures/make_table_p12_main.py`; the full 8-column table stays in the supplement as Table S3), with
+  per-model numbers it duplicated trimmed from §5.2–5.3; supplement: Table S2 split into two parts, S5 and S8 fit the
+  width, S7 full width at 8 pt (no overfull boxes; 15 pages); the COCO pilot sentence was removed from the submitted
+  supplement because WACV forbids supplementary results on additional datasets (it stays documented in
+  `docs/ESCAPE_SPRINT.md`); reference [29] (Osaka et al.) is cited as arXiv v1 (v3 is retitled). All 46 arXiv
+  citations were compared with arXiv's current titles: only [29] differed. `paper/check_submission.py` runs the
+  format checks (paper ID, logs, overfull boxes, page 8, letter size, embedded fonts, anonymity, COCO, [29] v1).
+- `paper/verify_paper.py` checks every number in main.tex, Figure 1 and the supplement: 967/967, tagged by source
   (raw rows / saved summaries / local attention arrays / report strings / paper text) and exit status 1 on any failure;
   Tables 1–3 and S-P16 are parsed from the .tex files cell by cell (the old P15 table checks compared a value with its
   own rounding). It is a consistency check, not an independent re-analysis. Extend it whenever a number is added. P15/P16 tables: `figures/make_table_p15.py` (main Table 3),
@@ -192,6 +203,19 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
    errors, runner fixed, versions and revisions pinned, manifest, READMEs updated, PREREG integrity note (7 Oct).
    Not done (need new registered GPU runs): P16 on image arms, entry-order/label shuffles, subspace patching, mixed
    feature operations, bf16 vs NF4 on one checkpoint, counterbalanced novel values.
+-2. User to-dos before submitting (cannot be done from here; full compliance review:
+   `docs/reviews/WACV_LVR_2027_COMPLIANCE_2026_10_07.md`):
+   (a) create the submission in the LVR workshop group (openreview.net/group?id=thecvf.com/WACV/2027/Workshop/LVR),
+   put its number in `paper/paperid.tex`, rebuild both PDFs, run `paper/check_submission.py` (all pass), upload;
+   (b) supplement: the public submission form has fields for title, abstract, authors, keywords, TL;DR and one PDF,
+   with no supplementary field; check the logged-in form, and if there is still none, ask the organisers how to send
+   it; do not append it to the main PDF (content after page 8 would break the page limit);
+   (c) "Algorithms Track" in the header comes from the kit option `algorithms`; the workshop form has no track field,
+   so this is a template label; keep it unless the organisers say otherwise;
+   (d) author-side checks: all authors' OpenReview profiles and conflicts; no dual or prior submission of this work;
+   whether the venue's policy asks you to disclose LLM tools used beyond the evaluated VLMs (your decision);
+   (e) supplement-only P14 (same task, new grids) and the LVR-7B pilot (a model, not a dataset, now tied to the §7
+   tests) are not covered by the "additional datasets" rule; the COCO pilot was removed.
 0. Done 6–7 Oct night: P15 in the paper (§6, Table 3), P14 and P16 in the supplement and registration log (rows 26–28),
    grid-block table completed (P13–P16), literature refined (binding paragraph), title changed, verifier 422/422.
 1. Co-author read of the new draft: title, abstract, intro findings (v) and contributions, §2 "Binding", §6 and Table 3,

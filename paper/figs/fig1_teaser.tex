@@ -117,8 +117,8 @@
 \draw[->, correct, line width=1.15pt] (se.north) .. controls (1.75, 1.6) and (2.8, 1.85) .. (3.25, 1.85);
 % the question reads the code at the address
 \draw[->, muted, line width=0.6pt] (3.75, 4.75) -- node[above, small, text=muted] {code} (4.3, 4.75);
-\node[chip=correct, anchor=west, font=\tiny] (ad1) at (4.86, 3.95) {addr.\\TR};
-\node[chip=stale, anchor=west, font=\tiny] (ad2) at (4.86, 3.3) {default\\TL \textcircled{\tiny\textbf{3}}};
+\node[chip=correct, anchor=west, font=\scriptsize] (ad1) at (4.86, 3.95) {addr.\\TR};
+\node[chip=stale, anchor=west, font=\scriptsize] (ad2) at (4.86, 3.3) {default\\TL \textcircled{\tiny\textbf{3}}};
 % knockouts
 \node[small, anchor=west, font=\scriptsize\bfseries] at ($(k1)+(0.08,0.06)$) {1};
 \node[ko] (k2) at (2.55, 1.3) {};
@@ -157,7 +157,7 @@
   clip=false,
 ]
 \addplot[muted, dashed, line width=0.5pt, mark=none, forget plot] coordinates {(-0.22,0.111) (2.22,0.111)};
-\node[font=\tiny, text=muted, anchor=south west, inner sep=1pt] at (axis cs:1.35,0.111) {chance};
+\node[font=\scriptsize, text=muted, anchor=south west, inner sep=1pt] at (axis cs:1.35,0.111) {chance};
 \addplot[txt, mark=*] coordinates {(0,0.803) (1,0.023) (2,0.995)};
 \addplot[img, mark=*] coordinates {(0,0.395) (1,0.017) (2,0.888)};
 \addplot[txt, mark=triangle*, mark size=2.1pt] coordinates {(0,0.823) (1,0.070) (2,0.988)};

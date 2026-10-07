@@ -1,0 +1,2 @@
+written-grid json keys: ['internvl3.5-8b', 'qwen2.5-vl-7b', 'gemma3-27b-4bit']
+861 / 861 checks pass (639 raw, 143 summary, 7 arrays, 44 report, 28 text)

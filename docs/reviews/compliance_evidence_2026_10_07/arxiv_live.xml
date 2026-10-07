@@ -1,0 +1,2493 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/IGqCXQU8GOZhXDThdWkZojPibWM</id>
+  <title>arXiv Query: search_query=&amp;id_list=2404.01266,2502.10886,2503.02854,2402.14811,2605.30233,2606.08644,2506.08184,2411.18620,2411.17491,2506.15871,2605.27243,2509.17588,2608.01930,2609.06746,2605.02735,2502.05167,2607.15565,2502.13923,2508.18265,2503.19786,2509.24251,2304.14767,2305.14314,2305.02363,2511.21395,2412.06769,2201.11903,2310.17191,2505.14685,2410.07149,2411.00238,2510.06182,2607.03358,2609.05149,2601.12626,2607.12815,2502.03214,2602.22766,2606.01287,2606.07641,2607.00491,2409.05448,2505.22200,2605.25427,2608.16805,2609.38866&amp;start=0&amp;max_results=60</title>
+  <updated>2026-10-07T08:55:36Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=60&amp;id_list=2404.01266,2502.10886,2503.02854,2402.14811,2605.30233,2606.08644,2506.08184,2411.18620,2411.17491,2506.15871,2605.27243,2509.17588,2608.01930,2609.06746,2605.02735,2502.05167,2607.15565,2502.13923,2508.18265,2503.19786,2509.24251,2304.14767,2305.14314,2305.02363,2511.21395,2412.06769,2201.11903,2310.17191,2505.14685,2410.07149,2411.00238,2510.06182,2607.03358,2609.05149,2601.12626,2607.12815,2502.03214,2602.22766,2606.01287,2606.07641,2607.00491,2409.05448,2505.22200,2605.25427,2608.16805,2609.38866" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>60</opensearch:itemsPerPage>
+  <opensearch:totalResults>46</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2201.11903v6</id>
+    <title>Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</title>
+    <updated>2023-01-10T23:07:57Z</updated>
+    <link href="https://arxiv.org/abs/2201.11903v6" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2201.11903v6" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We explore how generating a chain of thought -- a series of intermediate reasoning steps -- significantly improves the ability of large language models to perform complex reasoning. In particular, we show how such reasoning abilities emerge naturally in sufficiently large language models via a simple method called chain of thought prompting, where a few chain of thought demonstrations are provided as exemplars in prompting. Experiments on three large language models show that chain of thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks. The empirical gains can be striking. For instance, prompting a 540B-parameter language model with just eight chain of thought exemplars achieves state of the art accuracy on the GSM8K benchmark of math word problems, surpassing even finetuned GPT-3 with a verifier.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-01-28T02:33:07Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Jason Wei</name>
+    </author>
+    <author>
+      <name>Xuezhi Wang</name>
+    </author>
+    <author>
+      <name>Dale Schuurmans</name>
+    </author>
+    <author>
+      <name>Maarten Bosma</name>
+    </author>
+    <author>
+      <name>Brian Ichter</name>
+    </author>
+    <author>
+      <name>Fei Xia</name>
+    </author>
+    <author>
+      <name>Ed Chi</name>
+    </author>
+    <author>
+      <name>Quoc Le</name>
+    </author>
+    <author>
+      <name>Denny Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.25427v1</id>
+    <title>Binding Visual Features Point by Point</title>
+    <updated>2026-05-25T04:58:23Z</updated>
+    <link href="https://arxiv.org/abs/2605.25427v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.25427v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Despite success on standard benchmarks, vision language models display persistent failures on tasks involving processing of multi-object scenes, including many tasks that are relatively easy for humans. Recent work has found that these failures may stem from a basic inability to accurately bind object features in-context, a challenge that is referred to as the "binding problem" in cognitive science and neuroscience. The human visual system is thought to solve this binding problem via serial processing, attending to individual objects one at a time so as to avoid interference from other objects. Recent work has proposed "pointing" -- the use of explicit spatial coordinates to refer to objects -- as an analogous solution for vision language models, and found that it improves performance on challenging multi-object tasks. However, it is unclear $\textit{why}$ (i.e., on a mechanistic or representational level) this approach improves performance, and how directly this relates to serial processing in human vision. Here, we investigate this question. We find that learning to point-via-text induces an internal visual search routine, and we characterize the mechanisms that support this procedure. We also find that pointing behavior can be generalized to new tasks via fine-tuning, and that doing so eliminates binding errors and enables compositional generalization. These results provide a proof-of-principle that serial processing can solve the binding problem for vision language models just as it does for biological vision.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-25T04:58:23Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Udith Haputhanthri</name>
+    </author>
+    <author>
+      <name>Declan Campbell</name>
+    </author>
+    <author>
+      <name>Rim Assouel</name>
+    </author>
+    <author>
+      <name>Jonathan D. Cohen</name>
+    </author>
+    <author>
+      <name>Taylor W. Webb</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.08644v2</id>
+    <title>A retrieval conditioned rebinding circuit for dynamic entity tracking in large language models</title>
+    <updated>2026-09-11T12:06:59Z</updated>
+    <link href="https://arxiv.org/abs/2606.08644v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.08644v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>To interpret context correctly and retrieve relevant information, large language models must bind entities to their attributes and update these bindings as state changes. We analyze how LLMs implement this binding process in a dynamic state tracking. Using causal interventions, we identify a retrieval conditioned rebinding mechanism, a compact attention head circuit that propagated binding information and when the entity is queried, uses the updated binding to retrieve the corresponding attribute. Across Gemma and Llama models, this circuit supports rebinding behavior, but the representational signature of the mechanism differs across model families. In Gemma models, the binding signature is clearly expressed in the query/key subspaces of the relevant attention heads, whereas in Llama models, the binding information is carried primarily in key vectors. Overall, our results reveal an interpretable mechanism for context dependent state tracking in LLMs.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-07T14:16:44Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Soyoung Oh</name>
+    </author>
+    <author>
+      <name>Vera Demberg</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2305.14314v1</id>
+    <title>QLoRA: Efficient Finetuning of Quantized LLMs</title>
+    <updated>2023-05-23T17:50:33Z</updated>
+    <link href="https://arxiv.org/abs/2305.14314v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.14314v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present QLoRA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance. QLoRA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters~(LoRA). Our best model family, which we name Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT while only requiring 24 hours of finetuning on a single GPU. QLoRA introduces a number of innovations to save memory without sacrificing performance: (a) 4-bit NormalFloat (NF4), a new data type that is information theoretically optimal for normally distributed weights (b) double quantization to reduce the average memory footprint by quantizing the quantization constants, and (c) paged optimziers to manage memory spikes. We use QLoRA to finetune more than 1,000 models, providing a detailed analysis of instruction following and chatbot performance across 8 instruction datasets, multiple model types (LLaMA, T5), and model scales that would be infeasible to run with regular finetuning (e.g. 33B and 65B parameter models). Our results show that QLoRA finetuning on a small high-quality dataset leads to state-of-the-art results, even when using smaller models than the previous SoTA. We provide a detailed analysis of chatbot performance based on both human and GPT-4 evaluations showing that GPT-4 evaluations are a cheap and reasonable alternative to human evaluation. Furthermore, we find that current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots. A lemon-picked analysis demonstrates where Guanaco fails compared to ChatGPT. We release all of our models and code, including CUDA kernels for 4-bit training.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-23T17:50:33Z</published>
+    <arxiv:comment>Extended NeurIPS submission</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Tim Dettmers</name>
+    </author>
+    <author>
+      <name>Artidoro Pagnoni</name>
+    </author>
+    <author>
+      <name>Ari Holtzman</name>
+    </author>
+    <author>
+      <name>Luke Zettlemoyer</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2404.01266v3</id>
+    <title>IsoBench: Benchmarking Multimodal Foundation Models on Isomorphic Representations</title>
+    <updated>2024-08-18T23:48:44Z</updated>
+    <link href="https://arxiv.org/abs/2404.01266v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2404.01266v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Current foundation models exhibit impressive capabilities when prompted either with text only or with both image and text inputs. But do their capabilities change depending on the input modality? In this work, we propose $\textbf{IsoBench}$, a benchmark dataset containing problems from four major areas: math, science, algorithms, and games. Each example is presented with multiple $\textbf{isomorphic representations}$ of inputs, such as visual, textual, and mathematical presentations. IsoBench provides fine-grained feedback to diagnose performance gaps caused by the form of the representation. Across various foundation models, we observe that on the same problem, models have a consistent preference towards textual representations. Most prominently, when evaluated on all IsoBench problems, Claude-3 Opus performs 28.7 points worse when provided with images instead of text; similarly, GPT-4 Turbo is 18.7 points worse and Gemini Pro is 14.9 points worse. Finally, we present two prompting techniques, $\textit{IsoCombination}$ and $\textit{IsoScratchPad}$, which improve model performance by considering combinations of, and translations between, different input representations.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-01T17:43:27Z</published>
+    <arxiv:comment>1st Conference on Language Modeling (COLM), 2024</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Deqing Fu</name>
+    </author>
+    <author>
+      <name>Ruohao Guo</name>
+    </author>
+    <author>
+      <name>Ghazal Khalighinejad</name>
+    </author>
+    <author>
+      <name>Ollie Liu</name>
+    </author>
+    <author>
+      <name>Bhuwan Dhingra</name>
+    </author>
+    <author>
+      <name>Dani Yogatama</name>
+    </author>
+    <author>
+      <name>Robin Jia</name>
+    </author>
+    <author>
+      <name>Willie Neiswanger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.05167v3</id>
+    <title>NoLiMa: Long-Context Evaluation Beyond Literal Matching</title>
+    <updated>2025-07-09T14:35:23Z</updated>
+    <link href="https://arxiv.org/abs/2502.05167v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.05167v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent large language models (LLMs) support long contexts ranging from 128K to 1M tokens. A popular method for evaluating these capabilities is the needle-in-a-haystack (NIAH) test, which involves retrieving a "needle" (relevant information) from a "haystack" (long irrelevant context). Extensions of this approach include increasing distractors, fact chaining, and in-context reasoning. However, in these benchmarks, models can exploit existing literal matches between the needle and haystack to simplify the task. To address this, we introduce NoLiMa, a benchmark extending NIAH with a carefully designed needle set, where questions and needles have minimal lexical overlap, requiring models to infer latent associations to locate the needle within the haystack. We evaluate 13 popular LLMs that claim to support contexts of at least 128K tokens. While they perform well in short contexts (&lt;1K), performance degrades significantly as context length increases. At 32K, for instance, 11 models drop below 50% of their strong short-length baselines. Even GPT-4o, one of the top-performing exceptions, experiences a reduction from an almost-perfect baseline of 99.3% to 69.7%. Our analysis suggests these declines stem from the increased difficulty the attention mechanism faces in longer contexts when literal matches are absent, making it harder to retrieve relevant information. Even models enhanced with reasoning capabilities or CoT prompting struggle to maintain performance in long contexts. We publicly release the dataset and evaluation code at https://github.com/adobe-research/NoLiMa.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-07T18:49:46Z</published>
+    <arxiv:comment>Accepted at ICML 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Ali Modarressi</name>
+    </author>
+    <author>
+      <name>Hanieh Deilamsalehy</name>
+    </author>
+    <author>
+      <name>Franck Dernoncourt</name>
+    </author>
+    <author>
+      <name>Trung Bui</name>
+    </author>
+    <author>
+      <name>Ryan A. Rossi</name>
+    </author>
+    <author>
+      <name>Seunghyun Yoon</name>
+    </author>
+    <author>
+      <name>Hinrich Schütze</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.17588v1</id>
+    <title>Interpreting Attention Heads for Image-to-Text Information Flow in Large Vision-Language Models</title>
+    <updated>2025-09-22T11:12:12Z</updated>
+    <link href="https://arxiv.org/abs/2509.17588v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.17588v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large Vision-Language Models (LVLMs) answer visual questions by transferring information from images to text through a series of attention heads. While this image-to-text information flow is central to visual question answering, its underlying mechanism remains difficult to interpret due to the simultaneous operation of numerous attention heads. To address this challenge, we propose head attribution, a technique inspired by component attribution methods, to identify consistent patterns among attention heads that play a key role in information transfer. Using head attribution, we investigate how LVLMs rely on specific attention heads to identify and answer questions about the main object in an image. Our analysis reveals that a distinct subset of attention heads facilitates the image-to-text information flow. Remarkably, we find that the selection of these heads is governed by the semantic content of the input image rather than its visual appearance. We further examine the flow of information at the token level and discover that (1) text information first propagates to role-related tokens and the final token before receiving image information, and (2) image information is embedded in both object-related and background tokens. Our work provides evidence that image-to-text information flow follows a structured process, and that analysis at the attention-head level offers a promising direction toward understanding the mechanisms of LVLMs.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-22T11:12:12Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Jinyeong Kim</name>
+    </author>
+    <author>
+      <name>Seil Kang</name>
+    </author>
+    <author>
+      <name>Jiwoo Park</name>
+    </author>
+    <author>
+      <name>Junhyeok Kim</name>
+    </author>
+    <author>
+      <name>Seong Jae Hwang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.07149v2</id>
+    <title>Towards Interpreting Visual Information Processing in Vision-Language Models</title>
+    <updated>2025-04-26T06:47:21Z</updated>
+    <link href="https://arxiv.org/abs/2410.07149v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.07149v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-Language Models (VLMs) are powerful tools for processing and understanding text and images. We study the processing of visual tokens in the language model component of LLaVA, a prominent VLM. Our approach focuses on analyzing the localization of object information, the evolution of visual token representations across layers, and the mechanism of integrating visual information for predictions. Through ablation studies, we demonstrated that object identification accuracy drops by over 70\% when object-specific tokens are removed. We observed that visual token representations become increasingly interpretable in the vocabulary space across layers, suggesting an alignment with textual tokens corresponding to image content. Finally, we found that the model extracts object information from these refined representations at the last token position for prediction, mirroring the process in text-only language models for factual association tasks. These findings provide crucial insights into how VLMs process and integrate visual information, bridging the gap between our understanding of language and vision models, and paving the way for more interpretable and controllable multimodal systems.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-09T17:55:02Z</published>
+    <arxiv:comment>Published at ICLR 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Clement Neo</name>
+    </author>
+    <author>
+      <name>Luke Ong</name>
+    </author>
+    <author>
+      <name>Philip Torr</name>
+    </author>
+    <author>
+      <name>Mor Geva</name>
+    </author>
+    <author>
+      <name>David Krueger</name>
+    </author>
+    <author>
+      <name>Fazl Barez</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.03358v1</id>
+    <title>Pathways of Visual Information Flow in Vision-Language Models</title>
+    <updated>2026-07-03T14:15:08Z</updated>
+    <link href="https://arxiv.org/abs/2607.03358v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.03358v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study how visual information is routed in vision-language models (VLMs). Using causal patching on controlled synthetic and natural datasets, we find that models rely on two distinct pathways to solve visual tasks: A direct pathway, where visual information is retained in image token representations and read out by the final token at later layers, and a text-mediated pathway, where visual information is first transferred to the query tokens and then read out by the final token. Across three visual tasks, we show that pathway selection is task-dependent, and that data distribution and prompt design can also modulate which pathway is used to solve the image-based query. Moreover, using attention knockouts and corrupted-input patching, we find that these pathways are flexible, under certain interventions, models can rely on the text-mediated pathway as a fallback when the usual pathway is ablated. This behavior unifies findings in prior work and shows that ablation-based interventions can reveal what models could do rather than what they normally do. Together, our results provide a mechanistic characterization of visual information flow in VLMs and highlight the flexibility of their internal mechanisms under intervention.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-03T14:15:08Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Israfel Salazar</name>
+    </author>
+    <author>
+      <name>Stella Frank</name>
+    </author>
+    <author>
+      <name>Dan Oneata</name>
+    </author>
+    <author>
+      <name>Desmond Elliott</name>
+    </author>
+    <author>
+      <name>Constanza Fierro</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.07641v1</id>
+    <title>Readable Yet Unpredictable: Rotated-Outcome Prediction in Vision-Language Models</title>
+    <updated>2026-06-01T14:16:09Z</updated>
+    <link href="https://arxiv.org/abs/2606.07641v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.07641v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Can vision-language models predict what a 180° rotation would reveal from the original image alone? We study this ability through Rotated-Outcome Prediction: given an original image, a model must answer what would be seen or read after a 180° in-plane rotation, without directly observing the rotated target. To isolate this gap, we introduce RotOutBench, a paired diagnostic benchmark spanning open visual cases and controlled text-image rotations. A sharp pattern emerges: many VLMs can recognize the relevant content when directly given either the original or rotated image, yet fail to infer the rotated result from the original image alone. On controlled text-image rotations, predicted-rotation accuracy collapses to near zero even for models with high direct-reading accuracy. A model-level case study further shows that the prediction state can approach a rotated-image reading state, while the final readout still shifts toward the original string. Current VLMs can recognize a transformed visual state when it is shown, but often fail to predict that state from the original view.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-01T14:16:09Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Lexin Wang</name>
+    </author>
+    <author>
+      <name>Shenghua Liu</name>
+    </author>
+    <author>
+      <name>Yiwei Wang</name>
+    </author>
+    <author>
+      <name>Jiafeng Guo</name>
+    </author>
+    <author>
+      <name>Xueqi Cheng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.06769v4</id>
+    <title>Training Large Language Models to Reason in a Continuous Latent Space</title>
+    <updated>2026-08-23T05:07:09Z</updated>
+    <link href="https://arxiv.org/abs/2412.06769v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.06769v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models (LLMs) are typically constrained to reason in the language space, where they express the reasoning process through a chain-of-thought (CoT) to solve complex problems. However, the language space may not always be optimal for reasoning. Most word tokens primarily ensure textual coherence and are not essential for reasoning, while some critical tokens require complex planning and pose challenges to LLMs. To explore the potential of reasoning beyond language, we introduce a new paradigm called Coconut (Chain of Continuous Thought). Coconut utilizes the last hidden state of the LLM as a representation of the reasoning state, termed "continuous thought." Instead of decoding this state into words, we feed it back to the model as the next input embedding directly in the continuous space. This latent reasoning paradigm enables an advanced reasoning pattern, where continuous thoughts can encode multiple alternative next steps, allowing the model to perform a breadth-first search (BFS) rather than committing prematurely to a single deterministic path as in CoT. Coconut outperforms CoT on logical reasoning tasks that require substantial search during planning and achieves a better trade-off between accuracy and efficiency.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-09T18:55:56Z</published>
+    <arxiv:comment>Accepted to COLM 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Shibo Hao</name>
+    </author>
+    <author>
+      <name>Sainbayar Sukhbaatar</name>
+    </author>
+    <author>
+      <name>DiJia Su</name>
+    </author>
+    <author>
+      <name>Xian Li</name>
+    </author>
+    <author>
+      <name>Zhiting Hu</name>
+    </author>
+    <author>
+      <name>Jason Weston</name>
+    </author>
+    <author>
+      <name>Yuandong Tian</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.06746v3</id>
+    <title>Reason Through the Latent! Making Latent Visual Reasoning Necessary</title>
+    <updated>2026-09-11T16:38:51Z</updated>
+    <link href="https://arxiv.org/abs/2609.06746v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.06746v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Latent visual reasoning aims to perform multimodal reasoning through hidden-state computation rather than explicit textual chains of thought. However, visual information being present in a latent state does not imply that the model actually relies on that state when producing its answer, especially when alternative image-conditioned paths remain available. We introduce Causal Visual Recurrent Reasoning (CVRR), which preserves pretrained visual competence while making recurrent computation the required image-conditioned path to prediction. CVRR initializes recurrence from the question hidden state after the pretrained vision-language model has incorporated the image, then repeatedly updates this state while re-reading the same fixed visual evidence. Before decoding, visual states and the original multimodal KV cache are removed so that only the final recurrent state carries image-conditioned information to the answer. Across the $V^*$, MMVP, BLINK, and MME-RealWorld-Lite benchmarks, CVRR retains strong performance under this strict interface, while compatible latent reasoners fail to recover comparable visual competence even when retrained under the same constraint. Causal interventions further show that predictions remain sensitive to recurrent content when the question is held fixed, and that persistent visual evidence causally revises the recurrent trajectory. These results distinguish latent informativeness from latent computation that is actually used for prediction.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-06T17:39:32Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Suhyeong Park</name>
+    </author>
+    <author>
+      <name>Junha Jung</name>
+    </author>
+    <author>
+      <name>Jaewoo Kang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.14685v3</id>
+    <title>Language Models use Lookbacks to Track Beliefs</title>
+    <updated>2026-02-24T18:59:40Z</updated>
+    <link href="https://arxiv.org/abs/2505.14685v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.14685v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>How do language models (LMs) represent characters' beliefs, especially when those beliefs may differ from reality? This question lies at the heart of understanding the Theory of Mind (ToM) capabilities of LMs. We analyze LMs' ability to reason about characters' beliefs using causal mediation and abstraction. We construct a dataset, CausalToM, consisting of simple stories where two characters independently change the state of two objects, potentially unaware of each other's actions. Our investigation uncovers a pervasive algorithmic pattern that we call a lookback mechanism, which enables the LM to recall important information when it becomes necessary. The LM binds each character-object-state triple together by co-locating their reference information, represented as Ordering IDs (OIs), in low-rank subspaces of the state token's residual stream. When asked about a character's beliefs regarding the state of an object, the binding lookback retrieves the correct state OI and then the answer lookback retrieves the corresponding state token. When we introduce text specifying that one character is (not) visible to the other, we find that the LM first generates a visibility ID encoding the relation between the observing and the observed character OIs. In a visibility lookback, this ID is used to retrieve information about the observed character and update the observing character's beliefs. Our work provides insights into belief tracking mechanisms, taking a step toward reverse-engineering ToM reasoning in LMs.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-20T17:59:45Z</published>
+    <arxiv:comment>38 pages, 50 figures. Code and data at https://belief.baulab.info/</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Nikhil Prakash</name>
+    </author>
+    <author>
+      <name>Natalie Shapira</name>
+    </author>
+    <author>
+      <name>Arnab Sen Sharma</name>
+    </author>
+    <author>
+      <name>Christoph Riedl</name>
+    </author>
+    <author>
+      <name>Yonatan Belinkov</name>
+    </author>
+    <author>
+      <name>Tamar Rott Shaham</name>
+    </author>
+    <author>
+      <name>David Bau</name>
+    </author>
+    <author>
+      <name>Atticus Geiger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.10886v3</id>
+    <title>MET-Bench: Multimodal Entity Tracking for Evaluating the Limitations of Vision-Language and Reasoning Models</title>
+    <updated>2026-06-12T01:56:42Z</updated>
+    <link href="https://arxiv.org/abs/2502.10886v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.10886v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Entity state tracking is a necessary component of world modeling that requires maintaining coherent representations of entities over time. Previous work has benchmarked entity tracking performance in purely text-based tasks. We introduce MET-Bench, a multimodal entity tracking benchmark designed to evaluate the ability of vision-language models to track entity states across modalities. Using three domains, we assess how effectively current models integrate textual and image-based state updates. Our findings reveal a significant performance gap between text-based and image-based entity tracking. We empirically show this discrepancy primarily stems from deficits in visual reasoning rather than perception. We further show that explicit text-based reasoning strategies improve performance, yet limitations remain, especially in long-horizon multimodal tasks. We apply reinforcement learning to improve entity tracking in open-source VLMs. This yields substantial in-modality gains, but does not transfer robustly across input modalities. Our results highlight the need for improved multimodal representations and reasoning techniques to bridge the gap between textual and visual entity tracking.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-15T19:39:58Z</published>
+    <arxiv:comment>ICML 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Vanya Cohen</name>
+    </author>
+    <author>
+      <name>Raymond Mooney</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.18265v2</id>
+    <title>InternVL3.5: Advancing Open-Source Multimodal Models in Versatility, Reasoning, and Efficiency</title>
+    <updated>2025-08-27T14:39:45Z</updated>
+    <link href="https://arxiv.org/abs/2508.18265v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.18265v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce InternVL 3.5, a new family of open-source multimodal models that significantly advances versatility, reasoning capability, and inference efficiency along the InternVL series. A key innovation is the Cascade Reinforcement Learning (Cascade RL) framework, which enhances reasoning through a two-stage process: offline RL for stable convergence and online RL for refined alignment. This coarse-to-fine training strategy leads to substantial improvements on downstream reasoning tasks, e.g., MMMU and MathVista. To optimize efficiency, we propose a Visual Resolution Router (ViR) that dynamically adjusts the resolution of visual tokens without compromising performance. Coupled with ViR, our Decoupled Vision-Language Deployment (DvD) strategy separates the vision encoder and language model across different GPUs, effectively balancing computational load. These contributions collectively enable InternVL3.5 to achieve up to a +16.0\% gain in overall reasoning performance and a 4.05$\times$ inference speedup compared to its predecessor, i.e., InternVL3. In addition, InternVL3.5 supports novel capabilities such as GUI interaction and embodied agency. Notably, our largest model, i.e., InternVL3.5-241B-A28B, attains state-of-the-art results among open-source MLLMs across general multimodal, reasoning, text, and agentic tasks -- narrowing the performance gap with leading commercial models like GPT-5. All models and code are publicly released.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-25T17:58:17Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Weiyun Wang</name>
+    </author>
+    <author>
+      <name>Zhangwei Gao</name>
+    </author>
+    <author>
+      <name>Lixin Gu</name>
+    </author>
+    <author>
+      <name>Hengjun Pu</name>
+    </author>
+    <author>
+      <name>Long Cui</name>
+    </author>
+    <author>
+      <name>Xingguang Wei</name>
+    </author>
+    <author>
+      <name>Zhaoyang Liu</name>
+    </author>
+    <author>
+      <name>Linglin Jing</name>
+    </author>
+    <author>
+      <name>Shenglong Ye</name>
+    </author>
+    <author>
+      <name>Jie Shao</name>
+    </author>
+    <author>
+      <name>Zhaokai Wang</name>
+    </author>
+    <author>
+      <name>Zhe Chen</name>
+    </author>
+    <author>
+      <name>Hongjie Zhang</name>
+    </author>
+    <author>
+      <name>Ganlin Yang</name>
+    </author>
+    <author>
+      <name>Haomin Wang</name>
+    </author>
+    <author>
+      <name>Qi Wei</name>
+    </author>
+    <author>
+      <name>Jinhui Yin</name>
+    </author>
+    <author>
+      <name>Wenhao Li</name>
+    </author>
+    <author>
+      <name>Erfei Cui</name>
+    </author>
+    <author>
+      <name>Guanzhou Chen</name>
+    </author>
+    <author>
+      <name>Zichen Ding</name>
+    </author>
+    <author>
+      <name>Changyao Tian</name>
+    </author>
+    <author>
+      <name>Zhenyu Wu</name>
+    </author>
+    <author>
+      <name>Jingjing Xie</name>
+    </author>
+    <author>
+      <name>Zehao Li</name>
+    </author>
+    <author>
+      <name>Bowen Yang</name>
+    </author>
+    <author>
+      <name>Yuchen Duan</name>
+    </author>
+    <author>
+      <name>Xuehui Wang</name>
+    </author>
+    <author>
+      <name>Zhi Hou</name>
+    </author>
+    <author>
+      <name>Haoran Hao</name>
+    </author>
+    <author>
+      <name>Tianyi Zhang</name>
+    </author>
+    <author>
+      <name>Songze Li</name>
+    </author>
+    <author>
+      <name>Xiangyu Zhao</name>
+    </author>
+    <author>
+      <name>Haodong Duan</name>
+    </author>
+    <author>
+      <name>Nianchen Deng</name>
+    </author>
+    <author>
+      <name>Bin Fu</name>
+    </author>
+    <author>
+      <name>Yinan He</name>
+    </author>
+    <author>
+      <name>Yi Wang</name>
+    </author>
+    <author>
+      <name>Conghui He</name>
+    </author>
+    <author>
+      <name>Botian Shi</name>
+    </author>
+    <author>
+      <name>Junjun He</name>
+    </author>
+    <author>
+      <name>Yingtong Xiong</name>
+    </author>
+    <author>
+      <name>Han Lv</name>
+    </author>
+    <author>
+      <name>Lijun Wu</name>
+    </author>
+    <author>
+      <name>Wenqi Shao</name>
+    </author>
+    <author>
+      <name>Kaipeng Zhang</name>
+    </author>
+    <author>
+      <name>Huipeng Deng</name>
+    </author>
+    <author>
+      <name>Biqing Qi</name>
+    </author>
+    <author>
+      <name>Jiaye Ge</name>
+    </author>
+    <author>
+      <name>Qipeng Guo</name>
+    </author>
+    <author>
+      <name>Wenwei Zhang</name>
+    </author>
+    <author>
+      <name>Songyang Zhang</name>
+    </author>
+    <author>
+      <name>Maosong Cao</name>
+    </author>
+    <author>
+      <name>Junyao Lin</name>
+    </author>
+    <author>
+      <name>Kexian Tang</name>
+    </author>
+    <author>
+      <name>Jianfei Gao</name>
+    </author>
+    <author>
+      <name>Haian Huang</name>
+    </author>
+    <author>
+      <name>Yuzhe Gu</name>
+    </author>
+    <author>
+      <name>Chengqi Lyu</name>
+    </author>
+    <author>
+      <name>Huanze Tang</name>
+    </author>
+    <author>
+      <name>Rui Wang</name>
+    </author>
+    <author>
+      <name>Haijun Lv</name>
+    </author>
+    <author>
+      <name>Wanli Ouyang</name>
+    </author>
+    <author>
+      <name>Limin Wang</name>
+    </author>
+    <author>
+      <name>Min Dou</name>
+    </author>
+    <author>
+      <name>Xizhou Zhu</name>
+    </author>
+    <author>
+      <name>Tong Lu</name>
+    </author>
+    <author>
+      <name>Dahua Lin</name>
+    </author>
+    <author>
+      <name>Jifeng Dai</name>
+    </author>
+    <author>
+      <name>Weijie Su</name>
+    </author>
+    <author>
+      <name>Bowen Zhou</name>
+    </author>
+    <author>
+      <name>Kai Chen</name>
+    </author>
+    <author>
+      <name>Yu Qiao</name>
+    </author>
+    <author>
+      <name>Wenhai Wang</name>
+    </author>
+    <author>
+      <name>Gen Luo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.02854v3</id>
+    <title>(How) Do Language Models Track State?</title>
+    <updated>2025-10-30T19:53:25Z</updated>
+    <link href="https://arxiv.org/abs/2503.02854v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.02854v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Transformer language models (LMs) exhibit behaviors -- from storytelling to code generation -- that seem to require tracking the unobserved state of an evolving world. How do they do this? We study state tracking in LMs trained or fine-tuned to compose permutations (i.e., to compute the order of a set of objects after a sequence of swaps). Despite the simple algebraic structure of this problem, many other tasks (e.g., simulation of finite automata and evaluation of boolean expressions) can be reduced to permutation composition, making it a natural model for state tracking in general. We show that LMs consistently learn one of two state tracking mechanisms for this task. The first closely resembles the "associative scan" construction used in recent theoretical work by Liu et al. (2023) and Merrill et al. (2024). The second uses an easy-to-compute feature (permutation parity) to partially prune the space of outputs, and then refines this with an associative scan. LMs that learn the former algorithm tend to generalize better and converge faster, and we show how to steer LMs toward one or the other with intermediate training tasks that encourage or suppress the heuristics. Our results demonstrate that transformer LMs, whether pre-trained or fine-tuned, can learn to implement efficient and interpretable state-tracking mechanisms, and the emergence of these mechanisms can be predicted and controlled.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-04T18:31:02Z</published>
+    <arxiv:comment>21 pages, 17 figures, 1 table. Code: http://github.com/belindal/state-tracking</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Belinda Z. Li</name>
+    </author>
+    <author>
+      <name>Zifan Carl Guo</name>
+    </author>
+    <author>
+      <name>Jacob Andreas</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.21395v2</id>
+    <title>Monet: Reasoning in Latent Visual Space Beyond Images and Language</title>
+    <updated>2025-11-27T07:24:07Z</updated>
+    <link href="https://arxiv.org/abs/2511.21395v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.21395v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>"Thinking with images" has emerged as an effective paradigm for advancing visual reasoning, extending beyond text-only chains of thought by injecting visual evidence into intermediate reasoning steps. However, existing methods fall short of human-like abstract visual thinking, as their flexibility is fundamentally limited by external tools. In this work, we introduce Monet, a training framework that enables multimodal large language models (MLLMs) to reason directly within the latent visual space by generating continuous embeddings that function as intermediate visual thoughts. We identify two core challenges in training MLLMs for latent visual reasoning: high computational cost in latent-vision alignment and insufficient supervision over latent embeddings, and address them with a three-stage distillation-based supervised fine-tuning (SFT) pipeline. We further reveal a limitation of applying GRPO to latent reasoning: it primarily enhances text-based reasoning rather than latent reasoning. To overcome this, we propose VLPO (Visual-latent Policy Optimization), a reinforcement learning method that explicitly incorporates latent embeddings into policy gradient updates. To support SFT, we construct Monet-SFT-125K, a high-quality text-image interleaved CoT dataset containing 125K real-world, chart, OCR, and geometry CoTs. Our model, Monet-7B, shows consistent gains across real-world perception and reasoning benchmarks and exhibits strong out-of-distribution generalization on challenging abstract visual reasoning tasks. We also empirically analyze the role of each training component and discuss our early unsuccessful attempts, providing insights for future developments in visual latent reasoning. Our model, data, and code are available at https://github.com/NOVAglow646/Monet.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-26T13:46:39Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Qixun Wang</name>
+    </author>
+    <author>
+      <name>Yang Shi</name>
+    </author>
+    <author>
+      <name>Yifei Wang</name>
+    </author>
+    <author>
+      <name>Yuanxing Zhang</name>
+    </author>
+    <author>
+      <name>Pengfei Wan</name>
+    </author>
+    <author>
+      <name>Kun Gai</name>
+    </author>
+    <author>
+      <name>Xianghua Ying</name>
+    </author>
+    <author>
+      <name>Yisen Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.12626v1</id>
+    <title>Linear Mechanisms for Spatiotemporal Reasoning in Vision Language Models</title>
+    <updated>2026-01-18T23:48:38Z</updated>
+    <link href="https://arxiv.org/abs/2601.12626v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.12626v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Spatio-temporal reasoning is a remarkable capability of Vision Language Models (VLMs), but the underlying mechanisms of such abilities remain largely opaque. We postulate that visual/geometrical and textual representations of spatial structure must be combined at some point in VLM computations. We search for such confluence, and ask whether the identified representation can causally explain aspects of input-output model behavior through a linear model. We show empirically that VLMs encode object locations by linearly binding \textit{spatial IDs} to textual activations, then perform reasoning via language tokens. Through rigorous causal interventions we demonstrate that these IDs, which are ubiquitous across the model, can systematically mediate model beliefs at intermediate VLM layers. Additionally, we find that spatial IDs serve as a diagnostic tool for identifying limitations in existing VLMs, and as a valuable learning signal. We extend our analysis to video VLMs and identify an analogous linear temporal ID mechanism. By characterizing our proposed spatiotemporal ID mechanism, we elucidate a previously underexplored internal reasoning process in VLMs, toward improved interpretability and the principled design of more aligned and capable models. We release our code for reproducibility: https://github.com/Raphoo/linear-mech-vlms.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-18T23:48:38Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Raphi Kang</name>
+    </author>
+    <author>
+      <name>Hongqiao Chen</name>
+    </author>
+    <author>
+      <name>Georgia Gkioxari</name>
+    </author>
+    <author>
+      <name>Pietro Perona</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.24251v2</id>
+    <title>Latent Visual Reasoning</title>
+    <updated>2025-10-05T04:01:18Z</updated>
+    <link href="https://arxiv.org/abs/2509.24251v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.24251v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multimodal Large Language Models (MLLMs) have achieved notable gains in various tasks by incorporating Chain-of-Thought (CoT) reasoning in language spaces. Recent work extends this direction by leveraging external tools for visual editing, thereby enhancing the visual signal along the reasoning trajectories. Nevertheless, these approaches remain fundamentally constrained: reasoning is still confined to the language space, with visual information treated as static preconditions. We introduce Latent Visual Reasoning (LVR), a new paradigm that enables autoregressive reasoning directly in the visual embedding space. A visual encoder first projects images into visual tokens within a joint semantic space shared with the language model. The language model is then trained to generate latent states that reconstruct key visual tokens critical for answering the query, constituting the process of latent visual reasoning. By interleaving LVR with standard text generation, our model achieves substantial gains on perception-intensive visual question answering tasks. In addition, we adapt the GRPO algorithm to conduct reinforcement learning on latent reasoning, further balancing LVR and textual generation. We show that LVR substantially improves fine-grained visual understanding and perception, achieving 71.67% on MMVP compared to 66.67% with Qwen2.5-VL. Code base and model weights will be released later.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-29T03:52:01Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Bangzheng Li</name>
+    </author>
+    <author>
+      <name>Ximeng Sun</name>
+    </author>
+    <author>
+      <name>Jiang Liu</name>
+    </author>
+    <author>
+      <name>Ze Wang</name>
+    </author>
+    <author>
+      <name>Jialian Wu</name>
+    </author>
+    <author>
+      <name>Xiaodong Yu</name>
+    </author>
+    <author>
+      <name>Hao Chen</name>
+    </author>
+    <author>
+      <name>Emad Barsoum</name>
+    </author>
+    <author>
+      <name>Muhao Chen</name>
+    </author>
+    <author>
+      <name>Zicheng Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.15565v2</id>
+    <title>Ask Twice, Look Twice: Prompt Echoing Resolves the Question-First Paradox in Vision-Language Models</title>
+    <updated>2026-09-03T03:11:44Z</updated>
+    <link href="https://arxiv.org/abs/2607.15565v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.15565v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Where should the question go in a vision-language model (VLM) prompt: before the image or after it? Intuition says before: knowing what is asked should tell the model where to look. Yet across visual question answering benchmarks, question-first prompting consistently underperforms the image-first ordering recommended for frontier VLMs, a phenomenon we term the question-first paradox. We trace this paradox to a conflict between two stages of VLM computation. Logit-lens and attention probes show that question-first prompting steers perception, shifting image patch representations toward question-relevant concepts. But downstream, stranded behind hundreds of image tokens, the question is barely attended by the answer token, which instead commits to image-driven, often wrong answers. Causal attention knockout confirms that the answer reads the question only when it follows the image. This diagnosis yields a training-free fix: question echoing, restating the question on both sides of the image so one copy steers perception while the other is available at answer time. A similar division of labor appears in a fifty-year-old finding on human 'adjunct questions', where repeating a question before and after a passage improves comprehension. Echoing the image as well brings further gains by restoring the whole-image view otherwise lost by a causal decoder. The paradox holds across five open VLMs, costing up to 17.5 group-accuracy points. Echoed prompts recover most of the gap and, on NaturalBench and Winoground, surpass the best single-pass ordering by up to 19 group-accuracy points on Winoground, with no training, fine-tuning, or architecture change. The paradox reveals a tension between steering what a model sees and preserving access to what it was asked; echoing resolves this through prompt design. Project Page: https://rakshanda-cmu.github.io/ask-twice-look-twice/</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.IV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-17T02:16:46Z</published>
+    <arxiv:comment>Accepted at the eXCV Workshop, ECCV 2026. Project page: https://rakshanda-cmu.github.io/ask-twice-look-twice/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Rakshanda Hassan Abhinandan</name>
+    </author>
+    <author>
+      <name>John Galeotti</name>
+    </author>
+    <author>
+      <name>Deva Ramanan</name>
+    </author>
+    <author>
+      <name>Gautam Rajendrakumar Gare</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.01930v1</id>
+    <title>Recompute or Reuse? Diagnosing and Mitigating Textual Shortcuts in VLM Self-Reflection</title>
+    <updated>2026-08-03T09:02:45Z</updated>
+    <link href="https://arxiv.org/abs/2608.01930v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.01930v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-language models (VLMs) are expected to revise their reasoning when visual evidence changes. Failures to do so are often attributed to insufficient visual attention or contextual inertia, leaving unclear what models reuse instead of recomputing from the current image. We show that evidence-bearing reasoning in a prior chain of thought (CoT) can form a textual shortcut that competes behaviorally with visual recomputation. Across 16 VLMs, a matched counterfactual analysis identifies evidence-bearing content as the most robust carrier of prior-CoT influence. Removing this evidence-bearing content shifts answer preference more than removing length-matched non-evidence context or the final-answer span, with prior control weakening progressively as more stale evidence is removed. Reordering this evidence also weakens prior control, showing that its organization modulates shortcut strength. Beyond the immediate answer, the shortcut can retain residual influence after answer correction: weakening current-image support shifts preference back toward the prior answer, while repeated prior answers and reused premises arise mainly when the shortcut remains active. To limit this influence, we introduce Fresh-State Attention Firewall (FSAF), a training-free intervention that isolates fresh computation from the prior CoT. Across five VLMs, FSAF raises visual update rate from 35.28% to 53.61% and reduces prior-answer rate from 39.22% to 3.67%. Reliable VLM self-reflection therefore requires more than looking again: fresh visual recomputation must be protected from stale textual reuse.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-03T09:02:45Z</published>
+    <arxiv:comment>preprint</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Wenxiao Fan</name>
+    </author>
+    <author>
+      <name>Jingling Fu</name>
+    </author>
+    <author>
+      <name>Fang Li</name>
+    </author>
+    <author>
+      <name>Luohang Liu</name>
+    </author>
+    <author>
+      <name>Yu He</name>
+    </author>
+    <author>
+      <name>Lichen Ma</name>
+    </author>
+    <author>
+      <name>Zhiyang Yu</name>
+    </author>
+    <author>
+      <name>Weishan Bi</name>
+    </author>
+    <author>
+      <name>Junshi Huang</name>
+    </author>
+    <author>
+      <name>Yan Li</name>
+    </author>
+    <author>
+      <name>Gu Simiu</name>
+    </author>
+    <author>
+      <name>Kan Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.14811v1</id>
+    <title>Fine-Tuning Enhances Existing Mechanisms: A Case Study on Entity Tracking</title>
+    <updated>2024-02-22T18:59:24Z</updated>
+    <link href="https://arxiv.org/abs/2402.14811v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2402.14811v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Fine-tuning on generalized tasks such as instruction following, code generation, and mathematics has been shown to enhance language models' performance on a range of tasks. Nevertheless, explanations of how such fine-tuning influences the internal computations in these models remain elusive. We study how fine-tuning affects the internal mechanisms implemented in language models. As a case study, we explore the property of entity tracking, a crucial facet of language comprehension, where models fine-tuned on mathematics have substantial performance gains. We identify the mechanism that enables entity tracking and show that (i) in both the original model and its fine-tuned versions primarily the same circuit implements entity tracking. In fact, the entity tracking circuit of the original model on the fine-tuned versions performs better than the full original model. (ii) The circuits of all the models implement roughly the same functionality: Entity tracking is performed by tracking the position of the correct entity in both the original model and its fine-tuned versions. (iii) Performance boost in the fine-tuned models is primarily attributed to its improved ability to handle the augmented positional information. To uncover these findings, we employ: Patch Patching, DCM, which automatically detects model components responsible for specific semantics, and CMAP, a new approach for patching activations across models to reveal improved mechanisms. Our findings suggest that fine-tuning enhances, rather than fundamentally alters, the mechanistic operation of the model.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-22T18:59:24Z</published>
+    <arxiv:comment>ICLR 2024. 26 pages, 13 figures. Code and data at https://finetuning.baulab.info/</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Nikhil Prakash</name>
+    </author>
+    <author>
+      <name>Tamar Rott Shaham</name>
+    </author>
+    <author>
+      <name>Tal Haklay</name>
+    </author>
+    <author>
+      <name>Yonatan Belinkov</name>
+    </author>
+    <author>
+      <name>David Bau</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2304.14767v3</id>
+    <title>Dissecting Recall of Factual Associations in Auto-Regressive Language Models</title>
+    <updated>2023-10-13T19:01:20Z</updated>
+    <link href="https://arxiv.org/abs/2304.14767v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2304.14767v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Transformer-based language models (LMs) are known to capture factual knowledge in their parameters. While previous work looked into where factual associations are stored, only little is known about how they are retrieved internally during inference. We investigate this question through the lens of information flow. Given a subject-relation query, we study how the model aggregates information about the subject and relation to predict the correct attribute. With interventions on attention edges, we first identify two critical points where information propagates to the prediction: one from the relation positions followed by another from the subject positions. Next, by analyzing the information at these points, we unveil a three-step internal mechanism for attribute extraction. First, the representation at the last-subject position goes through an enrichment process, driven by the early MLP sublayers, to encode many subject-related attributes. Second, information from the relation propagates to the prediction. Third, the prediction representation "queries" the enriched subject to extract the attribute. Perhaps surprisingly, this extraction is typically done via attention heads, which often encode subject-attribute mappings in their parameters. Overall, our findings introduce a comprehensive view of how factual associations are stored and extracted internally in LMs, facilitating future research on knowledge localization and editing.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-04-28T11:26:17Z</published>
+    <arxiv:comment>Accepted at EMNLP 2023</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Mor Geva</name>
+    </author>
+    <author>
+      <name>Jasmijn Bastings</name>
+    </author>
+    <author>
+      <name>Katja Filippova</name>
+    </author>
+    <author>
+      <name>Amir Globerson</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.17491v1</id>
+    <title>What's in the Image? A Deep-Dive into the Vision of Vision Language Models</title>
+    <updated>2024-11-26T14:59:06Z</updated>
+    <link href="https://arxiv.org/abs/2411.17491v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.17491v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-Language Models (VLMs) have recently demonstrated remarkable capabilities in comprehending complex visual content. However, the mechanisms underlying how VLMs process visual information remain largely unexplored. In this paper, we conduct a thorough empirical analysis, focusing on attention modules across layers. We reveal several key insights about how these models process visual data: (i) the internal representation of the query tokens (e.g., representations of "describe the image"), is utilized by VLMs to store global image information; we demonstrate that these models generate surprisingly descriptive responses solely from these tokens, without direct access to image tokens. (ii) Cross-modal information flow is predominantly influenced by the middle layers (approximately 25% of all layers), while early and late layers contribute only marginally.(iii) Fine-grained visual attributes and object details are directly extracted from image tokens in a spatially localized manner, i.e., the generated tokens associated with a specific object or attribute attend strongly to their corresponding regions in the image. We propose novel quantitative evaluation to validate our observations, leveraging real-world complex visual scenes. Finally, we demonstrate the potential of our findings in facilitating efficient visual processing in state-of-the-art VLMs.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-26T14:59:06Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Omri Kaduri</name>
+    </author>
+    <author>
+      <name>Shai Bagon</name>
+    </author>
+    <author>
+      <name>Tali Dekel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.05448v3</id>
+    <title>Representational Analysis of Binding in Language Models</title>
+    <updated>2024-10-25T03:14:01Z</updated>
+    <link href="https://arxiv.org/abs/2409.05448v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.05448v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Entity tracking is essential for complex reasoning. To perform in-context entity tracking, language models (LMs) must bind an entity to its attribute (e.g., bind a container to its content) to recall attribute for a given entity. For example, given a context mentioning ``The coffee is in Box Z, the stone is in Box M, the map is in Box H'', to infer ``Box Z contains the coffee'' later, LMs must bind ``Box Z'' to ``coffee''. To explain the binding behaviour of LMs, existing research introduces a Binding ID mechanism and states that LMs use a abstract concept called Binding ID (BI) to internally mark entity-attribute pairs. However, they have not captured the Ordering ID (OI) from entity activations that directly determines the binding behaviour. In this work, we provide a novel view of the BI mechanism by localizing OI and proving the causality between OI and binding behaviour. Specifically, by leveraging dimension reduction methods (e.g., PCA), we discover that there exists a low-rank subspace in the activations of LMs, that primarily encodes the order (i.e., OI) of entity and attribute. Moreover, we also discover the causal effect of OI on binding that when editing representations along the OI encoding direction, LMs tend to bind a given entity to other attributes accordingly. For example, by patching activations along the OI encoding direction we can make the LM to infer ``Box Z contains the stone'' and ``Box Z contains the map''.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-09T09:04:56Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Qin Dai</name>
+    </author>
+    <author>
+      <name>Benjamin Heinzerling</name>
+    </author>
+    <author>
+      <name>Kentaro Inui</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.13923v1</id>
+    <title>Qwen2.5-VL Technical Report</title>
+    <updated>2025-02-19T18:00:14Z</updated>
+    <link href="https://arxiv.org/abs/2502.13923v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.13923v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce Qwen2.5-VL, the latest flagship model of Qwen vision-language series, which demonstrates significant advancements in both foundational capabilities and innovative functionalities. Qwen2.5-VL achieves a major leap forward in understanding and interacting with the world through enhanced visual recognition, precise object localization, robust document parsing, and long-video comprehension. A standout feature of Qwen2.5-VL is its ability to localize objects using bounding boxes or points accurately. It provides robust structured data extraction from invoices, forms, and tables, as well as detailed analysis of charts, diagrams, and layouts. To handle complex inputs, Qwen2.5-VL introduces dynamic resolution processing and absolute time encoding, enabling it to process images of varying sizes and videos of extended durations (up to hours) with second-level event localization. This allows the model to natively perceive spatial scales and temporal dynamics without relying on traditional normalization techniques. By training a native dynamic-resolution Vision Transformer (ViT) from scratch and incorporating Window Attention, we reduce computational overhead while maintaining native resolution. As a result, Qwen2.5-VL excels not only in static image and document understanding but also as an interactive visual agent capable of reasoning, tool usage, and task execution in real-world scenarios such as operating computers and mobile devices. Qwen2.5-VL is available in three sizes, addressing diverse use cases from edge AI to high-performance computing. The flagship Qwen2.5-VL-72B model matches state-of-the-art models like GPT-4o and Claude 3.5 Sonnet, particularly excelling in document and diagram understanding. Additionally, Qwen2.5-VL maintains robust linguistic performance, preserving the core language competencies of the Qwen2.5 LLM.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-19T18:00:14Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Shuai Bai</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Keqin Chen</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Xuejing Liu</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jialin Wang</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Wenbin Ge</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sibo Song</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Kai Dang</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Peng Wang</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Shijie Wang</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jun Tang</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Humen Zhong</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yuanzhi Zhu</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Mingkun Yang</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Zhaohai Li</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jianqiang Wan</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Pengfei Wang</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Wei Ding</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Zheren Fu</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yiheng Xu</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jiabo Ye</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Xi Zhang</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Tianbao Xie</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Zesen Cheng</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Hang Zhang</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Zhibo Yang</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Haiyang Xu</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Junyang Lin</name>
+      <arxiv:affiliation>additional authors not shown</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.08184v3</id>
+    <title>Unable to Forget: Proactive Interference Reveals Working Memory Limits in LLMs Beyond Context Length</title>
+    <updated>2025-07-31T16:45:51Z</updated>
+    <link href="https://arxiv.org/abs/2506.08184v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.08184v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Information retrieval in Large Language Models (LLMs) is increasingly recognized as intertwined with generation capabilities rather than mere lookup. While longer contexts are often assumed to improve retrieval, the effects of intra-context interference remain understudied. To address this, we adapt the proactive interference (PI) paradigm from cognitive science, where earlier information disrupts recall of newer updates. In humans, susceptibility to such interference is inversely linked to working memory capacity. We introduce PI-LLM, an evaluation that sequentially streams semantically related key-value updates and queries only the final values. Although these final values are clearly positioned just before the query, LLM retrieval accuracy declines log-linearly toward zero as interference accumulates; errors arise from retrieving previously overwritten values. Attempts to mitigate interference via prompt engineering (e.g., instructing models to ignore earlier input) yield limited success. These findings reveal a fundamental constraint on LLMs' ability to disentangle interference and flexibly manipulate information, suggesting a working memory bottleneck beyond mere context access. This calls for approaches that strengthen models' ability to suppress irrelevant content during retrieval.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio.NC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-09T19:49:11Z</published>
+    <arxiv:comment>Accepted at ICML 2025 Workshop on Long Context Foundation Models (ICFM). Code: https://github.com/zhuangziGiantfish/Unable-to-Forget</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Chupei Wang</name>
+      <arxiv:affiliation>University of Virginia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jiaqiu Vince Sun</name>
+      <arxiv:affiliation>New York University</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.02735v1</id>
+    <title>Visual Latents Know More Than They Say: Unsilencing Latent Reasoning in MLLMs</title>
+    <updated>2026-05-04T15:36:12Z</updated>
+    <link href="https://arxiv.org/abs/2605.02735v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.02735v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Continuous latent-space reasoning offers a compact alternative to textual chain-of-thought for multimodal models, enabling high-dimensional visual evidence to be integrated without explicit reasoning tokens. However, we identify a previously overlooked optimization pathology in existing latent visual reasoning methods: although visual latents become semantically enriched during training, their contribution to final answer prediction is systematically suppressed. Within the shared parameter space, the autoregressive objective favors shortcut reliance on direct visual input, driving latent tokens toward transition-like states rather than informative reasoning content. We term this phenomenon Silenced Visual Latents. To address it, we disentangle the two conflicting objectives by directly optimizing the latent reasoning at inference time, keeping backbone parameters frozen. In Stage I, visual latents are warmed up via query-guided contrastive latent--visual alignment, improving semantic quality while preventing latent collapse. In Stage II, the latent reasoning is further optimized via a confidence-progression reward, which incentivizes predicted token distributions along the latent span to become progressively more concentrated, routing predictions through the latent reasoning rather than bypassing it. Experiments across eight benchmarks and four model backbones show that inference-time latent optimization, without any parameter updates, effectively unleashes the suppressed reasoning capacity of visual latents.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-04T15:36:12Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Xin Zhang</name>
+    </author>
+    <author>
+      <name>Qiqi Tao</name>
+    </author>
+    <author>
+      <name>Jiawei Du</name>
+    </author>
+    <author>
+      <name>Moyun Liu</name>
+    </author>
+    <author>
+      <name>Joey Tianyi Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.06182v2</id>
+    <title>Mixing Mechanisms: How Language Models Retrieve Bound Entities In-Context</title>
+    <updated>2026-05-28T05:00:21Z</updated>
+    <link href="https://arxiv.org/abs/2510.06182v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.06182v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A key component of in-context reasoning is the ability of language models (LMs) to bind entities for later retrieval. For example, an LM might represent "Ann loves pie" by binding "Ann" to "pie", allowing it to later retrieve "Ann" when asked "Who loves pie?" Prior research on short lists of bound entities found strong evidence that LMs implement such retrieval via a positional mechanism, where "Ann" is retrieved based on its position in context. In this work, we find that this mechanism generalizes poorly to more complex settings; as the number of bound entities in context increases, the positional mechanism becomes noisy and unreliable in middle positions. To compensate for this, we find that LMs supplement the positional mechanism with a lexical mechanism (retrieving "Ann" using its bound counterpart "pie") and a reflexive mechanism (retrieving "Ann" through a direct pointer). Through extensive experiments on nine models and ten binding tasks, we uncover a consistent pattern in how LMs mix these mechanisms to drive model behavior. We leverage these insights to develop a causal model combining all three mechanisms that estimates next token distributions with 95% agreement. Finally, we show that our model generalizes to substantially longer inputs of open-ended text interleaved with entity groups, further demonstrating the robustness of our findings in more natural settings. Overall, our study establishes a more complete picture of how LMs bind and retrieve entities in-context.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-07T17:44:30Z</published>
+    <arxiv:comment>Accepted to ICLR 2026 Main Conference</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Yoav Gur-Arieh</name>
+    </author>
+    <author>
+      <name>Mor Geva</name>
+    </author>
+    <author>
+      <name>Atticus Geiger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.00491v1</id>
+    <title>MindEdit-Bench: Benchmarking Object-Level Counterfactual Spatial Reasoning in VLMs from In-the-Wild Photos</title>
+    <updated>2026-07-01T06:19:54Z</updated>
+    <link href="https://arxiv.org/abs/2607.00491v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.00491v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Benchmarks for vision-language models (VLMs) mostly test observational spatial reasoning: models describe relations already visible in the input. Existing what-if tasks typically vary the observer while keeping the scene fixed. Can VLMs instead predict the consequences of hypothetically moving or rotating an object? We introduce MindEdit-Bench, a benchmark of six spatial reasoning tasks built from three-photo smartphone triplets of newly captured indoor scenes via an automatic in-the-wild 3D scene-graph extraction pipeline. Four tasks probe perception and perspective transformation over observed structure; two new tasks, L4 (spatial editing) and L5 (cross-view visibility editing), probe object-level counterfactual reasoning, where correct answers are absent from all input images. Each question provides 8-24 structured answer choices, enabling answer-letter-level diagnosis of spatial and fallback errors. The benchmark covers 120 private indoor scenes not drawn from public datasets, reducing public-data pretraining-overlap risk. Across 15 VLMs on 1,003 human-verified questions, task-wise mean VLM accuracy is only 8%-31%, versus 81%-97% human majority-vote accuracy. The pooled human--best-VLM gap is 53 pp, with at least 39 pp on every task. The structured answer space further reveals non-uniform failures, including weaker camera-depth-axis inference and fallback behavior on difficult visibility-editing cases.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-01T06:19:54Z</published>
+    <arxiv:comment>18 pages, 7 figures. Dataset available at https://huggingface.co/datasets/ZODAOfficial/MindEdit-Bench</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Leyuan Yu</name>
+    </author>
+    <author>
+      <name>Xiao Tang</name>
+    </author>
+    <author>
+      <name>Minghao Liu</name>
+    </author>
+    <author>
+      <name>Xinyuan Li</name>
+    </author>
+    <author>
+      <name>Xiaokai Bai</name>
+    </author>
+    <author>
+      <name>Sheng Zhou</name>
+    </author>
+    <author>
+      <name>Qunshu Lin</name>
+    </author>
+    <author>
+      <name>Weihao Xuan</name>
+    </author>
+    <author>
+      <name>Naoto Yokoya</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.01287v2</id>
+    <title>Beyond Visual Memory: Mechanistic Diagnostics of Latent Visual Reasoning</title>
+    <updated>2026-08-26T17:22:47Z</updated>
+    <link href="https://arxiv.org/abs/2606.01287v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.01287v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent latent visual reasoning methods achieve substantial gains by inserting continuous latent tokens into multimodal language models. These gains are commonly attributed to the tokens encoding visual evidence; recent analyses, however, reveal a paradox: the tokens are loosely tied to the image and contribute little to the answer. Critically, these analyses treat latent tokens as a single unit, obscuring the source of the gains. We therefore decompose latent tokens into three testable components: latent slots, boundary markers, and format, and develop a state-of-the-art method as a probe under favorable conditions. Across six method-stage settings and four perception-heavy benchmarks, latent slots fail every prediction of the visual-memory account. Strikingly, retaining only the boundary markers preserves 78 to 100% of the gain in several settings, while the model attends to the image more narrowly at latent positions than at answer positions. These results do not support slot contents as recoverable visual memory; much of the benefit is instead associated with marker and format control, together with visual-attention routing. At matched accuracy, methods can still rely on markedly different mechanisms shaped by training supervision. Latent visual reasoning thus needs evaluation not only by accuracy but by what the model actually relies on.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-31T15:14:53Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Jiawei Guo</name>
+    </author>
+    <author>
+      <name>Yu Chen</name>
+    </author>
+    <author>
+      <name>Xiang Wang</name>
+    </author>
+    <author>
+      <name>Shuai Li</name>
+    </author>
+    <author>
+      <name>Xinpei Zhao</name>
+    </author>
+    <author>
+      <name>Huaxing Liu</name>
+    </author>
+    <author>
+      <name>Shuai Dong</name>
+    </author>
+    <author>
+      <name>Feifei Zhai</name>
+    </author>
+    <author>
+      <name>Yu Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.19786v1</id>
+    <title>Gemma 3 Technical Report</title>
+    <updated>2025-03-25T15:52:34Z</updated>
+    <link href="https://arxiv.org/abs/2503.19786v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.19786v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce Gemma 3, a multimodal addition to the Gemma family of lightweight open models, ranging in scale from 1 to 27 billion parameters. This version introduces vision understanding abilities, a wider coverage of languages and longer context - at least 128K tokens. We also change the architecture of the model to reduce the KV-cache memory that tends to explode with long context. This is achieved by increasing the ratio of local to global attention layers, and keeping the span on local attention short. The Gemma 3 models are trained with distillation and achieve superior performance to Gemma 2 for both pre-trained and instruction finetuned versions. In particular, our novel post-training recipe significantly improves the math, chat, instruction-following and multilingual abilities, making Gemma3-4B-IT competitive with Gemma2-27B-IT and Gemma3-27B-IT comparable to Gemini-1.5-Pro across benchmarks. We release all our models to the community.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-25T15:52:34Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name> Gemma Team</name>
+    </author>
+    <author>
+      <name>Aishwarya Kamath</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Johan Ferret</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Shreya Pathak</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Nino Vieillard</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ramona Merhej</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sarah Perrin</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Tatiana Matejovicova</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Alexandre Ramé</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Morgane Rivière</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Louis Rouillard</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Thomas Mesnard</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Geoffrey Cideron</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jean-bastien Grill</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sabela Ramos</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Edouard Yvinec</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Michelle Casbon</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Etienne Pot</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ivo Penchev</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Gaël Liu</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Francesco Visin</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Kathleen Kenealy</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Lucas Beyer</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Xiaohai Zhai</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Anton Tsitsulin</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Robert Busa-Fekete</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Alex Feng</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Noveen Sachdeva</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Benjamin Coleman</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yi Gao</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Basil Mustafa</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Iain Barr</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Emilio Parisotto</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>David Tian</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Matan Eyal</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Colin Cherry</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jan-Thorsten Peter</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Danila Sinopalnikov</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Surya Bhupatiraju</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Rishabh Agarwal</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Mehran Kazemi</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Dan Malkin</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ravin Kumar</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>David Vilar</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Idan Brusilovsky</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jiaming Luo</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Andreas Steiner</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Abe Friesen</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Abhanshu Sharma</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Abheesht Sharma</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Adi Mayrav Gilady</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Adrian Goedeckemeyer</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Alaa Saade</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Alex Feng</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Alexander Kolesnikov</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Alexei Bendebury</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Alvin Abdagic</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Amit Vadi</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>András György</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>André Susano Pinto</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Anil Das</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ankur Bapna</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Antoine Miech</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Antoine Yang</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Antonia Paterson</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ashish Shenoy</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ayan Chakrabarti</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Bilal Piot</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Bo Wu</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Bobak Shahriari</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Bryce Petrini</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Charlie Chen</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Charline Le Lan</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Christopher A. Choquette-Choo</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>CJ Carey</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Cormac Brick</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Daniel Deutsch</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Danielle Eisenbud</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Dee Cattle</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Derek Cheng</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Dimitris Paparas</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Divyashree Shivakumar Sreepathihalli</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Doug Reid</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Dustin Tran</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Dustin Zelle</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Eric Noland</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Erwin Huizenga</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Eugene Kharitonov</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Frederick Liu</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Gagik Amirkhanyan</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Glenn Cameron</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Hadi Hashemi</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Hanna Klimczak-Plucińska</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Harman Singh</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Harsh Mehta</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Harshal Tushar Lehri</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Hussein Hazimeh</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ian Ballantyne</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Idan Szpektor</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ivan Nardini</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jean Pouget-Abadie</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jetha Chan</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Joe Stanton</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>John Wieting</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jonathan Lai</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jordi Orbay</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Joseph Fernandez</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Josh Newlan</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ju-yeong Ji</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jyotinder Singh</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Kat Black</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Kathy Yu</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Kevin Hui</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Kiran Vodrahalli</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Klaus Greff</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Linhai Qiu</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Marcella Valentine</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Marina Coelho</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Marvin Ritter</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Matt Hoffman</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Matthew Watson</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Mayank Chaturvedi</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Michael Moynihan</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Min Ma</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Nabila Babar</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Natasha Noy</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Nathan Byrd</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Nick Roy</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Nikola Momchev</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Nilay Chauhan</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Noveen Sachdeva</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Oskar Bunyan</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Pankil Botarda</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Paul Caron</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Paul Kishan Rubenstein</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Phil Culliton</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Philipp Schmid</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Pier Giuseppe Sessa</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Pingmei Xu</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Piotr Stanczyk</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Pouya Tafti</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Rakesh Shivanna</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Renjie Wu</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Renke Pan</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Reza Rokni</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Rob Willoughby</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Rohith Vallu</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ryan Mullins</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sammy Jerome</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sara Smoot</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sertan Girgin</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Shariq Iqbal</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Shashir Reddy</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Shruti Sheth</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Siim Põder</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sijal Bhatnagar</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sindhu Raghuram Panyam</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sivan Eiger</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Susan Zhang</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Tianqi Liu</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Trevor Yacovone</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Tyler Liechty</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Uday Kalra</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Utku Evci</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Vedant Misra</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Vincent Roseberry</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Vlad Feinberg</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Vlad Kolesnikov</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Woohyun Han</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Woosuk Kwon</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Xi Chen</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yinlam Chow</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yuvein Zhu</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Zichuan Wei</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Zoltan Egyed</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Victor Cotruta</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Minh Giang</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Phoebe Kirk</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Anand Rao</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Kat Black</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Nabila Babar</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jessica Lo</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Erica Moreira</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Luiz Gustavo Martins</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Omar Sanseviero</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Lucas Gonzalez</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Zach Gleicher</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Tris Warkentin</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Vahab Mirrokni</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Evan Senter</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Eli Collins</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Joelle Barral</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Zoubin Ghahramani</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Raia Hadsell</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yossi Matias</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. Sculley</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Slav Petrov</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Noah Fiedel</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Noam Shazeer</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Oriol Vinyals</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jeff Dean</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Demis Hassabis</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Koray Kavukcuoglu</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Clement Farabet</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Elena Buchatskaya</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jean-Baptiste Alayrac</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Rohan Anil</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name> Dmitry</name>
+      <arxiv:affiliation>Dima</arxiv:affiliation>
+    </author>
+    <author>
+      <name> Lepikhin</name>
+    </author>
+    <author>
+      <name>Sebastian Borgeaud</name>
+    </author>
+    <author>
+      <name>Olivier Bachem</name>
+    </author>
+    <author>
+      <name>Armand Joulin</name>
+    </author>
+    <author>
+      <name>Alek Andreev</name>
+    </author>
+    <author>
+      <name>Cassidy Hardin</name>
+    </author>
+    <author>
+      <name>Robert Dadashi</name>
+    </author>
+    <author>
+      <name>Léonard Hussenot</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.38866v1</id>
+    <title>When Context Changes: Understanding Update Failures in LLMs</title>
+    <updated>2026-09-30T03:19:14Z</updated>
+    <link href="https://arxiv.org/abs/2609.38866v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.38866v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As preferences, goals, and facts change, LLM agents must use the current state while earlier versions remain in context. Yet they can answer with an old value of the same variable, a failure that we call stale binding. To study when models use outdated information and why, we introduce Controlled In-Context Memory (CICM), a benchmark for tracking and using updated information in conversations and agent logs. We observe that even frontier reasoning models can fail to recover the current state. We find that in open-source models probes can still recover the updated value when the model answers with an old one, pointing to a failure to select information that remains available. Component tests in Qwen and Pythia identify a mechanism for this selection failure: attention drift, where attention favors old values over the current one when producing an answer. We study a one-layer transformer to mathematically understand how this phenomenon happens: when attention scores are similar, several old values can together receive more attention than the current value. Guided by this explanation, we redirect attention toward the current value without further training. When the current value is requested directly, adjusting this intervention for each input corrects most old-value errors across various model families while preserving nearly all initially correct answers. Reliable context management therefore requires more than remembering updated information: models must use it to guide their answers.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-30T03:19:14Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Junyu Guo</name>
+    </author>
+    <author>
+      <name>Yuchen Fang</name>
+    </author>
+    <author>
+      <name>Shangding Gu</name>
+    </author>
+    <author>
+      <name>Costas Spanos</name>
+    </author>
+    <author>
+      <name>James Demmel</name>
+    </author>
+    <author>
+      <name>Javad Lavaei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2305.02363v2</id>
+    <title>Entity Tracking in Language Models</title>
+    <updated>2023-09-08T17:51:51Z</updated>
+    <link href="https://arxiv.org/abs/2305.02363v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.02363v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Keeping track of how states of entities change as a text or dialog unfolds is a key prerequisite to discourse understanding. Yet, there have been few systematic investigations into the ability of large language models (LLMs) to track discourse entities. In this work, we present a task probing to what extent a language model can infer the final state of an entity given an English description of the initial state and a series of state-changing operations. We use this task to first investigate whether Flan-T5, GPT-3 and GPT-3.5 can track the state of entities, and find that only GPT-3.5 models, which have been pretrained on large amounts of code, exhibit this ability. We then investigate whether smaller models pretrained primarily on text can learn to track entities, through finetuning T5 on several training/evaluation splits. While performance degrades for more complex splits, we find that even when evaluated on a different set of entities from training or longer operation sequences, a finetuned model can perform non-trivial entity tracking. Taken together, these results suggest that language models can learn to track entities but pretraining on text corpora alone does not make this capacity surface.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-03T18:01:13Z</published>
+    <arxiv:comment>ACL 2023 Camera-ready</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Najoung Kim</name>
+    </author>
+    <author>
+      <name>Sebastian Schuster</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.17191v2</id>
+    <title>How do Language Models Bind Entities in Context?</title>
+    <updated>2024-05-06T10:09:48Z</updated>
+    <link href="https://arxiv.org/abs/2310.17191v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.17191v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>To correctly use in-context information, language models (LMs) must bind entities to their attributes. For example, given a context describing a "green square" and a "blue circle", LMs must bind the shapes to their respective colors. We analyze LM representations and identify the binding ID mechanism: a general mechanism for solving the binding problem, which we observe in every sufficiently large model from the Pythia and LLaMA families. Using causal interventions, we show that LMs' internal activations represent binding information by attaching binding ID vectors to corresponding entities and attributes. We further show that binding ID vectors form a continuous subspace, in which distances between binding ID vectors reflect their discernability. Overall, our results uncover interpretable strategies in LMs for representing symbolic knowledge in-context, providing a step towards understanding general in-context reasoning in large-scale LMs.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-26T07:10:31Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Jiahai Feng</name>
+    </author>
+    <author>
+      <name>Jacob Steinhardt</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.22200v1</id>
+    <title>Investigating Mechanisms for In-Context Vision Language Binding</title>
+    <updated>2025-05-28T10:25:43Z</updated>
+    <link href="https://arxiv.org/abs/2505.22200v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.22200v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>To understand a prompt, Vision-Language models (VLMs) must perceive the image, comprehend the text, and build associations within and across both modalities. For instance, given an 'image of a red toy car', the model should associate this image to phrases like 'car', 'red toy', 'red object', etc. Feng and Steinhardt propose the Binding ID mechanism in LLMs, suggesting that the entity and its corresponding attribute tokens share a Binding ID in the model activations. We investigate this for image-text binding in VLMs using a synthetic dataset and task that requires models to associate 3D objects in an image with their descriptions in the text. Our experiments demonstrate that VLMs assign a distinct Binding ID to an object's image tokens and its textual references, enabling in-context association.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-28T10:25:43Z</published>
+    <arxiv:comment>Accepted to MIV at CVPRW 2025 (Oral)</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Darshana Saravanan</name>
+    </author>
+    <author>
+      <name>Makarand Tapaswi</name>
+    </author>
+    <author>
+      <name>Vineet Gandhi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.03214v2</id>
+    <title>iVISPAR -- An Interactive Visual-Spatial Reasoning Benchmark for VLMs</title>
+    <updated>2025-09-30T06:59:12Z</updated>
+    <link href="https://arxiv.org/abs/2502.03214v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.03214v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-Language Models (VLMs) are known to struggle with spatial reasoning and visual alignment. To help overcome these limitations, we introduce iVISPAR, an interactive multimodal benchmark designed to evaluate the spatial reasoning capabilities of VLMs acting as agents. \mbox{iVISPAR} is based on a variant of the sliding tile puzzle, a classic problem that demands logical planning, spatial awareness, and multi-step reasoning. The benchmark supports visual 3D, 2D, and text-based input modalities, enabling comprehensive assessments of VLMs' planning and reasoning skills. We evaluate a broad suite of state-of-the-art open-source and closed-source VLMs, comparing their performance while also providing optimal path solutions and a human baseline to assess the task's complexity and feasibility for humans. Results indicate that while VLMs perform better on 2D tasks compared to 3D or text-based settings, they struggle with complex spatial configurations and consistently fall short of human performance, illustrating the persistent challenge of visual alignment. This underscores critical gaps in current VLM capabilities, highlighting their limitations in achieving human-level cognition. Project website: https://microcosm.ai/ivispar</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-05T14:29:01Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Julius Mayer</name>
+    </author>
+    <author>
+      <name>Mohamad Ballout</name>
+    </author>
+    <author>
+      <name>Serwan Jassim</name>
+    </author>
+    <author>
+      <name>Farbod Nosrat Nezami</name>
+    </author>
+    <author>
+      <name>Elia Bruni</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.18620v2</id>
+    <title>Cross-modal Information Flow in Multimodal Large Language Models</title>
+    <updated>2025-03-25T18:59:50Z</updated>
+    <link href="https://arxiv.org/abs/2411.18620v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.18620v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The recent advancements in auto-regressive multimodal large language models (MLLMs) have demonstrated promising progress for vision-language tasks. While there exists a variety of studies investigating the processing of linguistic information within large language models, little is currently known about the inner working mechanism of MLLMs and how linguistic and visual information interact within these models. In this study, we aim to fill this gap by examining the information flow between different modalities -- language and vision -- in MLLMs, focusing on visual question answering. Specifically, given an image-question pair as input, we investigate where in the model and how the visual and linguistic information are combined to generate the final prediction. Conducting experiments with a series of models from the LLaVA series, we find that there are two distinct stages in the process of integration of the two modalities. In the lower layers, the model first transfers the more general visual features of the whole image into the representations of (linguistic) question tokens. In the middle layers, it once again transfers visual information about specific objects relevant to the question to the respective token positions of the question. Finally, in the higher layers, the resulting multimodal representation is propagated to the last position of the input sequence for the final prediction. Overall, our findings provide a new and comprehensive perspective on the spatial and functional aspects of image and language processing in the MLLMs, thereby facilitating future research into multimodal information localization and editing. Our code and collected dataset are released here: https://github.com/FightingFighting/cross-modal-information-flow-in-MLLM.git.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-27T18:59:26Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <arxiv:journal_ref>CVPR2025</arxiv:journal_ref>
+    <author>
+      <name>Zhi Zhang</name>
+    </author>
+    <author>
+      <name>Srishti Yadav</name>
+    </author>
+    <author>
+      <name>Fengze Han</name>
+    </author>
+    <author>
+      <name>Ekaterina Shutova</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.15871v2</id>
+    <title>Visual symbolic mechanisms: Emergent symbol processing in vision language models</title>
+    <updated>2025-12-12T21:38:27Z</updated>
+    <link href="https://arxiv.org/abs/2506.15871v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.15871v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>To accurately process a visual scene, observers must bind features together to represent individual objects. This capacity is necessary, for instance, to distinguish an image containing a red square and a blue circle from an image containing a blue square and a red circle. Recent work has found that language models solve this 'binding problem' via a set of symbol-like, content-independent indices, but it is unclear whether similar mechanisms are employed by Vision Language Models (VLMs). This question is especially relevant, given the persistent failures of VLMs on tasks that require binding. Here, we identify a previously unknown set of emergent symbolic mechanisms that support binding specifically in VLMs, via a content-independent, spatial indexing scheme. Moreover, we find that binding errors, when they occur, can be traced directly to failures in these mechanisms. Taken together, these results shed light on the mechanisms that support symbol-like processing in VLMs, and suggest possible avenues for reducing the number of binding failures exhibited by these models.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-18T20:35:44Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Rim Assouel</name>
+    </author>
+    <author>
+      <name>Declan Campbell</name>
+    </author>
+    <author>
+      <name>Yoshua Bengio</name>
+    </author>
+    <author>
+      <name>Taylor Webb</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.00238v2</id>
+    <title>Understanding the Limits of Vision Language Models Through the Lens of the Binding Problem</title>
+    <updated>2025-04-16T21:59:00Z</updated>
+    <link href="https://arxiv.org/abs/2411.00238v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.00238v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent work has documented striking heterogeneity in the performance of state-of-the-art vision language models (VLMs), including both multimodal language models and text-to-image models. These models are able to describe and generate a diverse array of complex, naturalistic images, yet they exhibit surprising failures on basic multi-object reasoning tasks -- such as counting, localization, and simple forms of visual analogy -- that humans perform with near perfect accuracy. To better understand this puzzling pattern of successes and failures, we turn to theoretical accounts of the binding problem in cognitive science and neuroscience, a fundamental problem that arises when a shared set of representational resources must be used to represent distinct entities (e.g., to represent multiple objects in an image), necessitating the use of serial processing to avoid interference. We find that many of the puzzling failures of state-of-the-art VLMs can be explained as arising due to the binding problem, and that these failure modes are strikingly similar to the limitations exhibited by rapid, feedforward processing in the human brain.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio.NC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-31T22:24:47Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Declan Campbell</name>
+    </author>
+    <author>
+      <name>Sunayana Rane</name>
+    </author>
+    <author>
+      <name>Tyler Giallanza</name>
+    </author>
+    <author>
+      <name>Nicolò De Sabbata</name>
+    </author>
+    <author>
+      <name>Kia Ghods</name>
+    </author>
+    <author>
+      <name>Amogh Joshi</name>
+    </author>
+    <author>
+      <name>Alexander Ku</name>
+    </author>
+    <author>
+      <name>Steven M. Frankland</name>
+    </author>
+    <author>
+      <name>Thomas L. Griffiths</name>
+    </author>
+    <author>
+      <name>Jonathan D. Cohen</name>
+    </author>
+    <author>
+      <name>Taylor W. Webb</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.30233v1</id>
+    <title>Do Language Models Track Entities Across State Changes?</title>
+    <updated>2026-05-28T17:03:42Z</updated>
+    <link href="https://arxiv.org/abs/2605.30233v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.30233v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Entity tracking (ET), the ability to keep track of states, is a fundamental skill that underlies complex reasoning. An increasing amount of work investigates how transformer language models (LMs) solve entity binding $\textit{without}$ state changes. However, there is limited understanding of how non-toy LMs address ET problems of realistic difficulties expressed in natural language. To this end, we investigate the mechanisms underlying ET in more complex scenarios featuring multiple state-changing operations. We find that LMs do not incrementally track world states across tokens or query-relevant states across layers, but simply aggregate relevant information in parallel at the last token when the query becomes evident. We further investigate mechanisms of individual operations ($\texttt{PUT}$, $\texttt{REMOVE}$, $\texttt{MOVE}$) to characterize this non-incremental ET mechanism. Surprisingly, LMs implement the $\texttt{REMOVE}$ operation with a fragile global suppression tag; this global removal mechanism predicts various failure modes that we confirm behaviorally. We provide a mechanistic solution of nullifying this tag to partially address this issue. Overall, our findings reveal that LMs solve a fundamentally sequential task using a non-sequential strategy. More broadly, our work illustrates how behavioral and mechanistic analyses can fruitfully interact. Behavioral results inform mechanistic hypotheses, and insights from mechanistic analyses help build stronger behavioral evaluations by predicting failure modes missing from existing evaluations.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-28T17:03:42Z</published>
+    <arxiv:comment>ICML main conference 2026, 9 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Zilu Tang</name>
+    </author>
+    <author>
+      <name>Qiao Zhao</name>
+    </author>
+    <author>
+      <name>Gabriel Franco</name>
+    </author>
+    <author>
+      <name>Derry Wijaya</name>
+    </author>
+    <author>
+      <name>Aaron Mueller</name>
+    </author>
+    <author>
+      <name>Sebastian Schuster</name>
+    </author>
+    <author>
+      <name>Najoung Kim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.05149v1</id>
+    <title>From Vision to Language: Investigating Causal Information Flow in Multimodal Decision-Making</title>
+    <updated>2026-09-04T13:52:27Z</updated>
+    <link href="https://arxiv.org/abs/2609.05149v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.05149v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-Language Models are commonly evaluated through their final predictions, but understanding whether these decisions are grounded in visual evidence requires tracing how visual information contributes to language-based decisions. With this purpose in mind, we investigate cross-modal information flow in a video-based generative multiple-choice-like setting by applying a layer-wise causal intervention on video-text attention pathways. We target spatial, causal, and temporal visual reasoning. Our results show that visual information is mainly integrated while the model processes the candidate answer options, which serve as the primary textual grounding sites for the final decision. We further show that nouns play an important role as semantic anchors during multimodal enrichment, while verbs are more relevant when temporal relations are processed. Finally, we identify a distinct pattern in temporal reasoning, suggesting that VLMs struggle to reconstruct sequential information across video frames, but we remark that such fragility may also reflect linguistic biases associated with specific temporal expressions used for defining the relation between events within a scene.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-04T13:52:27Z</published>
+    <arxiv:comment>Accepted at Findings of EMNLP 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Davide Testa</name>
+    </author>
+    <author>
+      <name>Hugh Mee Wong</name>
+    </author>
+    <author>
+      <name>Alessandro Lenci</name>
+    </author>
+    <author>
+      <name>Bernardo Magnini</name>
+    </author>
+    <author>
+      <name>Albert Gatt</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.16805v1</id>
+    <title>Diagnosing Dense Same-Class Attribute Misbinding in Large Vision-Language Models</title>
+    <updated>2026-08-17T17:01:21Z</updated>
+    <link href="https://arxiv.org/abs/2608.16805v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.16805v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large vision-language models can recognize the objects and attributes in a crowded scene yet assign an attribute to the wrong same-class instance. Generic visual-question-answering accuracy marks the response as wrong, while object-hallucination metrics may regard both the object and attribute as image-supported; neither reveals the transfer. This study formalizes this blind spot as Dense Same-Class Attribute Misbinding (DSCAM) and presents InstaBind-Lite, a controlled benchmark that makes it directly measurable. Its 524 images contain 529 curated groups of 3-6 same-class entities, 1773 boxed instances, ordered neighbors, distinguishable color-like attributes, and four complementary question levels, yielding 9580 deterministically evaluated questions. Unlike existing protocols, source-instance annotations separate unsupported generation and recognition failure from an attribute copied from another visible entity. Binding-specific metrics further quantify transfer frequency, adjacency, ordinal distance, and intervention effects. Across five open-source and two commercial/API models, the open-source systems average 19.84% Misbinding Rate and the API systems 7.55%; these errors are hidden by aggregate accuracy. Among identifiable transfers, 80.70% and 81.51%, respectively, originate from adjacent instances. Localization and instance-first interventions help selected models but are not universal remedies. InstaBind-Lite therefore turns previously undifferentiated wrong answers into source-identifiable failure categories and tests a reliability dimension that conventional benchmarks cannot determine: whether a model knows not only what is visible, but which instance owns each attribute.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-17T17:01:21Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Yuanzhi Xu</name>
+    </author>
+    <author>
+      <name>Qian Gao</name>
+    </author>
+    <author>
+      <name>Jun Fan</name>
+    </author>
+    <author>
+      <name>Guohui Ding</name>
+    </author>
+    <author>
+      <name>Zhenyu Yang</name>
+    </author>
+    <author>
+      <name>Yuteng Xiao</name>
+    </author>
+    <author>
+      <name>Sixue Lin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.22766v3</id>
+    <title>Imagination Helps Visual Reasoning, But Not Yet in Latent Space</title>
+    <updated>2026-09-03T12:22:04Z</updated>
+    <link href="https://arxiv.org/abs/2602.22766v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.22766v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Latent visual reasoning aims to mimic human's imagination process by meditating through hidden states of Multimodal Large Language Models. While recognized as a promising paradigm for visual reasoning, the underlying mechanisms driving its effectiveness remain unclear. Motivated to demystify the true source of its efficacy, we investigate the validity of latent reasoning using Causal Mediation Analysis. We model the process as a causal chain: the input as the treatment, the latent tokens as the mediator, and the final answer as the outcome. Our findings uncover two critical disconnections: (a) Input-Latent Disconnect: dramatic perturbations on the input result in negligible changes to the latent tokens, suggesting that latent tokens do not effectively attend to the input sequence. (b) Latent-Answer Disconnect: perturbations on the latent tokens yield minimal impact on the final answer, indicating the limited causal effect latent tokens imposing on the outcome. Furthermore, extensive probing analysis reveals that latent tokens encode limited visual information and exhibit high similarity. Consequently, we challenge the necessity of latent reasoning and propose a straightforward alternative named CapImagine, which teaches the model to explicitly imagine using text. Experiments on vision-centric benchmarks show that CapImagine significantly outperforms complex latent-space baselines, highlighting the superior potential of visual reasoning through explicit imagination.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-26T08:56:23Z</published>
+    <arxiv:comment>ICML 2026 Poster</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>You Li</name>
+    </author>
+    <author>
+      <name>Chi Chen</name>
+    </author>
+    <author>
+      <name>Yanghao Li</name>
+    </author>
+    <author>
+      <name>Fanhu Zeng</name>
+    </author>
+    <author>
+      <name>Kaiyu Huang</name>
+    </author>
+    <author>
+      <name>Jinan Xu</name>
+    </author>
+    <author>
+      <name>Maosong Sun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.27243v3</id>
+    <title>Can Retrieval Heads See Images? Multimodal Retrieval Heads in Long-Context Vision-Language Models</title>
+    <updated>2026-08-30T11:49:54Z</updated>
+    <link href="https://arxiv.org/abs/2605.27243v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.27243v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large vision-language models increasingly rely on long-context modeling to reason over documents, hour-level videos, and long-horizon agent trajectories, requiring them to locate relevant evidence across interleaved text and images. Prior work has studied this behavior using retrieval heads in large language models, but its copy-based criterion does not directly apply when evidence appears in images. We introduce a multimodal retrieval head detection method that scores attention from question tokens to textual or visual evidence. With this method, we show that multimodal retrieval heads are sparse, intrinsic, and causally important: only 4.4-10.2% of attention heads account for 50% of the positive retrieval-score mass, and masking the top-5% selected heads reduces performance on two tasks from MMLongBench by 42.5 and 62.3 percentage points, while random-head masking is far less damaging. Further analysis shows that these heads are partly shared across modalities yet remain dynamic within each modality, with image retrieval heads changing more than text retrieval heads as context length and haystack modality change. Without further training, we find that these heads can also be used directly to rank visually rich documents: on MMDocIR, Qwen3-VL-8B selected-head scoring improves Recall@1 by 7.7/7.4 macro/micro points for page retrieval and 6.3/6.8 points for layout retrieval over the strongest reported baseline.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-26T16:24:29Z</published>
+    <arxiv:comment>Accepted to EMNLP 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Aaron Branson Cigres Li</name>
+    </author>
+    <author>
+      <name>Zhaowei Wang</name>
+    </author>
+    <author>
+      <name>Yu Zhao</name>
+    </author>
+    <author>
+      <name>Yiming Du</name>
+    </author>
+    <author>
+      <name>Haobo Li</name>
+    </author>
+    <author>
+      <name>Xiyu Ren</name>
+    </author>
+    <author>
+      <name>Ginny Wong</name>
+    </author>
+    <author>
+      <name>Simon See</name>
+    </author>
+    <author>
+      <name>Lishu Luo</name>
+    </author>
+    <author>
+      <name>Haodong Duan</name>
+    </author>
+    <author>
+      <name>Pasquale Minervini</name>
+    </author>
+    <author>
+      <name>Yangqiu Song</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.12815v3</id>
+    <title>What Keeps Vision-Language Models Looking at the Image?</title>
+    <updated>2026-10-04T09:34:10Z</updated>
+    <link href="https://arxiv.org/abs/2607.12815v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.12815v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>When do vision-language models need direct access to the image while generating an answer? We study image dependence during answer generation by examining how the visual information needed for the current question becomes available in context. We intervene on direct image access while retaining previously computed states. Across real-image and synthetic tasks, we show that, depending on the generation process, direct access can continue to support accuracy after question processing. Supplying the required attributes as text in the context weakens this dependence. On synthetic tasks, we also examine how dependence changes as the model itself states the required attributes. Before attribute expression, severing access reduces accuracy, and replacing image-side states shifts answers toward the counterfactual content. After sufficient expression, both interventions have smaller effects. Even with an identical generated prefix, dependence differs according to whether image access was available during question processing. Thus, both the visible text and the preceding image access matter. Several of these patterns hold across model families, including Qwen2.5-VL-32B and InternVL3-14B. These findings offer a view of image dependence in terms of the information needed for the current question and the history of image access, beyond generation position alone. This perspective provides a basis for deciding when to reduce visual access during an answer and which visual information to retain for subsequent questions.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-14T14:27:58Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Hiroto Osaka</name>
+    </author>
+    <author>
+      <name>Shohei Taniguchi</name>
+    </author>
+    <author>
+      <name>Gouki Minegishi</name>
+    </author>
+    <author>
+      <name>Kai Yamashita</name>
+    </author>
+    <author>
+      <name>Masahiro Suzuki</name>
+    </author>
+    <author>
+      <name>Yutaka Matsuo</name>
+    </author>
+  </entry>
+</feed>

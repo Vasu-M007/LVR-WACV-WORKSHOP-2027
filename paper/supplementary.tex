@@ -13,7 +13,7 @@
 \usepackage[pagebackref,breaklinks,colorlinks,allcolors=wacvblue]{hyperref}
 \let\cref\relax   % main.aux captions contain \cref; cleveref (loaded by the kit) defines it later
 \externaldocument[M-]{main}
-\def\wacvPaperID{*****}
+\input{paperid}   % the OpenReview submission number lives in paperid.tex
 \def\confName{WACV}
 \def\confYear{2027}
 \renewcommand{\thesection}{S\arabic{section}}
@@ -144,6 +144,21 @@ measure perception.
   18 & P10 & photos: stale answers; queried / correct photo knockout; steps hidden (32B) & all three hold \\
   19 & P10h & colour-selected heads on photos (32B) & fails (text-selected heads) \\
   20 & dose & 256 heads, exploratory & colour-selected heads carry about 30\% \\
+  \bottomrule
+  \end{tabularx}
+  \caption{Every registered test and its outcome (plan and amendments 1--20; continued in the next table). Pilot rules for P10 (fixed before the pilot): image readback $\ge 0.85$
+  and 3-swap accuracy between $1/9$ and 0.90; only the 32B passed (InternVL readback 0.844; 7B and Gemma accuracy 0.040
+  and 0.050, below chance because of stale answers). The other three models ran the same design as exploratory checks.}
+  \label{tab:s-reg}
+\end{table*}
+
+\addtocounter{table}{-1}
+\begin{table*}[t]
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  Amend. & Study & Registered test (primary) & Outcome \\
+  \midrule
   21 & P11a, P11b, P9c & which read-out part reads the entries and the steps; steps hidden with colour-word answers; the
   naming sentence hidden from the queried entry & code list reads the original entries in all three models; question's own read small, not general; P11b holds
 (InternVL, 7B), order reversed in InternVL; P9c: 2 of 3 cells, but explains little (31\%, 4\%, reversed in Gemma) \\
@@ -179,10 +194,7 @@ measure perception.
   H28a, H28b and H28c hold in all four models (positive control passes in all four; layer 0 changes no answer) \\
   \bottomrule
   \end{tabularx}
-  \caption{Every registered test and its outcome. Pilot rules for P10 (fixed before the pilot): image readback $\ge 0.85$
-  and 3-swap accuracy between $1/9$ and 0.90; only the 32B passed (InternVL readback 0.844; 7B and Gemma accuracy 0.040
-  and 0.050, below chance because of stale answers). The other three models ran the same design as exploratory checks.}
-  \label{tab:s-reg}
+  \caption{Every registered test and its outcome (continued: amendments 21--28).}
 \end{table*}
 
 % ======================================================================================================================
@@ -334,7 +346,7 @@ and the 32B (0.36 to 0.20).
 \end{table}
 
 \begin{table*}[t]
-  \centering\footnotesize
+  \centering\footnotesize\setlength{\tabcolsep}{4pt}
   \input{table_p13}
   \caption{\textbf{One global operation (P13)} (eight operations pooled, fresh grids, codes). Stale: the queried cell's
   visible colour; inverse: rotations by 90\textdegree\ and the shift; $a\to b$: $a$ hidden from $b$ (entry: the queried
@@ -428,16 +440,16 @@ moved (InternVL $+0.44$ vs.\ $+0.40$; 7B $+0.65$ vs.\ $+0.68$; Gemma $+0.59$ vs.
 question carries the partner's address in part even when the model answers correctly. A pilot on practice grids
 (InternVL; not used for claims) fixed the primaries; it gave the same pattern.
 
-\begin{table}[t]
+\begin{table*}[t]
   \centering\footnotesize
-  \resizebox{\linewidth}{!}{\input{table_s_p16}}
+  \input{table_s_p16}
   \caption{\textbf{P16: registered estimates} (fresh grids 680--719; change in the share of target answers equal to the
   target's own value in the partner's cell; 99\% grid-bootstrap intervals, Bonferroni over the five window layers; at
   the window layer where H28a is largest; all tests pass). PC: whole-tile source (positive control). H28a: one-feature
   source asked about the untouched feature, minus a control source. H28b: among over-updating sources, address minus
   content (the source's own value). H28c: over-updating minus correctly answering sources.}
   \label{tab:s-p16}
-\end{table}
+\end{table*}
 
 \paragraph{Where vs what (P14, Amendment 26).} On the same items (fresh grids 520--579; one swap, three swaps and the
 eight global operations), the models were asked the colour code of the queried tile, the cell code of the cell its tile
@@ -563,7 +575,7 @@ $+0.112$, $-0.007$ $[-0.038, +0.025]$ (Gemma text) and $+0.123$ (Gemma image), s
 not general. The unmasked pass reproduces P3c's answers on 0.995--1.000 of the items.
 
 \begin{table*}[t]
-  \centering\small
+  \centering\footnotesize
   \input{table_p11}
   \caption{\textbf{Which part of the read-out reads what} (P11a; 3 swaps; knockouts from layer 0 except ``from
   $\frac12$''). CL: code list; Q: question (with chat template and answer position). Stale share, or accuracy where
@@ -704,14 +716,13 @@ cell did not lower accuracy: 0.557 vs.\ 0.552); no conclusion was drawn, and P3c
 \item A word-alias control and an inverse-query test were proposed by an internal review and rejected before data as
 redundant with existing contrasts.
 \item A fifth model (Pixtral-12B) was considered and not run.
-\item Pilots on practice grids only (not used for any claim): a released latent-visual-reasoning checkpoint
+\item Pilots on practice grids only (not used for any claim). As a first use of the latent-workspace tests proposed in
+\cref{M-sec:discussion}, a released latent-visual-reasoning checkpoint
 (LVR-7B~\cite{li2025lvr}, built on Qwen2.5-VL-7B), scored with its latent loop (images, codes, grids 0--19): four latent
 steps lowered stale answers (one swap 0.71 to 0.44) and readback accuracy (0.94 to 0.79) alike, with little gain in
 accuracy (0.06 to 0.10); the mean latent over items or another grid's latents had the same effect, and random vectors
 did not, so the latents did not supply the updated state. A base-language-model comparison was confounded by the chat
-template; operations before the state and two complete states reproduced known order and interference effects; swaps
-of objects in COCO photographs reproduced stale answers, but token knockouts failed their positive control in
-photographs.
+template; operations before the state and two complete states reproduced known order and interference effects.
 \end{itemize}
 
 \clearpage

@@ -18,5 +18,10 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 - `verify_paper.py`: checks every number quoted in `main.tex`, Figure 1 and the supplement, and parses the cells of
   Tables 1-3 and S-P16 (`PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py` from the repository root; exit
   status 1 on any failure). It reports its checks by source: recomputed from raw rows, read from saved analysis
-  summaries, from local attention arrays (not in git), report strings, paper text. On 7 Oct: 861/861 (639 raw,
-  143 summary, 7 arrays, 44 report, 28 text). It is a consistency check, not an independent re-analysis.
+  summaries, from local attention arrays (not in git), report strings, paper text. On 7 Oct: 967/967 (531 raw,
+  355 summary, 7 arrays, 44 report, 30 text). It is a consistency check, not an independent re-analysis.
+- `check_submission.py`: format checks before upload (OpenReview paper ID in `paperid.tex`, build logs, overfull
+  boxes, body on page 8, letter size, embedded fonts, anonymity, no supplement-only datasets, [29] cited as v1).
+- `paperid.tex`: the OpenReview submission number, read by both `main.tex` and `supplementary.tex`.
+- `table_p12_main.tex`: the compact Table 2 (from `figures/make_table_p12_main.py`); `table_p12.tex` is the full
+  version used as supplement Table S3.

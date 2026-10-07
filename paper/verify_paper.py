@@ -886,7 +886,7 @@ for m, name in T1N.items():
 # --------------------------------------------------------------------------------------------- Table 2 (parsed; P12 summary)
 T2 = table_rows("paper/table_p12.tex")
 T2N = {"IVL": "InternVL", "7B": "Qwen-7B", "GEM": "Gemma", "32B": "Qwen-32B"}
-for (mm, mode, cond), a in P12.items():
+for (mm, mode, cond), a in P12.items():   # values come from the saved P12 summary
     m = next(k for k, v in MOD.items() if v == mm)
     label = f"{T2N[m]}, {mode}, {'text' if cond[0] == 'L' else 'image'}"
     c = T2[label]
@@ -895,12 +895,43 @@ for (mm, mode, cond), a in P12.items():
     for i, key, col, h in ((0, "diff->minimal", "address", "H12a"), (2, "self->minimal", "stale", "H12b"),
                            (3, "same->noncancel3", "acc", "H12c"), (4, "xdiff->minimal", "address", "H12d")):
         num, mark = c[i].split(" ")[0], c[i].split(" ")[-1]
-        check(f"Table 2 {label} {h}", num, best(key, col, a[h]))
-        flag(f"Table 2 {label} {h} mark", bool(a[h]), mark, (mark == "\\checkmark") == bool(a[h]))
+        _READ.add("summary"); check(f"Table 2 {label} {h}", num, best(key, col, a[h]))
+        _READ.add("summary"); flag(f"Table 2 {label} {h} mark", bool(a[h]), mark, (mark == "\\checkmark") == bool(a[h]))
     lbest = max(a["H12a"] or W_, key=lambda l: pr_["diff->minimal"][str(l)]["address"])
-    check(f"Table 2 {label} content same layer", c[1], pr_["diff->minimal"][str(lbest)]["content"])
+    _READ.add("summary"); check(f"Table 2 {label} content same layer", c[1], pr_["diff->minimal"][str(lbest)]["content"])
     dep = ",".join(f"{l / a['n_layers']:.1f}" for l in a["H12a"]) or "--"
-    flag(f"Table 2 {label} depth", dep, c[5], c[5] == dep)
+    _READ.add("summary"); flag(f"Table 2 {label} depth", dep, c[5], c[5] == dep)
+_READ.clear()
+
+# --------------------------------------------------------------------------------------------- main Table 2 (compact; parsed)
+T2M, _model = {}, None
+for line in open("paper/table_p12_main.tex").read().splitlines():
+    if "&" not in line or line.lstrip().startswith(("\\begin", "model")) or "answers," in line:   # skip the two header rows
+        continue
+    cells = [c.strip() for c in line.rstrip().rstrip("\\").split("&")]
+    _model = cells[0] or _model
+    T2M[(_model, cells[1])] = [c.replace("$-$", "-").replace("$^{\\times}$", " x") for c in cells[2:]]
+T2MN = {"IVL": "InternVL", "7B": "Qwen-7B", "GEM": "Gemma", "32B": "Qwen-32B"}
+_READ.add("summary"); flag("main Table 2: 11 arms parsed", 11, len(T2M), len(T2M) == 11)
+own, addr_code_text = [], []
+for (mm, mode, cond), a in P12.items():   # values come from the saved P12 summary
+    m = next(k for k, v in MOD.items() if v == mm)
+    c = T2M[(T2MN[m], f"{'codes' if mode == 'code' else 'colour'}, {'text' if cond[0] == 'L' else 'image'}")]
+    pr_, W_ = a["profiles"], a["window"]
+    best = lambda key, col, ok: max(pr_[key][str(l)][col] for l in (ok or W_))
+    for i, key, col, h in ((0, "diff->minimal", "address", "H12a"), (2, "self->minimal", "stale", "H12b"),
+                           (3, "same->noncancel3", "acc", "H12c"), (4, "xdiff->minimal", "address", "H12d")):
+        num, failmark = c[i].split(" ")[0], c[i].endswith(" x")
+        _READ.add("summary"); check(f"main Table 2 {m} {mode} {cond} {h}", num, best(key, col, a[h]))
+        _READ.add("summary"); flag(f"main Table 2 {m} {mode} {cond} {h} fail mark", not a[h], failmark, failmark == (not a[h]))
+    lbest = max(a["H12a"] or W_, key=lambda l: pr_["diff->minimal"][str(l)]["address"])
+    _READ.add("summary"); check(f"main Table 2 {m} {mode} {cond} content", c[1], pr_["diff->minimal"][str(lbest)]["content"])
+    own.append(best("self->minimal", "stale", a["H12b"]))
+    if mode == "code" and cond[0] == "L":
+        addr_code_text.append(best("diff->minimal", "address", a["H12a"]))
+_READ.add("summary"); check("own-cell range min (all arms)", "+0.33", min(own)); check("own-cell range max (all arms)", "+0.93", max(own))
+_READ.add("summary"); check("address range min (codes, text)", "+0.13", min(addr_code_text)); check("address range max (codes, text)", "+0.78", max(addr_code_text))
+intex("$+0.33$ to $+0.93$ (\\cref{tab:address})"); intex("$+0.13$ to $+0.78$ with codes in text")
 _READ.clear()
 
 # --------------------------------------------------------------------------------------------- additions after the 7 Oct review

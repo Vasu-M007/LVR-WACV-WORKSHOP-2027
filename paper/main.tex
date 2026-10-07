@@ -17,7 +17,7 @@
 \definecolor{wacvblue}{rgb}{0.21,0.49,0.74}
 \usepackage[pagebackref,breaklinks,colorlinks,allcolors=wacvblue]{hyperref}
 
-\def\wacvPaperID{*****}
+\input{paperid}   % the OpenReview submission number lives in paperid.tex
 \def\confName{WACV}
 \def\confYear{2027}
 
@@ -343,9 +343,8 @@ its \emph{own} colour in the cell the source answered from.
 
 The answers follow the address in the labelled-text arm of all three models, the registered test of generality, and
 of the 32B, tested in a further registered amendment (\cref{fig:address}a, \cref{tab:address}). In a window after the
-steps have been read and before the answer is formed (0.6--0.7 of depth in InternVL and Gemma, 0.7--0.8 in the 7B and the
-32B), the patch moves answers to the address: $+0.13$ to $+0.26$ (InternVL), $+0.18$ to $+0.25$ (7B), $+0.78$ (Gemma) and
-$+0.17$ to $+0.64$ (32B) in text, $+0.23$ (InternVL) with images. In these arms the source's colour and the code's place in
+steps have been read and before the answer is formed, the patch moves answers to the address ($+0.13$ to $+0.78$ with
+codes in text, $+0.23$ in InternVL with images; \cref{tab:address}). In these arms the source's colour and the code's place in
 the list do not transfer ($\le 0.03$), and at the first layer where the address passes, a source that asks the same cell
 on another grid changes accuracy by at most 0.02. After the window the question carries
 the code letter ($+0.70$ to $+0.94$ at 0.9 depth): the code is bound late, as in multiple-choice
@@ -364,12 +363,13 @@ models) fails.
 
 \begin{table}[t]
   \centering
-  \resizebox{\linewidth}{!}{\input{table_p12}}
-  \caption{\textbf{Interchange: registered outcomes per arm} (fresh grids). Address: target's colour in the source's
-  answer cell; content: the source's colour at the same layer; own cell: stale answers when the source's cell is
-  unmoved; rescue: accuracy of 3-swap targets; other format: address with the source state in the other format. Largest
-  effect over the layers where the rule passed ($\checkmark$; over the window if it failed, $\times$). Where, then what:
-  address before colour (colour words).}
+  \footnotesize\input{table_p12_main}
+  \caption{\textbf{Interchange: registered outcomes per arm} (fresh grids). Address (H12a): target's colour in the
+  source's answer cell; content: the source's colour at the same layer; own cell (H12b): stale answers when the source's
+  cell is unmoved; rescue (H12c): accuracy of 3-swap targets; other format (H12d): address with the source state in the
+  other format. Largest effect over the layers where the rule passed, or over the window where it failed ($^{\times}$).
+  The address passes at 0.6--0.7 of depth (InternVL, Gemma) or 0.7--0.8 (7B, 32B); with colour words it precedes the
+  colour in all four arms.}
   \label{tab:address}
 \end{table}
 
@@ -379,9 +379,7 @@ models) fails.
 
 If a stale answer is the read-out with the queried cell's own address, the question state of an item whose cell never
 moved should make the target stale. It does, in every arm (\cref{fig:address}c)\reg: in the window it raises stale
-answers by up to $+0.52$ (InternVL), $+0.47$ (7B), $+0.93$ (Gemma) and $+0.80$ (32B) with text and codes, $+0.42$, $+0.33$ and $+0.51$ with
-images, and by $+0.82$ and $+0.83$ with colour words (InternVL and 7B, text), while a same-cell source
-changes nothing. This state is in place before another cell's address (from 0.4 depth in InternVL and the 7B): the
+answers by $+0.33$ to $+0.93$ (\cref{tab:address}), while a same-cell source changes nothing. This state is in place before another cell's address (from 0.4 depth in InternVL and the 7B): the
 question settles early whether its cell moved. Conversely, if 3-swap failures are failures of the address rather than of
 the lookup, the question state of a 1-swap item with the same net swap, from another grid, should repair them. It does,
 in every arm\reg: with codes and text, accuracy rises by up to $0.32$ (InternVL), $0.36$ (7B), $0.54$ (Gemma) and $0.49$ (32B),
