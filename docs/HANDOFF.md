@@ -1,4 +1,4 @@
-# Session handoff — LVR @ WACV 2027 paper (state at Wed 7 Oct 2026, ~03:30 IST, after the review fixes)
+# Session handoff — LVR @ WACV 2027 paper (state at Wed 7 Oct 2026, 13:30 IST, after the review fixes)
 
 Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HANDOFF.md and continue."
 
@@ -28,10 +28,11 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
 - Deadlines: story freeze Tue 6 Oct 12:00 IST (**passed**); target submission **Fri 9 Oct 18:00 IST**; hard deadline
   **Sun 11 Oct 17:29 IST** (10 Oct AoE), OpenReview. CFP: https://chenliu-1996.github.io/LVR-WACV2027/ (archival:
   8 pages with the WACV 2027 kit, references extra; notification 30 Oct; camera-ready 20 Nov).
-- Briefing page (for reading): **https://claude.ai/artifact/QtE8mZjMdGgZJiftbJhAzu** (published 7 Oct ~03:45 IST,
-  state after the review fixes; source built by a script from the paper's verified numbers and figures). The old link
+- Co-author briefing (for reading): **https://claude.ai/artifact/QtE8mZjMdGgZJiftbJhAzu**, the 6 Oct briefing
+  "The Answer Was There" brought up to the state after the review (7 Oct 13:30 IST; same sections, updated text,
+  P16, the review, new title). Source: the old page's HTML updated by a script with exact replacements. The old link
   (claude.ai/artifact/R19QG9b5oVxeXeUtKiKSNW) is read-only from this account (shared from another organization) and
-  still shows the 6 Oct afternoon version; it cannot be updated from here.
+  still shows the 6 Oct evening edition; it cannot be updated from here.
 ## 2. Standing rules from the user (all still in force)
 1. Never add Claude as co-author or mention Claude/Anthropic in commits, PRs or repo files. Commit with
    `git -c user.name=vasu -c user.email=vasumahajan343@gmail.com commit -m "..."` and **no** Co-Authored-By trailer
@@ -176,7 +177,7 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
   the positive control fails; use pixel-level masking instead.
 
 ## 9. Next steps
--1. Done 7 Oct (~01:00–03:30 IST), review `docs/reviews/REVIEW_2026_10_07.md` (7/10; every number in it reproduced):
+-1. Done 7 Oct (00:49–02:09 IST), review `docs/reviews/REVIEW_2026_10_07.md` (7/10; every number in it reproduced):
    title and conclusion scoped (no "not updating"; discussion says a changed mapping is itself a state; the
    "independent of the original entries" criterion became a set of tests); Oh & Demberg §4.2 credited (address vs
    content) in intro, related work and contributions; format result worded as "depends on" (InternVL ties); shared
