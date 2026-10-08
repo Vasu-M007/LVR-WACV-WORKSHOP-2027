@@ -756,6 +756,94 @@ reports answer validity per condition. The P15 shape-word answers (secondary) gi
 0.24-1.00 of the probability; this is now stated in the supplement. (3) The P15 validator now reports the 26 rows
 with low option mass as warnings rather than failures; its checks are unchanged.
 
+## Amendment 29 (Thu 8 Oct 2026, 15:32 IST, committed and pushed before any of its data): one source per object, or one per feature? (P17)
+**Why.** P15/P16 show that after an exchange of one feature the untouched feature is read from the partner, through
+the partner's address. In every P15/P16 item the untouched feature has no source of its own, so two accounts predict
+the same answers: a single, feature-blind address per object (the paper's "grain of objects"), and an address chosen
+per feature that falls back to the whole object only when the asked feature has no stated source (the alternative
+raised by the 7 Oct review). P17 gives the colour and the shape of one tile different sources, so the two accounts
+disagree. The hypotheses, estimands, controls, gates and decision rules below were written in
+`docs/RETHINK_2026_10_08.md` (§6.1), committed and pushed at 14:48:55 IST (7632c1b), before any P17 data (first pilot
+data 15:00 IST).
+**Pilot (practice data only; not used for any claim).** Practice feature grids 0–19 and box sets 0–19:
+`results/{internvl3.5-8b,gemma3-27b-4bit}/p17_pilot.jsonl`. Only the frozen gate metrics were computed
+(`analysis/p17_gate.py`, which never computes which source an answer came from):
+| pilot model (practice) | readback L / A | S0 accuracy L / A | S2 any-source L / A | O2 accuracy L / A | readback with another grid's image | boxes readback / S0 / any-source | min median option mass | gate (text) |
+|---|---|---|---|---|---|---|---|---|
+| InternVL3.5-8B | 0.994 / 0.961 | 0.983 / 0.750 | 0.904 / 0.742 | 0.175 / 0.267 | 0.961 | 0.994 / 0.950 / 0.850 | 0.919 | GO |
+| Gemma-3-27B | 1.000 / 0.936 | 1.000 / 0.875 | 1.000 / 0.883 | 0.633 / 0.158 | 0.928 | 1.000 / 1.000 / 0.988 | 1.000 | GO |
+Both pilot models pass items 1–4 of the frozen gate, so P17 proceeds as designed. Item 5 (the X family is analysed
+only where O2 accuracy ≥ 0.25) is applied per model and format to the confirmatory data by the analysis script.
+Runtime (measured): 3 min (InternVL) and 16 min (Gemma) for 5,400 pilot items; interchange smoke test (InternVL, 8
+groups): 7 s.
+Disclosure: the 18-row smoke test (practice grids 0–1, InternVL) printed every row, including two whole-tile answers
+after split copies (both the correct conjunction) and one alternative-question answer after a one-feature copy (the
+source's value); no other P17 outcome was seen before registration. `analysis/p17_analysis.py --dry` was run on the
+pilot rows to test the code; it prints only "computed".
+**New model.** Ministral-3-14B-Instruct-2512 (bf16; `mistralai/Ministral-3-14B-Instruct-2512-BF16`, revision
+3cea74c1; a Mistral-lineage language model; its chat template adds Mistral's default system prompt) was tested with
+the competence gate fixed in the memo (§5), on practice grids 0–19 (P15 task, labelled text, `feature_swap.py`):
+| prefill | readback colour / shape | one whole-tile swap | one-feature exchange, moved feature | min median option mass | gate |
+|---|---|---|---|---|---|
+| "Answer:" | 1.000 / 1.000 | 0.504 | 0.438 | 0.348 | fail (option mass) |
+| "Answer: \*\*" (chosen by the rule: higher readback option mass) | 1.000 / 1.000 | 0.425 | 0.458 | 0.993 | **fail (whole-tile swap < 0.50)** |
+**Ministral-3-14B fails the competence gate and is not part of P17** (reported in the supplement as not measurable;
+gate files `results/ministral3-14b/p17_gate_prefix{1,2}.jsonl`). A P17 practice pilot for it had been queued behind the
+gate; it was stopped when the gate failed and its partial file was deleted without being read.
+**Design** (`experiments/escape/p17_split.py`; fresh feature grids **720–759** and box sets **1120–1239**, never used).
+Grids, code books and labelled lines as P15. Per grid three triples (q, b, c) of distinct cells with a disjoint pair
+(d, e) (seed `p17trip-<grid>`); every item asks the colour code or the shape code of the tile in q (one prompt each).
+- Family S (one operation, a copy; the sources do not change): S0 "The tile in the q cell takes the color and the
+  shape of the tile in the b cell." (positive control); S1 "… takes the color [shape] of the tile in the b cell; its
+  shape [color] does not change."; **S2** "… takes the color of the tile in the b cell and the shape of the tile in
+  the c cell." with the clause order counterbalanced (S2cs, S2sc).
+- Family X (two exchanges): X2 "Swap the colors of the tiles in q and b …" and "Swap the shapes of the tiles in q and
+  c …" in both orders (final q = colour of b, shape of c); X1d one one-feature exchange of q and b plus a whole-tile
+  swap of d and e, the distractor first or last; O2 whole-tile swaps (q, b) then (q, c).
+- M0 mention only ("Compare the tiles in the …, … and … cells; nothing changes.").
+- Conditions: L labelled text (primary), A image, LQ labelled text asking "the <feature> in the q cell" (S1, S2), LJ
+  one whole-tile answer among six tiles (q, b, c, the conjunction, the reverse conjunction, d) after S0, S2, X2, O2;
+  readback of both features of all cells (L, A) and with another grid's image (AO).
+- Boxes (text, P15 boxes format): S0, S1 (colour or kind), S2 (colour from box b, kind from box c; both orders),
+  readback.
+- Written reasoning: 40 S2 items per model (labelled text; seed `p17written`; greedy, ≤ 600 new tokens, no prefill).
+- Interchange (`experiments/escape/p17_interchange.py`; grids 720–759, labelled text): the target asks feature f of q
+  after a whole-tile swap of d and e; its residual stream at the question positions (tokens asserted identical) is
+  replaced at one layer by that of a source on the grid 20 ids away with the same cells: `s2cs`, `s2sc` (split copy),
+  `s0` (whole copy from b; positive control), `sf` (whole-tile swap of two cells other than q, b, c; control); layers
+  0, ¼, 0.4, ½, 0.6, 0.7, 0.8, 0.9 of depth and the last; one unpatched pass. 240 target groups per model.
+Models and prefills: InternVL3.5-8B "Answer: **", Qwen2.5-VL-7B "Answer:", Gemma-3-27B (4-bit) "Answer: **",
+Qwen2.5-VL-32B (4-bit) "Answer: **" (as P15/P16). Jobs `jobs/queue/109_p17_*.sh`
+(`jobs/make_p17_jobs.py`). 12,240 behaviour items per model.
+**Measures.** For an S2 or X2 item asking feature f: matched = the value of f at the source the instruction names for
+f (colour: b; shape: c); other = the value of f at the other source; bystander = the mean rate of the six values of
+cells outside {q, b, c} (boxes: the one other box). Grid (set) bootstrap, 4000 resamples, 95% intervals.
+Measurable arm: readback ≥ 0.80 and S2 any-source rate P(matched or other) ≥ 0.40.
+**Primaries.**
+- **H29a (behaviour; labelled text; per model):** Δ = P(matched) − P(other) over S2 items (both orders, both
+  features). FEATURE-CONDITIONED if Δ's lower bound > 0 **and** the intrusion I = P(other) − bystander has an upper
+  bound < 0.10; SINGLE ADDRESS if Δ's interval lies inside [−0.10, +0.10] and the order effect (accuracy on the
+  feature named last − named first) has an interval excluding 0; otherwise PARTIAL (estimates reported).
+- **H29b (interchange; labelled text; per model):** at the pre-specified layer (each model's P16 peak, fixed from
+  another block: InternVL 25, 7B 22, Gemma 37, 32B 51), E = (share of target answers at m −
+  at o | s2 sources) − (same | sf), with m = the stated source of f and o the other source; pair-cluster bootstrap over
+  source–target grid pairs, 95% interval. Positive control: s0 b-share effect ≥ 0.10 with its interval above 0 at that
+  layer, otherwise not measurable. FEATURE-SPECIFIC ADDRESS if E's lower bound > 0; SINGLE ADDRESS if E's interval
+  lies inside [−0.10, +0.10] while the s2 any-source effect (b + c share, s2 − sf) is above 0; otherwise
+  INCONCLUSIVE. Window profile (0.5–0.9 of depth, 99% intervals): reported, not tested.
+"General" = the same verdict in every measurable model and in at least three models.
+**Secondary (reported, not tested).** S1 over-update (source's value on the untouched feature − bystander) and spill
+reduction (S1 over-update − S2 intrusion); H29a quantities in images, under the alternative question, in boxes and in
+the X family (measurable if O2 accuracy ≥ 0.25 and X2 any-source ≥ 0.40); whole-tile answers; X1d over-update and
+distractor-cell answers with the distractor first vs last (recency); mention only; image dependence (AO); written
+reasoning (descriptive).
+**Kill / narrow.** Fewer than three measurable models for H29a: per-model results only, no general claim. Verdicts
+that differ between measurable models: reported as a model-dependent boundary, not as either general account. H29b
+positive control failing in ≥ 2 models: the paper does not claim a feature-specific (or single) address from P17.
+No re-specification after the data. Analysis `analysis/p17_analysis.py` (registered estimates, `results/p17_report.txt`,
+`results/p17_registered.json`); independent validator `analysis/p17_validate.py` (rebuilds every item and group from
+the seeds; completeness; layer-0 identity; exit status 1 on structural errors).
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
