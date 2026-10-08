@@ -20,14 +20,16 @@ MODEL_IDS = {"qwen2.5-vl-7b": "Qwen/Qwen2.5-VL-7B-Instruct", "qwen2.5-vl-3b": "Q
              "qwen2.5-vl-32b-4bit": "Qwen/Qwen2.5-VL-32B-Instruct",   # *-4bit: NF4 language model, bf16 vision
              "internvl3.5-8b": "OpenGVLab/InternVL3_5-8B-HF", "gemma3-12b": "google/gemma-3-12b-it",
              "gemma3-27b-4bit": "google/gemma-3-27b-it",
-             "ministral3-14b": "mistralai/Ministral-3-14B-Instruct-2512-BF16"}   # P17: a Mistral-lineage model (bf16)
+             "ministral3-14b": "mistralai/Ministral-3-14B-Instruct-2512-BF16",   # P17 candidate (failed its gate)
+             "idefics3-8b": "HuggingFaceM4/Idefics3-8B-Llama3"}   # P17 candidate: Llama-3.1-8B language model (bf16)
 # Hub snapshots used for every result in the paper (the only snapshot of each in the local cache, downloaded on 2 Oct
 # 2026 before any confirmatory run); loading by hash keeps reruns on the same weights, processor and chat template.
 MODEL_REVISIONS = {"qwen2.5-vl-7b": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
                    "qwen2.5-vl-32b-4bit": "7cfb30d71a1f4f49a57592323337a4a4727301da",
                    "internvl3.5-8b": "741a7d03020411e666c6109218ab71e08151ef86",
                    "gemma3-27b-4bit": "005ad3404e59d6023443cb575daa05336842228a",
-                   "ministral3-14b": "3cea74c1ebaf5ce5f5a2553de470e2ceab825142"}   # downloaded 8 Oct 2026, before any P17 data
+                   "ministral3-14b": "3cea74c1ebaf5ce5f5a2553de470e2ceab825142",   # downloaded 8 Oct 2026, before any P17 data
+                   "idefics3-8b": "fddb4ff79181e55a994674777e06cd5456ce3dc3"}   # downloaded 8 Oct 2026, before any of its data
 # modules kept in bf16 when the language model is loaded in 4-bit (vision encoder, projector, output head)
 SKIP_4BIT = {"gemma3": ["vision_tower", "multi_modal_projector", "lm_head"]}
 
@@ -43,7 +45,7 @@ class Scorer:
         self.tok.padding_side = "left"
         family = ("qwen3-vl" if model.startswith("qwen3") else "internvl" if model.startswith("internvl")
                   else "gemma3" if model.startswith("gemma3") else "mistral3" if model.startswith("ministral3")
-                  else "qwen2.5-vl")
+                  else "idefics3" if model.startswith("idefics3") else "qwen2.5-vl")
         quant = None
         if model.endswith("-4bit"):
             from transformers import BitsAndBytesConfig
@@ -59,6 +61,8 @@ class Scorer:
             self.image_pad_id, self.img_tokens, self.proc_kw = self.tok.image_token_id, 256, {"do_pan_and_scan": False}
         elif self.family == "mistral3":   # Pixtral encoder at native size: 28-px tokens (14-px patches, 2x2 merge)
             self.image_pad_id, self.img_tokens, self.proc_kw = self.processor.image_token_id, 324, {}
+        elif self.family == "idefics3":   # one 364-px SigLIP view (image splitting off), pixel shuffle 2: 169 tokens
+            self.image_pad_id, self.img_tokens, self.proc_kw = self.processor.image_token_id, 169, {"do_image_splitting": False}
         else:
             self.image_pad_id, self.img_tokens, self.proc_kw = self.tok.convert_tokens_to_ids("<|image_pad|>"), 324, {}
         self._vis_cache, self._tok_cache = {}, {}
@@ -85,7 +89,7 @@ class Scorer:
 
     def batch_images(self, images):
         """Gemma-3's processor wants one list of images per prompt; the Qwen / InternVL processors take a flat list."""
-        return [[im] for im in images] if self.family == "gemma3" else images
+        return [[im] for im in images] if self.family in ("gemma3", "idefics3") else images
 
     def chat_text(self, prompt, has_image):
         """prompt: the user text, or (lead, text) to place `lead` before the image (P9b); the image comes first otherwise."""

@@ -843,6 +843,19 @@ positive control failing in ≥ 2 models: the paper does not claim a feature-spe
 No re-specification after the data. Analysis `analysis/p17_analysis.py` (registered estimates, `results/p17_report.txt`,
 `results/p17_registered.json`); independent validator `analysis/p17_validate.py` (rebuilds every item and group from
 the seeds; completeness; layer-0 identity; exit status 1 on structural errors).
+**Addendum 29a (Thu 8 Oct 2026, 15:56 IST, committed and pushed before any of its P17 data): an exploratory arm in a
+Llama-lineage model.** After Ministral failed the gate, a second candidate with a language model outside the Qwen and
+Gemma lines was tested with the same frozen gate: Idefics3-8B (`HuggingFaceM4/Idefics3-8B-Llama3`, revision fddb4ff7,
+Llama-3.1-8B language model, bf16; Llama-3.2-11B-Vision was not accessible, HTTP 403). The prefill rule picks
+"Answer:" (median readback option mass 0.996 vs 0.974). Gate (practice grids 0–19, P15 task, labelled text):
+readback 0.994 / 1.000, one whole-tile swap **0.463** (< 0.50: **fail**), one-feature moved feature 0.433, minimum
+median option mass 0.993. For reference, the four paper models' one-swap accuracy on the same task in P15 is 0.535,
+0.546, 0.873 and 0.863. Idefics3 is therefore **not** a confirmatory model. Its P17 run (same design, items, grids,
+sets and scripts; job `109_p17_4_idefics3-8b.sh`) is **exploratory**: it is reported separately, labelled exploratory,
+analysed with the same script and measurability rule, and never counted toward "general". Its image arm is not
+token-aligned (one 364-px view, 169 tokens), which does not affect the behavioural measures. Its interchange uses the
+window layer with the largest positive-control effect (s0) in its own confirmatory rows, a post-hoc choice that is
+labelled as such.
 
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
