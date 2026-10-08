@@ -39,7 +39,7 @@ N_GRIDS = hi - lo + 1
 sc = Scorer(a.model, answer_prefix=a.prefix)
 NL = sc.model.config.text_config.num_hidden_layers
 LAYERS = sorted({round(float(f) * NL) for f in a.fracs.split(",")} | {NL - 1})
-LAYER_MODS = next(m for n, m in sc.model.named_modules() if n.endswith("language_model.layers"))
+LAYER_MODS = next(m for n, m in sc.model.named_modules() if n.endswith(("language_model.layers", "text_model.layers")))
 assert len(LAYER_MODS) == NL
 STYPES = ["s2cs", "s2sc", "s0", "sf"]
 out_path = f"results/{a.model}/p17_interchange_{'smoke' if a.limit else a.tag}.jsonl"

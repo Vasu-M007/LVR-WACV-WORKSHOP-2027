@@ -32,9 +32,11 @@ from collections import defaultdict
 
 import numpy as np
 
-MODELS = ["internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-4bit", "qwen2.5-vl-32b-4bit", "ministral3-14b"]
+MODELS = ["internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-4bit", "qwen2.5-vl-32b-4bit", "ministral3-14b",
+          "idefics3-8b"]   # idefics3-8b: exploratory arm (addendum 29a)
 PRIMARY_LAYER = {"internvl3.5-8b": 25, "qwen2.5-vl-7b": 22, "gemma3-27b-4bit": 37, "qwen2.5-vl-32b-4bit": 51,
-                 "ministral3-14b": None}   # Ministral: set from its practice-grid positive control before registration
+                 "ministral3-14b": None,   # failed its gate (not run)
+                 "idefics3-8b": "pc_max"}   # exploratory (addendum 29a): the window layer with the largest PC, post hoc
 WFRACS = [0.5, 0.6, 0.7, 0.8, 0.9]
 NB = 4000
 
@@ -44,6 +46,7 @@ ap.add_argument("--dry", action="store_true", help="compute everything, print on
 ap.add_argument("--out", default="results/p17_report.txt")
 ap.add_argument("--json", default="results/p17_registered.json")
 ap.add_argument("--ministral_layer", type=int, default=None)
+ap.add_argument("--models", nargs="+", default=None, help="restrict to these models")
 a = ap.parse_args()
 if a.ministral_layer is not None:
     PRIMARY_LAYER["ministral3-14b"] = a.ministral_layer
@@ -142,7 +145,7 @@ def spill(E, rows, feats):
 
 
 report, summary = [], {}
-for model in MODELS:
+for model in (a.models or MODELS):
     path = f"results/{model}/p17_{a.tag}.jsonl"
     if not os.path.exists(path):
         continue
@@ -247,7 +250,9 @@ for model in MODELS:
                                                         else (r["at_b"] - r["at_c"]), key="pair")),
                                          (-1, at("sf", layer, lambda r: 0.0))], alpha))
         L0 = PRIMARY_LAYER[model]
-        res = dict(layer=L0, n_layers=NL, profile=prof)
+        if L0 == "pc_max":
+            L0 = max(Wl, key=lambda l: prof[l]["PC"][0])
+        res = dict(layer=L0, n_layers=NL, profile=prof, exploratory=model == "idefics3-8b")
         if L0 is not None and L0 in prof:
             P = prof[L0]
             pc = EI.run([(1, at("s0", L0, lambda r: r["at_b"])), (-1, at_none(lambda r: r["at_b"]))], 0.05)

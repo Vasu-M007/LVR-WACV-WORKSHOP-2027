@@ -1,0 +1,34 @@
+internvl3.5-8b: behaviour 12240 rows (12240 expected), mismatches 0, low option mass 12
+internvl3.5-8b: written 40 rows, parsed 40, mismatches 0
+internvl3.5-8b: interchange 9840 rows, 36 layers, patched layers [0, 9, 14, 18, 22, 25, 29, 32, 35], mismatches 0, layer-0 changes 0
+qwen2.5-vl-7b: behaviour 12240 rows (12240 expected), mismatches 0, low option mass 12
+qwen2.5-vl-7b: written 40 rows, parsed 31, mismatches 0
+qwen2.5-vl-7b: interchange 9840 rows, 28 layers, patched layers [0, 7, 11, 14, 17, 20, 22, 25, 27], mismatches 0, layer-0 changes 0
+gemma3-27b-4bit: behaviour 12240 rows (12240 expected), mismatches 0, low option mass 8
+gemma3-27b-4bit: written 40 rows, parsed 40, mismatches 0
+gemma3-27b-4bit: interchange 9840 rows, 62 layers, patched layers [0, 16, 25, 31, 37, 43, 50, 56, 61], mismatches 0, layer-0 changes 0
+qwen2.5-vl-32b-4bit: behaviour 12240 rows (12240 expected), mismatches 0, low option mass 0
+qwen2.5-vl-32b-4bit: written 40 rows, parsed 33, mismatches 0
+qwen2.5-vl-32b-4bit: interchange 9840 rows, 64 layers, patched layers [0, 16, 26, 32, 38, 45, 51, 58, 63], mismatches 0, layer-0 changes 0
+warnings (option mass < 0.5): 76
+   internvl3.5-8b grid|L|743|rb|8|color option mass 0.20
+   internvl3.5-8b grid|A|723|2|O2|color option mass 0.46
+   internvl3.5-8b grid|A|727|0|X1d_color_last|color option mass 0.48
+   internvl3.5-8b grid|A|727|0|X1d_shape_last|color option mass 0.43
+   internvl3.5-8b grid|A|727|0|M0|color option mass 0.47
+   internvl3.5-8b grid|A|737|rb|8|shape option mass 0.22
+   internvl3.5-8b grid|AO|739|rb|1|color option mass 0.32
+   internvl3.5-8b grid|AO|749|rb|5|shape option mass 0.44
+   internvl3.5-8b grid|A|751|1|M0|color option mass 0.22
+   internvl3.5-8b grid|A|752|1|O2|color option mass 0.46
+   internvl3.5-8b grid|A|755|0|O2|shape option mass 0.46
+   internvl3.5-8b grid|AO|756|rb|7|color option mass 0.42
+   internvl3.5-8b interchange 727|2|color|sf|35 option mass 0.42
+   internvl3.5-8b interchange 743|0|color|s2sc|35 option mass 0.42
+   internvl3.5-8b interchange 744|0|color|s2cs|35 option mass 0.49
+   internvl3.5-8b interchange 746|2|color|s2sc|32 option mass 0.46
+   internvl3.5-8b interchange 757|1|color|sf|35 option mass 0.49
+   qwen2.5-vl-7b grid|L|737|rb|8|shape option mass 0.41
+   qwen2.5-vl-7b grid|L|743|0|M0|color option mass 0.44
+   qwen2.5-vl-7b grid|L|743|rb|8|color option mass 0.11
+ALL STRUCTURAL CHECKS PASS

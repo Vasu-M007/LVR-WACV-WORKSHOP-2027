@@ -46,6 +46,13 @@ if P16:
         best = max(d["by_layer"].values(), key=lambda v: v["H28a_lk_minus_sf"][0])
         return s2(best["H28a_lk_minus_sf"][0]) + ("" if d["H28a"] else "$^\\times$")
     rows.append(("interchange: address\\reg", [p16(m) for m in MODELS]))
+P17 = json.load(open("results/p17_registered.json")) if os.path.exists("results/p17_registered.json") else None
+if P17:   # amendment 29: one operation gives the colour and the shape different source tiles
+    rows.append(("\\midrule\\multicolumn{5}{l}{\\emph{split sources (grid, text)}}", None))
+    rows.append(("own / other source\\reg", [f"{f2(P17[m]['S2 grid, labelled text']['matched_rate'][0])}/"
+                                            f"{f2(P17[m]['S2 grid, labelled text']['other_rate'][0])}" for m in MODELS]))
+    rows.append(("interchange: own $-$ other\\reg", [s2(P17[m]["interchange"]["E"][0]) for m in MODELS]))
+    rows.append(("whole tile: new combination\\expl", [f2(P17[m]["whole-tile answer after S2: conj"][0]) for m in MODELS]))
 lines = ["\\begin{tabular}{@{}l@{\\hspace{4pt}}cccc@{}}", "\\toprule",
          " & InternVL & 7B & Gemma & 32B \\\\", "\\midrule"]
 for name, vals in rows:
