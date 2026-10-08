@@ -1,0 +1,13 @@
+1. H29b answer space (registered: answer among the target's letters; check: among all offered letters)
+  internvl3.5-8b, layer 25: registered [0.2542, 0.1854, 0.325]; all letters [0.2063, 0.1458, 0.2708]; source-only letter wins in 0.171 of split-source patched rows
+  qwen2.5-vl-7b, layer 22: registered [0.2042, 0.1479, 0.2562]; all letters [0.2042, 0.1479, 0.2562]; source-only letter wins in 0.000 of split-source patched rows
+  gemma3-27b-4bit, layer 37: registered [0.6833, 0.6187, 0.7458]; all letters [0.6833, 0.6187, 0.7458]; source-only letter wins in 0.000 of split-source patched rows
+  qwen2.5-vl-32b-4bit, layer 51: registered [0.4833, 0.4042, 0.5625]; all letters [0.4833, 0.4042, 0.5625]; source-only letter wins in 0.000 of split-source patched rows
+  idefics3-8b (exploratory), layer 16: registered [0.2375, 0.1458, 0.3208]; all letters [0.2417, 0.15, 0.325]; source-only letter wins in 0.000 of split-source patched rows
+2. Written reasoning (registered parse; reasons for unparsed outputs; lenient single-letter parse)
+  internvl3.5-8b: {'attempted': 40, 'parsed': 40, 'correct': 39, 'budget': 0, 'two_letter': 0, 'lenient': 0, 'lenient_correct': 0}
+  qwen2.5-vl-7b: {'attempted': 40, 'parsed': 31, 'correct': 30, 'budget': 0, 'two_letter': 7, 'lenient': 2, 'lenient_correct': 2}
+  gemma3-27b-4bit: {'attempted': 40, 'parsed': 40, 'correct': 40, 'budget': 0, 'two_letter': 0, 'lenient': 0, 'lenient_correct': 0}
+  qwen2.5-vl-32b-4bit: {'attempted': 40, 'parsed': 33, 'correct': 33, 'budget': 0, 'two_letter': 0, 'lenient': 7, 'lenient_correct': 7}
+  idefics3-8b (exploratory): {'attempted': 40, 'parsed': 14, 'correct': 13, 'budget': 0, 'two_letter': 24, 'lenient': 0, 'lenient_correct': 0}
+  four registered models: {'attempted': 160, 'parsed': 144, 'correct': 142, 'budget': 0, 'two_letter': 7, 'lenient': 9, 'lenient_correct': 9}

@@ -110,8 +110,14 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
    image–text gap depends on the text format (not "changes sign in all four").
 7. Over-updates (P15/P16, §6): see §6 below. 8. (P17, §6 last paragraph) Given a separate source for each feature, the
    question carries a separate address for each (interchange, 4/4); behaviour follows the stated source but the other
-   source still intrudes (registered verdict partial, 4/4). "The object is the default grain of the address, not a fixed
-   one." Whole-tile answers: the 7B and Gemma mostly name an original tile (0.81, 0.80), not the new combination. Scope after the review: "in these silent tasks the interventions support
+   source still intrudes (registered verdict partial, 4/4). Wording after the 8 Oct review: "Feature-specific retrieval is
+   available, but one-feature exchanges can redirect retrieval of untouched features; this spill depends on the operation
+   and the query" (one-feature copies spill in InternVL/7B, 0.58/0.90, hardly in Gemma/32B, 0.02/0.03). Do not write
+   "the object is the default grain" or that feature-level rebinding cannot produce the error (only *perfectly
+   selective* feature updating would not). Post-hoc checks (`analysis/p17_sensitivity.py`): InternVL's H29b is +0.21
+   instead of +0.25 when source-only letters may win (others unchanged); written reasoning 142 correct / 144 parsed /
+   160 attempted, no output hit the token limit. Whole-tile answers: the 7B and Gemma mostly name an original tile
+   (0.81, 0.80), not the new combination. Scope after the review: "in these silent tasks the interventions support
    re-addressing"; the paper no longer says the models "do not update" (a changed mapping into unchanged entries is
    itself a state), and it credits Oh & Demberg's address-vs-content heads (their §4.2) as the text precedent.
 

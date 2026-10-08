@@ -1083,9 +1083,34 @@ for m, pr in (("IVL", 39), ("7B", 30), ("GEM", 40), ("32B", 33)):
     flag(f"P17 written correct {m}", pr, P17V[m]["wc"], P17V[m]["wc"] == pr)
 flag("P17 written: other-source answers in total", 1, sum(v["wo"] for v in P17V.values()), sum(v["wo"] for v in P17V.values()) == 1)
 _READ.clear()
-for s in ["$+0.26$ to $+0.84$", "$+0.08$ to $+0.24$", "$+0.20$ to $+0.68$", "(0.07 and 0.13; InternVL 0.44, the 32B 0.58)",
+# post hoc (8 Oct review): H29b with the answer among all offered letters; written-reasoning parse accounting
+def p17_top(m):
+    I = [r for r in _rows(m, "p17_interchange_conf") if not r["stype"].startswith("source") and r.get("layer") == P17_LAYER[m]]
+    d = lambda r: float(r["top"] == r["vals"][r["m"]]) - float(r["top"] == r["vals"][r["o"]])
+    won = np.mean([str(r["top"]).startswith("x:") for r in I if r["stype"] in ("s2cs", "s2sc")])
+    return np.mean([d(r) for r in I if r["stype"] in ("s2cs", "s2sc")]) - np.mean([d(r) for r in I if r["stype"] == "sf"]), won
+
+
+_READ.add("raw")
+_t = {m: p17_top(m) for m in M4}
+check("P17 H29b all letters, InternVL", "+0.21", _t["IVL"][0]); check("P17 H29b registered, InternVL", "+0.25", P17V["IVL"]["E"])
+check("P17 InternVL source-letter wins", "0.17", _t["IVL"][1])
+for m in ("7B", "GEM", "32B"):
+    flag(f"P17 H29b all letters unchanged {m}", round(P17V[m]["E"], 6), round(_t[m][0], 6), abs(_t[m][0] - P17V[m]["E"]) < 1e-9)
+PS17 = summary_json(f"{R}/p17_sensitivity.json")
+check("P17 H29b all letters, InternVL, lower", "+0.15", PS17["internvl3.5-8b"]["all_letters"][1])
+check("P17 H29b all letters, InternVL, upper", "+0.27", PS17["internvl3.5-8b"]["all_letters"][2])
+_W = PS17["written, four registered models"]
+flag("P17 written: 160 attempted, 144 parsed, 142 correct", (160, 144, 142), (_W["attempted"], _W["parsed"], _W["correct"]),
+     (_W["attempted"], _W["parsed"], _W["correct"]) == (160, 144, 142))
+flag("P17 written: no unparsed output reached the token limit", 0, _W["budget"], _W["budget"] == 0)
+flag("P17 written: lenient parse 9 of 9 correct", (9, 9), (_W["lenient"], _W["lenient_correct"]), (_W["lenient"], _W["lenient_correct"]) == (9, 9))
+_READ.clear()
+for s in ["$+0.26$ to $+0.84$", "$+0.08$ to $+0.24$", "$+0.20$ to $+0.68$", "(0.58, 0.90)", "(0.02, 0.03)",
+          "$+0.21$ [$+0.15$, $+0.27$]", "142 of the 144 parsed", "39, 30, 40 and 33 of 40 attempted",
+          "perfectly selective feature updating would not", "this spill depends on",
           "$+0.58$ to $+0.86$", "$+0.11$ to $+0.31$", "$+0.16$ to $+0.74$", "$+0.43$ to $+0.92$", "0.07--0.58", "(0.81, 0.80)",
-          "($+0.58$, $+0.90$)", "($+0.02$, $+0.03$)", "39, 30, 40 and 33 correct of 40", "0.104"]:
+          "($+0.58$, $+0.90$)", "($+0.02$, $+0.03$)", "0.104"]:
     intex(s)
 
 # --------------------------------------------------------------------------------------------- text snippets

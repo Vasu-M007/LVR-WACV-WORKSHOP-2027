@@ -58,7 +58,7 @@ contribute an \emph{address} into the original state: copied to an item on anoth
 makes it answer from the source's answer cell, not with the source's colour (labelled text, four models); a stale answer is the read-out with the default address. The address predicts an opposite error: told to exchange one feature of two objects, all four models often report the partner's value for the unmoved
 feature (0.40--0.58 in text grids; also in box texts and photos), though they say it did not change. Hiding the
 partner's entry removes this \emph{over-update}, and the question carries the partner's address. Given a separate
-source for each feature, the question carries an address for each: the object is a default grain, not a fixed one. Confirmatory tests were fixed in a time-stamped internal log beforehand.
+source for each feature, the question carries an address for each; the spill depends on the operation. Confirmatory tests were fixed in a time-stamped internal log beforehand.
 \end{abstract}
 
 % ======================================================================================================================
@@ -110,7 +110,7 @@ traced updates in four VLMs, and shows that the image--text gap depends on the t
 \item Retrieval-time re-addressing~\cite{oh2026rebinding} extended to images and to failures: the answer is read from
 the original state, text or image patches, at an address that the question computes from the operations; interchange
 shows the address, its timing, and that stale answers are its default.
-\item An error that reading through a cell address predicts and feature-level re-binding does not, confirmed in four
+\item An error that reading through a cell address predicts and perfectly selective feature updating would not, confirmed in four
 models and three tasks: exchanging one feature moves the partner's other feature too (over-update), although static
 read-out and the stated rule are correct; it rides on the same address as stale answers, which is chosen per feature
 when each feature is given its own source.
@@ -139,7 +139,7 @@ bind through content-independent position IDs~\cite{assouel2025visual}, and atta
 words~\cite{kang2026linear}. In static multi-object scenes VLMs misbind features~\cite{campbell2024binding}, often
 copying an attribute from another instance~\cite{xu2026instabind}, and serial pointing removes such
 errors~\cite{haputhanthri2026point}. These accounts concern static scenes or entities with one attribute, so they do not
-fix the grain of an update: re-binding the changed feature predicts that the others stay; re-pointing to another
+fix the grain of an update: perfectly selective re-binding of the changed feature predicts that the others stay; re-pointing to another
 entity, that they follow, as features follow an object file~\cite{kahneman1992objectfiles}.
 
 \paragraph{How VLMs read the image.} Image information reaches the answer through text tokens~\cite{zhang2025crossmodal,kaduri2025whats}
@@ -335,8 +335,8 @@ another grid, after a different swap. If the question carries content, the targe
 it carries the code, with the source's letter or the code at the same place in the list; if it carries an address, with
 its \emph{own} colour in the cell the source answered from.
 
-The answers follow the address in the labelled-text arm of all three models, the registered test of generality, and
-of the 32B, tested in a further registered amendment (\cref{fig:address}a, \cref{tab:address}). In a window after the
+The answers follow the address in the labelled-text arms of all four models\reg\ (\cref{fig:address}a,
+\cref{tab:address}). In a window after the
 steps have been read and before the answer is formed, the patch moves answers to the address ($+0.13$ to $+0.78$ with
 codes in text, $+0.23$ in InternVL with images; \cref{tab:address}). In these arms the source's colour and the code's place in
 the list do not transfer ($\le 0.03$), and at the first layer where the address passes, a source that asks the same cell
@@ -344,9 +344,8 @@ on another grid changes accuracy by at most 0.02. After the window the question 
 the code letter ($+0.70$ to $+0.94$ at 0.9 depth): the code is bound late, as in multiple-choice
 answering~\cite{wong2026decide}. With images the question can also carry the colour itself: in Gemma the address and
 the source's colour transfer about equally ($+0.15$ and $+0.22$ at 0.6 depth, $+0.17$ each at 0.7), and in the 7B, whose
-1-swap image accuracy is only 0.22, the colour transfers more than the address ($+0.18$ vs.\ $-0.10$ at 0.8 depth), although
-among sources that answered correctly the address leads ($+0.17$ vs.\ $+0.10$)\expl; both image arms fail the registered
-test. With colour words the order is \emph{where} before
+1-swap image accuracy is only 0.22, the colour transfers more than the address ($+0.18$ vs.\ $-0.10$ at 0.8 depth); both image arms fail the
+registered test. With colour words the order is \emph{where} before
 \emph{what} (\cref{fig:address}b, \cref{tab:address})\reg: the question carries the address first and the source's
 colour after it (InternVL from 0.8 depth, the 7B at 0.9). The address
 also crosses formats with colour words (both directions, both models tested), but with codes only from image to text
@@ -452,17 +451,20 @@ at least half as often as the moved feature is updated) holds for boxes in all f
 (supplement): the over-update is general, its size is not.
 
 \paragraph{One address per object, or one per feature?} So far the untouched feature never had a source of its own, so
-one address per object and an address chosen per feature, with the object as a default, predict the same answers. A
+one address per object and a per-feature address that spills to the object predict the same answers. A
 registered test separates them\reg: one operation gives a tile the colour of a second tile and the shape of a
-third (clause order counterbalanced; fresh grids). A single address must take one feature from the wrong tile. In all four models each
+third (clause order counterbalanced; fresh grids). In all four models each
 feature comes mostly from its own source (its source minus the other, $+0.26$ to $+0.84$ in labelled text; images and box texts
 agree), yet the other source still intrudes ($+0.08$ to $+0.24$ above bystanders), more often when its clause comes last: the
-registered verdict is \emph{partial} in all four. Interchange places the choice in the question\reg: copied into a
-target on another grid, the question state of such an item moves the target's answer to its own value in the tile
-stated for the asked feature more than in the other tile ($+0.20$ to $+0.68$ over a control source, at the P16 layer),
-so questions about the colour and the shape of one tile carry different addresses. Asked for the whole tile, the 7B and Gemma
-mostly name an original tile, not the new combination (0.07 and 0.13; InternVL 0.44, the 32B 0.58)\expl. The object
-is the default grain of the address, not a fixed one.
+registered verdict is \emph{partial} in all four. Interchange places the choice in the question\reg: the question state of such an
+item moves a target on another grid to its own value in the tile stated for the asked feature more than in the other
+($+0.20$ to $+0.68$ over a control source, P16 layer), so colour and shape questions about one tile carry different
+addresses. Asked for the whole tile, the 7B and Gemma
+mostly name an original tile, not the new combination (\cref{tab:over})\expl. Feature-specific retrieval
+is thus available, but one-feature exchanges can redirect retrieval of untouched features, and this spill depends on
+the operation and the query: after a one-feature \emph{copy}, which also leaves the other feature without a source,
+InternVL and the 7B carry the source's other feature (0.58, 0.90) but Gemma and the 32B hardly do (0.02, 0.03), and the
+question's wording changes the intrusion in two models (supplement).
 
 % ======================================================================================================================
 \section{Discussion and limitations}
@@ -471,13 +473,13 @@ is the default grain of the address, not a fixed one.
 \paragraph{What this means for latent visual reasoning.} In these silent tasks, the interventions support a retrieval
 strategy: the question turns the operations into an address, and the answer is fetched through it from the
 \emph{original} entries, text lines or image patches alike. Two opposite errors follow: when the operations fail to
-redirect the address, the original value is returned (stale, an under-update); when an operation moves only one feature,
+redirect the address, the original value is returned (stale); when an operation moves only one feature,
 redirecting the address brings the partner's other features too (an over-update). The update changes which original entry is
-read, by default the whole object, although the models read the static state correctly and state the rule; when the
-instruction names a source for each feature, the question addresses each feature separately. This does not show that no updated state exists: a changed mapping into unchanged entries is itself a state,
-and re-addressing is such a mapping, formed at the question, by default at the grain of objects. Latent visual workspaces can
+read: a one-feature exchange often moves the whole object, although the models read the static state correctly and
+state the rule, while a source named for each feature is retrieved feature by feature. This does not show that no updated state exists: a changed mapping into unchanged entries is itself a state,
+and re-addressing is such a mapping, formed at the question, for objects or for single features. Latent visual workspaces can
 be tested the same way: does the answer survive hiding the original entries, and does the question carry content or an
-address, per feature or per object? Text format alone can flip image-versus-text comparisons.
+address, per feature or per object?
 
 \paragraph{Limitations.} Synthetic tasks (grids of colours, shapes or cropped photographs in fixed tiles; box and
 people texts), as is standard in this literature~\cite{prakash2024finetuning,tang2026track,oh2026rebinding}. Three of
@@ -497,7 +499,7 @@ competence gate fixed in advance (supplement). We make no circuit claim.
 
 In our silent tracking tasks, VLMs track state by re-addressing the original state: the question turns the operations
 into an address of an original cell, and the answer is read through it, image patches included. A stale answer is the
-read-out with the queried cell's own address; an over-update, with the whole address moved for a change of one feature,
+read-out with the queried cell's own address; an over-update, with the address moved to the partner for a change of one feature,
 although a source stated for each feature gives an address per feature.
 Evaluations of latent visual reasoning should check where updates live and what they move, and image--text
 comparisons should control the text format.

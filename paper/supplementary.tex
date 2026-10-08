@@ -302,7 +302,8 @@ $\tfrac12$--$0.9$, the Bonferroni correction (99\% intervals) and the decision r
 Controls: at $\ell=0$ the patch replaces identical embeddings and changed no answer in any arm; a source asking the same
 cell with the same swap on another grid leaves accuracy unchanged in the window; at the last layer every arm's answers
 follow the source (positive control). \Cref{tab:s-p12} gives the registered outcomes and \cref{fig:s-p12colour} the
-colour-word profiles.
+colour-word profiles. In the 7B's image arm, where the colour transfers more than the address, the address leads among
+sources that answered correctly ($+0.17$ vs.\ $+0.10$)\expl.
 
 \begin{table*}[t]
   \centering\footnotesize
@@ -492,7 +493,10 @@ answers to $b$. \Cref{tab:s-p17} gives every registered estimate. \emph{Results.
 $+0.84$), the other source intrudes ($+0.08$ to $+0.24$ above bystanders; Gemma's upper bound, 0.104, just exceeds the
 registered 0.10), and the feature named last is answered better ($+0.11$ to $+0.31$): H29a is \emph{partial} in all four
 models, and the single-address criterion (stated $-$ other within $\pm 0.10$) fails in all four. H29b passes in all four
-(per-feature address; positive control $+0.58$ to $+0.86$; layer 0 changes no answer). A one-feature copy, which gives
+(per-feature address; positive control $+0.58$ to $+0.86$; layer 0 changes no answer). Its registered estimator takes
+the target's answer among the target's own letters; when a letter that only the source's code book offers may also
+win, InternVL's estimate is $+0.21$ [$+0.15$, $+0.27$] instead of $+0.25$ (such a letter wins in 0.17 of its patched
+split-source answers), and the other three models are unchanged (post hoc). A one-feature copy, which gives
 the other feature no source, carries the source's other feature in InternVL and the 7B ($+0.58$, $+0.90$) but hardly in
 Gemma and the 32B ($+0.02$, $+0.03$), whereas one-feature exchanges (P15) do so in all four. Images and box texts agree
 (stated $-$ other $+0.16$ to $+0.74$ and $+0.43$ to $+0.92$); the two-exchange version is measurable in Gemma and the 32B
@@ -500,12 +504,14 @@ Gemma and the 32B ($+0.02$, $+0.03$), whereas one-feature exchanges (P15) do so 
 stated $-$ other in the 7B and the 32B ($+0.07$, $+0.39$), not in InternVL or Gemma. Whole-tile answers name the new
 combination 0.07--0.58 of the time; the 7B and Gemma mostly name an original tile (0.81, 0.80). Distractor cells are
 rarely answered (at most 0.09 in text, also when their swap comes last), and mention only gives no source answers in
-text: the intrusion is not recency of mention alone. With written reasoning, all but two parsed answers are correct and
-one comes from the other source (39, 30, 40 and 33 correct of 40; the 7B and the 32B leave 9 and 7 answers unparsed
-within 600 tokens). \emph{Exploratory} (addendum 29a): Idefics3-8B, whose Llama-3.1 language model is outside the Qwen and
+text: the intrusion is not recency of mention alone. With written reasoning, 142 of the 144 parsed answers are correct
+(39, 30, 40 and 33 of 40 attempted per model; 160 in all) and one comes from the other source. No unparsed output
+reached the 600-token limit: the 32B's seven give the letter as \pt{\textbackslash boxed\{\}}, two of the 7B's nine give it in bold
+or after ``Final answer'', and seven give two letters (the colour and the shape code together); a lenient parse of the
+nine single letters finds all nine correct (post hoc; the registered parse is kept). \emph{Exploratory} (addendum 29a): Idefics3-8B, whose Llama-3.1 language model is outside the Qwen and
 Gemma lines and which failed the competence gate, shows both patterns in labelled text (stated $-$ other $+0.50$,
 intrusion $+0.16$, partial; interchange $+0.24$ at half depth, the layer with the largest positive control, chosen post
-hoc); its image arm is not measurable (readback 0.59), and its written answers mostly do not parse (14 of 40).
+hoc); its image arm is not measurable (readback 0.59), and its written answers mostly give two letters (24 of 26 unparsed; 14 of 40 parsed).
 
 \begin{table*}[t]
   \centering\scriptsize
