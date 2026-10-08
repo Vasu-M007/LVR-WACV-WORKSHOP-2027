@@ -1,0 +1,728 @@
+{
+ "idefics3-8b": {
+  "S2 grid, labelled text": {
+   "n": 480,
+   "readback": [
+    0.9972,
+    0.9931,
+    1.0
+   ],
+   "any_source": [
+    0.8542,
+    0.8167,
+    0.8896
+   ],
+   "delta": [
+    0.4958,
+    0.4146,
+    0.5771
+   ],
+   "intrusion": [
+    0.1597,
+    0.1181,
+    0.2014
+   ],
+   "order_effect": [
+    0.2083,
+    0.15,
+    0.2583
+   ],
+   "matched_rate": [
+    0.675,
+    0.6229,
+    0.7208
+   ],
+   "other_rate": [
+    0.1792,
+    0.1396,
+    0.2188
+   ],
+   "measurable": true,
+   "verdict": "PARTIAL",
+   "label": "S2 grid, labelled text"
+  },
+  "S1 over-update, grid, labelled text": [
+   [
+    0.9857,
+    0.9619,
+    1.0
+   ],
+   [
+    0.9667,
+    0.9417,
+    0.9875
+   ]
+  ],
+  "spill reduction (S1 over-update - S2 intrusion), grid, labelled text": [
+   0.826,
+   0.783,
+   0.867
+  ],
+  "O2 accuracy, grid, labelled text": [
+   0.075,
+   0.0375,
+   0.1167
+  ],
+  "X2 grid, labelled text": {
+   "n": 480,
+   "readback": [
+    0.9972,
+    0.9931,
+    1.0
+   ],
+   "any_source": [
+    0.3208,
+    0.2562,
+    0.3875
+   ],
+   "delta": [
+    0.0625,
+    0.0146,
+    0.1104
+   ],
+   "intrusion": [
+    0.1128,
+    0.0816,
+    0.1483
+   ],
+   "order_effect": [
+    -0.1417,
+    -0.2042,
+    -0.0833
+   ],
+   "matched_rate": [
+    0.1917,
+    0.1479,
+    0.2396
+   ],
+   "other_rate": [
+    0.1292,
+    0.1,
+    0.1625
+   ],
+   "measurable": false,
+   "verdict": "NOT MEASURABLE (O2 < 0.25)",
+   "label": "X2 grid, labelled text"
+  },
+  "X1d over-update, distractor first, grid, labelled text": [
+   0.1042,
+   0.0667,
+   0.1458
+  ],
+  "X1d distractor-cell answers, distractor first, grid, labelled text": [
+   0.0271,
+   0.0083,
+   0.0521
+  ],
+  "X1d over-update, distractor last, grid, labelled text": [
+   0.2833,
+   0.2125,
+   0.3542
+  ],
+  "X1d distractor-cell answers, distractor last, grid, labelled text": [
+   0.0187,
+   0.0042,
+   0.0354
+  ],
+  "mention only: b or c answers, grid, labelled text": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "S2 grid, image": {
+   "n": 480,
+   "readback": [
+    0.5889,
+    0.5542,
+    0.6236
+   ],
+   "any_source": [
+    0.4625,
+    0.4125,
+    0.5104
+   ],
+   "delta": [
+    0.1333,
+    0.0771,
+    0.1854
+   ],
+   "intrusion": [
+    0.0965,
+    0.059,
+    0.1351
+   ],
+   "order_effect": [
+    -0.0375,
+    -0.0875,
+    0.0083
+   ],
+   "matched_rate": [
+    0.2979,
+    0.2604,
+    0.3355
+   ],
+   "other_rate": [
+    0.1646,
+    0.1313,
+    0.1979
+   ],
+   "measurable": false,
+   "verdict": "NOT MEASURABLE",
+   "label": "S2 grid, image"
+  },
+  "S1 over-update, grid, image": [
+   [
+    0.3,
+    0.2161,
+    0.3845
+   ],
+   [
+    0.4042,
+    0.3333,
+    0.475
+   ]
+  ],
+  "spill reduction (S1 over-update - S2 intrusion), grid, image": [
+   0.2035,
+   0.1113,
+   0.2962
+  ],
+  "O2 accuracy, grid, image": [
+   0.1583,
+   0.1042,
+   0.2125
+  ],
+  "X2 grid, image": {
+   "n": 480,
+   "readback": [
+    0.5889,
+    0.5542,
+    0.6236
+   ],
+   "any_source": [
+    0.3292,
+    0.2708,
+    0.3875
+   ],
+   "delta": [
+    0.0292,
+    -0.0083,
+    0.0708
+   ],
+   "intrusion": [
+    0.0878,
+    0.0528,
+    0.124
+   ],
+   "order_effect": [
+    -0.0583,
+    -0.1167,
+    -0.0042
+   ],
+   "matched_rate": [
+    0.1792,
+    0.1437,
+    0.2167
+   ],
+   "other_rate": [
+    0.15,
+    0.1167,
+    0.1833
+   ],
+   "measurable": false,
+   "verdict": "NOT MEASURABLE (O2 < 0.25)",
+   "label": "X2 grid, image"
+  },
+  "X1d over-update, distractor first, grid, image": [
+   0.125,
+   0.0792,
+   0.175
+  ],
+  "X1d distractor-cell answers, distractor first, grid, image": [
+   0.1208,
+   0.0833,
+   0.1625
+  ],
+  "X1d over-update, distractor last, grid, image": [
+   0.1792,
+   0.125,
+   0.2375
+  ],
+  "X1d distractor-cell answers, distractor last, grid, image": [
+   0.1292,
+   0.0938,
+   0.1667
+  ],
+  "mention only: b or c answers, grid, image": [
+   0.1875,
+   0.125,
+   0.2542
+  ],
+  "S2 grid, text, alternative question": {
+   "n": 480,
+   "readback": [
+    0.9972,
+    0.9931,
+    1.0
+   ],
+   "any_source": [
+    0.8333,
+    0.7854,
+    0.8771
+   ],
+   "delta": [
+    0.2792,
+    0.2167,
+    0.3438
+   ],
+   "intrusion": [
+    0.2549,
+    0.2125,
+    0.2951
+   ],
+   "order_effect": [
+    0.1292,
+    0.0583,
+    0.2
+   ],
+   "matched_rate": [
+    0.5563,
+    0.5146,
+    0.5979
+   ],
+   "other_rate": [
+    0.2771,
+    0.2396,
+    0.3146
+   ],
+   "measurable": true,
+   "verdict": "PARTIAL",
+   "label": "S2 grid, text, alternative question"
+  },
+  "image dependence: readback follows the image shown (AO)": [
+   0.5931,
+   0.5597,
+   0.6264
+  ],
+  "whole-tile answer after S0: conj": [
+   0.0167,
+   0.0,
+   0.0417
+  ],
+  "whole-tile answer after S0: b": [
+   0.9333,
+   0.875,
+   0.975
+  ],
+  "whole-tile answer after S0: c": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "whole-tile answer after S0: rev": [
+   0.0417,
+   0.0083,
+   0.0917
+  ],
+  "whole-tile answer after S0: q": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "whole-tile answer after S0: d": [
+   0.0083,
+   0.0,
+   0.025
+  ],
+  "whole-tile answer after S2: conj": [
+   0.3042,
+   0.2458,
+   0.3667
+  ],
+  "whole-tile answer after S2: b": [
+   0.1833,
+   0.1208,
+   0.2458
+  ],
+  "whole-tile answer after S2: c": [
+   0.2583,
+   0.1917,
+   0.3333
+  ],
+  "whole-tile answer after S2: rev": [
+   0.2375,
+   0.1875,
+   0.2875
+  ],
+  "whole-tile answer after S2: q": [
+   0.0083,
+   0.0,
+   0.0208
+  ],
+  "whole-tile answer after S2: d": [
+   0.0083,
+   0.0,
+   0.025
+  ],
+  "whole-tile answer after X2: conj": [
+   0.0458,
+   0.0167,
+   0.0792
+  ],
+  "whole-tile answer after X2: b": [
+   0.1417,
+   0.1,
+   0.1875
+  ],
+  "whole-tile answer after X2: c": [
+   0.1625,
+   0.1167,
+   0.2083
+  ],
+  "whole-tile answer after X2: rev": [
+   0.0667,
+   0.0375,
+   0.1
+  ],
+  "whole-tile answer after X2: q": [
+   0.5708,
+   0.5042,
+   0.6375
+  ],
+  "whole-tile answer after X2: d": [
+   0.0125,
+   0.0,
+   0.0292
+  ],
+  "whole-tile answer after O2: conj": [
+   0.05,
+   0.0083,
+   0.1
+  ],
+  "whole-tile answer after O2: b": [
+   0.325,
+   0.2417,
+   0.4167
+  ],
+  "whole-tile answer after O2: c": [
+   0.075,
+   0.0333,
+   0.1167
+  ],
+  "whole-tile answer after O2: rev": [
+   0.0417,
+   0.0083,
+   0.075
+  ],
+  "whole-tile answer after O2: q": [
+   0.475,
+   0.3917,
+   0.5583
+  ],
+  "whole-tile answer after O2: d": [
+   0.0333,
+   0.0083,
+   0.0667
+  ],
+  "whole-tile answer after S2cs: c tile - b tile": [
+   0.0083,
+   -0.1333,
+   0.15
+  ],
+  "whole-tile answer after S2sc: c tile - b tile": [
+   0.1417,
+   0.0167,
+   0.2667
+  ],
+  "whole-tile answer after X2cs: c tile - b tile": [
+   -0.1167,
+   -0.2167,
+   -0.0167
+  ],
+  "whole-tile answer after X2sc: c tile - b tile": [
+   0.1583,
+   0.075,
+   0.2417
+  ],
+  "S2 boxes, text": {
+   "n": 480,
+   "readback": [
+    0.9833,
+    0.975,
+    0.9906
+   ],
+   "any_source": [
+    0.8896,
+    0.8542,
+    0.9229
+   ],
+   "delta": [
+    0.6021,
+    0.5375,
+    0.6667
+   ],
+   "intrusion": [
+    0.1375,
+    0.1083,
+    0.1688
+   ],
+   "order_effect": [
+    0.0417,
+    -0.0167,
+    0.1
+   ],
+   "matched_rate": [
+    0.7458,
+    0.7021,
+    0.7875
+   ],
+   "other_rate": [
+    0.1437,
+    0.1146,
+    0.175
+   ],
+   "measurable": true,
+   "verdict": "PARTIAL",
+   "label": "S2 boxes, text"
+  },
+  "S1 over-update, boxes, text": [
+   0.7583,
+   0.7125,
+   0.8042
+  ],
+  "S0 accuracy, boxes, text": [
+   0.875,
+   0.8333,
+   0.9125
+  ],
+  "written: n, parsed, correct, matched, other": [
+   40,
+   14,
+   13,
+   13,
+   1
+  ],
+  "interchange": {
+   "layer": 16,
+   "n_layers": 32,
+   "profile": {
+    "0": {
+     "PC": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "E": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "any": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "last_minus_first": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "8": {
+     "PC": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "E": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "any": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "last_minus_first": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "13": {
+     "PC": [
+      0.1542,
+      0.1083,
+      0.2042
+     ],
+     "E": [
+      0.0396,
+      0.0083,
+      0.075
+     ],
+     "any": [
+      0.1396,
+      0.1042,
+      0.175
+     ],
+     "last_minus_first": [
+      -0.0854,
+      -0.1104,
+      -0.0604
+     ]
+    },
+    "16": {
+     "PC": [
+      0.825,
+      0.7417,
+      0.9
+     ],
+     "E": [
+      0.2375,
+      0.1187,
+      0.3438
+     ],
+     "any": [
+      0.6417,
+      0.5812,
+      0.6979
+     ],
+     "last_minus_first": [
+      0.0917,
+      0.0187,
+      0.1646
+     ]
+    },
+    "19": {
+     "PC": [
+      0.3458,
+      0.2875,
+      0.4042
+     ],
+     "E": [
+      0.0938,
+      0.0083,
+      0.1771
+     ],
+     "any": [
+      0.2146,
+      0.1,
+      0.3354
+     ],
+     "last_minus_first": [
+      0.0021,
+      -0.0396,
+      0.0396
+     ]
+    },
+    "22": {
+     "PC": [
+      0.3792,
+      0.3,
+      0.4625
+     ],
+     "E": [
+      0.0625,
+      -0.0229,
+      0.1479
+     ],
+     "any": [
+      0.2083,
+      0.1021,
+      0.3167
+     ],
+     "last_minus_first": [
+      0.0,
+      -0.0354,
+      0.0354
+     ]
+    },
+    "26": {
+     "PC": [
+      0.2292,
+      0.1542,
+      0.3084
+     ],
+     "E": [
+      0.0813,
+      -0.0062,
+      0.1771
+     ],
+     "any": [
+      0.0354,
+      -0.0771,
+      0.1542
+     ],
+     "last_minus_first": [
+      -0.0104,
+      -0.0375,
+      0.0146
+     ]
+    },
+    "29": {
+     "PC": [
+      0.2333,
+      0.1625,
+      0.3084
+     ],
+     "E": [
+      0.0563,
+      -0.0146,
+      0.1354
+     ],
+     "any": [
+      0.0229,
+      -0.0875,
+      0.1354
+     ],
+     "last_minus_first": [
+      -0.0187,
+      -0.0479,
+      0.0083
+     ]
+    },
+    "31": {
+     "PC": [
+      0.1,
+      0.0625,
+      0.1417
+     ],
+     "E": [
+      0.0188,
+      -0.0188,
+      0.0583
+     ],
+     "any": [
+      -0.0896,
+      -0.1479,
+      -0.0292
+     ],
+     "last_minus_first": [
+      0.0021,
+      -0.0146,
+      0.0208
+     ]
+    }
+   },
+   "exploratory": true,
+   "PC": [
+    0.825,
+    0.7667,
+    0.8833
+   ],
+   "E": [
+    0.2375,
+    0.1458,
+    0.3208
+   ],
+   "any_source": [
+    0.6417,
+    0.5958,
+    0.6854
+   ],
+   "verdict": "FEATURE-SPECIFIC ADDRESS",
+   "layer0_changes": 0
+  }
+ }
+}

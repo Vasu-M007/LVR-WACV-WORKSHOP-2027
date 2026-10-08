@@ -1000,7 +1000,93 @@ check("pair resampling: lowest H28a lower bound at the reported layers", "+0.16"
 _READ.clear()
 # committed result rows (supplement: 2.05 million scored forward passes)
 _files = [f for f in subprocess.check_output(["git", "ls-files", "results"]).decode().split() if f.endswith(".jsonl")]
-check("committed result rows (millions)", "2.05", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
+check("committed result rows (millions)", "2.18", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
+
+# --------------------------------------------------------------------------------------------- P17 split sources
+# Recomputed from the raw rows (results/<model>/p17_conf*.jsonl), independently of analysis/p17_analysis.py.
+P17_LAYER = {"IVL": 25, "7B": 22, "GEM": 37, "32B": 51}
+
+
+def p17(m):
+    _READ.add("raw")
+    rows = _rows(m, "p17_conf")
+    S2 = [r for r in rows if r["task"] == "grid" and r["cond"] == "L" and r["family"] == "S2"]
+    st = lambda r: r["vals"][r["b"] if r["feat"] == "color" else r["c"]]
+    ot = lambda r: r["vals"][r["c"] if r["feat"] == "color" else r["b"]]
+    by = lambda r: np.mean([r["pred"] == r["vals"][k] for k in range(9) if k not in (r["q"], r["b"], r["c"])])
+    stated, other = np.mean([r["pred"] == st(r) for r in S2]), np.mean([r["pred"] == ot(r) for r in S2])
+    intr = np.mean([(r["pred"] == ot(r)) - by(r) for r in S2])
+    S1 = [r for r in rows if r["task"] == "grid" and r["cond"] == "L" and r["family"] == "S1"
+          and r["feat"] != {"S1c": "color", "S1s": "shape"}[r["seq"]]]
+    s1 = np.mean([(r["pred"] == r["vals"][r["b"]]) - np.mean([r["pred"] == r["vals"][k] for k in range(9) if k not in (r["q"], r["b"])])
+                  for r in S1])
+    LJ = [r for r in rows if r["cond"] == "LJ" and r["family"] == "S2"]
+    tile = {k: np.mean([r["pred"] == k for r in LJ]) for k in ("conj", "b", "c", "rev")}
+    bxs = [r for r in rows if r["task"] == "boxes" and r["family"] == "S2"]
+    stb = lambda r: r["vals"][r["b"] if r["feat"] == "color" else r["c"]]
+    otb = lambda r: r["vals"][r["c"] if r["feat"] == "color" else r["b"]]
+    box_delta = np.mean([(r["pred"] == stb(r)) - (r["pred"] == otb(r)) for r in bxs])
+    A2 = [r for r in rows if r["task"] == "grid" and r["cond"] == "A" and r["family"] == "S2"]
+    img_delta = np.mean([(r["pred"] == st(r)) - (r["pred"] == ot(r)) for r in A2])
+    W = _rows(m, "p17_conf_written")
+    wc, wo = sum(r["correct"] for r in W), sum(r["pred"] == ot(r) for r in W)
+    I = [r for r in _rows(m, "p17_interchange_conf") if not r["stype"].startswith("source")]
+    L = P17_LAYER[m]
+    at = lambda r, k: r["pred"] == r["vals"][r[k]]
+    none = {(r["grid"], r["t"], r["feat"]): r for r in I if r["stype"] == "none"}
+    s2 = [at(r, "m") - at(r, "o") for r in I if r["stype"] in ("s2cs", "s2sc") and r["layer"] == L]
+    sf = [at(r, "m") - at(r, "o") for r in I if r["stype"] == "sf" and r["layer"] == L]
+    E = np.mean(s2) - np.mean(sf)
+    PC = np.mean([at(r, "b") for r in I if r["stype"] == "s0" and r["layer"] == L]) - np.mean([at(r, "b") for r in none.values()])
+    return dict(stated=stated, other=other, delta=stated - other, intr=intr, s1=s1, tile=tile, box_delta=box_delta,
+                img_delta=img_delta, wc=wc, wo=wo, E=E, PC=PC)
+
+
+P17V = {m: p17(m) for m in M4}
+P17J = summary_json(f"{R}/p17_registered.json")
+for m in M4:   # the registered summary must equal the raw-row recomputation (point estimates)
+    j = P17J[MOD[m]]
+    flag(f"P17 {m}: delta equals registered summary", round(P17V[m]["delta"], 4), j["S2 grid, labelled text"]["delta"][0],
+         abs(P17V[m]["delta"] - j["S2 grid, labelled text"]["delta"][0]) < 1e-4)
+    flag(f"P17 {m}: intrusion equals registered summary", round(P17V[m]["intr"], 4), j["S2 grid, labelled text"]["intrusion"][0],
+         abs(P17V[m]["intr"] - j["S2 grid, labelled text"]["intrusion"][0]) < 1e-4)
+    flag(f"P17 {m}: interchange E equals registered summary", round(P17V[m]["E"], 4), j["interchange"]["E"][0],
+         abs(P17V[m]["E"] - j["interchange"]["E"][0]) < 1e-4)
+    flag(f"P17 {m}: H29a verdict PARTIAL", "PARTIAL", j["S2 grid, labelled text"]["verdict"], j["S2 grid, labelled text"]["verdict"] == "PARTIAL")
+    flag(f"P17 {m}: H29b verdict feature-specific", "FEATURE-SPECIFIC ADDRESS", j["interchange"]["verdict"],
+         j["interchange"]["verdict"] == "FEATURE-SPECIFIC ADDRESS")
+_READ.clear()
+
+f2v = lambda x: f"{x:.2f}".replace("0.", ".", 1)
+T3 = table_rows("paper/table_p15.tex")
+for i, m in enumerate(M4):   # Table 3, split-source rows, parsed from the .tex
+    st, ot = T3["own / other\\reg"][i].split("/")
+    check(f"Table 3 own {m}", "0" + st, P17V[m]["stated"]); check(f"Table 3 other {m}", "0" + ot, P17V[m]["other"])
+    check(f"Table 3 interchange {m}", T3["interchange\\reg"][i].replace("+.", "+0."), P17V[m]["E"])
+    check(f"Table 3 new whole tile {m}", "0" + T3["new whole tile\\expl"][i], P17V[m]["tile"]["conj"])
+check("P17 stated-other min", "+0.26", min(v["delta"] for v in P17V.values())); check("P17 stated-other max", "+0.84", max(v["delta"] for v in P17V.values()))
+check("P17 intrusion min", "+0.08", min(v["intr"] for v in P17V.values())); check("P17 intrusion max", "+0.24", max(v["intr"] for v in P17V.values()))
+check("P17 interchange min", "+0.20", min(v["E"] for v in P17V.values())); check("P17 interchange max", "+0.68", max(v["E"] for v in P17V.values()))
+check("P17 PC min", "+0.58", min(v["PC"] for v in P17V.values())); check("P17 PC max", "+0.86", max(v["PC"] for v in P17V.values()))
+check("P17 whole tile 7B", "0.07", P17V["7B"]["tile"]["conj"]); check("P17 whole tile Gemma", "0.13", P17V["GEM"]["tile"]["conj"])
+check("P17 whole tile InternVL", "0.44", P17V["IVL"]["tile"]["conj"]); check("P17 whole tile 32B", "0.58", P17V["32B"]["tile"]["conj"])
+for m, pr in (("7B", "0.81"), ("GEM", "0.80")):
+    t = P17V[m]["tile"]
+    _READ.add("raw")
+    orig = np.mean([r["pred"] in ("q", "b", "c", "d") for r in _rows(m, "p17_conf") if r["cond"] == "LJ" and r["family"] == "S2"])
+    check(f"P17 whole tile original {m}", pr, orig)
+for m, pr in (("IVL", "+0.58"), ("7B", "+0.90"), ("GEM", "+0.02"), ("32B", "+0.03")):
+    check(f"P17 one-feature copy over-update {m}", pr, P17V[m]["s1"])
+check("P17 images min", "+0.16", min(v["img_delta"] for v in P17V.values())); check("P17 images max", "+0.74", max(v["img_delta"] for v in P17V.values()))
+check("P17 boxes min", "+0.43", min(v["box_delta"] for v in P17V.values())); check("P17 boxes max", "+0.92", max(v["box_delta"] for v in P17V.values()))
+for m, pr in (("IVL", 39), ("7B", 30), ("GEM", 40), ("32B", 33)):
+    flag(f"P17 written correct {m}", pr, P17V[m]["wc"], P17V[m]["wc"] == pr)
+flag("P17 written: other-source answers in total", 1, sum(v["wo"] for v in P17V.values()), sum(v["wo"] for v in P17V.values()) == 1)
+_READ.clear()
+for s in ["$+0.26$ to $+0.84$", "$+0.08$ to $+0.24$", "$+0.20$ to $+0.68$", "(0.07 and 0.13; InternVL 0.44, the 32B 0.58)",
+          "$+0.58$ to $+0.86$", "$+0.11$ to $+0.31$", "$+0.16$ to $+0.74$", "$+0.43$ to $+0.92$", "0.07--0.58", "(0.81, 0.80)",
+          "($+0.58$, $+0.90$)", "($+0.02$, $+0.03$)", "39, 30, 40 and 33 correct of 40", "0.104"]:
+    intex(s)
 
 # --------------------------------------------------------------------------------------------- text snippets
 for s in ["$+0.218$ $[+0.180, +0.260]$", "0.40--0.58", "0.37--0.61", "0.29--0.50", "0.09--0.40", "0.44--0.79",

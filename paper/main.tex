@@ -52,15 +52,13 @@
 We study how vision-language models (VLMs) silently update a scene, with a controlled diagnostic: a $3\times3$ grid of
 tiles given as an image or as text, a list of operations, and one question about one cell, answered with one token. In
 four VLMs the characteristic error is \emph{stale}: as swaps accumulate at a fixed net effect, models answer with
-the queried cell's original content; repaints that state the new colour rarely do. Attention knockouts show that the
+the queried cell's original content. Attention knockouts show that the
 answer is read from the original entries, text lines or image patches. Interchange interventions show that the swaps
 contribute an \emph{address} into the original state: copied to an item on another grid, the question's state
-makes the target answer from the source's answer cell, not with the source's colour (labelled text, all four models); a
-stale answer is the read-out with the default address. Reading through an address predicts the opposite error, and we
-find it: told to exchange one feature of two objects, all four models often report the partner's value for the unmoved
+makes it answer from the source's answer cell, not with the source's colour (labelled text, four models); a stale answer is the read-out with the default address. The address predicts an opposite error: told to exchange one feature of two objects, all four models often report the partner's value for the unmoved
 feature (0.40--0.58 in text grids; also in box texts and photos), though they say it did not change. Hiding the
-partner's entry removes this \emph{over-update}, and the question carries the partner's address. The image--text gap
-depends on the text format. Confirmatory tests were fixed in a time-stamped internal log beforehand.
+partner's entry removes this \emph{over-update}, and the question carries the partner's address. Given a separate
+source for each feature, the question carries an address for each: the object is a default grain, not a fixed one. Confirmatory tests were fixed in a time-stamped internal log beforehand.
 \end{abstract}
 
 % ======================================================================================================================
@@ -101,7 +99,8 @@ and a correct address repairs failing three-swap items (\cref{sec:default}); wit
 which names no cell, almost never moves it (\cref{sec:global}). (v) Reading through a cell address predicts an opposite
 error, the \emph{over-update}: told to exchange only the colours of two tiles, models often report the partner's shape,
 while stating that it did not change, in a second text task and with photographs too; the partner's entry causes it,
-and interchange shows the question carrying the partner's address (\cref{sec:over}). (vi) Images beat row-list text
+and interchange shows the question carrying the partner's address; given a separate source for each feature, it
+carries a separate address for each (\cref{sec:over}). (vi) Images beat row-list text
 in all four models but tie with or lose to labelled lines (\cref{sec:format}).
 
 \paragraph{Contributions.}
@@ -113,7 +112,8 @@ the original state, text or image patches, at an address that the question compu
 shows the address, its timing, and that stale answers are its default.
 \item An error that reading through a cell address predicts and feature-level re-binding does not, confirmed in four
 models and three tasks: exchanging one feature moves the partner's other feature too (over-update), although static
-read-out and the stated rule are correct; it rides on the same address as stale answers.
+read-out and the stated rule are correct; it rides on the same address as stale answers, which is chosen per feature
+when each feature is given its own source.
 \item All confirmatory tests were registered internally before data, on fresh grids per block; failed tests, including
 the cross-format transfer of the address and the strongest (feature-blind) form of the over-update, are reported.
 \end{itemize}
@@ -124,9 +124,9 @@ the cross-format transfer of the address and the strongest (feature-blind) form 
 
 \paragraph{State tracking in language models.} Entity tracking from an initial description plus operations is a standard
 probe~\cite{kim2023entity}; models trained on permutation composition learn specific algorithms~\cite{li2025track}.
-Pretrained models retrieve bound entities through mixed positional, lexical and reflexive
-mechanisms~\cite{gurarieh2026mixing}, use position-transmitting and value-fetching heads~\cite{prakash2024finetuning},
-and track beliefs with pointer-like lookbacks~\cite{prakash2026lookbacks}. Under updates they aggregate the relevant
+Pretrained models retrieve bound entities through mixed
+mechanisms~\cite{gurarieh2026mixing}, position-transmitting and value-fetching heads~\cite{prakash2024finetuning} and
+pointer-like lookbacks~\cite{prakash2026lookbacks}. Under updates they aggregate the relevant
 operations when the query appears~\cite{tang2026track}, and for one swap they keep the original bindings and apply the
 swap at retrieval, with heads that select an address rather than content, instead of a global state
 update~\cite{oh2026rebinding}; that account, shown in text for one swap with one attribute per entity, is our starting
@@ -140,12 +140,11 @@ words~\cite{kang2026linear}. In static multi-object scenes VLMs misbind features
 copying an attribute from another instance~\cite{xu2026instabind}, and serial pointing removes such
 errors~\cite{haputhanthri2026point}. These accounts concern static scenes or entities with one attribute, so they do not
 fix the grain of an update: re-binding the changed feature predicts that the others stay; re-pointing to another
-entity predicts that they follow, as features follow an object file in human vision~\cite{kahneman1992objectfiles}.
-Our over-update arises with correct static read-out, from the update itself.
+entity, that they follow, as features follow an object file~\cite{kahneman1992objectfiles}.
 
-\paragraph{How VLMs read the image.} Image information reaches the answer through text tokens~\cite{zhang2025crossmodal,kaduri2025whats},
-by a direct and a text-mediated route~\cite{salazar2026pathways}; in multiple-choice video QA it enters mainly at the answer
-options~\cite{testa2026vision}, and image access is needed only up to a depth~\cite{osaka2026vab}. Multimodal retrieval heads partly overlap between text and images~\cite{li2026retrieval}; we
+\paragraph{How VLMs read the image.} Image information reaches the answer through text tokens~\cite{zhang2025crossmodal,kaduri2025whats}
+and a direct route~\cite{salazar2026pathways}, in video QA mainly at the answer options~\cite{testa2026vision}, and is
+needed only up to a depth~\cite{osaka2026vab}. Multimodal retrieval heads partly overlap between text and images~\cite{li2026retrieval}; we
 test the overlap causally.
 
 \paragraph{Images versus text; imagined transformations.} IsoBench~\cite{fu2024isobench} and MET-Bench (with
@@ -220,7 +219,7 @@ committed to a time-stamped git log before its data (an internal registration, n
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figs/fig_operations.pdf}
+  \includegraphics[width=0.86\textwidth]{figs/fig_operations.pdf}
   \caption{\textbf{More swaps, same net change: accuracy falls and answers turn stale.} Accuracy (top) and stale share
   (bottom; the queried cell's original colour) for 1, 3 and 5 swaps with the same net effect, per model and state
   format; bands: 95\% grid-bootstrap intervals; dashed: chance (1/9).}
@@ -260,9 +259,8 @@ queried cell is the original one.
 
 \paragraph{Written reasoning.}\label{sec:written} Writing the reasoning first (40 paired items per model, labelled
 text, 3 swaps) cuts stale answers from 0.85 to 0.15 in InternVL and from 0.85 to 0.35 in the 7B\reg; in Gemma the
-reduction is not shown (0.43 to 0.23). In 21 of Gemma's 22 stale written answers, its written final grid shows the
-correct value at the queried cell before it answers with the original one\expl: retrieval at the answer step can
-override a correct, explicit update.
+reduction is not shown (0.43 to 0.23). In 21 of Gemma's 22 stale written answers its written grid shows the correct
+value first\expl: retrieval at the answer step can override an explicit update.
 
 
 \subsection{The image--text gap depends on the text format}
@@ -270,9 +268,7 @@ override a correct, explicit update.
 
 Against row-list text, the image wins in all four models (code mode, 1 and 3 swaps pooled; $+0.079$ to $+0.212$, all
 intervals above zero); against labelled text, the same images tie (InternVL, $+0.010$) or lose (three models, $-0.057$
-to $-0.209$; \cref{tab:summary})\reg. With colour-word answers the image loses to labelled text in all four models and
-beats row lists in two; with shapes instead of colours the pattern repeats\reg, and shuffled labelled lines keep the
-text ahead in three models\expl (supplement). Row lists force the model to locate the $k$-th word of a row; labelled
+to $-0.209$; \cref{tab:summary})\reg; colour words, shapes and shuffled labelled lines agree (supplement). Row lists force the model to locate the $k$-th word of a row; labelled
 lines name each cell as the question does (and differ in length and word overlap, which we do not separate). The visual
 advantage holds against row lists, not against text in general.
 
@@ -287,8 +283,7 @@ from $\ell$ onward, the positions of one \emph{route} may not attend to one \emp
 cell or the instruction sentence. Routes are the \emph{read-out} (everything after the steps), its two parts (the
 \emph{code list}; the \emph{question} with chat template and answer position), or the swap steps. \emph{Interchange}:
 the residual stream at a target item's question tokens is replaced, at the input of one layer, by that of a source item
-(\cref{sec:address}). As the state precedes the steps, an updated grid could only form at the step tokens or later; we
-ask whether the answer is read from such a grid or from the original entries, and what the steps contribute.
+(\cref{sec:address}). As the state precedes the steps, an updated grid could only form at the step tokens or later.
 
 \subsection{The answer is fetched from the original entries}
 \label{sec:lookup}
@@ -313,12 +308,11 @@ read-out in only the 64 heads selected on text removes $+0.253$ of InternVL's im
 heads: $+0.217$; random heads: $-0.007$), and image-selected heads remove $+0.283$ in text; Gemma shows the same with 16
 and 64 heads (supplement). The swap steps, in contrast, are read by the question: hidden from it, nearly every answer is
 stale (InternVL text 1.00, image 0.87; 7B 0.98; Gemma text 1.00, image 0.85)\reg; hidden from the code list, they change
-the stale share by $-0.08$ to $+0.02$. Knockouts that start at later layers place the entry fetch in the first half of
-the network and the use of the steps before three-quarter depth (supplement).
+the stale share by $-0.08$ to $+0.02$.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.78\textwidth]{figs/fig_p12_code.pdf}
+  \includegraphics[width=0.66\textwidth]{figs/fig_p12_code.pdf}
   \caption{\textbf{The question carries an address into the original state} (fresh grids; interchange at the question
   tokens, at one layer). Change in the share of answers relative to the unpatched target, by the depth of the patched
   layer; solid: labelled-text targets (bands: 95\% grid-bootstrap intervals), dashed: image targets; shaded: the
@@ -355,11 +349,8 @@ among sources that answered correctly the address leads ($+0.17$ vs.\ $+0.10$)\e
 test. With colour words the order is \emph{where} before
 \emph{what} (\cref{fig:address}b, \cref{tab:address})\reg: the question carries the address first and the source's
 colour after it (InternVL from 0.8 depth, the 7B at 0.9). The address
-also crosses formats. With colour words it transfers in both directions in both models (image to text: $+0.28$ and
-$+0.50$; text to image: $+0.23$ and $+0.41$); with codes, from image to text in InternVL ($+0.28$), Gemma ($+0.37$) and the 32B ($+0.37$) and from text to image in
-Gemma ($+0.27$),
-but not from text to image in InternVL ($+0.11$) or in the 7B, so the registered claim for codes (both directions in two
-models) fails.
+also crosses formats with colour words (both directions, both models tested), but with codes only from image to text
+in three models and from text to image in Gemma, so the registered cross-format claim for codes fails (supplement).
 
 \begin{table}[t]
   \centering
@@ -384,19 +375,15 @@ question settles early whether its cell moved. Conversely, if 3-swap failures ar
 the lookup, the question state of a 1-swap item with the same net swap, from another grid, should repair them. It does,
 in every arm\reg: with codes and text, accuracy rises by up to $0.32$ (InternVL), $0.36$ (7B), $0.54$ (Gemma) and $0.49$ (32B),
 with stale answers falling by $0.55$, $0.60$, $0.37$ and $0.28$; with images by $0.15$, $0.16$ and $0.22$; also with
-colour words (\cref{tab:address}). The longer history spoils the address the question computes;
-the lookup through the address works. A stale answer is what the read-out returns when the moves have not redirected the
-address.
+colour words (\cref{tab:address}). The longer history spoils the address; the lookup through it works.
 
 \subsection{One global operation leaves the default in place}
 \label{sec:global}
 
-A swap names the cells it moves; a whole-grid operation names none, so the source cell must be computed. With one
-rotation, flip, diagonal reflection or row shift (eight operations), code answers are stale\reg: 0.57--0.90 in labelled
-text, against 0.05--0.43 after one swap, more often than correct for every operation. In all four models the read-out
-fetches the visible entry through the code list, and the operation acts only through the question\reg; images agree
-(the 7B and 32B partly). With colour words, Gemma (text) and the 32B rarely fall back (stale 0.07--0.17): the answer
-format decides whether the default wins (supplement).
+A whole-grid operation names no cell, so the source cell must be computed. After one rotation, flip, diagonal
+reflection or row shift (eight operations), code answers are stale\reg: 0.57--0.90 in labelled text, against 0.05--0.43
+after one swap; in all four models the read-out fetches the visible entry through the code list\reg. With colour words,
+Gemma (text) and the 32B rarely fall back (stale 0.07--0.17; supplement).
 
 
 \subsection{Photographs and the position of the query}
@@ -404,9 +391,8 @@ format decides whether the default wins (supplement).
 
 With a photograph of an object in each tile (nine Imagenette classes~\cite{howard2019imagenette,deng2009imagenet} per
 grid; registered in the 32B, the only model that passed a pilot rule fixed in advance), stale answers occur (0.29 at 3
-swaps vs.\ 0.09 at 1), hiding the queried photograph from the read-out cuts them to 0.16, hiding the correct one cuts
-accuracy from 0.34 to 0.18, and with the steps hidden 0.77 of answers are the original object\reg; InternVL and Gemma
-agree\expl. Colour-selected heads do not carry the photo lookup (registered test fails). Naming the queried cell
+swaps vs.\ 0.09 at 1), hiding the queried photograph from the read-out cuts them to 0.16, and hiding the correct one
+cuts accuracy from 0.34 to 0.18\reg; InternVL and Gemma agree\expl. Colour-selected heads do not carry the photo lookup (registered test fails). Naming the queried cell
 before the state reduces stale answers in all four models ($+0.05$ to $+0.44$, text)\reg (supplement).
 
 % ======================================================================================================================
@@ -421,7 +407,9 @@ before the state reduces stale answers in all four models ($+0.05$ to $+0.44$, t
   test passes; parentheses: not measurable). Bystander rates (one other value present) are at most 0.05. Bottom:
   over-update with the control $\to$ the partner entry hidden from the read-out; ``has the untouched feature
   changed?'' answered no; over-update on items whose moved feature is correct / stale; four people with a hat and a pet,
-  one possession exchanged.}
+  one possession exchanged. Split sources: one operation gives a tile the colour of one tile and the shape of another;
+  answers from the source stated for the asked feature / the other source; interchange: target answers at the stated
+  minus the other source, over a control source (P16 layer); whole-tile answers naming the new combination.}
   \label{tab:over}
 \end{table}
 
@@ -460,9 +448,21 @@ ball.''), exchanging only the colours or the kinds of two objects yields the oth
 of the time; with photographs in coloured frames, exchanging only the frames or only the photographs yields the other
 tile's untouched feature (0.29--0.50 in text, 0.09--0.40 with images). With separate possessions (four people, each with a hat and a pet),
 three models do not over-update; the 7B does ($+0.14$ above bystanders). The registered strong form (a partner answer
-at least half as often as the moved feature is updated) holds for boxes in all four models but fails in the 32B with
-grids, in Gemma and the 32B with framed photographs in text, and in all image arms but InternVL's: the over-update is
-general, its size is not.
+at least half as often as the moved feature is updated) holds for boxes in all four models but not in most image arms
+(supplement): the over-update is general, its size is not.
+
+\paragraph{One address per object, or one per feature?} So far the untouched feature never had a source of its own, so
+one address per object and an address chosen per feature, with the object as a default, predict the same answers. A
+registered test separates them\reg: one operation gives a tile the colour of a second tile and the shape of a
+third (clause order counterbalanced; fresh grids). A single address must take one feature from the wrong tile. In all four models each
+feature comes mostly from its own source (its source minus the other, $+0.26$ to $+0.84$ in labelled text; images and box texts
+agree), yet the other source still intrudes ($+0.08$ to $+0.24$ above bystanders), more often when its clause comes last: the
+registered verdict is \emph{partial} in all four. Interchange places the choice in the question\reg: copied into a
+target on another grid, the question state of such an item moves the target's answer to its own value in the tile
+stated for the asked feature more than in the other tile ($+0.20$ to $+0.68$ over a control source, at the P16 layer),
+so questions about the colour and the shape of one tile carry different addresses. Asked for the whole tile, the 7B and Gemma
+mostly name an original tile, not the new combination (0.07 and 0.13; InternVL 0.44, the 32B 0.58)\expl. The object
+is the default grain of the address, not a fixed one.
 
 % ======================================================================================================================
 \section{Discussion and limitations}
@@ -472,26 +472,24 @@ general, its size is not.
 strategy: the question turns the operations into an address, and the answer is fetched through it from the
 \emph{original} entries, text lines or image patches alike. Two opposite errors follow: when the operations fail to
 redirect the address, the original value is returned (stale, an under-update); when an operation moves only one feature,
-redirecting the address brings the partner's other features too (an over-update). The update changes which object is
-read, a unit that can be coarser than the instruction, although the models read the static state correctly and state
-the rule. This does not show that no updated state exists: a changed mapping into unchanged entries is itself a state,
-and re-addressing is such a mapping, formed at the question and at the grain of objects. Latent visual workspaces can
-be tested the same way: whether the answer survives hiding the original entries, whether the question carries content
-or an address, and whether an untouched feature stays when its partner's entry is visible. Text format alone can flip
-image-versus-text comparisons.
+redirecting the address brings the partner's other features too (an over-update). The update changes which original entry is
+read, by default the whole object, although the models read the static state correctly and state the rule; when the
+instruction names a source for each feature, the question addresses each feature separately. This does not show that no updated state exists: a changed mapping into unchanged entries is itself a state,
+and re-addressing is such a mapping, formed at the question, by default at the grain of objects. Latent visual workspaces can
+be tested the same way: does the answer survive hiding the original entries, and does the question carry content or an
+address, per feature or per object? Text format alone can flip image-versus-text comparisons.
 
 \paragraph{Limitations.} Synthetic tasks (grids of colours, shapes or cropped photographs in fixed tiles; box and
 people texts), as is standard in this literature~\cite{prakash2024finetuning,tang2026track,oh2026rebinding}. Three of
 the four language models are Qwen-based (InternVL3.5 uses Qwen3); Gemma replicates the core results. Two models run
 with 4-bit weights (the bf16 models show the same effects; precision may change their size); the photo test is
 registered in one model; registration is internal. Knockouts are coarse: image tokens carry context beyond their tile,
-and blocking can take models off-distribution or onto other routes~\cite{salazar2026pathways}; random-head, control-cell
-and instruction controls bound this. Interchange replaces all the question tokens carry at one layer; we interpret only
-answers that distinguish the predictions, and effects are partial. The address is defined by its effect (the target
-answers from the source's cell), not located in a subspace, and the patch may move other computation with it; global
-operations leave too few correct sources for interchange. Repaints, which state the new value, are not
-difficulty-matched to swaps; the novel-value control uses one value per feature. The strongest form of the over-update
-is not general; its interchange test used text grids only. We make no circuit claim.
+and blocking can take models off-distribution or onto other routes~\cite{salazar2026pathways}; control heads, cells
+and tokens bound this. Interchange replaces all the question tokens carry at one layer: the address is defined by its
+effect, not located in a subspace, and the patch may move other computation with it. Repaints are not
+difficulty-matched to swaps; the novel-value control uses one value per feature. The over-update's strongest form is
+not general, and its interchange tests used text grids only. Two further models (Mistral and Llama lines) failed a
+competence gate fixed in advance (supplement). We make no circuit claim.
 
 % ======================================================================================================================
 \section{Conclusion}
@@ -499,9 +497,10 @@ is not general; its interchange test used text grids only. We make no circuit cl
 
 In our silent tracking tasks, VLMs track state by re-addressing the original state: the question turns the operations
 into an address of an original cell, and the answer is read through it, image patches included. A stale answer is the
-read-out with the queried cell's own address; an over-update, with the address moved for a change of one feature.
-Evaluating latent visual reasoning without checking where updates live and what they move, or comparing images and text
-without controlling the text format, can mislead.
+read-out with the queried cell's own address; an over-update, with the whole address moved for a change of one feature,
+although a source stated for each feature gives an address per feature.
+Evaluations of latent visual reasoning should check where updates live and what they move, and image--text
+comparisons should control the text format.
 
 {
     \small

@@ -20,6 +20,7 @@
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
 \newcommand{\pt}[1]{\texttt{\small #1}}
+\newcommand{\expl}{\textsuperscript{E}}     % exploratory (as in the main paper)
 
 \title{Re-addressing Original States:\\Stale Answers and Feature Over-Updates in Vision-Language Models\\[4pt]
 \large Supplementary Material}
@@ -192,9 +193,15 @@ measure perception.
   28 & P16 & interchange on over-updates (4 models; fresh grids 680--719): the untouched-feature question carries the
   partner's address (H28a); address, not content (H28b); the item's outcome is in the question (H28c) &
   H28a, H28b and H28c hold in all four models (positive control passes in all four; layer 0 changes no answer) \\
+  29 & P17 & split sources (4 models; fresh grids 720--759, sets 1120--1239): stated minus other source, feature-conditioned
+  vs single address (H29a); interchange, per-feature vs single address (H29b) & H29a partial in all four (single address
+  fails in all four; intrusion above 0.10 in all four); H29b per-feature address in all four (positive control passes;
+  layer 0 changes no answer) \\
+  29a & P17, gates & competence gate for further models (Ministral-3-14B, Idefics3-8B) & both fail (one whole-tile swap
+  0.425 and 0.463 $<$ 0.50); Idefics3 run as an exploratory arm \\
   \bottomrule
   \end{tabularx}
-  \caption{Every registered test and its outcome (continued: amendments 21--28).}
+  \caption{Every registered test and its outcome (continued: amendments 21--29).}
 \end{table*}
 
 % ======================================================================================================================
@@ -205,7 +212,7 @@ Qwen/Qwen2.5-VL-7B-Instruct (bf16), Qwen/Qwen2.5-VL-32B-Instruct (language model
 vision encoder and output head in bf16), OpenGVLab/InternVL3\_5-8B-HF (bf16; Qwen3 language model) and
 google/gemma-3-27b-it (4-bit NF4, as the 32B), loaded with Hugging Face Transformers and PyTorch scaled-dot-product
 attention on one 40\,GB A100. All runs are zero-shot single forward passes, except the written-reasoning runs (greedy
-generation, then the last letter parsed; parse rates 0.96--1.00). The committed result files hold 2.05 million scored
+generation, then the last letter parsed; parse rates 0.96--1.00, and 0.78--1.00 in P17). The committed result files hold 2.18 million scored
 forward passes (every study, pilot, smoke test and unused run; every condition, layer and intervention counted). They
 are not independent items: each grid enters many conditions; \cref{tab:s-counts} gives the items per study.
 
@@ -264,7 +271,13 @@ every task, readback included) are kept unused and the three models were rerun w
 grids, with nothing else changed (the 7B's prefill was unaffected). For P15, an independent validator rebuilt every
 answer from the seeds (no mismatch); 26 of 28{,}800 grid rows give the options less than half of the probability and
 are kept. The primaries of P16 were fixed after an InternVL pilot on practice grids 0--19, disclosed in its amendment
-together with the exploratory item-level analysis of the P15 data that motivated it.
+together with the exploratory item-level analysis of the P15 data that motivated it. For P17, the hypotheses, gates and decision rules were committed in a planning note before any P17 data; the
+pilot (practice grids, InternVL and Gemma) computed only competence and validity numbers, but its 18-row smoke test
+printed two whole-tile answers and one one-feature-copy answer, disclosed in the amendment. A P17 practice pilot of
+Ministral-3-14B, queued behind its gate, was stopped when the gate failed and deleted unread. After the registered runs,
+two code fixes affected only the exploratory Idefics3 arm (its decoder layers are named differently, and its tokenizer
+merges the prompt's first word with the chat template, so the question positions are aligned from the question
+onwards); the four registered models' outputs were produced before either fix and their code path is unchanged.
 
 
 % ======================================================================================================================
@@ -449,6 +462,61 @@ question carries the partner's address in part even when the model answers corre
   source asked about the untouched feature, minus a control source. H28b: among over-updating sources, address minus
   content (the source's own value). H28c: over-updating minus correctly answering sources.}
   \label{tab:s-p16}
+\end{table*}
+
+\paragraph{Split sources (P17, Amendment 29).} Fresh feature grids 720--759 and box sets 1120--1239; the P15 grids,
+code books and labelled lines. Per grid three triples of distinct cells $(q, b, c)$ and a disjoint pair $(d, e)$; every
+item asks the colour or the shape code of the tile in $q$ (one prompt each). \emph{One operation (a copy; the sources
+do not change):} ``The tile in the $q$ cell takes the color and the shape of the tile in the $b$ cell.'' (whole copy,
+positive control); ``\ldots takes the color of the tile in the $b$ cell; its shape does not change.'' (one-feature
+copy, and the shape version); ``\ldots takes the color of the tile in the $b$ cell and the shape of the tile in the $c$
+cell.'' (split copy; clause order counterbalanced). \emph{Two exchanges:} the colours of $q$ and $b$, then the shapes of
+$q$ and $c$ (both orders; the same final tile); one one-feature exchange plus a whole-tile swap of $d$ and $e$, first
+or last; whole-tile swaps of $q$ and $b$, then $q$ and $c$ (composition control, analysed only where its accuracy is
+at least 0.25). Mention only: ``Compare the tiles in the \ldots\ cells; nothing changes.'' Labelled text (primary) and
+image; the question ``the \emph{feature} in the $q$ cell'' instead of ``of the tile in''; one whole-tile answer among six
+tiles ($q$, $b$, $c$, the correct conjunction, the reverse conjunction, $d$); readback, also with another grid's image
+(answers follow the image shown: 0.90--1.00). Boxes: the P15 box texts with the same copies between boxes. Written
+reasoning: 40 split-copy items per model (greedy, at most 600 tokens). \emph{Measures.} For a split item asking feature
+$f$: stated source = the cell the instruction names for $f$; other source = the cell it names for the other feature;
+bystander = the mean rate of the six values of the cells outside $\{q, b, c\}$. An arm is measurable if readback
+$\ge 0.80$ and the answer is one of the two sources' values at least 0.40 of the time. H29a (labelled text):
+stated $-$ other; \emph{feature-conditioned} if its lower bound is above 0 and the intrusion (other $-$ bystander) has
+an upper bound below 0.10; \emph{single address} if stated $-$ other lies within $\pm 0.10$ and the answer depends on
+the clause order; otherwise \emph{partial}. H29b (interchange): the target asks feature $f$ of $q$ after a whole-tile
+swap of $d$ and $e$; its question positions are patched, at one layer fixed in advance (the model's P16 layer), with
+those of a split-copy source with the same cells on the grid 20 ids away; the share of target answers at the stated
+source of $f$ minus the share at the other source, minus the same for a control source (a swap of two other cells);
+pair-cluster bootstrap over source--target grid pairs; positive control: a whole-copy source moves at least $+0.10$ of
+answers to $b$. \Cref{tab:s-p17} gives every registered estimate. \emph{Results.} In labelled text the stated source wins in all four models (stated $-$ other $+0.26$ to
+$+0.84$), the other source intrudes ($+0.08$ to $+0.24$ above bystanders; Gemma's upper bound, 0.104, just exceeds the
+registered 0.10), and the feature named last is answered better ($+0.11$ to $+0.31$): H29a is \emph{partial} in all four
+models, and the single-address criterion (stated $-$ other within $\pm 0.10$) fails in all four. H29b passes in all four
+(per-feature address; positive control $+0.58$ to $+0.86$; layer 0 changes no answer). A one-feature copy, which gives
+the other feature no source, carries the source's other feature in InternVL and the 7B ($+0.58$, $+0.90$) but hardly in
+Gemma and the 32B ($+0.02$, $+0.03$), whereas one-feature exchanges (P15) do so in all four. Images and box texts agree
+(stated $-$ other $+0.16$ to $+0.74$ and $+0.43$ to $+0.92$); the two-exchange version is measurable in Gemma and the 32B
+($+0.47$, $+0.35$). Asking for ``the shape in the X cell'' instead of ``the shape of the tile in the X cell'' lowers
+stated $-$ other in the 7B and the 32B ($+0.07$, $+0.39$), not in InternVL or Gemma. Whole-tile answers name the new
+combination 0.07--0.58 of the time; the 7B and Gemma mostly name an original tile (0.81, 0.80). Distractor cells are
+rarely answered (at most 0.09 in text, also when their swap comes last), and mention only gives no source answers in
+text: the intrusion is not recency of mention alone. With written reasoning, all but two parsed answers are correct and
+one comes from the other source (39, 30, 40 and 33 correct of 40; the 7B and the 32B leave 9 and 7 answers unparsed
+within 600 tokens). \emph{Exploratory} (addendum 29a): Idefics3-8B, whose Llama-3.1 language model is outside the Qwen and
+Gemma lines and which failed the competence gate, shows both patterns in labelled text (stated $-$ other $+0.50$,
+intrusion $+0.16$, partial; interchange $+0.24$ at half depth, the layer with the largest positive control, chosen post
+hoc); its image arm is not measurable (readback 0.59), and its written answers mostly do not parse (14 of 40).
+
+\begin{table*}[t]
+  \centering\scriptsize
+  \resizebox{\textwidth}{!}{\input{table_s_p17}}
+  \caption{\textbf{P17: registered estimates} (fresh grids 720--759, box sets 1120--1239; labelled text unless stated;
+  95\% grid or set bootstrap intervals; interchange: pair-cluster bootstrap at the layer fixed in advance). Stated / other:
+  answers from the source the instruction names for the asked feature / from the other source. Verdicts: P partial, F
+  feature-conditioned (H29a) or feature-specific address (H29b), S single address. Spill reduction: one-feature-copy
+  over-update minus split-source intrusion. $^\dagger$ not measurable (composition control below 0.25, or image readback
+  below 0.80). \expl Idefics3: exploratory (failed the competence gate; interchange layer chosen post hoc).}
+  \label{tab:s-p17}
 \end{table*}
 
 \paragraph{Where vs what (P14, Amendment 26).} On the same items (fresh grids 520--579; one swap, three swaps and the
@@ -715,7 +783,9 @@ cell did not lower accuracy: 0.557 vs.\ 0.552); no conclusion was drawn, and P3c
 (0.69), but not in the 7B (0.43) or InternVL's image arm (0.37); it is not used as a claim.
 \item A word-alias control and an inverse-query test were proposed by an internal review and rejected before data as
 redundant with existing contrasts.
-\item A fifth model (Pixtral-12B) was considered and not run.
+\item A fifth model (Pixtral-12B) was considered and not run. For P17, Ministral-3-14B (Mistral line) and Idefics3-8B
+(Llama-3.1 language model) failed a competence gate fixed in advance (one whole-tile swap 0.425 and 0.463, below 0.50;
+the four models score 0.535--0.873 on the same task); Llama-3.2-11B-Vision was not accessible.
 \item Pilots on practice grids only (not used for any claim). As a first use of the latent-workspace tests proposed in
 \cref{M-sec:discussion}, a released latent-visual-reasoning checkpoint
 (LVR-7B~\cite{li2025lvr}, built on Qwen2.5-VL-7B), scored with its latent loop (images, codes, grids 0--19): four latent

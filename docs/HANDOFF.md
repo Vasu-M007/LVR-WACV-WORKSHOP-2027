@@ -1,4 +1,13 @@
-# Session handoff — LVR @ WACV 2027 paper (state at Wed 7 Oct 2026, 13:30 IST, after the review fixes)
+# Session handoff — LVR @ WACV 2027 paper (state at Thu 8 Oct 2026, ~18:30 IST, after P17)
+
+**Newest first (8 Oct):** research rethink memo `docs/RETHINK_2026_10_08.md` (verdict, candidates, verified collision
+table, models, plan) → **P17 = PREREG Amendment 29** (split sources: one source per object or one per feature?), fresh
+grids 720–759, box sets 1120–1239, four paper models, registered 15:32 IST (3686157) before data; validator 0 errors.
+Results: H29a **partial in all four** (stated minus other source +0.26 to +0.84; other source still intrudes +0.08 to
++0.24); H29b **per-feature address in all four** (interchange +0.20 to +0.68). In the paper as the last paragraph of §6
+plus three Table 3 rows; supplement paragraph, Table S-P17, registration rows 29/29a. Ministral-3-14B and Idefics3-8B
+failed the pre-set competence gate (addendum 29a); Idefics3 ran as an exploratory arm. Fallback paper state is tagged
+`fallback-submission-2026-10-08`.
 
 Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HANDOFF.md and continue."
 
@@ -55,8 +64,8 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
 ## 3. Paper status
 - Files: `paper/main.tex` (+ `refs.bib`, `table_*.tex`, `figs/`), `paper/supplementary.tex`. Build (from `paper/`):
   `pdflatex main && bibtex main && pdflatex main && pdflatex main`, then the same for `supplementary` (needs `main.aux`).
-- **Page limit is met**: the body (through the Conclusion) ends on page 8 and the references start in the right column
-  of page 8 (check `pdftotext -f 8 -l 8 -layout main.pdf - | grep -n "Conclusion\|References"`). The abstract fits on
+- **Page limit is met**: the body (through the Conclusion) ends on page 8; since P17 the references start on page 9
+  (references are extra) (check `pdftotext -f 8 -l 8 -layout main.pdf - | grep -n "Conclusion\|References"`). The abstract fits on
   page 1 exactly (page 2 must start with "1. Introduction"). Any addition needs an equal cut. main.pdf = 10 pages, supplementary.pdf = 16 pages, both build with
   0 errors and 0 undefined references.
 - Outline: 1 Intro · 2 Related work (state tracking; **Binding**: Feng, Dai, Saravanan, Assouel, Kang, Campbell, Xu
@@ -99,7 +108,10 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
    Gemma (text) and the 32B mostly do not fall back.
 6. Images beat row-list text in all four models but tie (InternVL) or lose (three models) to labelled text: the
    image–text gap depends on the text format (not "changes sign in all four").
-7. Over-updates (P15/P16, §6): see §6 below. Scope after the review: "in these silent tasks the interventions support
+7. Over-updates (P15/P16, §6): see §6 below. 8. (P17, §6 last paragraph) Given a separate source for each feature, the
+   question carries a separate address for each (interchange, 4/4); behaviour follows the stated source but the other
+   source still intrudes (registered verdict partial, 4/4). "The object is the default grain of the address, not a fixed
+   one." Whole-tile answers: the 7B and Gemma mostly name an original tile (0.81, 0.80), not the new combination. Scope after the review: "in these silent tasks the interventions support
    re-addressing"; the paper no longer says the models "do not update" (a changed mapping into unchanged entries is
    itself a state), and it credits Oh & Demberg's address-vs-content heads (their §4.2) as the text precedent.
 
@@ -111,7 +123,8 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
   520–579 (P14). Escape-sprint pilots (practice only, not for claims): grids 0–19 and 900–919, people/box sets 0–59,
   COCO val photos 0–101. **Used by P15 (Amendment 27): feature grids 580–619, photo-frame
   grids 640–679, people and box sets 1000–1119; fresh COCO photos in `experiments/escape/coco_candidates_train.json`.
-  Used by P16 (Amendment 28): feature grids 680–719. Next free grid block: 720+.**
+  Used by P16 (Amendment 28): feature grids 680–719. Used by P17 (Amendment 29): feature grids 720–759, box sets
+  1120–1239 (practice pilots on grids 0–19, sets 0–19). Next free grid block: 760+; next free sets: 1240+.**
 - Models and prefills: `internvl3.5-8b` "Answer: **", `qwen2.5-vl-7b` "Answer:", `gemma3-27b-4bit` "Answer: **",
   `qwen2.5-vl-32b-4bit` "Answer: **".
 - Results: `results/<model>/*.jsonl` (committed); reports `results/phase2_report.txt`, `results/p13_report.txt`,
@@ -163,6 +176,12 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
   (every committed result file: rows, SHA-256, first/last commit; jobs with runner times; Imagenette tree hash).
 - Post-hoc checks (7 Oct): `analysis/pair_sensitivity.py` (P12/P16 with source–target pair resampling; no decision
   changes) and `analysis/option_mass.py` (answer validity per condition).
+- P17: `experiments/escape/p17_split.py` (behaviour, boxes, written), `experiments/escape/p17_interchange.py`,
+  `analysis/p17_gate.py` (pilot gate; prints only competence numbers), `analysis/p17_analysis.py` (registered; `--models`
+  restricts; `--dry` for pilots), `analysis/p17_validate.py`, `analysis/p17_pc_layer.py`, `jobs/make_p17_jobs.py`,
+  `figures/make_table_s_p17.py` (Table S-P17; reads `results/p17_registered.json` and the exploratory JSON),
+  `figures/make_table_p15.py` (Table 3, now with the P17 rows). Harness: `ministral3-14b` and `idefics3-8b` entries
+  (revisions pinned; both failed the gate; Ministral's weights were deleted afterwards, Idefics3's are cached).
 - Interventions: `gridsim/interventions.py` (`set_knockout(layer, [(query_pos, key_pos)])`, `clear()`),
   `gridsim/positions.py` (`positions`, `pick_control`), P12 interchange `experiments/mechanism/p12_address.py`,
   P13 `experiments/phase2/p13_transforms.py`, P14 `experiments/phase2/p14_compose.py`.
@@ -188,6 +207,11 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
   the positive control fails; use pixel-level masking instead.
 
 ## 9. Next steps
+-2. (8 Oct) P17 done and in the paper. Before submitting: co-author read of the new §6 paragraph, abstract sentence,
+   findings (v), contributions bullet 3, discussion and conclusion edits; the cuts made for space (format, global
+   operations, photos, cross-format detail, related work, limitations) are listed in the 8 Oct commit message.
+   Insurance: the pre-P17 paper is tagged `fallback-submission-2026-10-08`. Disk (8 Oct): LVR-7B, the COCO subset and
+   Ministral-3-14B were deleted (re-downloadable; no remaining experiment needs them).
 -1. Done 7 Oct (00:49–02:09 IST), review `docs/reviews/REVIEW_2026_10_07.md` (7/10; every number in it reproduced):
    title and conclusion scoped (no "not updating"; discussion says a changed mapping is itself a state; the
    "independent of the original entries" criterion became a set of tests); Oh & Demberg §4.2 credited (address vs

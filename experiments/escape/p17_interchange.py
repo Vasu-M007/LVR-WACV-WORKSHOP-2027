@@ -74,11 +74,16 @@ def groups():
 def qpos(it, ids_b):
     chat = sc.chat_text(it["prompt"], False)
     tail = chat[chat.index(it["prompt"]):]
+    s = it["prompt"].index("After all the operations")
     enc = sc.tok(tail, add_special_tokens=False, return_offsets_mapping=True)
     tids, offs = enc["input_ids"], enc["offset_mapping"]
     base = len(ids_b) - len(tids)
+    if ids_b[base:] != tids:   # Idefics3 (exploratory arm): the prompt's first word merges with the template's "User:"
+        tail = chat[chat.index(it["prompt"]) + s:]
+        enc = sc.tok(tail, add_special_tokens=False, return_offsets_mapping=True)
+        tids, offs = enc["input_ids"], enc["offset_mapping"]
+        base, s = len(ids_b) - len(tids), 0
     assert ids_b[base:] == tids, "prompt tokens do not match the end of the batch row"
-    s = it["prompt"].index("After all the operations")
     pos = [base + i for i, (x, y) in enumerate(offs) if y > s and y > x]
     assert pos and pos[-1] == len(ids_b) - 1
     return pos

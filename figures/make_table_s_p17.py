@@ -2,8 +2,11 @@
 paper/table_s_p17.tex (supplement, every registered estimate) and the P17 rows added to the main over-update table.
 Usage: PYTHONPATH=$PWD python figures/make_table_s_p17.py"""
 import json
+import os
 
 J = json.load(open("results/p17_registered.json"))
+if os.path.exists("results/p17_exploratory.json"):   # addendum 29a: Idefics3-8B, failed the gate (exploratory column)
+    J.update(json.load(open("results/p17_exploratory.json")))
 M = ["internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-4bit", "qwen2.5-vl-32b-4bit"]
 HEAD = ["InternVL", "7B", "Gemma", "32B"]
 EXPL = "idefics3-8b" in J

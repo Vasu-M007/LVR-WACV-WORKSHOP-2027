@@ -15,7 +15,7 @@ from collections import Counter
 
 from experiments.escape.p17_split import FEATS, build, grid, grid_item, triples
 
-MODELS = ["internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-4bit", "qwen2.5-vl-32b-4bit", "ministral3-14b"]
+MODELS = ["internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-4bit", "qwen2.5-vl-32b-4bit", "idefics3-8b"]
 ap = argparse.ArgumentParser()
 ap.add_argument("--tag", default="conf")
 ap.add_argument("--grids", default="720-759")
