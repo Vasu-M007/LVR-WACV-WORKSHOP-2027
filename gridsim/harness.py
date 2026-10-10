@@ -21,7 +21,10 @@ MODEL_IDS = {"qwen2.5-vl-7b": "Qwen/Qwen2.5-VL-7B-Instruct", "qwen2.5-vl-3b": "Q
              "internvl3.5-8b": "OpenGVLab/InternVL3_5-8B-HF", "gemma3-12b": "google/gemma-3-12b-it",
              "gemma3-27b-4bit": "google/gemma-3-27b-it",
              "ministral3-14b": "mistralai/Ministral-3-14B-Instruct-2512-BF16",   # P17 candidate (failed its gate)
-             "idefics3-8b": "HuggingFaceM4/Idefics3-8B-Llama3"}   # P17 candidate: Llama-3.1-8B language model (bf16)
+             "idefics3-8b": "HuggingFaceM4/Idefics3-8B-Llama3",   # P17 candidate: Llama-3.1-8B language model (bf16)
+             # OLMo-3 language model; local bf16 copy of allenai/Molmo2-O-7B at revision 78441065 (tools/fetch_bf16.py);
+             # its custom code needs transformers 4.57 (run with .venv-molmo)
+             "molmo2-o-7b": "models_local/molmo2-o-7b-bf16"}
 # Hub snapshots used for every result in the paper (the only snapshot of each in the local cache, downloaded on 2 Oct
 # 2026 before any confirmatory run); loading by hash keeps reruns on the same weights, processor and chat template.
 MODEL_REVISIONS = {"qwen2.5-vl-7b": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
@@ -40,19 +43,21 @@ class Scorer:
         scored at the next token, using the space-prefixed forms of the answer words."""
         self.answer_prefix = answer_prefix
         mid, rev = MODEL_IDS[model], MODEL_REVISIONS.get(model)
-        self.processor = AutoProcessor.from_pretrained(mid, revision=rev)
+        remote = {"trust_remote_code": True} if model.startswith("molmo2") else {}
+        self.processor = AutoProcessor.from_pretrained(mid, revision=rev, **remote)
         self.tok = self.processor.tokenizer
         self.tok.padding_side = "left"
         family = ("qwen3-vl" if model.startswith("qwen3") else "internvl" if model.startswith("internvl")
                   else "gemma3" if model.startswith("gemma3") else "mistral3" if model.startswith("ministral3")
-                  else "idefics3" if model.startswith("idefics3") else "qwen2.5-vl")
+                  else "idefics3" if model.startswith("idefics3") else "molmo2" if model.startswith("molmo2")
+                  else "qwen2.5-vl")
         quant = None
         if model.endswith("-4bit"):
             from transformers import BitsAndBytesConfig
             quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16,
                                        llm_int8_skip_modules=SKIP_4BIT.get(family, ["visual", "lm_head"]))
         self.model = AutoModelForImageTextToText.from_pretrained(mid, revision=rev, dtype=torch.bfloat16, attn_implementation=attn,
-                                                                 device_map=device, quantization_config=quant).eval()
+                                                                 device_map=device, quantization_config=quant, **remote).eval()
         self.device = device
         self.family = family
         if self.family == "internvl":   # one 448-px tile per image (no dynamic tiling): 256 visual tokens
@@ -61,6 +66,8 @@ class Scorer:
             self.image_pad_id, self.img_tokens, self.proc_kw = self.tok.image_token_id, 256, {"do_pan_and_scan": False}
         elif self.family == "mistral3":   # Pixtral encoder at native size: 28-px tokens (14-px patches, 2x2 merge)
             self.image_pad_id, self.img_tokens, self.proc_kw = self.processor.image_token_id, 324, {}
+        elif self.family == "molmo2":   # one 378-px crop plus the global view (max_crops 1)
+            self.image_pad_id, self.img_tokens, self.proc_kw = self.tok.convert_tokens_to_ids("<im_patch>"), None, {"max_crops": 1}
         elif self.family == "idefics3":   # one 364-px SigLIP view (image splitting off), pixel shuffle 2: 169 tokens
             self.image_pad_id, self.img_tokens, self.proc_kw = self.processor.image_token_id, 169, {"do_image_splitting": False}
         else:
