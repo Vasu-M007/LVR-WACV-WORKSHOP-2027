@@ -1010,6 +1010,17 @@ the data. Analysis `analysis/p21_analysis.py` (`results/p21_report.txt`, `result
 validator `analysis/p21_validate.py` (targets recomputed from the change sentence and the official metadata by
 `analysis/provenance.py`). Jobs `jobs/queue/15[0-3]_p21_*.sh`.
 
+**Addendum 31a (Sun 11 Oct 2026, 05:25 IST): P20b stopped at its development rule; no confirmation.** The 10 Oct
+plan continues the feature-wise ledger only if, on development data, it improves joint exact match over generic written
+reasoning by ≥ 5 points without an obvious guardrail violation. Development (practice grids 1820–1839; images;
+3-operation histories over four cells; 60 items per model; one letter among the 16 colour–shape combinations of the
+four cells; 1024 new tokens for every generating arm after a 256-token run in which every InternVL generating arm hit the
+limit; `results/<model>/p20b_dev{,2}.jsonl`): joint exact match, silent / generic reasoning / ledger / ORACLE sources
+(silent): InternVL 0.15 / 0.40 / 0.33 / 0.22; Gemma 0.12 / 0.55 / 0.57 / 0.28. Ledger − reasoning: −0.07 and +0.02;
+untouched-feature error (partial stratum) 0.70 vs 0.55 and 0.35 vs 0.50. The rule is not met in either model, so no
+repair claim is made and P20b is not run on confirmation grids (2260–2299 stay unused). The development numbers are
+reported as development data only.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

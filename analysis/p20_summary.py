@@ -41,7 +41,7 @@ for m in MODELS:
                 orig = mean([tuple(v["J"]["pred"].split(" ")) in origs(v) for v in novel]) if novel else float("nan")
                 print(f"  {cond:4} {seq:5} {len(its):4d} {mean(J):6.3f} {mean(C):6.3f} {mean(S):6.3f} {mean(both):6.3f} "
                       f"{mean(both) - mean(J):+7.3f} {mean(jb):6.3f} {orig:6.3f}")
-    pb = f"results/{m}/p20b_dev.jsonl"
+    pb = f"results/{m}/p20b_dev2.jsonl" if os.path.exists(f"results/{m}/p20b_dev2.jsonl") else f"results/{m}/p20b_dev.jsonl"
     if os.path.exists(pb):
         R = [json.loads(l) for l in open(pb)]
         print(f"== {m} P20b ({len(R)} rows)")
