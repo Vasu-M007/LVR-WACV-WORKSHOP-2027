@@ -937,6 +937,32 @@ neither registered nor run. A first gate attempt (00:27 IST) stopped before scor
 not exist; it produced no data. Gate files `results/molmo2-o-7b/p17_gate_prefix{1,2}.jsonl`. With Ministral-3-14B
 (Mistral) and Idefics3-8B (Llama), three candidate lineages outside Qwen and Gemma have now failed the same gate.
 
+## Amendment 31 (Sun 11 Oct 2026, 04:10 IST, committed and pushed before any of its confirmatory data): is the joint-answer failure a property of the answer interface? (P20a)
+**Why.** In P17 the whole-tile question offered six tiles while each feature question offered nine codes, so the gap
+between "both features right" and "the whole tile right" (joint answers right among items with both feature answers
+right: InternVL 38% of 84, 7B 10% of 50, Gemma 13% of 201, 32B 60% of 184) mixes composition with the answer interface
+(10 Oct plan, Experiment B). P20a asks all three questions about an item on one candidate set.
+**Development (practice grids 1800–1819; InternVL and Gemma; not used for any claim).** `results/<model>/p20a_dev.jsonl`.
+Independent validator (`analysis/p20a_validate.py`): 0 errors in 3,600 rows each. Valid answers (answer-option mass ≥ 0.5): 0.997 (InternVL) and 0.999 (Gemma). Joint answers in labelled text: readback 0.98 / 1.00, explicitly stated new combination (E2) 0.95 / 0.93. The development outcomes were looked at (G on split copies, by clause order: InternVL +0.22 / +0.27, Gemma +0.60 / +0.90; most wrong joint answers name an original tile) and changed nothing in the design, which was written on 10 Oct; the grids of the confirmation are disjoint from them. Runtime: InternVL about 3 min, Gemma about 10 min for 3,600 items.
+**Design** (`experiments/escape/p20_joint.py`; fresh feature grids **2200–2259**, never used). P17 grids and labelled
+lines; per grid three triples (q, b, c) (seed `p20trip-<grid>`). One candidate set per item: the three cells give three
+colours and three shapes; J asks the code of the tile in q among all nine colour–shape combinations, C and S the code of
+its colour or shape among the same three values (letters and listing order per item and question). Sequences: RB (no
+operation), E2 ("The tile in the q cell changes: its color is now <colour of b> and its shape is now a <shape of c>."),
+S0, S1c, S1s, S2cs, S2sc, X2cs, X2sc, O2 (P17 sentences). Conditions L (labelled text; primary) and A (image). Four
+paper models and prefills as P17. 10,800 items per model. Jobs `jobs/queue/14[0-3]_p20a_*.sh`.
+**H31a (per model; labelled text; grid bootstrap, 95%).** G = P(colour and shape both right) − P(joint right) over
+split-copy items (both clause orders; the same items), G_E = the same over E2 items. COMPOSITION BOUNDARY if the lower
+bounds of G and of G − G_E are > 0; INTERFACE if G's interval lies inside [−0.05, +0.05]; otherwise INCONCLUSIVE.
+"General" = the same verdict in at least three of the four models.
+**Reported, not tested.** The same in images and for S0, S1, X2, O2, RB; P(joint right | both right); among wrong joint
+answers to a new combination, the share that names an original tile; option mass.
+**Kill / narrow.** INTERFACE in at least three models: the paper reports P17's whole-tile gap as an interface effect and
+drops the conjunction reading. COMPOSITION BOUNDARY: the gap is reported as a composition limit under a common interface
+(with E2 showing the joint answer itself is not the burden). No re-specification after the data. Analysis
+`analysis/p20a_analysis.py` (`results/p20a_report.txt`, `results/p20a_registered.json`); independent validator
+`analysis/p20a_validate.py` (every target and option set recomputed from the prompt text with `analysis/provenance.py`).
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
