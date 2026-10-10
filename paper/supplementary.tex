@@ -199,9 +199,15 @@ measure perception.
   layer 0 changes no answer) \\
   29a & P17, gates & competence gate for further models (Ministral-3-14B, Idefics3-8B) & both fail (one whole-tile swap
   0.425 and 0.463 $<$ 0.50); Idefics3 run as an exploratory arm \\
+  30 & P19 & split sources with the grid only as an image (4 models; fresh grids 2000--2159, 80 pairs): interchange,
+  stated minus other source beyond the source's value and letter (H30a); over-update route (H30b) & H30a
+  feature-specific address in all four (positive control passes in all four; identity patches exact); H30b holds in all
+  four \\
+  30a & gate & competence gate for Molmo2-O-7B (OLMo-3 language model) & fails (one whole-tile swap 0.221 / 0.208
+  $<$ 0.50); not run \\
   \bottomrule
   \end{tabularx}
-  \caption{Every registered test and its outcome (continued: amendments 21--29).}
+  \caption{Every registered test and its outcome (continued: amendments 21--30).}
 \end{table*}
 
 % ======================================================================================================================
@@ -212,7 +218,7 @@ Qwen/Qwen2.5-VL-7B-Instruct (bf16), Qwen/Qwen2.5-VL-32B-Instruct (language model
 vision encoder and output head in bf16), OpenGVLab/InternVL3\_5-8B-HF (bf16; Qwen3 language model) and
 google/gemma-3-27b-it (4-bit NF4, as the 32B), loaded with Hugging Face Transformers and PyTorch scaled-dot-product
 attention on one 40\,GB A100. All runs are zero-shot single forward passes, except the written-reasoning runs (greedy
-generation, then the last letter parsed; parse rates 0.96--1.00, and 0.78--1.00 in P17). The committed result files hold 2.18 million scored
+generation, then the last letter parsed; parse rates 0.96--1.00, and 0.78--1.00 in P17). The committed result files hold 2.29 million scored
 forward passes (every study, pilot, smoke test and unused run; every condition, layer and intervention counted). They
 are not independent items: each grid enters many conditions; \cref{tab:s-counts} gives the items per study.
 
@@ -277,7 +283,7 @@ printed two whole-tile answers and one one-feature-copy answer, disclosed in the
 Ministral-3-14B, queued behind its gate, was stopped when the gate failed and deleted unread. After the registered runs,
 two code fixes affected only the exploratory Idefics3 arm (its decoder layers are named differently, and its tokenizer
 merges the prompt's first word with the chat template, so the question positions are aligned from the question
-onwards); the four registered models' outputs were produced before either fix and their code path is unchanged.
+onwards); the four registered models' outputs were produced before either fix and their code path is unchanged. For P19, the layer was chosen on practice grids from the positive control alone; before the pilot, an 8-group smoke test on practice grids printed, for every source type, how often targets answered at $b$, at $c$, the source's value and its letter (disclosed in the amendment; those rows were deleted). After the InternVL data, the identity report was corrected to compare the patched answer with the unpatched one among the nine codes (4 of 1{,}920 rows had been flagged because the unpatched top option was a letter outside the code book; scores identical); no estimand uses it. Molmo2-O-7B's first gate attempt stopped before scoring (a missing output directory) and produced no data.
 
 
 % ======================================================================================================================
@@ -523,6 +529,37 @@ hoc); its image arm is not measurable (readback 0.59), and its written answers m
   over-update minus split-source intrusion. $^\dagger$ not measurable (composition control below 0.25, or image readback
   below 0.80). \expl Idefics3: exploratory (failed the competence gate; interchange layer chosen post hoc).}
   \label{tab:s-p17}
+\end{table*}
+
+\paragraph{Split sources in images (P19, Amendment 30).} H29b moved to the image condition. Fresh feature grids
+2000--2159 in 80 disjoint pairs; the P17 grids, triples and code books; the grid is shown only as an image (each model's P17 image setting), and the operations name cells, never their contents. A target
+asks the colour or the shape code of the tile in $q$ after a whole-tile swap of two other cells; its question
+positions (from ``After all the operations'' to the answer position; tokens asserted identical) are replaced at one
+decoder layer by those of a source on the partner grid with the same cells: split copy (colour from $b$, shape from
+$c$; both clause orders), whole copy from $b$ (positive control), a whole-tile swap of two other cells (control), an
+exchange of the \emph{other} feature of $q$ and $b$ (the asked feature untouched: the P16 over-update route), and the
+target itself (identity). The layer was fixed on practice grids (1920--1939) from the positive control alone, as the
+0.5--0.9-depth layer with the largest effect (InternVL 22 of 36, 7B 22 of 28, Gemma 37 of 62, 32B 51 of 64); the
+split-copy and over-update sources were not run on practice grids. Competence on practice grids 1900--1919: image
+readback 0.89--1.00 per feature, whole copy 0.67--0.98, valid answers $\ge 0.998$. \emph{Measures:} E = (share of
+target answers at the stated source of the asked feature $-$ share at the other source) for split-copy sources minus
+the same for the control source; 97.5\% pair-cluster intervals for the two primary models (InternVL, Gemma), 95\% for
+the 7B and the 32B. A patch could instead copy the source's answer: on items where the source's answer, and the value
+the target's code book gives the source's letter, differ from the target's values at both sources, the stated source
+must also beat the source's value (D$_c$) and its letter (D$_l$). Over-update route: share at $b$ under the
+other-feature exchange minus the control. \emph{Results} (\cref{tab:s-p19}): In all four models the patch moves answers to the stated source of the asked feature more than to the other source (E $+0.07$ to $+0.21$; InternVL $+0.07$ [$+0.04$, $+0.09$] and Gemma $+0.19$ [$+0.16$, $+0.23$], 97.5\%), and the stated source beats the source's value ($+0.24$ to $+0.38$) and its letter ($+0.20$ to $+0.30$): H30a is a feature-specific address in all four. Exchanging the other feature moves answers to $b$ ($+0.10$ to $+0.21$): the over-update route (H30b) also exists when the grid is an image. The identity patch reproduces
+every unpatched answer with identical scores (1,920 of 1,920 per model). Answers name the stated source of the asked
+feature less often than in labelled text (InternVL $+0.07$ vs $+0.25$; Gemma $+0.19$ vs $+0.68$), and the clause order
+matters in opposite directions in InternVL ($+0.31$ for the feature named last) and the 7B ($-0.10$).
+
+\begin{table*}[t]
+  \centering\scriptsize
+  \resizebox{\textwidth}{!}{\input{table_s_p19}}
+  \caption{\textbf{P19: registered estimates} (grid shown only as an image; fresh grids 2000--2159, 80 pair clusters;
+  layer fixed on practice grids from the positive control; pair-cluster bootstrap, 97.5\% intervals for the primary
+  models ($^\dagger$), 95\% otherwise). F: feature-specific address (E above 0 and the stated source beats the
+  source's value and letter). Colour / shape asked and named last $-$ first: reported, not tested.}
+  \label{tab:s-p19}
 \end{table*}
 
 \paragraph{Where vs what (P14, Amendment 26).} On the same items (fresh grids 520--579; one swap, three swaps and the

@@ -1000,7 +1000,7 @@ check("pair resampling: lowest H28a lower bound at the reported layers", "+0.16"
 _READ.clear()
 # committed result rows (supplement: 2.05 million scored forward passes)
 _files = [f for f in subprocess.check_output(["git", "ls-files", "results"]).decode().split() if f.endswith(".jsonl")]
-check("committed result rows (millions)", "2.18", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
+check("committed result rows (millions)", "2.29", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
 
 # --------------------------------------------------------------------------------------------- P17 split sources
 # Recomputed from the raw rows (results/<model>/p17_conf*.jsonl), independently of analysis/p17_analysis.py.
@@ -1111,6 +1111,71 @@ for s in ["$+0.26$ to $+0.84$", "$+0.08$ to $+0.24$", "$+0.20$ to $+0.68$", "(0.
           "perfectly selective feature updating would not", "this spill depends on",
           "$+0.58$ to $+0.86$", "$+0.11$ to $+0.31$", "$+0.16$ to $+0.74$", "$+0.43$ to $+0.92$", "0.07--0.58", "(0.81, 0.80)",
           "($+0.58$, $+0.90$)", "($+0.02$, $+0.03$)", "0.104"]:
+    intex(s)
+
+# --------------------------------------------------------------------------------------------- P19 split sources in images
+# Recomputed from the raw rows (results/<model>/p19_routes_conf.jsonl), independently of analysis/p19_analysis.py.
+P19_LAYER = {"IVL": 22, "7B": 22, "GEM": 37, "32B": 51}
+
+
+def p19(m):
+    _READ.add("raw")
+    I = [r for r in _rows(m, "p19_routes_conf") if not r["stype"].startswith("source")]
+    L = P19_LAYER[m]
+    at = lambda r, k: float(r["pred"] == r["vals"][r[k]])
+    sel = lambda *st: [r for r in I if r["stype"] in st and r["layer"] == L]
+    none = [r for r in I if r["stype"] == "none"]
+    s2, sf, s0, x1 = sel("s2cs", "s2sc"), sel("sf"), sel("s0"), sel("x1u")
+    mn = lambda xs: float(np.mean(xs))
+    dm = lambda rows: mn([at(r, "m") - at(r, "o") for r in rows])
+    bad = lambda r: {r["vals"][r["m"]], r["vals"][r["o"]]}
+    lval = lambda r: r["letter_val"]
+    free = lambda r: r["s_pred"] not in bad(r) and (lval(r) is None or lval(r) not in bad(r))
+    content = lambda r: float(r["pred"] == r["s_pred"])
+    letter = lambda r: float(r["pred"] == lval(r)) if lval(r) is not None else float(r["top"] == "x:" + r["s_letter"])
+    D = lambda f: (mn([at(r, "m") - f(r) for r in s2 if free(r)]) - mn([at(r, "m") - f(r) for r in sf if free(r)]))
+    npred = {(r["grid"], r["t"], r["feat"]): r["pred"] for r in none}
+    ident = [r["pred"] == npred[(r["grid"], r["t"], r["feat"])] for r in I if r["stype"] == "self"]
+    return dict(E=dm(s2) - dm(sf), PC=mn([at(r, "b") for r in s0]) - mn([at(r, "b") for r in none]),
+                OU=mn([at(r, "b") for r in x1]) - mn([at(r, "b") for r in sf]), Dc=D(content), Dl=D(letter),
+                ident=(sum(ident), len(ident)))
+
+
+P19V = {m: p19(m) for m in M4}
+P19J = summary_json(f"{R}/p19_registered.json")
+_READ.clear()
+for m in M4:   # the registered summary must equal the raw-row recomputation (point estimates)
+    j = P19J[MOD[m]]
+    for k in ("E", "PC", "OU", "Dc", "Dl"):
+        flag(f"P19 {m}: {k} equals registered summary", round(P19V[m][k], 4), j["main"][k][0],
+             abs(P19V[m][k] - j["main"][k][0]) < 1e-4)
+    flag(f"P19 {m}: H30a verdict feature-specific", "FEATURE-SPECIFIC ADDRESS", j["main"]["verdict"],
+         j["main"]["verdict"] == "FEATURE-SPECIFIC ADDRESS")
+    flag(f"P19 {m}: H30b route", "ROUTE", j["main"]["H30b"], j["main"]["H30b"] == "ROUTE")
+    flag(f"P19 {m}: identity exact", (1920, 1920), P19V[m]["ident"], P19V[m]["ident"] == (1920, 1920))
+TS19 = table_rows("paper/table_s_p19.tex")
+COL19 = ("IVL", "GEM", "7B", "32B")   # column order of Table S-P19
+for label, key in (("positive control (whole copy: share at b)", "PC"), ("E: stated - other source, split copy - control", "E"),
+                   ("D_c: stated source - source's value", "Dc"), ("D_l: stated source - source's letter", "Dl"),
+                   ("H30b over-update route (b share, other-feature exchange - control)", "OU")):
+    for m, cell in zip(COL19, TS19[label]):
+        _READ.add("raw")
+        check(f"Table S-P19 {key} {m}", cell.split(" ")[0], P19V[m][key])
+        _READ.clear()
+        lo, hi = cell.split("[")[1].rstrip("]").split(", ")
+        _READ.add("summary")
+        check(f"Table S-P19 {key} {m} lower", lo, P19J[MOD[m]]["main"][key][1])
+        check(f"Table S-P19 {key} {m} upper", hi, P19J[MOD[m]]["main"][key][2])
+        _READ.clear()
+_READ.add("raw")
+for key, lo_s, hi_s in (("E", "+0.07", "+0.21"), ("Dc", "+0.24", "+0.38"), ("Dl", "+0.20", "+0.30"), ("OU", "+0.10", "+0.21")):
+    check(f"P19 {key} min", lo_s, min(v[key] for v in P19V.values())); check(f"P19 {key} max", hi_s, max(v[key] for v in P19V.values()))
+check("P19 E InternVL", "+0.07", P19V["IVL"]["E"]); check("P19 E Gemma", "+0.19", P19V["GEM"]["E"])
+_READ.clear()
+for s in ["E $+0.07$ to $+0.21$", "InternVL $+0.07$ [$+0.04$, $+0.09$]", "Gemma $+0.19$ [$+0.16$, $+0.23$], 97.5\\%",
+          "($+0.24$ to $+0.38$)", "($+0.20$ to $+0.30$)", "($+0.10$ to $+0.21$)", "1,920 of 1,920 per model",
+          "InternVL $+0.07$ vs $+0.25$; Gemma $+0.19$ vs $+0.68$", "($+0.31$ for the feature named last)", "the 7B ($-0.10$)",
+          "readback 0.89--1.00 per feature, whole copy 0.67--0.98"]:
     intex(s)
 
 # --------------------------------------------------------------------------------------------- text snippets

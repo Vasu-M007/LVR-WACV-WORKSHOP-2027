@@ -1,0 +1,19 @@
+\begin{tabular}{@{}l cccc@{}}
+\toprule
+ & InternVL$^\dagger$ & Gemma$^\dagger$ & 7B & 32B \\
+\midrule
+layer (depth) & 22 (0.61) & 37 (0.60) & 22 (0.79) & 51 (0.80) \\
+positive control (whole copy: share at $b$) & +0.38 [+0.33, +0.42] & +0.30 [+0.26, +0.35] & +0.44 [+0.40, +0.48] & +0.45 [+0.41, +0.49] \\
+E: stated $-$ other source, split copy $-$ control & +0.07 [+0.04, +0.09] & +0.19 [+0.16, +0.23] & +0.07 [+0.04, +0.10] & +0.21 [+0.18, +0.25] \\
+\quad colour / shape asked & +0.04 / +0.09 & +0.11 / +0.28 & $-$0.06 / +0.20 & +0.27 / +0.15 \\
+\quad named last $-$ named first & +0.31 [+0.25, +0.37] & +0.03 [$-$0.02, +0.08] & $-$0.10 [$-$0.14, $-$0.06] & +0.07 [+0.03, +0.11] \\
+\quad collision-free items & +0.08 [+0.04, +0.12] & +0.17 [+0.13, +0.22] & +0.07 [+0.04, +0.11] & +0.20 [+0.16, +0.25] \\
+D$_c$: stated source $-$ source's value & +0.24 [+0.18, +0.29] & +0.32 [+0.25, +0.40] & +0.30 [+0.24, +0.36] & +0.38 [+0.31, +0.46] \\
+D$_l$: stated source $-$ source's letter & +0.20 [+0.16, +0.24] & +0.22 [+0.17, +0.26] & +0.23 [+0.19, +0.27] & +0.30 [+0.26, +0.35] \\
+any source ($b$ or $c$), split copy $-$ control & +0.26 [+0.22, +0.30] & +0.26 [+0.21, +0.31] & +0.35 [+0.30, +0.39] & +0.42 [+0.37, +0.47] \\
+H30a verdict & F & F & F & F \\
+H30b over-update route ($b$ share, other-feature exchange $-$ control) & +0.19 [+0.16, +0.23] & +0.10 [+0.06, +0.13] & +0.14 [+0.11, +0.17] & +0.21 [+0.18, +0.24] \\
+identity patches unchanged & 1920/1920 & 1920/1920 & 1920/1920 & 1920/1920 \\
+source runs correct: whole / split copy / exchange & 0.81 / 0.47 / 0.32 & 0.90 / 0.73 / 0.60 & 0.66 / 0.39 / 0.67 & 0.99 / 0.84 / 0.58 \\
+\bottomrule
+\end{tabular}
