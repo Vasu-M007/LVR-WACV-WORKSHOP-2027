@@ -90,6 +90,24 @@ def parse_ops(text, entities, features=("color", "shape")):
             ops.append(("set", _ent(m[1], entities), FEATURE_WORDS[m[2]], m[3]))
             ops.append(("set", _ent(m[1], entities), FEATURE_WORDS[m[4]], m[5]))
             continue
+        # CLEVR objects named by number tags (P21)
+        m = re.fullmatch(rf"Object ({E}) takes the color, the shape and the material of object ({E})\.", s)
+        if m:
+            ops.append(("copy", _ent(m[1], entities), {f: _ent(m[2], entities) for f in ("color", "shape", "material")}))
+            continue
+        m = re.fullmatch(rf"Object ({E}) takes the (\w+) of object ({E}); its (\w+) and (\w+) do not change\.", s)
+        if m:
+            assert {FEATURE_WORDS[m[2]], FEATURE_WORDS[m[4]], FEATURE_WORDS[m[5]]} == {"color", "shape", "material"}
+            ops.append(("copy", _ent(m[1], entities), {FEATURE_WORDS[m[2]]: _ent(m[3], entities)}))
+            continue
+        m = re.fullmatch(rf"Object ({E}) takes the (\w+) of object ({E}) and the (\w+) of object ({E}); its (\w+) does not change\.", s)
+        if m:
+            ops.append(("copy", _ent(m[1], entities), {FEATURE_WORDS[m[2]]: _ent(m[3], entities),
+                                                       FEATURE_WORDS[m[4]]: _ent(m[5], entities)}))
+            continue
+        if re.fullmatch(r"Compare objects .*; nothing changes\.", s):
+            ops.append(("none",))
+            continue
         if re.fullmatch(r"Compare the (?:tiles|objects) in .*; nothing changes\.", s):
             ops.append(("none",))
             continue
