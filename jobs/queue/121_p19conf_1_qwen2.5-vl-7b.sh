@@ -1,0 +1,19 @@
+#!/bin/bash
+# P19 confirmation (amendment 30; fresh grids 2000-2159): qwen2.5-vl-7b, layer 22
+cd /home/vasu/Desktop/lvr
+export HF_HOME=$PWD/hf_cache PYTHONPATH=$PWD TRANSFORMERS_VERBOSITY=error HF_HUB_DISABLE_PROGRESS_BARS=1 HF_HUB_OFFLINE=1
+filt() { grep --line-buffered -v -E 'Loading weights|Warning|warn|prebuilt'; }
+PY=.venv/bin/python
+echo "== smoke $(date -u)"
+$PY experiments/escape/p19_image_routes.py --model qwen2.5-vl-7b --prefix 'Answer:' --grids 1960-1999 --layers 20,22,25 --self_layers 0,22 --limit 8 2>&1 | filt; S=${PIPESTATUS[0]}; echo "EXIT smoke $S"
+[ "$S" -eq 0 ] || exit 1
+echo "== validate smoke $(date -u)"
+$PY analysis/p19_validate.py results/qwen2.5-vl-7b/p19_routes_smoke.jsonl --grids 1960-1999 --partial 2>&1 | filt; S=${PIPESTATUS[0]}; echo "EXIT validate smoke $S"
+[ "$S" -eq 0 ] || exit 1
+echo "== confirmation $(date -u)"
+$PY experiments/escape/p19_image_routes.py --model qwen2.5-vl-7b --prefix 'Answer:' --grids 2000-2159 --layers 20,22,25 --self_layers 0,22 --tag conf 2>&1 | filt; S=${PIPESTATUS[0]}; echo "EXIT confirmation $S"
+[ "$S" -eq 0 ] || exit 1
+echo "== validate $(date -u)"
+$PY analysis/p19_validate.py results/qwen2.5-vl-7b/p19_routes_conf.jsonl --grids 2000-2159 2>&1 | filt; S=${PIPESTATUS[0]}; echo "EXIT validate $S"
+[ "$S" -eq 0 ] || exit 1
+echo "EXIT 0 $(date -u)"

@@ -85,6 +85,11 @@ def parse_ops(text, entities, features=("color", "shape")):
             ops.append(("copy", _ent(m[1], entities), {FEATURE_WORDS[m[2]]: _ent(m[3], entities),
                                                        FEATURE_WORDS[m[4]]: _ent(m[5], entities)}))
             continue
+        m = re.fullmatch(rf"The (?:tile|object) in the ({E}) (?:cell|box) changes: its (\w+) is now (\w+) and its (\w+) is now (?:an? )?(\w+)\.", s)
+        if m:
+            ops.append(("set", _ent(m[1], entities), FEATURE_WORDS[m[2]], m[3]))
+            ops.append(("set", _ent(m[1], entities), FEATURE_WORDS[m[4]], m[5]))
+            continue
         if re.fullmatch(r"Compare the (?:tiles|objects) in .*; nothing changes\.", s):
             ops.append(("none",))
             continue

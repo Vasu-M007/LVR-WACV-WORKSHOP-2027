@@ -12,7 +12,8 @@ practice-grid pilot (LAYER below; the 0.5-0.9 window layer with the largest posi
   letter both differ from the target's values at m and o):
   Dc   [(at m - at content) | s2] - [(at m - at content) | sf]     address beyond copying the source's value
   Dl   [(at m - at letter) | s2] - [(at m - at letter) | sf]       address beyond copying the source's letter
-  Verdict: NOT MEASURABLE if PC fails; FEATURE-SPECIFIC ADDRESS if E's lower bound > 0 and the lower bounds of Dc and
+  Verdict: NOT MEASURABLE if PC fails or fewer than 95% of patched s2 targets give a valid answer (answer-option mass
+  >= 0.5); FEATURE-SPECIFIC ADDRESS if E's lower bound > 0 and the lower bounds of Dc and
   Dl are > 0; MIXED ROUTING if E's lower bound > 0 but Dc or Dl does not exclude 0; SINGLE ADDRESS if E's interval lies
   inside [-0.10, +0.10] while the s2 any-source effect ((b + c share) s2 - sf) has its lower bound > 0; otherwise
   INCONCLUSIVE.
@@ -32,7 +33,8 @@ import numpy as np
 
 PRIMARY = ["internvl3.5-8b", "gemma3-27b-4bit"]
 SECONDARY = ["qwen2.5-vl-7b", "qwen2.5-vl-32b-4bit"]
-LAYER = {}   # filled in from the pilot before any confirmatory data (amendment 30)
+LAYER = {"internvl3.5-8b": 22, "qwen2.5-vl-7b": 22, "gemma3-27b-4bit": 37,   # from the practice-grid pilot,
+         "qwen2.5-vl-32b-4bit": 51}                                           # before any confirmatory data (amendment 30)
 WFRACS = [0.5, 0.6, 0.7, 0.8, 0.9]
 NB = 4000
 
@@ -144,8 +146,12 @@ for model in a.models:
                          for st in ("s2cs", "s2sc", "s0", "sf", "x1u")}
         main["valid"]["none"] = round(sum(r["option_mass"] >= 0.5 for r in none) / len(none), 4)
         pc, e, dc, dl, an = main["PC"], main["E"], main["Dc"], main["Dl"], main["any_source"]
+        val2 = [r["option_mass"] >= 0.5 for r in s2]
+        main["valid_s2"] = round(sum(val2) / len(val2), 4)
         if not (pc[0] >= 0.10 and pc[1] > 0):
             v = "NOT MEASURABLE (positive control fails)"
+        elif main["valid_s2"] < 0.95:
+            v = "NOT MEASURABLE (valid answers < 0.95 among patched s2 targets)"
         elif e[1] > 0 and dc is not None and dl is not None and dc[1] > 0 and dl[1] > 0:
             v = "FEATURE-SPECIFIC ADDRESS"
         elif e[1] > 0:

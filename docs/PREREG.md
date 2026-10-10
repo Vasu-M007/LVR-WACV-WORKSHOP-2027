@@ -857,6 +857,75 @@ token-aligned (one 364-px view, 169 tokens), which does not affect the behaviour
 window layer with the largest positive-control effect (s0) in its own confirmatory rows, a post-hoc choice that is
 labelled as such.
 
+## Amendment 30 (Sat 10 Oct 2026, 23:08 IST, committed and pushed before any of its confirmatory data): is feature-conditioned retrieval causal when the grid exists only as an image? (P19)
+**Why.** P17's feature-specific address (H29b) rests on labelled text: the interchange that separates "one address per
+feature" from "one address per object" never ran on images, and in P12 images the colour content also transferred in
+the 7B and Gemma. P19 runs the P17 interchange with the grid shown only as an image (P17 condition A; the operations
+name cells, never their contents) and adds two sources: the target's own run (identity) and a one-feature exchange
+that leaves the asked feature untouched (the P16 over-update route, so far text-only). The extension plan of 10 Oct
+(validated in `docs/reviews/MASTERPLAN_VALIDATION_2026_10_10.md`) fixed the estimand, controls, gates and the layer
+rule before any P19 data.
+**Pilot (practice data only; not used for any claim).** Competence on practice grids 1900–1919 (P17 image items:
+readback, S0/S1/S2, another grid's image; `results/<model>/p19_gate.jsonl`) and layer calibration on practice grids
+1920–1939 (10 disjoint pairs; only the positive-control source s0, the control source sf and the identity patch;
+`results/<model>/p19_routes_pilot.jsonl`). The split-copy and over-update sources were not run in the pilot, so no
+target-effect number existed when the layer was chosen. Gate (fixed in the plan before any P19 data; grid bootstrap,
+95%): readback ≥ 0.80 per feature; whole-tile copy (S0) ≥ 0.50 per feature; valid answers (answer-option mass ≥ 0.5)
+≥ 0.95; positive control (s0 b-share, patched − unpatched) ≥ 0.10 at the chosen layer, which is the 0.5–0.9 depth
+window layer with the largest positive-control effect (`analysis/p19_gate.py`, which prints only these numbers).
+| pilot model (practice) | readback colour / shape | S0 copy colour / shape | valid | readback, another grid's image | PC profile (b-share effect, window layers) | chosen L* (depth), PC | gate |
+|---|---|---|---|---|---|---|---|
+| InternVL3.5-8B | 0.972 / 0.994 | 0.867 / 0.867 | 1.000 | 0.989 | 18: +0.000, 22: +0.383, 25: +0.358, 29: +0.308, 32: +0.175 | 22 (0.61), +0.383 | PASS |
+| Qwen2.5-VL-7B | 0.889 / 0.906 | 0.667 / 0.700 | 0.998 | 0.900 | 14: +0.017, 17: −0.025, 20: +0.392, 22: +0.450, 25: +0.175 | 22 (0.79), +0.450 | PASS |
+| Gemma-3-27B (4-bit) | 0.917 / 0.956 | 0.883 / 0.933 | 1.000 | 0.933 | 31: +0.017, 37: +0.308, 43: +0.183, 50: +0.108, 56: +0.058 | 37 (0.60), +0.308 | PASS |
+| Qwen2.5-VL-32B (4-bit) | 1.000 / 1.000 | 0.983 / 0.983 | 1.000 | 1.000 | 32: +0.025, 38: +0.017, 45: +0.475, 51: +0.508, 58: +0.208 | 51 (0.80), +0.508 | PASS |
+Identity: every self-patch reproduced the unpatched answer exactly (max |score change| 0) in all four models.
+All four models pass; P19 proceeds as designed. Runtime (measured): InternVL 3.5 min, 7B 11 min, Gemma 14 min, 32B 16 min (gate + calibration); confirmation estimated at about 4 h for the four models.
+Disclosure: before the pilot, an engineering smoke test (InternVL, practice grids 1960–1963, 8 target groups, layers 18
+and 25) printed, for every source type, the counts of target answers at b, at c, at the source's answered value and at
+its letter (e.g. split copy s2cs at layer 25: 0/8 at b, 2/8 at c; at layer 25 the patched targets often took the
+source's letter). These practice rows were deleted and are not used; the layer was then chosen by the rule above
+only. The P19 scripts were edited by two concurrent sessions working from the same plan between 20:14 and 20:25 IST;
+the final files were reviewed before registration.
+**Design** (`experiments/escape/p19_image_routes.py`; fresh feature grids **2000–2159**, never used). 80 disjoint
+grid pairs g ↔ g + 80; each grid is the target of its partner's sources. Grids, code books and triples (q, b, c, d, e)
+as P17. A target asks the code of feature f of the tile in q after a whole-tile swap of d and e (correct answer: its
+own value at q). Its residual stream at the question positions (from "After all the operations" to the answer
+position; tokens asserted identical) is replaced at the input of one decoder layer by that of a source on the partner
+grid with the same cells and question: `s2cs`, `s2sc` (q takes the colour of b and the shape of c, either clause
+first), `s0` (whole copy from b; positive control), `sf` (whole-tile swap of two cells other than q, b, c; control),
+`x1u` (exchange of the other feature of q and b; the asked feature is untouched), `self` (identity). Patched layers: L*
+and its two neighbouring window layers; identity at layers 0 and L*; one unpatched pass. 960 target groups per model
+(2 directions × 80 pairs × 3 triples × 2 features). Models, prefills and layers: InternVL3.5-8B "Answer: \*\*" (L* = 22; patched 18, 22, 25), Qwen2.5-VL-7B "Answer:" (L* = 22; 20, 22, 25), Gemma-3-27B (4-bit) "Answer: \*\*" (L* = 37; 31, 37, 43), Qwen2.5-VL-32B (4-bit) "Answer: \*\*" (L* = 51; 45, 51, 58). A smoke test with all
+sources on practice grids 1960–1999 is validated before each main run (`jobs/make_p19_jobs.py conf`, jobs
+`jobs/queue/12[0-3]_p19conf_*.sh`). N: 80 pairs; the pilot's between-pair SD of the positive-control effect
+(InternVL 0.19, 7B 0.19 over 10 pairs) projects 97.5% half-widths of about 0.05.
+**Measures.** For a patched target: at_m / at_o (its answer is its own value at m, the stated source of the asked
+feature — b for colour, c for shape — or at o, the other source); content (it answers the value the source run
+answered); letter (it answers the value its own code book gives the source run's letter); option mass. Clusters: the
+80 grid pairs; 4000 pair-cluster bootstrap resamples.
+**Primaries (per model, at L*).**
+- **H30a.** E = (share at m − share at o | s2cs, s2sc) − (same | sf). InternVL and Gemma are the primary models
+  (97.5% intervals: two primary tests); the 7B and the 32B are registered secondary models (95%). Address beyond
+  copying, on collision-free items (the source's answered value and its letter's value in the target code book both
+  differ from the target's values at m and o): Dc = [(at m − at content) | s2] − [same | sf]; Dl = the same with the
+  letter. NOT MEASURABLE if the positive control (s0 b-share effect ≥ 0.10, interval above 0) fails or fewer than 95%
+  of patched s2 targets give a valid answer; FEATURE-SPECIFIC ADDRESS if E's lower bound > 0 and the lower bounds of
+  Dc and Dl are > 0; MIXED ROUTING if E's lower bound > 0 but Dc or Dl does not exclude 0; SINGLE ADDRESS if E's
+  interval lies inside [−0.10, +0.10] while the s2 any-source effect ((b + c share) s2 − sf) has its lower bound > 0;
+  otherwise INCONCLUSIVE.
+- **H30b (secondary, tested).** Over-update route in images: OU = b-share | x1u − b-share | sf; ROUTE if its lower
+  bound > 0 (same interval level as E); also reported beyond content and letter on collision-free items.
+**Reported, not tested.** E by feature and by clause order; content and letter effects; validity per source type;
+the three-layer profile (99% intervals); identity; source-run accuracy. "General" = the same verdict in both primary
+models and in at least three of the four.
+**Kill / narrow.** Positive control failing in both primary models: the paper makes no image claim from P19. A text
+result (P17) without an image result despite a working positive control is reported as a modality boundary. No model
+is replaced or added after the data; no re-specification. Analysis `analysis/p19_analysis.py` (`results/p19_report.txt`,
+`results/p19_registered.json`); independent validator `analysis/p19_validate.py` (prompts rebuilt from the seeds; every
+label recomputed from the prompt text by `analysis/provenance.py`; completeness, pairs, identity; exit status 1 on
+errors).
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.

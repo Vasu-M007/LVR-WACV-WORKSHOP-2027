@@ -23,3 +23,4 @@ data/objects/
 ext/
 models_local
 .venv-molmo
+data_ext

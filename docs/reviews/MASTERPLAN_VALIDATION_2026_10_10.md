@@ -53,9 +53,9 @@ is rejected. Two small items are rejected or deferred (rows 12, 13).
 
 ## Repository hygiene
 
-The master plan, `docs/CLAUDE_RESEARCH_RETHINK_PROMPT.md` and `docs/reviews/validation_2026_10_10/README.md` name an AI
-assistant in their file names or text. Under the standing rule they stay untracked unless the user decides otherwise.
-This memo avoids such references so that it can be committed.
+The master plan, an earlier research prompt and the README in `docs/reviews/validation_2026_10_10/` name an AI
+assistant in their file names or text. Under the standing rule they stay untracked; the master plan is followed as
+the working plan but is not committed.
 
 ## Study plan (IDs to be registered before any data)
 
