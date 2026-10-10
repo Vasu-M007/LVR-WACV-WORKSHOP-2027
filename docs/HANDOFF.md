@@ -1,9 +1,22 @@
 # Session handoff — LVR @ WACV 2027 paper (state at Thu 8 Oct 2026, ~18:30 IST, after P17)
 
-**10 Oct update:** deadline extended (18 Oct 16:30 IST, verified). Extension plan validated in
-`docs/reviews/MASTERPLAN_VALIDATION_2026_10_10.md` (P19 image feature routes, P20 joint interface + feature ledger,
-P21 CLEVR transfer, Molmo2-O-7B behaviour gate). Fallback tag `fallback-submission-2026-10-10` (= 3e6ee1d). New IDs:
-practice grids 1900-1999, P19 grids 2000-2199, P20 2200-2399. Idefics3-8B weights deleted 10 Oct (re-downloadable).
+**10 Oct update (23:20 IST):** deadline extended to **Sun 18 Oct 16:30 IST** (verified on the OpenReview invitation);
+package ready target Sat 17 Oct 16:30 IST. Extension plan validated in `docs/reviews/MASTERPLAN_VALIDATION_2026_10_10.md`
+(the master plan file itself stays untracked). Fallback tag `fallback-submission-2026-10-10` (= 3e6ee1d).
+- **P19 = PREREG Amendment 30** (registered 23:08 IST, 13f31b8, before data): P17's per-feature interchange with the
+  grid only as an image, plus identity and over-update (x1u) sources; grids 2000-2159 (80 disjoint pairs); layers from
+  the practice pilot (positive-control rule): InternVL 22, 7B 22, Gemma 37, 32B 51; all four gates PASS; jobs 120-123
+  running overnight (`analysis/p19_validate.py` runs inside each job; then `analysis/p19_analysis.py`).
+- Development jobs queued after P19 (130-136): P20a joint interface + P20b feature ledger (grids 1800-1839, InternVL and
+  Gemma; `analysis/p20_summary.py`), P21 CLEVR development (30 scenes, four models; `analysis/p21_gate.py`), Molmo2-O-7B
+  competence gate (`analysis/p17_gate.py --newmodel`; runs under `.venv-molmo`, transformers 4.57.1).
+- Next: register P20 (Amendment 31; draft design: P20a grids 2200-2259, P20b grids 2260-2299) and P21 (Amendment 32;
+  CLEVR, `tools/p21_select.py` frozen selection, 120 confirmation scenes) after their development gates.
+- Single submission PDF: `paper/build_submission.sh` -> `paper/submission.pdf` (body, references, supplement);
+  `paper/check_submission.py` checks it. Wording fixes in main.tex (5.1, 5.3, 6) done.
+- Disk: Idefics3-8B weights deleted (re-downloadable); Molmo2 bf16 copy in `models_local/` (15 GB); CLEVR subset
+  (scene file + 189 images, range-read from the official zip, CC BY 4.0) in `data_ext/clevr/` (git-ignored).
+- New IDs: practice grids 1800-1999; P19 2000-2159; P20 2200-2299.
 
 **Newest first (8 Oct):** research rethink memo `docs/RETHINK_2026_10_08.md` (verdict, candidates, verified collision
 table, models, plan) → **P17 = PREREG Amendment 29** (split sources: one source per object or one per feature?), fresh

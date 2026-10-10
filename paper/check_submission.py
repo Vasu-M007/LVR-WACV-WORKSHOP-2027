@@ -2,7 +2,8 @@
   PYTHONPATH=$PWD .venv/bin/python paper/check_submission.py
 Checks: the OpenReview paper ID is set; build logs have no errors, undefined references or overfull boxes; the body
 ends on page 8 (references may start on page 8 or 9); US-letter pages; all fonts embedded; no identifying strings in
-either PDF; the supplement names no dataset that the main paper does not; reference [29] is cited as version 1.
+either PDF; the supplement names no dataset that the main paper does not; reference [29] is cited as version 1; the
+single submission PDF (paper/build_submission.sh) is the main PDF followed by the supplement, under 50 MB.
 Exit status 1 if any check fails; the paper-ID check is the only one expected to fail before the submission exists."""
 import re
 import subprocess
@@ -41,7 +42,9 @@ for doc in ("main", "supplementary"):
     need(not ids, f"{doc}: no identifying strings", ", ".join(ids))
     hashes = [h for h in re.findall(r"\b[0-9a-f]{7,40}\b", text) if re.search(r"[a-f]", h) and re.search(r"\d", h)]
     need(not hashes, f"{doc}: no commit hashes", ", ".join(hashes[:5]))
-pages = {p: run("pdftotext", "-f", str(p), "-l", str(p), f"{P}/main.pdf", "-") for p in range(1, 11)}
+npages = lambda f: int(re.search(r"Pages:\s+(\d+)", run("pdfinfo", f)).group(1))
+NM = npages(f"{P}/main.pdf")
+pages = {p: run("pdftotext", "-f", str(p), "-l", str(p), f"{P}/main.pdf", "-") for p in range(1, NM + 1)}
 concl = [p for p, t in pages.items() if re.search(r"\d\.\s*Conclusion", t)]
 need(concl and max(concl) <= 8, "main: the body (through the Conclusion) ends by page 8", f"Conclusion on page {concl}")
 refs = [p for p, t in pages.items() if "References" in t]
@@ -50,6 +53,20 @@ need("Introduction" in pages[2].split("\n", 6)[-1][:400] or "1. Introduction" in
      "main: the abstract ends on page 1 (page 2 opens with the Introduction)")
 supp = run("pdftotext", f"{P}/supplementary.pdf", "-")
 need("COCO" not in supp, "supplement: no COCO results (WACV: no results on additional datasets)")
-need("2607.12815v1" in pages[9] + pages[10], "main: reference to Osaka et al. cites arXiv v1")
+maintext = "".join(pages.values())
+for ds in ("CLEVR", "TRANCE", "Imagenette"):
+    need(ds not in supp or ds in maintext, f"supplement: {ds} only if the main paper introduces it")
+need("2607.12815v1" in "".join(pages[p] for p in range(9, NM + 1)), "main: reference to Osaka et al. cites arXiv v1")
+import os
+sub = f"{P}/submission.pdf"
+if os.path.exists(sub):
+    NS = npages(f"{P}/supplementary.pdf")
+    need(npages(sub) == NM + NS, "submission.pdf: main pages then supplement pages", f"{npages(sub)} = {NM} + {NS}?")
+    same = all(run("pdftotext", "-f", str(p), "-l", str(p), sub, "-") == pages[p] for p in (1, 8, NM))
+    first_supp = run("pdftotext", "-f", str(NM + 1), "-l", str(NM + 1), sub, "-")
+    need(same and "Supplementary" in first_supp, "submission.pdf: body and references first, then the supplement")
+    need(os.path.getsize(sub) < 50e6, "submission.pdf: under 50 MB", f"{os.path.getsize(sub) / 1e6:.1f} MB")
+else:
+    need(False, "submission.pdf built (paper/build_submission.sh)")
 print(("\nALL CHECKS PASS" if not fails else f"\n{len(fails)} CHECK(S) FAIL: " + "; ".join(fails)))
 sys.exit(1 if fails else 0)
