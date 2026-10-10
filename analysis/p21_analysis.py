@@ -1,13 +1,14 @@
 """P21 (CLEVR forward update) registered analysis. Rows: results/<model>/p21_<tag>.jsonl
 (experiments/transfer/p21_clevr.py). Scene bootstrap (4000 resamples), 95% intervals; image condition unless stated.
-A model is measurable if its image readback is >= 0.80 for each attribute (colour, shape, material) on these scenes.
+Measurable (on these scenes, image readback): H32a needs colour and shape readback >= 0.80; H32b needs colour, shape
+and material readback >= 0.80.
 Copier A, colour source B, shape source C (three colours, three shapes; A's material differs from B's).
   H32a  split copy (both clause orders), colour and shape questions: Delta = P(answer = the asked attribute's value at
         its stated source) - P(answer = its value at the other source); FEATURE-FOLLOWING if the lower bound > 0.
   H32b  split copy, material question (material is untouched): OU = P(answer = B's material | split copy)
         - P(answer = B's material | mention only); OVER-UPDATE if the lower bound > 0; NONE if the interval lies
         inside [-0.05, +0.05]; otherwise INCONCLUSIVE.
-  "General" = the same verdict in at least three measurable models.
+  "General" = the same verdict in at least three models measurable for that hypothesis.
 Reported, not tested: whole-copy (S0) accuracy per attribute (positive control); one-feature colour copy (S1c): the
 untouched shape and material answered with B's value, minus mention only; readback per attribute with and without the
 image; another scene's image (AO); clause order (named last - first) for H32a.
@@ -67,7 +68,8 @@ for m in a.models:
             out[f"readback {cond} {attr}"] = est([(1, sel(cond, "RB", attr), lambda r: r["correct"])], scenes)
             out[f"S0 {cond} {attr}"] = est([(1, sel(cond, "S0", attr), lambda r: r["correct"])], scenes)
     out["AO readback"] = est([(1, sel("A", "AO"), lambda r: r["correct"])], scenes)
-    measurable = all(out[f"readback A {f}"][0] >= 0.80 for f in ("color", "shape", "material"))
+    meas_a = all(out[f"readback A {f}"][0] >= 0.80 for f in ("color", "shape"))
+    meas_b = meas_a and out["readback A material"][0] >= 0.80
     src = {"color": ("B", "C"), "shape": ("C", "B")}
     s2 = [r for r in sel("A", "S2") if r["attr"] in src]
     out["H32a Delta"] = est([(1, s2, lambda r: (r["pred"] == val(r, src[r["attr"]][0], r["attr"]))
@@ -82,9 +84,9 @@ for m in a.models:
         out[f"S1c over-update {attr}"] = est([(1, sel("A", "S1c", attr), lambda r, at=attr: r["pred"] == val(r, "B", at)),
                                              (-1, sel("A", "M0", attr), lambda r, at=attr: r["pred"] == val(r, "B", at))], scenes)
     d, ou = out["H32a Delta"], out["H32b OU material"]
-    out["measurable"] = measurable
-    out["H32a"] = "NOT MEASURABLE" if not measurable else ("FEATURE-FOLLOWING" if d[1] > 0 else "NOT SHOWN")
-    out["H32b"] = "NOT MEASURABLE" if not measurable else ("OVER-UPDATE" if ou[1] > 0 else
+    out["measurable H32a"], out["measurable H32b"] = meas_a, meas_b
+    out["H32a"] = "NOT MEASURABLE" if not meas_a else ("FEATURE-FOLLOWING" if d[1] > 0 else "NOT SHOWN")
+    out["H32b"] = "NOT MEASURABLE" if not meas_b else ("OVER-UPDATE" if ou[1] > 0 else
                                                            "NONE" if (ou[1] >= -0.05 and ou[2] <= 0.05) else "INCONCLUSIVE")
     summary[m] = out
     report.append(f"== {m}: {len(scenes)} scenes; " + ("computed" if a.dry else f"H32a {out['H32a']}; H32b {out['H32b']}"))

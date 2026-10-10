@@ -963,6 +963,53 @@ drops the conjunction reading. COMPOSITION BOUNDARY: the gap is reported as a co
 `analysis/p20a_analysis.py` (`results/p20a_report.txt`, `results/p20a_registered.json`); independent validator
 `analysis/p20a_validate.py` (every target and option set recomputed from the prompt text with `analysis/provenance.py`).
 
+## Amendment 32 (Sun 11 Oct 2026, 05:09 IST, committed and pushed before any of its confirmatory data): do split sources and the over-update transfer to rendered 3-D scenes? (P21, CLEVR)
+**Why.** Every P15–P19 result uses drawn tiles on a 3×3 grid (or boxes and framed photographs). P21 tests the
+split-source behaviour and the collateral over-update on rendered 3-D scenes with free layouts and three attributes
+(10 Oct plan, §7; TRANCE was not obtainable on this machine, so its CLEVR fallback is used). CLEVR v1.0 (Johnson et al.,
+2017; CC BY 4.0) validation images and official scene metadata; the images and the scene file were read from the
+official archive with range requests (`tools/clevr_fetch.py`), nothing else downloaded. The task is a derived
+forward-update evaluation on CLEVR scenes, not a CLEVR benchmark score.
+**Scenes** (`tools/p21_select.py`, frozen before any model output; revised once during engineering after a visual audit,
+before any model output: tags of crowded objects fell on neighbours, so only labellable objects carry a tag). Scenes are
+ordered by a hash of their index; an object is labellable if its centre is ≥ 60 px from every other object's centre and
+its tag lies ≥ 25 px outside every other object's estimated disk; a scene is usable if three labellable objects A, B, C
+have three colours, three shapes, and A's material differs from B's. Development: the first 30 usable scenes;
+**confirmation: the next 120** (disjoint scenes); reserve: the next 120 (used only if an image cannot be read). A
+manual audit of all 30 development scenes found every tag on the object the metadata gives it.
+**Task** (`experiments/transfer/p21_clevr.py`). The image (upscaled ×2, number tags drawn above labellable objects);
+the change is named by tags only, never attributes: S0 "Object A takes the color, the shape and the material of object
+B."; S1c "Object A takes the color of object B; its shape and material do not change."; S2cs / S2sc "Object A takes the
+color of object B and the shape of object C; its material does not change." (both clause orders); M0 "Compare objects
+…; nothing changes."; RB readback of each attribute of A, B, C; AO readback with another scene's image. One letter code
+per question (all 8 colours, 3 shapes or 2 materials listed; letters per item). Conditions: A (image; primary) and N (the
+same text without the image; chance control). Four paper models and prefills. 5,880 items per model.
+**Development (30 scenes; four models; gate metrics only, `analysis/p21_gate.py`, which never prints a split-copy or
+material outcome).** Gate (10 Oct plan): image readback ≥ 0.80 per attribute, valid answers ≥ 0.95.
+| development (30 scenes) | image readback colour / shape / material | no image (chance 0.125 / 0.33 / 0.5) | whole copy colour / shape / material | another scene's image | valid | gate |
+|---|---|---|---|---|---|---|
+| InternVL3.5-8B | 0.967 / 0.989 / 0.967 | 0.122 / 0.333 / 0.511 | 0.933 / 0.933 / 0.900 | 0.967 | 0.999 | PASS |
+| Qwen2.5-VL-7B | 0.933 / 0.956 / 0.967 | 0.100 / 0.356 / 0.611 | 0.967 / 0.867 / 0.833 | 0.933 | 0.999 | PASS |
+| Gemma-3-27B (4-bit) | 0.900 / 0.978 / **0.733** | 0.067 / 0.344 / 0.467 | 0.967 / 0.933 / 0.567 | 0.833 | 1.000 | **FAIL** (material) |
+| Qwen2.5-VL-32B (4-bit) | 0.956 / 0.967 / 0.967 | 0.122 / 0.333 / 0.556 | 0.967 / 0.933 / 1.000 | 0.933 | 1.000 | PASS |
+Independent validator: 0 errors in 1,470 rows per model. Gemma reads colour and shape but not material (rubber vs
+metal); measurability is therefore set per hypothesis (below), so Gemma is expected to count for H32a only. No split-copy,
+one-feature-copy or material-after-change outcome was computed on the development scenes.
+**H32a (per measurable model; scene bootstrap, 95%).** Split copy, colour and shape questions: Δ = P(answer = the asked
+attribute's value at its stated source) − P(its value at the other source); FEATURE-FOLLOWING if the lower bound > 0.
+**H32b (primary transfer test).** Split copy, material question (material untouched; the correct answer is A's
+material): OU = P(answer = B's material | split copy) − P(B's material | mention only); OVER-UPDATE if the lower bound
+> 0; NONE if the interval lies inside [−0.05, +0.05]; otherwise INCONCLUSIVE. Measurability, on the confirmation scenes' image
+readback: H32a needs colour and shape ≥ 0.80; H32b needs colour, shape and material ≥ 0.80. "General" = the same
+verdict in ≥ 3 models measurable for that hypothesis.
+**Reported, not tested.** Whole-copy accuracy per attribute; the one-feature copy's untouched shape and material answered
+with B's value (minus mention only); readback with and without the image; another scene's image; clause order. The
+feature-wise ledger (P20b) is not part of P21.
+**Kill / narrow.** Fewer than three measurable models: per-model results only. No model, scene or rule is changed after
+the data. Analysis `analysis/p21_analysis.py` (`results/p21_report.txt`, `results/p21_registered.json`); independent
+validator `analysis/p21_validate.py` (targets recomputed from the change sentence and the official metadata by
+`analysis/provenance.py`). Jobs `jobs/queue/15[0-3]_p21_*.sh`.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
