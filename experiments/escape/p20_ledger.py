@@ -10,6 +10,9 @@ Histories have --nops operations (3 primary, 1 secondary), drawn with rejection 
 in at least two operations (all, for one operation) and the stratum is met; the ground truth comes from
 analysis/provenance.py (the independent executor). The answer is one letter among the 16 combinations of the four
 cells' colours and shapes (letters and listing order per item). Conditions A (image, primary) and L (labelled text).
+Development (10-11 Oct): at 256 new tokens every generating arm of InternVL hit the limit (it restates the grid after
+each step), so the budget is 1024 for every generating arm; the "direct" arm is dropped (InternVL ignored its one-line
+format and reasoned anyway, duplicating cot); defaults are now the image condition and 3-operation histories.
 Arms (identical items; generation greedy, <= --max_new tokens for every generating arm):
   silent   one-letter answer scored at the answer position (the paper's protocol; prefill)
   direct   "Answer in exactly this form: 'Color: <color>. Shape: <shape>. Answer: <letter>'" (format only)
@@ -139,7 +142,10 @@ def prompt(it, cond, arm):
 
 
 def parse(txt, letters):
-    hits = [h for h in re.findall(r"(?=Answer:\s*[\*\"'<]*\s*([A-Z])\b)", txt) if h in letters]
+    """The last 'Answer: X' (bold, quotes or brackets allowed) or \\boxed{X} whose X is one of the item's letters."""
+    hits = [(m.start(), m.group(1)) for m in re.finditer(r"Answer:\s*[\*\"'<]*\s*([A-Z])\b", txt)]
+    hits += [(m.start(), m.group(1)) for m in re.finditer(r"\\boxed\{\s*([A-Z])\s*\}", txt)]
+    hits = [h for _, h in sorted(hits) if h in letters]
     return hits[-1] if hits else None
 
 
@@ -148,11 +154,11 @@ if __name__ == "__main__":
     ap.add_argument("--model", required=True)
     ap.add_argument("--prefix", required=True)
     ap.add_argument("--grids", required=True)
-    ap.add_argument("--nops", type=int, nargs="+", default=[3, 1])
-    ap.add_argument("--conds", nargs="+", default=["A", "L"])
-    ap.add_argument("--arms", nargs="+", default=ARMS)
+    ap.add_argument("--nops", type=int, nargs="+", default=[3])
+    ap.add_argument("--conds", nargs="+", default=["A"])
+    ap.add_argument("--arms", nargs="+", default=["silent", "cot", "ledger", "oracle"])
     ap.add_argument("--per_grid", type=int, default=3)
-    ap.add_argument("--max_new", type=int, default=256)
+    ap.add_argument("--max_new", type=int, default=1024)
     ap.add_argument("--exp", default="p20b_dev")
     ap.add_argument("--bs", type=int, default=8)
     ap.add_argument("--limit", type=int, default=0, help="smoke test: first N items")
