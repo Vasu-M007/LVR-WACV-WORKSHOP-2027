@@ -164,7 +164,12 @@ for model in a.models:
         main["H30b"] = "ROUTE" if main["OU"][1] > 0 else "NO ROUTE"
         out.update(layer=L0, main=main)
     S = [r for r in R if r["stype"] == "self"]
-    out["identity"] = dict(n=len(S), same=sum(r["same_as_none"] for r in S),
+    # identity: the self-patched answer (nine-code argmax) against the unpatched row's answer. The rows' own
+    # same_as_none flag compared with the harness argmax over all options (extra letters included), which differs in
+    # the rare items whose unpatched top option is a letter outside the code book (reporting fix, 10 Oct, after the
+    # InternVL data; no estimand uses it)
+    none_pred = {(r["grid"], r["t"], r["feat"]): r["pred"] for r in none}
+    out["identity"] = dict(n=len(S), same=sum(r["pred"] == none_pred[(r["grid"], r["t"], r["feat"])] for r in S),
                            max_abs_score_diff=max((r["max_abs_score_diff"] for r in S), default=None))
     src = defaultdict(list)
     for r in R:
