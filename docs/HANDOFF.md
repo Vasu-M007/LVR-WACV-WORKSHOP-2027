@@ -1,5 +1,10 @@
 # Session handoff — LVR @ WACV 2027 paper (state at Thu 8 Oct 2026, ~18:30 IST, after P17)
 
+**10 Oct update:** deadline extended (18 Oct 16:30 IST, verified). Extension plan validated in
+`docs/reviews/MASTERPLAN_VALIDATION_2026_10_10.md` (P19 image feature routes, P20 joint interface + feature ledger,
+P21 CLEVR transfer, Molmo2-O-7B behaviour gate). Fallback tag `fallback-submission-2026-10-10` (= 3e6ee1d). New IDs:
+practice grids 1900-1999, P19 grids 2000-2199, P20 2200-2399. Idefics3-8B weights deleted 10 Oct (re-downloadable).
+
 **Newest first (8 Oct):** research rethink memo `docs/RETHINK_2026_10_08.md` (verdict, candidates, verified collision
 table, models, plan) → **P17 = PREREG Amendment 29** (split sources: one source per object or one per feature?), fresh
 grids 720–759, box sets 1120–1239, four paper models, registered 15:32 IST (3686157) before data; validator 0 errors.
@@ -35,9 +40,9 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
   VLMs"). The user/co-author may revert; change it in both main.tex and supplementary.tex.
 - Repo: `/home/vasu/Desktop/lvr` (GitHub `Vasu-M007/LVR-WACV-WORKSHOP-2027`, branch `main`), on a GCP a2-highgpu-1g
   VM (1× A100 40 GB; one model on the GPU at a time).
-- Deadlines: story freeze Tue 6 Oct 12:00 IST (**passed**); target submission **Fri 9 Oct 18:00 IST**; hard deadline
-  **Sun 11 Oct 16:30 IST**, the OpenReview form's due time (11:00 UTC; it stops accepting at 17:00 IST; the
-  workshop site's 10 Oct AoE would be 17:29 IST, but the form closes first). CFP: https://chenliu-1996.github.io/LVR-WACV2027/ (archival:
+- Deadlines (verified 10 Oct on the live OpenReview invitation): due **Sun 18 Oct 2026 11:00 UTC = 16:30 IST**; the
+  form stops accepting at 17:00 IST; the CFP says "October 18, 2026, 07:00 EDT". Internal target: final package ready
+  **Sat 17 Oct 16:30 IST**; 18 Oct is buffer only. (The 9 Oct / 11 Oct dates below are superseded.) CFP: https://chenliu-1996.github.io/LVR-WACV2027/ (archival:
   8 pages with the WACV 2027 kit, references extra; notification 30 Oct; camera-ready 20 Nov).
 - Co-author briefing (for reading): **https://claude.ai/artifact/QtE8mZjMdGgZJiftbJhAzu**, the 6 Oct briefing
   "The Answer Was There" brought up to the state after the review (7 Oct 13:30 IST; same sections, updated text,
@@ -237,9 +242,9 @@ Paste this into a new session, or tell it: "Read /home/vasu/Desktop/lvr/docs/HAN
    `docs/reviews/WACV_LVR_2027_COMPLIANCE_2026_10_07.md`):
    (a) create the submission in the LVR workshop group (openreview.net/group?id=thecvf.com/WACV/2027/Workshop/LVR),
    put its number in `paper/paperid.tex`, rebuild both PDFs, run `paper/check_submission.py` (all pass), upload;
-   (b) supplement: the public submission form has fields for title, abstract, authors, keywords, TL;DR and one PDF,
-   with no supplementary field; check the logged-in form, and if there is still none, ask the organisers how to send
-   it; do not append it to the main PDF (content after page 8 would break the page limit);
+   (b) supplement: the CFP says "supplementary material, if any, should be placed after the references", and the form
+       has one PDF field: submit ONE PDF = 8-page body, references, then the supplement (superseded 7 Oct advice: do
+       not append). WACV: no supplement-only new datasets or improved-method results; introduce each in the body;
    (c) "Algorithms Track" in the header comes from the kit option `algorithms`; the workshop form has no track field,
    so this is a template label; keep it unless the organisers say otherwise;
    (d) author-side checks: all authors' OpenReview profiles and conflicts; no dual or prior submission of this work;

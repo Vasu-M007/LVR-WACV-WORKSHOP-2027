@@ -21,3 +21,5 @@ data/objects/
 
 # Cloned third-party repositories (LVR, Monet) used only for reading their inference loops
 ext/
+models_local
+.venv-molmo
