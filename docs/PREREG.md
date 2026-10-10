@@ -926,6 +926,17 @@ is replaced or added after the data; no re-specification. Analysis `analysis/p19
 label recomputed from the prompt text by `analysis/provenance.py`; completeness, pairs, identity; exit status 1 on
 errors).
 
+**Addendum 30a (Sun 11 Oct 2026, 01:45 IST): a third language-model lineage fails the competence gate.** Molmo2-O-7B
+(`allenai/Molmo2-O-7B`, revision 78441065, OLMo-3 language model; local bf16 copy of the F32 release, `tools/fetch_bf16.py`;
+its custom code runs under transformers 4.57.1 in `.venv-molmo`) was tested with the P17 new-model gate (practice grids
+0–19, P15 task, labelled text, both prefills; `analysis/p17_gate.py --newmodel`): readback 1.000 / 1.000 ("Answer:") and
+0.994 / 1.000 ("Answer: \*\*"); one whole-tile swap **0.221** and **0.208** (< 0.50: **fail**); one-feature exchange,
+moved feature 0.138 and 0.171 (< 0.25: fail); minimum median option mass 0.989 and 0.970. Molmo2-O-7B is therefore not
+part of any confirmatory study, and the behaviour arm planned for it (P1 swap design and P17 design on fresh grids) was
+neither registered nor run. A first gate attempt (00:27 IST) stopped before scoring because the results directory did
+not exist; it produced no data. Gate files `results/molmo2-o-7b/p17_gate_prefix{1,2}.jsonl`. With Ministral-3-14B
+(Mistral) and Idefics3-8B (Llama), three candidate lineages outside Qwen and Gemma have now failed the same gate.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
