@@ -9,9 +9,8 @@ into them; a stale answer is the default address. That address is not a referenc
 are moved over fixed tiles, a transplanted question state selects the source's \emph{position} in InternVL, while in
 Gemma it mostly carries the retrieved value; between rendered 3-D scenes with different layouts it selects the named
 object in no model. Reading through an address predicts an error that selective feature updates would not: after a one-feature
-exchange, a question about the untouched feature retrieves the partner's value (0.40--0.58 in text). Yet the models do
-compute recombined objects: one response that names both features of a split-copied tile is right more often than two
-separate questions, and far more often than a single tile code. All tests were registered internally before their data.
+exchange, a question about the untouched feature retrieves the partner's value (0.40--0.58 in text). Yet the models can report recombined objects: one response that names both features of a split-copied tile is right as
+often as two separate questions (Gemma) or more often (InternVL), while a single tile code for the same tile fails. All tests were registered internally before their data.
 \end{abstract}
 
 \section{Introduction}
@@ -39,8 +38,7 @@ portable name. With tags moved over fixed tiles it follows the source's position
 value (Gemma); between scenes with different layouts it points to the source object's location, shape and value, and to
 the object that the target's own instruction names, not to the named object (\cref{sec:what}). (iv) Reading through an address predicts \emph{over-updates}: exchanging one
 feature of two tiles makes a question about the untouched feature retrieve the partner's value; with a separate source
-per feature the address is chosen per feature (\cref{sec:over}). (v) The models compute recombined tiles: two fields of
-one response beat two separate questions, and a single tile code fails (\cref{sec:joint}).
+per feature the address is chosen per feature (\cref{sec:over}). (v) Joint answers fail at the joint code: two fields of one response are right as often as two separate questions or more often, and a single tile code fails (\cref{sec:joint}).
 
 \paragraph{Contributions.}
 \begin{itemize}\setlength\itemsep{1pt}
