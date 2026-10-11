@@ -1,21 +1,26 @@
 # Session handoff — LVR @ WACV 2027 paper
 
-**11 Oct 2026, 20:00 IST (research upgrade, in progress; read this block first).** Plan: the 11 Oct research upgrade
+**12 Oct 2026, 04:15 IST (research upgrade, in progress; read this block first).** Plan: the 11 Oct research upgrade
 plan (`docs/*RESEARCH_UPGRADE_PLAN_2026_10_11.md`, with its experiment specs, scorecard and the 11 Oct review). Running log:
 `docs/upgrade/UPGRADE_DECISION.md`; review disposition `docs/upgrade/REVIEW_DISPOSITION.md`.
-- Registered: amendment 33 (**P22**, joint answers; grids 2400–2559), amendment 34 (**P23**, what a transplanted question
-  state carries: CLEVR pairs `data/clevr/p23_pairs.json` + tagged grids 2600–2759), addendum 34a (7B gates), addendum 34b
-  (H34i–k, prospective tests found in InternVL's arm C data). Next free grids 2760+.
-- Results so far (confirmation): InternVL complete (P23 arm G **POSITION**; scenes: no portable reference, location,
-  role pointer, value; P22: two-field 0.84 > separate 0.59 > tile code 0.25, text). Gemma arm C done (value, shape key,
-  location; no over-update in scenes); Gemma arm G and P22 running (job 176). Then 32B dev (177, 178), 7B conf (182),
-  32B conf (183 in `jobs/hold/`: needs an addendum with the 32B gates first).
-- Paper: restructured draft `paper/main_new.tex` (+ `body_new.tex`, `draft_*.tex`; \TBD marks pending numbers); teaser
-  panel (c) replaced (`figures/make_teaser_c.py`); new figures `figures/make_figures_upgrade.py` (where, joint, transfer).
-  Old `paper/main.tex` still holds the corrected pre-restructure paper (tag `pre-restructure-2026-10-11`).
-- Still to do: swap in main_new, supplement P22/P23 sections and tables (`figures/make_table_s_p22_p23.py`),
-  verifier update (6 text checks fail after rewording), manifest, package (`tools/make_package.py`), briefing,
-  final reassessment.
+- Registered: amendment 33 (**P22**, joint answers; grids 2400–2559), 34 (**P23**, what a transplanted question state
+  carries: CLEVR pairs `data/clevr/p23_pairs.json` + tagged grids 2600–2759), addenda 34a (7B gates), 34b (H34i–k,
+  prospective tests found in InternVL's arm C data), 34c (32B gates: P23 pass, **P22 fail → 32B P22 descriptive, its
+  P22 confirmation dropped**), 35 (**P24**, over-updates under two-field answers; grids 2760–2879). Next free grids 2900+.
+- Complete (confirmation, registered outputs regenerated): InternVL and Gemma for P22, P23 and P24. P24: two-field
+  answers reduce the over-update in text (InternVL 0.44 → 0.24, Gemma 0.14 → 0.04; FIELD REMOVES by rule, a
+  reduction), not with images (Gemma no difference).
+- Running: job 182 (7B P22+P23 confirmation, started 03:41 IST, ~6 h); queued 183 (32B P23 only), 186 (P24 for the 7B
+  and 32B; each runs its own development gate first). Expected all done Monday evening IST.
+- Paper: `paper/main.tex` (single file; restructured) and `paper/supplementary.tex` (+ `supp_p22_p23_methods.tex`,
+  `supp_p23_results.tex`, `supp_p24.tex`). Red \TBD marks the 7B/32B numbers still pending; `paper/verify_paper.py`
+  prints how many remain (17 at 04:10) and must reach 0. Verifier 1393/1393.
+- When each job ends: validators run inside the job; then `analysis/p22_analysis.py p22_conf`, `p23_analysis.py conf`,
+  `p23_addendum.py conf`, `p24_analysis.py p24_conf` (all models), `figures/make_figures_upgrade.py joint where`
+  (copy `figures/fig_*.pdf` to `paper/figs/`), `figures/make_teaser_c.py`, `figures/make_table_s_p22_p23.py`,
+  `figures/make_table_p15.py` (copy to `paper/` with typeset minus signs), fill \TBD, verifier.
+- Then: manifest, package test (`tools/make_package.py`), `paper/check_submission.py`, co-author briefing,
+  `docs/upgrade/FINAL_EVIDENCE_REASSESSMENT.md`.
 - Runner: tmux `runner` (jobs/STOP present → exits when the queue empties).
 
 ## Earlier state (8–10 Oct)
