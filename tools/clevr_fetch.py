@@ -35,7 +35,16 @@ class RangeFile(io.RawIOBase):
             return 0
         end = min(self.pos + len(b), self.size) - 1
         req = urllib.request.Request(self.url, headers={"Range": f"bytes={self.pos}-{end}"})
-        data = urllib.request.urlopen(req, timeout=120).read()
+        resp = urllib.request.urlopen(req, timeout=120)
+        # the server must honour the range: HTTP 206, a matching Content-Range and exactly the requested length
+        if resp.status != 206:
+            raise IOError(f"range request not honoured (HTTP {resp.status}); refusing to read a full response")
+        cr = resp.headers.get("Content-Range", "")
+        if not cr.startswith(f"bytes {self.pos}-{end}/"):
+            raise IOError(f"unexpected Content-Range {cr!r} for bytes {self.pos}-{end}")
+        data = resp.read()
+        if len(data) != end - self.pos + 1:
+            raise IOError(f"short read: {len(data)} bytes for a {end - self.pos + 1}-byte range")
         b[:len(data)] = data
         self.pos += len(data)
         return len(data)

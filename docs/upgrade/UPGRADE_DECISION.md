@@ -1,0 +1,122 @@
+# Upgrade decision (11 Oct 2026)
+
+Inputs: `docs/CLAUDE_RESEARCH_UPGRADE_PLAN_2026_10_11.md`, `docs/RESEARCH_UPGRADE_EXPERIMENTS_2026_10_11.md`,
+`docs/RESEARCH_UPGRADE_SCORECARD_2026_10_11.md`, the 11 Oct review, PREREG amendments 30–32, the review's
+independent audit (`docs/reviews/validation_2026_10_11/`), and my own memo `docs/upgrade/DIRECTIONS_MEMO_2026_10_11.md`
+(written before re-reading the old brainstorming files).
+Starting state: HEAD `6640eaf`; dirty files present at start, left untouched: `figures/table_p15.tex`, `paper/main.bbl`,
+`results/gemma3-27b-4bit/esc_featnovel_pilot.jsonl` (modified), plus untracked review documents and smoke files.
+GPU: A100 40 GB, idle and working at 14:28 IST (the review session could not reach the driver; now verified). Disk: 24 GB free.
+Runner: stopped; `jobs/STOP` (created 4 Oct) makes the runner exit when its queue is empty. It is a stop marker, not a lock.
+No competing runner or tmux session exists.
+
+## 1. Portfolio
+
+| Plan label | Study ID | Decision | Why |
+|---|---|---|---|
+| E2 scene transfer of the frozen P19 interchange | **P23** | **Main bet** | The only mechanism-level generalization test available this week. In grids, the cell name, location and label coincide. Tagged CLEVR pairs with different layouts can separate a tag-resolved reference from a location or content copy (§2). |
+| E1 one-response two-field interface | **P22** | **Run** | It resolves the review's first must-fix ambiguity. The added decomposition G = Δ2 + Δ1 and the forced-first-field test discriminate better than the plan's instruction contrast, which is kept as a secondary estimand (§3). |
+| E3 feature-separated querying with external assembly | — | **Dropped as a separate study** | Low novelty: decomposition and external execution predate us (VISPROG, ViperGPT), and Wang et al. 2026 ("Seeing and Solving Are Not Enough", arXiv 2609.33694) already report composition failures that "state realization" repairs. P22 already measures the cheap one-call alternative (two fields in one response) against two calls, with token counts. A practical claim, if any, comes from P22 and is labelled as an interface finding, not a method. |
+| D3 composed histories / held-out program length | — | Deferred to the next paper | P20b development (silent 3-step joint accuracy 0.12–0.15) predicts mostly stale answers, which would add a length boundary rather than a new mechanism. |
+| Tag-permutation (reference-frame) test | part of P23 | Run in development; admitted to confirmation only if the swapped-overlay readback gate passes and the base positive control works | Costs about +25% of P23 compute. It is the only arm with a prediction that no copying account makes (the answer follows the tag to another object). |
+
+## 2. P23 design (E2)
+
+Data: `tools/p23_select.py` (frozen 11 Oct, before any model output on these scenes; metadata only). It excludes all
+270 P21-selected scenes and all 189 images fetched for P21. Scenes are ordered by hash; usable scenes have ≥ 5
+labellable objects and roles (q, b, c, d, e) with q, b, c of three colours and three shapes. Partition first (48
+development scenes, 320 confirmation scenes, 80 reserve), then pair within each partition. Each pair satisfies, in both
+directions: the six q/b/c colours are all different; S.shape[c] = T.shape[q] and T.shape[c] = S.shape[q].
+Yield: **24 development pairs, 158 confirmation pairs** (4 confirmation scenes unpaired). Roles carry the same tag
+numbers in both scenes of a pair. Colour code books are drawn so that the **address, content, letter, stale and
+other-source predictions are five different colours by construction**. Shape uses disjoint letter sets.
+Images: the 364 selected images were range-read from the official archive (`tools/clevr_fetch.py`, which now checks
+HTTP 206, Content-Range and length) into `data_ext/clevr_p23/` (git-ignored; CC BY 4.0).
+Overlap audit: no P23 scene was selected or fetched by P21 (enforced in the tool).
+
+Script: `experiments/transfer/p23_scene_routes.py`. Behaviour arm: readback, S0, S2cs, S2sc, X1u, M1 (mention), W
+(unrelated update), each for colour and shape; with image (A) and without (N); readback on the swapped-tag overlay.
+Interchange arm: P19's configuration. Targets: W history, question about q. Sources: s2cs, s2sc, s0, sf, x1u, self.
+The patch replaces the question positions, from "After the change" to the answer position. Layers are frozen to
+P19's L* (InternVL 22, 7B 22, Gemma 37, 32B 51), with P19's two neighbours reported only. Identity is checked at 0 and
+L*. The swapped overlay is patched at L* only.
+
+Engineering check (development pairs 0–1, InternVL): every self-patch reproduces the unpatched scores exactly
+(max |Δ| = 0.0) at layers 0 and 22 on both overlays. Rendering was audited on development pair 0: tags sit on their
+metadata objects, and the swapped overlay exchanges only b's and c's numbers. Runtime: 4 target groups in 7 s.
+
+**Development gate (frozen before any development output; `analysis/p23_gate.py` prints only these numbers):**
+image readback ≥ 0.80 per feature; S0 whole-copy ≥ 0.50 per feature; valid answers ≥ 0.95. Swapped-overlay
+readback ≥ 0.80 per feature, required for the reference-frame extension only. Identity: every self-patch gives the
+same prediction, with max |Δscore| ≤ 1e-3. **Positive control:** colour b-share, s0 patched minus sf patched, at the
+frozen L*, ≥ 0.05. A failing positive control makes P23 a non-transferring configuration for that model: it is
+reported, with no layer search. The gate script also prints the between-pair SD of the positive-control effect for
+the sample-size projection. Development outputs for split-copy, x1u and swapped-overlay patches are written to disk
+but not computed or looked at before registration.
+
+## 3. P22 design (E1)
+
+Script: `experiments/escape/p22_fields.py`. P17 feature grids, labelled text (L) and image (A); three triples per grid;
+sequences RB, E2, S0, S1c, S2cs, S2sc. One colour code book and one shape code book per item context are shared by every
+non-J9 interface. Interfaces: C, S (separate questions); TFcs/TFsc (neutral two-field, both orders); TXcs/TXsc
+(feature-explicit two-field); J9 (nine-way tile code). Every interface answers in the form "<Field> code: <letter>"
+with that prefill, and each pair of interfaces differs only in the question sentence. Two-field answers use
+constrained greedy decoding. In the forced arm, the second field is scored after each possible first-field letter.
+
+Format engineering (development grid 2300 only; validity measured, correctness not inspected): the first format,
+"<model prefix>color=K, shape=M", had InternVL image letter mass as low as 0.001 (median 0.84; 54% of rows ≥ 0.5). The
+model mixed the two code books. "Color code: K. Shape code: M." gave InternVL L/A median letter mass 1.00 and minimum
+0.93 (100% ≥ 0.5). That format is now used for every interface. Gemma format check: see §6.
+
+Estimands (split items: S2cs and S2sc pooled; per model; grid-cluster bootstrap):
+- B_sep = P(C right and S right), the two separate questions on the same item context (two calls).
+- J2f = P(both fields right) in the neutral two-field response, averaged over field orders (one call).
+- J9 = P(tile right), nine-way code (one call).
+- **Δ2 = B_sep − J2f** (cost of producing both features in one response) and **Δ1 = J2f − J9** (cost of a single joint
+  code). Δ1 + Δ2 = G, P20a's registered gap, here measured with a common response style.
+- Control-adjusted versions subtract the same contrasts on E2, where the new combination is stated explicitly.
+- **Carry-over K** (forced arm, split items): whether the second field follows the object named by the forced first
+  field. K = ½[P(f2 = f2-value of b | f1 forced to b's f1-value) − P(same | f1 forced to c's)] +
+  ½[P(f2 = f2-value of c | f1 forced to c's) − P(same | f1 forced to b's)], averaged over field orders. Independent
+  fields predict K = 0; a response-level object pointer predicts K > 0. Control: the same K on E2.
+- Secondary: D_split = J2f(explicit) − J2f(neutral); D_specific = D_split − the same on E2 (the plan's E1 primary).
+
+**Development gate (frozen before development outputs are inspected):** labelled-text two-field readback (RB) J ≥ 0.80
+and E2 J ≥ 0.80. Valid letters (mass ≥ 0.5) in ≥ 0.95 of rows for every field and interface. Images: the same gates
+decide whether the image arm is tested or only described.
+
+## 4. Novelty check (11 Oct; primary sources opened)
+
+| Source | What it establishes | What P22/P23 add | Collision? |
+|---|---|---|---|
+| Oh & Demberg, arXiv 2606.08644 v2 (methods and limitations read via the HTML) | Text only; one swap; one attribute per entity; path patching; address- vs content-routing heads (Δlogit 6.79 vs 0.26); future work: multiple swaps, other operations | Images, multiple features and feature-specific addresses (already ours); P23: address transfer across scenes with different layouts | No |
+| Cui et al., "The Dual Mechanisms of Spatial Variable Binding in VLMs", arXiv 2603.22278 v3 (HTML read) | **Static** scenes; interchange on last token and vision tokens; ordering IDs from the vision encoder and the LM; retrieved attribute follows the transferred ordinal position | P23 asks whether an **update-derived** address transfers to a scene with a **different layout**, i.e. is resolved through the target's own tag binding rather than as an ordinal or spatial position | No, but it is the closest visual-binding precedent for the reference-frame question: **cite** (not yet in refs.bib) |
+| Assouel et al., arXiv 2506.15871 (cited) | Content-independent visual position IDs (static) | as above | No |
+| Wang et al., "Seeing and Solving Are Not Enough", arXiv 2609.33694 (abstract) | "Composition failures": extraction and solving succeed separately while direct answering fails; LoRA "state realization" repairs them | P22 decomposes a joint-answer gap by **response interface** within single items, and tests object carry-over causally on the response | No; it is the reason E3 was dropped. **Cite** |
+| Gandhi et al., COMPASS, arXiv 2609.31456 (abstract) | Composed versus decomposed caption gap (static captions) | — | No; optional cite |
+| MET-Bench, Tang et al. 2605.30233 (both cited) | Behavioural multimodal tracking; text-only mechanism | — | No |
+
+Precision sentence (P23): *Prior work establishes that update-time retrieval in text selects an address rather than
+content (Oh & Demberg), and that static VLM binding uses content-independent ordering or position IDs (Assouel; Cui).
+P23 distinguishes a tag-resolved reference from a source-layout location and from content or letter copying, under a
+frozen intervention configured on grids and applied to fresh rendered scenes with different layouts.*
+If P23 shows only a positive control and no split effect, the addition reduces to "the single-source address transfers
+across layouts", which is still new relative to P12 (same-layout grids) but narrower.
+
+Precision sentence (P22): *P20a establishes a joint-answer gap between two calls and one nine-way code. P22
+distinguishes a single-code bottleneck (Δ1) from a within-response bottleneck (Δ2), and a response-level object
+pointer (K > 0) from independent feature fields, under a common response style.*
+
+## 5. Statistics (to be completed with development variances before registration)
+
+Independent units: P23, disjoint scene pairs (clusters contain both directions, both features, all sources and both
+overlays); P22, grids (three triples × sequences × interfaces). Primary models are InternVL and Gemma; the 7B and 32B
+are secondary (run if time allows: they are cheap). Intervals: grid- or pair-cluster bootstrap, 4000 resamples.
+Multiplicity is declared in the registration.
+
+## 6. Log (development and engineering only)
+
+- 14:40 IST: p23 smoke (InternVL, development pairs 0–1, 4 target groups): identity exact. Validity viewed for 3
+  rows; no split, x1u or overlay outcome computed.
+- 14:42 IST: p22 smoke (InternVL, development grid 2300, 42 items): option mass only (format problem found).
+- 14:44 IST: p22 format test (InternVL, development grids 2300–2301, 24 two-field items per condition): mass only.
