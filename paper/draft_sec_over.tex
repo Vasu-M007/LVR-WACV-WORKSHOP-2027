@@ -1,10 +1,10 @@
 % DRAFT (11 Oct): condensed over-update / split-source section (P15, P16, P17, P19, P21, P23 behaviour).
-\section{Over-updates: what reading through positions predicts}
+\section{Over-updates: what reading through an address predicts}
 \label{sec:over}
 
-If the operations act by changing which original position the question reads, and that position does not also select
+If the operations act by changing which original entry the question reads, and that address does not also select
 the feature, an instruction that moves one feature of two tiles is followed too far: re-addressing a question to the
-partner's position brings the partner's other features along. Perfectly selective re-binding of the moved feature would
+partner's entry brings the partner's other features along. Perfectly selective re-binding of the moved feature would
 not do this, and binding accounts of static scenes leave the grain open (\cref{sec:related}). Each tile shows a coloured
 shape (nine colours $\times$ nine shapes); one operation swaps two tiles, only their colours (``Swap the colors of the
 tiles in the top-left and bottom-middle cells; the shapes do not move.''), or only their shapes, and the question asks one
@@ -24,10 +24,12 @@ source still intrudes ($+0.08$ to $+0.24$; registered verdict \emph{partial} in 
 in the question: patched into a target on another grid, the question state moves colour and shape questions to
 different tiles ($+0.20$ to $+0.68$ in text)\reg. With the grid only as an image the pooled contrast is positive in all
 four models ($+0.07$ to $+0.21$)\reg, beyond the source's answer and its letter, but it varies by feature (in the 7B it
-comes from shape questions) and the same patch also carries part of the source's value (supplement). In fresh CLEVR
-scenes, attributes follow their stated sources ($+0.53$ to \TBD{}; P21: $+0.61$ to $+0.95$)\reg, and the untouched colour
-after a shape exchange is answered with the partner's colour far above a mention-only control (InternVL $+0.63$
-[$+0.56$, $+0.69$], \TBD{}; this identifiable version replaces P21's binary material test).
+comes from shape questions) and the same patch also carries part of the source's value (supplement). In rendered
+CLEVR scenes attributes follow their stated sources (P21: $+0.61$ to $+0.95$; fresh P23 scenes: $+0.53$ to $+0.94$)\reg.
+The over-update there is model-specific: when two objects exchange their shapes and the colour of one is asked, InternVL
+answers with the partner's colour 0.64 of the time (registered contrast over a mention-only control $+0.63$ [$+0.56$,
+$+0.69$]), Gemma 0.03 ($+0.01$ [$-0.02$, $+0.04$], \emph{none}) \TBD{7B, 32B}. This three-colour test replaces P21's
+binary material test, which could not identify the source of the errors.
 
 Single-feature questions are what spill. Asked alone after a one-feature copy, InternVL answers the unchanged shape with
 the copied tile's shape 0.37 of the time; as the second field of a response that names both features it is right 0.99 of

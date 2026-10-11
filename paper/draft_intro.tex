@@ -5,10 +5,10 @@ anything down? We study this with a controlled diagnostic (a $3\times3$ grid giv
 operations, one question answered with one token) and causal interventions. In four VLMs the characteristic silent
 error is \emph{stale}: the queried cell's original content. Knockouts show that the answer is read from the original
 entries, text lines or image patches, and interchange interventions show that the question carries an \emph{address}
-into them; a stale answer is the default address. The address is a \emph{position}: when number tags are moved over
-fixed tiles, a transplanted question state still selects the source's position, not the named tile (registered;
-\TBD{both primary models}), and between rendered 3-D scenes with different layouts it no longer selects the named object
-at all. Reading through positions predicts an error that selective feature updates would not: after a one-feature
+into them; a stale answer is the default address. That address is not a reference to a named object: when number tags
+are moved over fixed tiles, a transplanted question state selects the source's \emph{position} in InternVL, while in
+Gemma it mostly carries the retrieved value; between rendered 3-D scenes with different layouts it selects the named
+object in no model. Reading through an address predicts an error that selective feature updates would not: after a one-feature
 exchange, a question about the untouched feature retrieves the partner's value (0.40--0.58 in text). Yet the models do
 compute recombined objects: one response that names both features of a split-copied tile is right more often than two
 separate questions, and far more often than a single tile code. All tests were registered internally before their data.
@@ -34,10 +34,10 @@ predicts, and whether failures on recombined objects reflect what the model comp
 \paragraph{Findings.} (i) Silent failures are \emph{stale}, specific to updates that must be traced (\cref{sec:stale}).
 (ii) The answer is fetched from the original entries, text lines or image patches, and the question carries an address
 into them: copied into an item on another grid, the question state moves the answer to the target's own value in the
-source's cell; a stale answer is the default address (\cref{sec:mechanism}). (iii) The address is a position. With tags
-moved over fixed tiles, the transplanted state follows the source's position, not the tag; between scenes with
-different layouts it points to the source object's location and to the object that the target's own instruction names,
-not to the named object (\cref{sec:what}). (iv) Reading through positions predicts \emph{over-updates}: exchanging one
+source's cell; a stale answer is the default address (\cref{sec:mechanism}). (iii) The transplanted state is not a
+portable name. With tags moved over fixed tiles it follows the source's position (InternVL) or carries the retrieved
+value (Gemma); between scenes with different layouts it points to the source object's location, shape and value, and to
+the object that the target's own instruction names, not to the named object (\cref{sec:what}). (iv) Reading through an address predicts \emph{over-updates}: exchanging one
 feature of two tiles makes a question about the untouched feature retrieve the partner's value; with a separate source
 per feature the address is chosen per feature (\cref{sec:over}). (v) The models compute recombined tiles: two fields of
 one response beat two separate questions, and a single tile code fails (\cref{sec:joint}).
@@ -46,8 +46,9 @@ one response beat two separate questions, and a single tile code fails (\cref{se
 \begin{itemize}\setlength\itemsep{1pt}
 \item Causal evidence that silent updates re-address the \emph{original} state, image patches included, with stale
 answers as the default address.
-\item A registered test that separates position from name: the transplanted address follows positions, which explains
-why it transfers between grids but not between scenes with different layouts.
+\item Registered tests that separate position, name and value: the transplanted state is never a portable name; in
+InternVL it is a position, in Gemma mostly the value, which explains why it transfers between grids but not between
+scenes with different layouts.
 \item Two consequences: an error that perfectly selective feature updating would not produce (over-updates), and a
 response-interface boundary for recombined objects (joint codes fail where two-field answers succeed).
 \item Registration before data on fresh items per study; failed and inconclusive tests are reported, including a

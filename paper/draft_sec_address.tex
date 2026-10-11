@@ -1,49 +1,48 @@
-% DRAFT (11 Oct): new main-text section on what the transferred question state is (P23). Numbers marked \TBD come from
-% results/p23_report.txt / p23_addendum_report.txt once Gemma, the 7B and the 32B are complete.
-\section{What the address is: a position, not a name}
+% Main-text section on what a transplanted question state carries (P23; amendment 34, addenda 34a/34b).
+% Numbers: results/p23_report.txt, p23_addendum_report.txt, p23_posthoc.txt. \TBD = 7B / 32B pending.
+\section{What the transplanted question state carries}
 \label{sec:what}
 
 Every interchange so far patched between grids with the same layout and the same cell names, so ``address'' could mean
-a position in the image, a name in the text, or something more abstract. Two registered tests separate these, with
-P19's layers frozen (no layer search)\reg\ (\cref{fig:where}).
-
+a position in the image, a name in the text, the retrieved value, or something more abstract. Two registered tests
+separate these, with P19's layers frozen (no layer search)\reg\ (\cref{fig:where}).
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figs/fig_where.pdf}
   \caption{\textbf{Where a transplanted question state sends the answer} (registered; fresh items; P19's frozen layer).
-  The source's question state (``tile/object $q$ takes the colour and the shape of $b$'') replaces the target's question
-  state; shares of the target's answers, each counted once in the order listed. Left: tagged grids, tags as in the
-  source (position and name agree). Middle: the same targets with every tag moved to another tile: answers follow the
-  source's position. Right: CLEVR scene pairs with different layouts: answers go to the object nearest the source
-  object's location, to the object that the target's own instruction copies from, and to the target's $b$ (confounded
-  with shape; supplement).}
+  The source's question state (``tile/object $q$ takes the colour and the shape of $b$'') replaces the target's;
+  shares of the target's answers, each counted once in the order listed. Left: tagged grids, tags as in the source
+  (position and name agree). Middle: the same targets with every tag moved to another tile. Right: CLEVR scene pairs
+  with different layouts (nearest object to the source object's location; the target's $b$ is confounded with shape,
+  see text).}
   \label{fig:where}
 \end{figure*}
 
 \paragraph{Tags moved, tiles fixed.} Each tile of a feature grid carries a number tag, and the text names only tags
 (``Tile~4 takes the color of tile~7 and the shape of tile~2''). A target is shown either with the source's tag
-arrangement (\emph{aligned}: position and name agree) or with every tag moved to another tile (\emph{deranged}); the
-tiles and the text are unchanged. Models read the tags (readback \TBD{0.99--1.00}). With aligned tags the patch moves
-answers to the source's stated tile as in P19 ($+0.46$ InternVL, \TBD{Gemma}). With deranged tags it follows the
-\emph{position}: InternVL answers with the tile at the source's position 0.45 of the time and with the tile that carries
-the named tag 0.05 (registered contrast $+0.28$ [$+0.20$, $+0.36$], \emph{position}; \TBD{Gemma}). The control source
-makes this vivid: it asks about the same tag after an unrelated change, and in the aligned grid it leaves 0.61 of answers
-correct, but with deranged tags 0.54 go to the tile at the source's position and 0.08 remain correct.
+arrangement (\emph{aligned}: position and name agree) or with every tag moved to another tile (\emph{deranged}); tiles
+and text are unchanged, and models read the tags (readback $\ge 0.99$). With aligned tags the patch moves answers to the
+source's tile, as in P19 ($+0.46$ InternVL, $+0.15$ Gemma). With deranged tags, InternVL's answers follow the
+\emph{position}: 0.46 go to the tile at the source's position and 0.05 to the tile that now carries the named tag
+(registered contrast $+0.28$ [$+0.20$, $+0.36$]). Gemma's do not separate (contrast $-0.06$ [$-0.13$, $+0.01$], \emph{mixed}):
+about half of its patched answers are the source's own \emph{value}, whatever the tags. \TBD{7B, 32B.} In both models
+some answers go to the tile that the target's own instruction copies from (InternVL $+0.17$, Gemma $+0.06$; registered
+after a pattern found in InternVL's scene data).
 
-\paragraph{Scenes with different layouts.} In fresh CLEVR scene pairs (158 pairs; objects named by number tags that
-the same roles carry in both scenes), the same intervention no longer delivers a portable reference\reg. A control patch
-from another scene, which asks about the same tag after an unrelated change, destroys the target's answer (InternVL 0.91
-$\to$ 0.17, Gemma 0.90 $\to$ 0.11). The answers go to the source's value (Gemma 0.43, InternVL 0.17), to the target
-object nearest the source object's \emph{location} ($+0.20$ and $+0.07$ over other objects), to objects that share the
-source object's \emph{shape} (prospectively confirmed in Gemma, $+0.09$), and, in InternVL, to the object the target's own
-instruction copies from (``Object 2 takes the color \ldots\ of object 3''; $+0.48$, a pattern found in its data and not
-confirmed with this source in Gemma, $+0.08$ [$-0.04$, $+0.20$]). Exchanging two tags in the target image does not move
-them (tag-following $-0.21$ and $-0.16$). The registered scene address tests pass ($+0.08$ and $+0.13$), but our pairing
-made the source's addressed object share its shape with the target's, and per object the target's tagged object is chosen
-no more often than other objects of that shape (supplement): the passes are carried by shape, not by the tag.
+\paragraph{Scenes with different layouts.} In fresh CLEVR scene pairs (158 pairs; the same roles carry the same number
+tags in both scenes), the patch no longer delivers a reference that the target resolves through its tags\reg. A control
+patch, which asks about the same tag after an unrelated change, destroys the target's answer (InternVL 0.91 $\to$ 0.17,
+Gemma 0.90 $\to$ 0.11). Answers go to the source's value (Gemma 0.43 of them, InternVL 0.17), to the target object
+nearest the source object's \emph{location} ($+0.20$, $+0.07$ over other objects), to objects of the source object's
+\emph{shape} (prospective in Gemma, $+0.09$), and in InternVL to the object that the target's own instruction copies from
+($+0.48$; not confirmed with this source in Gemma). Exchanging two tags in the target image does not move them
+(tag-following $-0.21$, $-0.16$). The registered scene address tests pass ($+0.08$, $+0.13$), but our pairing made the
+source's addressed object share its shape with the target's, and the target's tagged object is chosen no more often than
+other objects of that shape (supplement): the passes are carried by shape, not by the tag.
 
-Together: the question state that re-addresses the original state carries a position in the image and a role in the
-instruction, plus some of the value, and the target resolves these in its own context. Between images with the same
-layout this behaves like an address; across layouts it points to the wrong object. This links re-addressing to the
-position-based binding found in static scenes~\cite{assouel2025visual,cui2026dual}.
+Thus the question state that re-addresses the original entries is not an abstract reference to a named object. In
+InternVL it is a position plus a role in the instruction, which the target resolves in its own image and text; in Gemma
+it is dominated by the retrieved value. Either way it transfers between grids with one layout and fails between scenes
+with different layouts. A position-based address connects re-addressing to the position-based binding of static
+scenes~\cite{assouel2025visual,cui2026dual}; the content-carrying state of Gemma is what P12 already saw in its image arm.

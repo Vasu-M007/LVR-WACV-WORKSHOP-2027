@@ -175,11 +175,11 @@ answers stale (0.57--0.90 in labelled text)\reg, and with a photograph in each t
 \label{sec:discussion}
 
 \paragraph{What the models compute.} In these silent tasks the interventions support a retrieval strategy: the question
-turns the operations into an address into the \emph{original} entries, and the address is a position (plus the role an
-object plays in the instruction), resolved against the image the model is looking at. This explains three things at
-once: the original value is returned when the operations fail to move the address (stale), the partner's other features
-come along when one feature moves (over-update), and the address transfers between grids with one layout but not
-between scenes with different ones. It does not show that no updated state exists: a changed mapping into unchanged
+turns the operations into an address into the \emph{original} entries. When the operations fail to move it, the
+original value is returned (stale); when one feature moves, the partner's other features can come along (over-update).
+The address is not a portable name: in InternVL it is a position (plus the role an object plays in the instruction),
+resolved against the image the model is looking at, and in Gemma the same state mostly carries the retrieved value; in
+neither does it survive a change of layout. It does not show that no updated state exists: a changed mapping into unchanged
 entries is itself a state. A question naming both features of a recombined tile is answered well, so failures on joint
 codes, and over-updates of single-feature questions, are properties of how the state is queried as much as of the state.
 Writing each feature's source out before answering did not meet a prespecified $+0.05$ improvement over generic written
@@ -191,7 +191,8 @@ in this literature~\cite{prakash2024finetuning,tang2026track,oh2026rebinding}; n
 language models are Qwen-based (InternVL3.5 uses Qwen3); Gemma replicates the core results; three further lineages
 failed a competence gate. Two models run with 4-bit weights. Knockouts are coarse, and interchange replaces everything
 the question tokens carry at one layer: the address is defined by its effect, not located in a subspace, and the patch
-also carries some of the source's value. The position test uses one tag layout per pair and one frozen layer; our CLEVR
+also carries some of the source's value. The position test uses one tag layout per pair and one frozen layer, and
+separates position from name in one of the two primary models; our CLEVR
 pairing created a shape correspondence that confounds the registered scene address test (supplement). The over-update's
 strongest form is not general. Registration is internal. We make no circuit claim.
 
@@ -199,8 +200,9 @@ strongest form is not general. Registration is internal. We make no circuit clai
 \section{Conclusion}
 \label{sec:conclusion}
 
-In our silent tracking tasks, VLMs re-address the original state: the question turns the operations into a pointer to
-a position in the original image or text, and the answer is read through it. A stale answer is the read-out with the
-queried cell's own position; an over-update, with the position moved to the partner; and a question state moved to a
-scene with another layout points to the wrong object. Evaluations of latent visual reasoning should check where updates
+In our silent tracking tasks, VLMs re-address the original state: the question turns the operations into a pointer
+into the original image or text, and the answer is read through it. A stale answer is the read-out with the queried
+cell's own address and an over-update the read-out with the partner's; the pointer is tied to the layout (a position in
+InternVL) or carries the value itself (Gemma), so a question state moved to a scene with another layout points to the
+wrong object. Evaluations of latent visual reasoning should check where updates
 live and what they point to, and composition benchmarks should not rely on a single joint code.
