@@ -27,8 +27,11 @@ for m, short in MODELS:
         continue
     sel = lambda ov: [r for r in R if r["stype"] == "s0" and r["overlay"] == ov and r["layer"] == r["lstar"]]
     mn = lambda xs: sum(xs) / len(xs)
-    a, p = sel("aligned"), sel("permuted")
-    vals = dict(Al=mn([r["at_src_pos"] for r in a]), Pos=mn([r["at_src_pos"] for r in p]), Name=mn([r["at_name_pos"] for r in p]))
+    # only items where neither predicted tile holds the target's correct answer (else unpatched answers would count)
+    a = [r for r in sel("aligned") if r["src_pos"] != r["own_pos"]]
+    p = [r for r in sel("permuted") if r["src_pos"] != r["own_pos"] and r["name_pos"] != r["own_pos"]]
+    vals = dict(Al=mn([r["at_src_pos"] for r in a]), Pos=mn([r["at_src_pos"] for r in p]), Name=mn([r["at_name_pos"] for r in p]),
+                Val=mn([r["at_content"] and not r["at_src_pos"] and not r["at_name_pos"] for r in p]))
     lines.append(f"\\def\\TC{short}ok{{1}}" + "".join(f"\\def\\TC{short}{k}{{{v:.2f}}}" for k, v in vals.items()))
 open("paper/figs/teaser_c_data.tex", "w").write("\n".join(lines) + "\n")
 print("\n".join(lines))

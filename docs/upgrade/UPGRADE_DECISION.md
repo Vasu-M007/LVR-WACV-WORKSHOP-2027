@@ -199,3 +199,13 @@ Multiplicity is declared in the registration.
   H34j SHAPE-KEYED (+0.085 [+0.027, +0.146]). Post hoc per object: under s0, Gemma's b 0.256 vs other same-shape
   objects 0.222 vs other shapes 0.128, so the registered address verdicts are carried by the pairing's shape
   correspondence, not by a tag reference (InternVL: b 0.122 vs same-shape others 0.273).
+- 20:58 IST: Gemma arm G confirmation (80 pairs; validator 0 errors; tag readback ≥ 0.989). Aligned positive
+  control +0.152 [+0.102, +0.205] (gate passes); H34f **MIXED** (PN −0.061 [−0.130, +0.012]); about 0.50 of patched
+  answers are the source's own value in both overlays (s0: 0.528 aligned, 0.508 deranged); H34k ROLE POINTER (+0.055
+  [+0.024, +0.087]). Consequence: "the address is a position" holds in InternVL (primary) and is **not general**. At
+  the frozen layer Gemma's question state mainly carries the retrieved value (as in its P12 image arm and P23 scenes),
+  with a weak address that the test cannot assign to position or name. The paper's framing changes accordingly:
+  what a transplanted question state carries is model-dependent; where it carries an address (InternVL), it is a
+  position and a role in the instruction, not a name. The 7B and 32B (secondary) remain to run.
+  Note on H34g: with the control source, the PN contrast is dominated by the loss of the correct answer (the named tile
+  is the correct one), so it is not a clean position measure; H34f (s0) is the registered primary.

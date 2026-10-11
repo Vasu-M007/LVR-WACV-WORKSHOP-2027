@@ -140,17 +140,17 @@
 % (s0 patch at P19's frozen layer), via figs/teaser_c_data.tex.
 \input{teaser_c_data}
 \begin{scope}[xshift=13.1cm]
-\node[title] at (0, 6.3) {(c) The address is a position};
-\node[small, anchor=north west, align=left, text width=5.1cm] at (0, 6.02) {question state of ``tile \TCqtag\ takes the colour
-and the shape of tile \TCtag'' copied into another grid whose tags are};
+\node[title] at (0, 6.3) {(c) Position, name or value?};
+\node[small, anchor=north west, align=left, text width=5.2cm] at (0, 6.02) {the question state of ``tile \TCqtag\ takes the
+colour and the shape of tile \TCtag'' copied into another grid:};
 \def\gs{2.15}
 \newcommand{\cellbox}[4]{% x0, y0, cell index, style
   \pgfmathtruncatemacro{\rr}{#3/3}\pgfmathtruncatemacro{\cc}{#3-3*\rr}
   \draw[#4] ({#1+\cc*\gs/3+0.07}, {#2+(2-\rr)*\gs/3+0.07}) rectangle ++({\gs/3-0.14}, {\gs/3-0.14});}
 \node[anchor=south west, inner sep=0] at (0.05, 2.95) {\includegraphics[width=\gs cm]{assets/tag_aligned.png}};
 \node[anchor=south west, inner sep=0] at (2.75, 2.95) {\includegraphics[width=\gs cm]{assets/tag_moved.png}};
-\node[small, anchor=south] at (1.12, 5.12) {as in the source};
-\node[small, anchor=south] at (3.82, 5.12) {moved, tiles fixed};
+\node[small, anchor=south] at (1.12, 5.1) {tags as in the source};
+\node[small, anchor=south] at (3.82, 5.1) {tags moved, tiles fixed};
 \cellbox{0.05}{2.95}{\TCsrcpos}{correct, line width=1.3pt}
 \cellbox{2.75}{2.95}{\TCsrcpos}{correct, line width=1.3pt}
 \cellbox{2.75}{2.95}{\TCmovedpos}{ink, dashed, line width=1.0pt}
@@ -159,8 +159,8 @@ and the shape of tile \TCtag'' copied into another grid whose tags are};
 \node[small, anchor=north west] at (0.0, 2.5) {$\bullet$~InternVL\ \ $\blacksquare$~Gemma\ \ $\blacktriangle$~Qwen-7B\ \ $\blacklozenge$~Qwen-32B};
 \begin{axis}[
   width=5.3cm, height=3.0cm, at={(0.05,-0.2)}, anchor=south west,
-  ymin=0, ymax=0.62, xmin=-0.35, xmax=2.35,
-  xtick={0,1,2}, xticklabels={{source's tile\\(aligned)}, {source's\\position}, {now tagged\\\TCtag}},
+  ymin=0, ymax=0.62, xmin=-0.35, xmax=3.35,
+  xtick={0,1,2,3}, xticklabels={{aligned:\\source's tile}, {source's\\position}, {now\\tagged \TCtag}, {source's\\value}},
   xticklabel style={font=\scriptsize, align=center},
   ytick={0,0.2,0.4,0.6}, yticklabel style={font=\scriptsize},
   ylabel={patched answers}, ylabel style={font=\scriptsize, yshift=-5pt},
@@ -170,11 +170,11 @@ and the shape of tile \TCtag'' copied into another grid whose tags are};
   clip=false,
 ]
 \draw[rule, line width=0.4pt] (axis cs:0.5,0) -- (axis cs:0.5,0.62);
-\node[font=\scriptsize, text=muted, anchor=north] at (axis cs:1.5,0.62) {tags moved};
-\ifnum\TCIVLok=1 \addplot[ink, mark=*] coordinates {(-0.12,\TCIVLAl) (0.88,\TCIVLPos) (1.88,\TCIVLName)};\fi
-\ifnum\TCGEMok=1 \addplot[ink, mark=square*] coordinates {(-0.04,\TCGEMAl) (0.96,\TCGEMPos) (1.96,\TCGEMName)};\fi
-\ifnum\TCSEVok=1 \addplot[ink, mark=triangle*, mark size=2.4pt] coordinates {(0.04,\TCSEVAl) (1.04,\TCSEVPos) (2.04,\TCSEVName)};\fi
-\ifnum\TCTTWok=1 \addplot[ink, mark=diamond*, mark size=2.5pt] coordinates {(0.12,\TCTTWAl) (1.12,\TCTTWPos) (2.12,\TCTTWName)};\fi
+\node[font=\scriptsize, text=muted, anchor=north] at (axis cs:2.0,0.62) {tags moved};
+\ifnum\TCIVLok=1 \addplot[ink, mark=*] coordinates {(-0.12,\TCIVLAl) (0.88,\TCIVLPos) (1.88,\TCIVLName) (2.88,\TCIVLVal)};\fi
+\ifnum\TCGEMok=1 \addplot[ink, mark=square*] coordinates {(-0.04,\TCGEMAl) (0.96,\TCGEMPos) (1.96,\TCGEMName) (2.96,\TCGEMVal)};\fi
+\ifnum\TCSEVok=1 \addplot[ink, mark=triangle*, mark size=2.4pt] coordinates {(0.04,\TCSEVAl) (1.04,\TCSEVPos) (2.04,\TCSEVName) (3.04,\TCSEVVal)};\fi
+\ifnum\TCTTWok=1 \addplot[ink, mark=diamond*, mark size=2.5pt] coordinates {(0.12,\TCTTWAl) (1.12,\TCTTWPos) (2.12,\TCTTWName) (3.12,\TCTTWVal)};\fi
 \end{axis}
 \end{scope}
 

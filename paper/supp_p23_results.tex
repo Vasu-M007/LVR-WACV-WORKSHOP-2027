@@ -1,0 +1,23 @@
+% P23 results (supplement); numbers from results/p23_report.txt, p23_addendum_report.txt, p23_posthoc.txt.
+\paragraph{P23 results.} \emph{Tagged grids.} Tags are read in both overlays (readback \TBD{$\ge 0.99$}). With aligned tags
+the whole-copy patch moves answers to the source's tile ($+0.46$ InternVL, \TBD{Gemma}), as in P19. With deranged tags the
+registered position-or-name contrast is \emph{position} in InternVL ($+0.28$ [$+0.20$, $+0.36$], 97.5\%) \TBD{and Gemma}:
+patched answers go to the tile at the source's position (InternVL 0.45) and rarely to the tile that now carries the named
+tag (0.05). The control source (same question, unrelated change) costs 0.83 of accuracy with deranged tags against 0.33
+with aligned tags (InternVL), because it too carries the source's position. Answers also go to the tile that the target's
+own instruction copies from (addendum 34b, H34k: InternVL $+0.17$ [$+0.13$, $+0.21$] \TBD{}). \emph{Scenes.} Registered
+verdicts (\cref{tab:s-p23}): the address tests pass (H34a $+0.08$ InternVL, $+0.13$ Gemma; H34b mixed in InternVL,
+feature-specific in Gemma); the control patch destroys the answer (H34d) and carries the source's value (H34c; Gemma
+0.43 of answers); answers follow the source object's location (H34e, $+0.20$, $+0.07$); exchanging the tags of $b$ and
+$c$ in the target image does not move them (tag-following $-0.21$, $-0.16$). \emph{Confound (found after the InternVL
+data, disclosed in addendum 34b).} The pairing rule (S.shape[$c$] = T.shape[$q$], T.shape[$c$] = S.shape[$q$]), chosen to
+separate content for shape questions, makes the source's $q$ share its shape with the target's $c$ and the source's $b$
+with the target's $b$. Retrieval of objects that share the addressed object's shape therefore mimics the registered
+address test. Prospectively, shape-keyed retrieval holds in Gemma (H34j $+0.085$ [$+0.03$, $+0.15$]; InternVL, the
+discovery sample, $+0.10$). Per object (post hoc), the target's $b$ is chosen no more often than other objects of its
+shape (whole copy: InternVL 0.12 vs 0.27, Gemma 0.26 vs 0.22; other shapes 0.12, 0.13): the scene address tests do not
+show a tag reference. The instruction-role pointer found in InternVL ($+0.48$) is not confirmed with the whole-copy
+source in Gemma ($+0.08$ [$-0.04$, $+0.20$]; with the split copy $+0.14$). \emph{Identifiable over-update.} After $q$ and
+$b$ exchange shapes, InternVL answers $q$'s colour with $b$'s 0.64 of the time (mention only 0.01; registered contrast
+$+0.63$ [$+0.56$, $+0.69$]); Gemma does not (0.03; $+0.01$ [$-0.02$, $+0.04$], \emph{none}) \TBD{}. Without the image,
+answers are at chance.
