@@ -1175,6 +1175,15 @@ as a position-bound pointer; if NAME, as a reference resolved through the image'
 `analysis/p23_validate.py` (arm C) and `analysis/p23g_validate.py` (arm G) recompute every target and prediction from
 the prompt text, the metadata and the drawn tag arrangement; exit status 1 on any error.
 
+**Addendum 34a (Sun 11 Oct 2026, 16:56 IST, before any Qwen2.5-VL-7B confirmatory data of P22 or P23): the 7B's
+development gates.** P22 (grids 2300–2319): minimum validity 0.986 (L) / 0.989 (A); two-field readback 0.975 / 0.942;
+stated combination 0.975 / 0.967: PASS in both conditions. P23 arm C: see the table in amendment 34 (PASS on the point
+rule, +0.125 [−0.04, +0.31]). P23 arm G (grids 2560–2599): tag readback 1.000 for both features in both overlays; valid
+1.000; unpatched s0 source 0.988 / 1.000; identity exact (320); aligned positive control at L* = 22: +0.562 [+0.44,
++0.69] (layer 20 +0.600, layer 25 +0.219): PASS. Validators: 0 errors (P22, P23 arm C, arm G). The 7B therefore enters
+every registered test as a secondary model. Its confirmation job (`182_conf_p22p23_qwen2.5-vl-7b.sh`) is released to
+the queue after this addendum is pushed.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
