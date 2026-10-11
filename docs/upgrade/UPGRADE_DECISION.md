@@ -237,7 +237,7 @@ Multiplicity is declared in the registration.
   text rows; every two-field interface valid (1.000). Under amendment 33 the 32B's P22 is descriptive (development rows);
   its P22 confirmation is dropped from job 183 (≈4 GPU h for no interpretable estimate). Validators 0 errors.
   **Addendum 34c** registered before any 32B confirmatory data; jobs 183 (P23 only) and 186 (P24 secondary) released.
-- 02:20 IST (12 Oct): dirty files resolved. `figures/table_p15.tex` is the generator output that `paper/table_p15.tex`
+- 03:38 IST (12 Oct): dirty files resolved. `figures/table_p15.tex` is the generator output that `paper/table_p15.tex`
   already matches (minus signs typeset); committed. `results/gemma3-27b-4bit/esc_featnovel_pilot.jsonl`: commit dfacaba
   (6 Oct 10:47 UTC) captured the pilot while it was still writing (843 rows, text, grids 0–17); the run finished at
   10:50 with 1,077 more rows (text grids 18–19, image condition). The committed prefix is unchanged; the full pilot file
