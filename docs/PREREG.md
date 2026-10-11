@@ -1184,6 +1184,32 @@ rule, +0.125 [−0.04, +0.31]). P23 arm G (grids 2560–2599): tag readback 1.00
 every registered test as a secondary model. Its confirmation job (`182_conf_p22p23_qwen2.5-vl-7b.sh`) is released to
 the queue after this addendum is pushed.
 
+**Addendum 34b (Sun 11 Oct 2026, 17:28 IST; registered before any Gemma, 7B or 32B P23 confirmatory data): three
+hypotheses discovered in InternVL's arm C confirmation data.** InternVL's registered arm C results (158 pairs) were
+computed at 17:33 IST (the analysis run also printed the registered arm G block for the first 2 of 80 InternVL arm G
+pairs, which were being generated; that partial output is disregarded and none of the measures below were computed
+on arm G data). Post hoc inspection of InternVL's arm C rows (exploratory) found three patterns, which are registered
+here as prospective tests on data that do not yet exist. (1) **Instruction-role pointer.** Under patches from sources
+whose instruction copies from an object (s0, s2cs, s2sc, x1u), the target answers the colour of the object its *own*
+instruction copies from (e, in "Object D takes the color and the shape of object E.") far more often than under the
+control source. InternVL: IR_C (s0 − sf) = +0.484 [+0.37, +0.59] (s2cs +0.60, s2sc +0.55, x1u +0.40). The target's
+tagged b, the registered address prediction, gets no more answers than objects of another shape. (2) **Shape-keyed
+retrieval.** The pairing rule of `tools/p23_select.py` makes the source's queried object share its shape with the
+target's c, and the source's b share its shape with the target's b. This was introduced to separate content for shape
+questions and was not foreseen as a confound for colour. It confounds the registered A0 and E with retrieval by
+shape. Under the control patch, target objects sharing the source q's shape are answered more often than other objects:
+InternVL +0.098 [+0.04, +0.16]. H34a/H34b are therefore reported with this confound. (3) In P19's grids (confirmation
+data, post hoc) the whole-copy patch also sends answers to the objects of the target's own instruction (d or e: 0.12–0.27
+vs 0.10–0.17 under the control), alongside the address at b.
+Registered tests (`analysis/p23_addendum.py`, written and run on InternVL's arm C before this addendum; Gemma 97.5%, 7B
+and 32B 95%; InternVL reported as the discovery sample for H34i/H34j):
+- **H34i** IR_C = P(answer = colour of the target's e | s0) − P(same | sf), on colour rows where e's colour is unique in the
+  scene and is not the correct answer. ROLE POINTER if lower > 0.
+- **H34j** with the sf patch: per-object answer rate for target objects sharing the source q's shape minus that for
+  objects of another shape (colour-unique objects other than the correct one). SHAPE-KEYED if lower > 0.
+- **H34k** (arm G, all four models including InternVL) IR_G = P(answer = value of the target tile carrying the target
+  instruction's copied-from tag | s0) − P(same | sf), both overlays pooled. ROLE POINTER if lower > 0.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
