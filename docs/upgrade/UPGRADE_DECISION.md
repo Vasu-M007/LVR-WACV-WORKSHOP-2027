@@ -158,3 +158,21 @@ Multiplicity is declared in the registration.
   expression took the queried cell from the operation sentence ("…of the tile in the bottom-left cell") instead of the
   question line. Fixed in the validator (the question is the last line); the generator's labels were right: 0 errors on
   5,040 rows. P23 development validator, Gemma: 0 errors.
+- 16:43 IST: amendments 33 and 34 registered (2f876b0); 7B addendum 34a (all its development gates pass; 7d4035c).
+  Queue: InternVL and Gemma confirmations first, then the 32B's development jobs, then the 7B confirmation; the 32B
+  confirmation waits in `jobs/hold/` for its addendum.
+- 17:03 IST: a session restart killed only my waiting shell; the runner (tmux) and job 175 were unaffected.
+- 17:33 IST: InternVL arm C confirmation (158 pairs) validated (0 errors) and analysed (registered): H34a ADDRESS
+  TRANSFERS (+0.079 [+0.006, +0.155]), H34b MIXED (E +0.187, Dc +0.101, Dl +0.070 [−0.013, +0.155]), H34c CONTENT
+  (+0.136), H34d DAMAGE (0.911 → 0.174), H34e LOCATION (+0.198 [+0.13, +0.26]), H34h INTRUSION (+0.627). The
+  swapped-tag overlay gives tag-following −0.206: answers follow physical objects, not tags. The run also printed the
+  registered arm G block for 2 of 80 InternVL pairs then being written (disregarded).
+  Post hoc (exploratory): the pairing rule's shape correspondence (source q ↔ target c, source b ↔ target b) confounds
+  A0 and E with shape-keyed retrieval. Per object, b itself is at the other-shape rate (0.12) under s0, while other
+  same-shape objects get 0.27. Patches from sources whose instruction copies from an object send 0.47–0.72 of answers
+  to the object the target's own instruction copies from (e), against 0.11–0.13 under the control. P19 grids show a
+  smaller version (d/e 0.12–0.27 vs 0.10–0.17). These became addendum 34b (H34i–k), registered at 17:28 IST before any
+  Gemma, 7B or 32B P23 data.
+  Emerging account: the transplanted question state carries a bundle of position, role-in-the-instruction, feature and
+  value cues that the target re-resolves in its own context. In grids with the same layout these agree with the address;
+  across scenes they come apart. Arm G (tags deranged on a fixed layout) is the clean test of position against name.
