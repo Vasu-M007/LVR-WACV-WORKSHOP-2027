@@ -268,3 +268,9 @@ Multiplicity is declared in the registration.
   skips the 7 array checks with a printed note and counts the package's result files. Result inside the package:
   1386/1386 (7 skipped); P24 analysis reproduces. 597 files, 113 MB. Hash-like strings left in the packaged PREREG
   are model revisions and a data checksum, not commits. Rebuild at freeze.
+- 04:46 IST (12 Oct): **rounding errors found and fixed.** New raw-row checks for P22 showed three numbers that
+  had been rounded twice from the report's three-decimal print: Gemma Δ1 (text) is +0.79 (0.7948), not +0.80; Gemma's
+  image two-field rate 0.64 (0.6448), not 0.65; Gemma's image Δ1 +0.57, not +0.58. Corrected in main text and
+  supplement. The verifier now recomputes every P22 number in the text from the raw rows (plus intervals and verdicts
+  from the registered JSON) and every P23 scene number (behaviour rates from raw rows; route estimates from the JSON);
+  no other discrepancy. Supplement P22 table regenerated with Gemma. 1475/1475.

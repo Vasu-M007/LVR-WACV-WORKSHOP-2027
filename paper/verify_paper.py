@@ -1363,6 +1363,86 @@ _READ.clear()
 for s_ in ["574 (reasoning) vs 633 (ledger)", "364 vs 385", "13\\% and\n7\\%", "58\\% of the selected rows"]:
     intex(s_)
 
+# --------------------------------------------------------------------------------------------- P22 (amendment 33)
+# Point estimates recomputed from the raw rows (results/<model>/p22_conf.jsonl), independently of analysis/p22_analysis.py;
+# intervals and verdicts from results/p22_registered.json.
+_READ.add("raw")
+def p22(m, cond):
+    by = defaultdict(dict)
+    for r in _rows(m, "p22_conf"):
+        if r["cond"] == cond:
+            by[(r["grid"], r["t"], r["seq"])][r["iface"]] = r
+    v = defaultdict(list)
+    for (g, t, seq), d in by.items():
+        if seq in ("S2cs", "S2sc"):
+            v["B_sep"].append(float(d["C"]["correct"] and d["S"]["correct"]))
+            v["J2f"].append((d["TFcs"]["correct"] + d["TFsc"]["correct"]) / 2)
+            v["JX"].append((d["TXcs"]["correct"] + d["TXsc"]["correct"]) / 2)
+            v["J9"].append(float(d["J9"]["correct"]))
+        if seq == "S1c":   # colour copied: the shape is unchanged
+            v["S1c_shape_alone"].append(float(d["S"]["correct"]))
+            v["S1c_shape_field"].append(np.mean([d[o]["correct%d" % (d[o]["order"].index("shape") + 1)] for o in ("TFcs", "TFsc")]))
+    out = {k: float(np.mean(x)) for k, x in v.items()}
+    out["Delta1"], out["Delta2"], out["DX"] = out["J2f"] - out["J9"], out["B_sep"] - out["J2f"], out["JX"] - out["J2f"]
+    return out
+_p22 = {(m, c): p22(m, c) for m in ("IVL", "GEM") for c in ("L", "A")}
+for (m, c), txt in ((("IVL", "L"), "0.59 0.84 0.25 +0.59 -0.25 +0.03 0.63 0.99"), (("GEM", "L"), "0.89 0.87 0.07 +0.79 +0.02 +0.00 1.00 1.00"),
+                    (("IVL", "A"), "0.30 0.43 0.11 +0.32"), (("GEM", "A"), "0.57 0.64 0.07 +0.57")):
+    for k, t in zip(("B_sep", "J2f", "J9", "Delta1", "Delta2", "DX", "S1c_shape_alone", "S1c_shape_field"), txt.split()):
+        check(f"P22 {m} {c} {k}", t, _p22[(m, c)][k])
+_READ.clear()
+P22J = json.load(open("results/p22_registered.json"))
+for m, key, lo, hi in (("IVL", "Delta1", "+0.55", "+0.63"), ("GEM", "Delta1", "+0.76", "+0.82"), ("IVL", "Delta2", "-0.29", "-0.21"),
+                       ("GEM", "Delta2", "-0.00", "+0.05")):
+    _READ.add("summary"); check(f"P22 {m} L {key} lower", lo, P22J[f"{MOD[m]}|L"][key][1])
+    _READ.add("summary"); check(f"P22 {m} L {key} upper", hi, P22J[f"{MOD[m]}|L"][key][2])
+_READ.add("summary"); check("P22 InternVL K split", "-0.14", P22J[f"{MOD['IVL']}|L"]["K_split"][0])
+_READ.add("summary"); check("P22 Gemma K split", "-0.03", P22J[f"{MOD['GEM']}|L"]["K_split"][0])
+for m, h, v in (("IVL", "H33a", "JOINT-CODE COST"), ("GEM", "H33a", "JOINT-CODE COST"), ("GEM", "H33b", "NO ONE-RESPONSE COST"),
+                ("IVL", "H33b", "INCONCLUSIVE"), ("GEM", "H33c", "INDEPENDENT FIELDS")):
+    _READ.add("summary"); flag(f"P22 {m} {h}", v, P22J[f"{MOD[m]}|L"][h], P22J[f"{MOD[m]}|L"][h].startswith(v))
+for s_ in ["$+0.59$ [$+0.55$, $+0.63$] and $+0.79$\n[$+0.76$, $+0.82$]", "0.84 (InternVL) and 0.87 (Gemma) of\ntwo-field responses, against 0.59 and 0.89",
+           "0.25 and 0.07 for the tile code", "two fields 0.43 and 0.64, separate questions 0.30 and 0.57, tile code 0.11 and 0.07",
+           "two fields 0.43 / 0.64, separate questions 0.30 / 0.57, tile code 0.11 / 0.07 (InternVL / Gemma; H33a $+0.32$ and $+0.57$)"]:
+    intex(s_)
+
+P23J = json.load(open("results/p23_registered.json"))
+P23A = json.load(open("results/p23_addendum.json"))
+# --------------------------------------------------------------------------------------------- P23 scenes (amendment 34)
+# Behaviour rates from the raw rows (results/<model>/p23_behaviour_conf.jsonl); route estimates from the registered summary.
+_READ.add("raw")
+def p23b(m, seq, col="at_b"):
+    rr = [r for r in _rows(m, "p23_behaviour_conf") if r["cond"] == "A" and r["seq"] == seq and r["feat"] == "color"]
+    return float(np.mean([bool(r[col]) for r in rr]))
+check("P23 InternVL shape exchange: colour = partner's", "0.64", p23b("IVL", "X1u"))
+check("P23 InternVL mention only: colour = partner's", "0.01", p23b("IVL", "M1"))
+check("P23 Gemma shape exchange: colour = partner's", "0.03", p23b("GEM", "X1u"))
+_READ.clear()
+_P23M = [m for m in M4 if MOD[m] in P23J and "B_split_follow" in P23J[MOD[m]]]
+_sf = [P23J[MOD[m]]["B_split_follow"][f][0] for m in _P23M for f in ("color", "shape")]
+_READ.add("summary"); check("P23 split following min (models with data)", "+0.53", min(_sf))
+_READ.add("summary"); check("P23 split following max (models with data)", "+0.94", max(_sf))
+for m, key, sub, t in (("IVL", "C_profile_none", "correct", "0.91"), ("IVL", "C_profile_sf", "correct", "0.17"),
+                       ("GEM", "C_profile_none", "correct", "0.90"), ("GEM", "C_profile_sf", "correct", "0.11"),
+                       ("GEM", "C_profile_sf", "content", "0.43"), ("IVL", "C_profile_sf", "content", "0.17")):
+    _READ.add("summary"); check(f"P23 {m} {key} {sub}", t, P23J[MOD[m]][key][sub])
+for m, key, t in (("IVL", "C_location", "+0.20"), ("GEM", "C_location", "+0.07"), ("IVL", "C_swap_tagfollow_s0", "-0.21"),
+                  ("GEM", "C_swap_tagfollow_s0", "-0.16"), ("IVL", "C_A0", "+0.08"), ("GEM", "C_A0", "+0.13"),
+                  ("IVL", "B_intrusion", "+0.63"), ("GEM", "B_intrusion", "+0.01")):
+    _READ.add("summary"); check(f"P23 {m} {key}", t, P23J[MOD[m]][key][0])
+_READ.add("summary"); check("P23 InternVL H34h lower", "+0.56", P23J[MOD["IVL"]]["B_intrusion"][1])
+_READ.add("summary"); check("P23 InternVL H34h upper", "+0.69", P23J[MOD["IVL"]]["B_intrusion"][2])
+_READ.add("summary"); check("P23 Gemma H34h lower", "-0.02", P23J[MOD["GEM"]]["B_intrusion"][1])
+_READ.add("summary"); check("P23 Gemma H34h upper", "+0.04", P23J[MOD["GEM"]]["B_intrusion"][2])
+for m, key, t in (("GEM", "H34j_SK", "+0.09"), ("GEM", "H34j_SK", "+0.085"), ("IVL", "H34j_SK", "+0.10"), ("IVL", "H34i_IR_C_s0", "+0.48"),
+                  ("GEM", "H34i_IR_C_s0", "+0.08"), ("GEM", "IR_C_s2cs", "+0.14")):
+    _READ.add("summary"); check(f"P23 addendum {m} {key} ({t})", t, P23A[MOD[m]][key][0])
+_READ.add("summary"); check("P23 Gemma H34i lower", "-0.04", P23A[MOD["GEM"]]["H34i_IR_C_s0"][1])
+_READ.add("summary"); check("P23 Gemma H34i upper", "+0.20", P23A[MOD["GEM"]]["H34i_IR_C_s0"][2])
+for s_ in ["(InternVL 0.91 $\\to$ 0.17,\nGemma 0.90 $\\to$ 0.11)", "(Gemma 0.43 of them, InternVL 0.17)", "($+0.20$, $+0.07$ over other objects)",
+           "(prospective in Gemma, $+0.09$)", "(tag-following $-0.21$, $-0.16$)", "pass ($+0.08$, $+0.13$)", "fresh P23 scenes: $+0.53$ to $+0.94$"]:
+    intex(s_)
+
 # --------------------------------------------------------------------------------------------- P24 (amendment 35)
 # Recomputed from the raw rows (results/<model>/p24_conf.jsonl), independently of analysis/p24_analysis.py.
 _READ.add("raw")

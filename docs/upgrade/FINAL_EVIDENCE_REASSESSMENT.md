@@ -40,10 +40,13 @@ lineage; (3) whole-question patching cannot isolate a pointer, and the CLEVR add
 
 ## 4. New experiments (registered outcomes)
 
-P22 (amendment 33): InternVL / Gemma text: JOINT-CODE COST (+0.59, +0.80); one-response cost: none in Gemma, negative
-(−0.25) in InternVL; K −0.14 (complementary) / −0.03 (independent). Images: InternVL same direction; Gemma pending.
+P22 (amendment 33): InternVL / Gemma text: JOINT-CODE COST (+0.59, +0.79); one-response cost: none in Gemma, negative
+(−0.25) in InternVL; K −0.14 (complementary) / −0.03 (independent). Images: same direction in both (Δ1 +0.32, +0.57). The 32B failed the
+P22 development gate (single-field letter validity) and is described only (addendum 34c).
 P23 (amendment 34, addenda 34a/34b): see `results/p23_report.txt` and `p23_addendum_report.txt`.
-P24 (candidate): pending decision.
+P24 (amendment 35): two-field answers reduce the over-update in text in both primary models (InternVL 0.44 → 0.24,
+Gemma 0.14 → 0.04; FIELD REMOVES by the registered rule, i.e. lower bound > 0, not elimination) and not with images
+(Gemma NO DIFFERENCE; InternVL image arm described after a failed gate). 7B/32B pending.
 
 ## 5. Not established
 

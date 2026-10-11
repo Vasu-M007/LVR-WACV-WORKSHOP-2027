@@ -225,7 +225,7 @@ measure perception.
   33 & P22 & separate questions, one two-field response and one tile code on the same split copies (4 models; fresh
   grids 2400--2559): joint-code cost (H33a), one-response cost (H33b), object carry-over (H33c), instruction (H33d) &
   H33a joint-code cost in InternVL and Gemma; H33b none in Gemma, inconclusive in InternVL (two fields better, $-0.25$);
-  H33c complementary (InternVL) / independent (Gemma); \TBD{7B, 32B} \\
+  H33c complementary (InternVL) / independent (Gemma); 32B not confirmed (gate failed, addendum 34c); \TBD{7B} \\
   34 & P23 & what a transplanted question state carries (CLEVR pairs with other layouts; tagged grids with moved tags):
   address across layouts (H34a), split $E$ (H34b), value (H34c), damage (H34d), location (H34e), position or name
   (H34f), identifiable intrusion (H34h) & H34f position (InternVL), mixed (Gemma); H34a passes but is confounded with
@@ -709,14 +709,14 @@ answers were valid in every row, but on single-feature questions and the tile co
 after split copies both fields are right 0.99 of the time in text (images 0.94), both separate answers 0.95 (0.78),
 the tile code 0.45 (0.25), the same ordering as in the other models. On split copies in labelled text (\cref{tab:s-p22}), the tile code
 is the bottleneck in both primary models (H33a, two fields minus tile code: InternVL $+0.59$ [$+0.55$, $+0.63$], Gemma
-$+0.80$ [$+0.76$, $+0.82$], 98.75\%). Naming both features in one response does not cost accuracy: Gemma shows none
+$+0.79$ [$+0.76$, $+0.82$], 98.75\%). Naming both features in one response does not cost accuracy: Gemma shows none
 (H33b $+0.02$ [$-0.00$, $+0.05$], \emph{no one-response cost}), and InternVL is better with one response than with two
 separate questions ($-0.25$ [$-0.29$, $-0.21$]; the registered rule foresaw only a cost or none, so the verdict is
 \emph{inconclusive}). The forced arm shows complementary fields in InternVL ($K = -0.14$; forcing the colour field to one
 source moves the shape field to the other) and independent fields in Gemma ($-0.03$, H33c \emph{independent}). The
 feature-explicit question changes little (H33d: $+0.03$ InternVL, $+0.00$ Gemma). In InternVL's one-feature copies the
 unchanged shape is answered correctly 0.63 of the time when asked alone and 0.99 as a field; Gemma is near ceiling in both
-(1.00). Images agree: two fields 0.43 / 0.65, separate questions 0.30 / 0.57, tile code 0.11 / 0.07 (InternVL / Gemma; H33a $+0.32$ and $+0.58$); \TBD{7B}.
+(1.00). Images agree: two fields 0.43 / 0.64, separate questions 0.30 / 0.57, tile code 0.11 / 0.07 (InternVL / Gemma; H33a $+0.32$ and $+0.57$); \TBD{7B}.
 
 \begin{table*}[t]
   \centering\scriptsize

@@ -400,15 +400,15 @@ shared with the separate questions and every answer scored after the same kind o
 
 In labelled text, both features of a split-copied tile are named correctly in 0.84 (InternVL) and 0.87 (Gemma) of
 two-field responses, against 0.59 and 0.89 for two separate questions and 0.25 and 0.07 for the tile code\reg\
-(\cref{fig:joint}). The deficit is the joint code (two fields minus tile code $+0.59$ [$+0.55$, $+0.63$] and $+0.80$
-[$+0.76$, $+0.82$]; \TBD{7B, 32B}), not naming two features in one response: Gemma shows no cost ($+0.02$ [$-0.00$,
+(\cref{fig:joint}). The deficit is the joint code (two fields minus tile code $+0.59$ [$+0.55$, $+0.63$] and $+0.79$
+[$+0.76$, $+0.82$]; \TBD{7B}), not naming two features in one response: Gemma shows no cost ($+0.02$ [$-0.00$,
 $+0.05$]) and InternVL is \emph{better} with one response than with two questions ($-0.25$ [$-0.29$, $-0.21$]; the
 registered rule anticipated only a cost and records this as inconclusive). Forcing the first field shows that the fields
 are not tied to one object: in Gemma the second field is independent of the first, and in InternVL, when the colour
 field is forced to one source's colour, the shape field moves to the \emph{other} source's shape (carry-over $K=-0.14$).
 In InternVL a one-feature copy shows the same: asked alone, the unchanged shape is answered with the copied tile's shape
 0.37 of the time (an over-update), but as a field of a two-field response it is right 0.99 of the time. A
-feature-explicit question adds little ($+0.03$, $+0.00$). Images agree (two fields 0.43 and 0.65, separate questions 0.30 and 0.57, tile code 0.11 and 0.07).
+feature-explicit question adds little ($+0.03$, $+0.00$). Images agree (two fields 0.43 and 0.64, separate questions 0.30 and 0.57, tile code 0.11 and 0.07).
 
 So the models can report the recombined tile field by field, and the questions about one feature or about a whole tile are what fail: a
 one-feature question can spill to the partner's other feature, and a whole-tile code points to an original tile (wrong
