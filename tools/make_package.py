@@ -26,7 +26,7 @@ INCLUDE_PREFIX = ("gridsim/", "experiments/", "analysis/", "figures/", "tools/",
 INCLUDE_FILES = {"pyproject.toml", "requirements-lock.txt", "jobs/runner.sh", "jobs/make_p22_p23_jobs.py",
                  "docs/PREREG.md"}
 EXCLUDE = re.compile(r"(^paper/.*\.(pdf|aux|log|out|bbl|blg|synctex\.gz)$|^paper/draft_|^jobs/(done|failed|hold|queue)/|"
-                     r"^docs/(?!PREREG\.md$)|^paper/check_submission\.py$|token|\.npy$|\.pt$)")
+                     r"^docs/(?!PREREG\.md$)|^paper/check_submission\.py$|^tools/make_package\.py$|token|\.npy$|\.pt$)")
 FORBIDDEN = [r"vasu", r"mahajan", r"Vasu-M007", r"instance-2026", r"/home/", r"claude", r"anthropic", r"@gmail",
              r"github\.com/[A-Za-z0-9-]+/LVR"]
 
@@ -75,8 +75,9 @@ CPU-only checks (no GPU, no model weights):
     PYTHONPATH=$PWD python analysis/p22_analysis.py p22_conf --dry
     PYTHONPATH=$PWD python analysis/p23_analysis.py conf --dry
     PYTHONPATH=$PWD python analysis/p23_addendum.py conf --dry
+    PYTHONPATH=$PWD python analysis/p24_analysis.py p24_conf --dry
     PYTHONPATH=$PWD python analysis/p22_validate.py results/internvl3.5-8b/p22_conf.jsonl 2400-2559
-    PYTHONPATH=$PWD python paper/verify_paper.py
+    PYTHONPATH=$PWD python paper/verify_paper.py   # skips the 7 checks that need local attention arrays (3.5 GB)
 Model runs need one 40 GB GPU and the pinned checkpoints; see the usage line at the top of each experiment script.
 """
 open(os.path.join(OUT, "README.md"), "w").write(readme)

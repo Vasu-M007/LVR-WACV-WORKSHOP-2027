@@ -16,6 +16,7 @@ recomputed only where noted. Exit status 1 if any check fails.
 
 Usage (repository root): PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py"""
 import json
+import os
 import re
 import subprocess
 import sys
@@ -350,8 +351,10 @@ for m, cond, a, b in (("IVL", "L_txt_labelled", "0.068", "0.028"), ("IVL", "A_im
 mx = max(rate(ko(m, c, "target", "readout")) for m, c in (("IVL", "L_txt_labelled"), ("IVL", "A_img_grid"), ("7B", "L_txt_labelled"), ("GEM", "L_txt_labelled"), ("GEM", "A_img_grid")))
 check("correct entry hidden from question: max acc", "0.023", mx)
 # head specificity (recorded attention; arrays are local, not in git)
+HAVE_ARRAYS = os.path.exists(f"{R}/{MOD['IVL']}/p3e_attention_L_txt_labelled.npy")
+SKIPPED = 0 if HAVE_ARRAYS else 7   # array checks below (5 here, 2 in the P11 block)
 rc, rs, rat = [], [], []
-for m in ("IVL", "GEM", "32B"):
+for m in (("IVL", "GEM", "32B") if HAVE_ARRAYS else ()):
     meta = pd.read_json(f"{R}/{MOD[m]}/p3e_items.jsonl", lines=True)
     S = {}
     for cond in ("L_txt_labelled", "A_img_grid"):
@@ -362,9 +365,10 @@ for m in ("IVL", "GEM", "32B"):
     rs.append(spearmanr(T["spec"].ravel(), I["spec"].ravel()).correlation)
     top = np.argsort(-T["look"], axis=None)[:64]
     rat.append(np.median((T["look"].ravel()[top] / 2) / T["ctl"].ravel()[top]))
-check_a("control-cell rho min", "0.84", min(rc)); check_a("control-cell rho max", "0.90", max(rc))
-check_a("specificity rho min", "0.25", min(rs)); check_a("specificity rho max", "0.36", max(rs))
-check_a("queried/control attention ratio (median, top-64)", "1.1", float(np.median(rat)))
+if HAVE_ARRAYS:
+    check_a("control-cell rho min", "0.84", min(rc)); check_a("control-cell rho max", "0.90", max(rc))
+    check_a("specificity rho min", "0.25", min(rs)); check_a("specificity rho max", "0.36", max(rs))
+    check_a("queried/control attention ratio (median, top-64)", "1.1", float(np.median(rat)))
 
 # --------------------------------------------------------------------------------------------- review fixes and amendment 21 (4 Oct evening)
 # colour-word answers: image minus labelled text (all four negative), image minus row lists (two beat, two tie)
@@ -449,13 +453,14 @@ for s_ in ("+0.023 [+0.010, +0.037]  *  <- PRIMARY", "+0.013 [+0.002, +0.027]  *
     inreport(s_)
 # heads: code list vs question attention per token in the P3e top-64 heads (range over InternVL/Gemma, text/image)
 rr = []
-for m in ("IVL", "GEM"):
+for m in (("IVL", "GEM") if HAVE_ARRAYS else ()):
     sel = json.load(open(f"{R}/{MOD[m]}/p3e_heads.json"))
     for cond in ("L_txt_labelled", "A_img_grid"):
         A = np.load(f"{R}/{MOD[m]}/p11_attention_{cond}.npy").astype(np.float32).mean(0)
         top = sel[cond]["64"]["top"]
         rr.append(np.mean([A[l, h, 0, 0] + A[l, h, 0, 1] for l, h in top]) / np.mean([A[l, h, 1, 0] + A[l, h, 1, 1] for l, h in top]))
-check_a("code list / question attention in top-64 heads: min", "1.8", min(rr)); check_a("... max", "5.9", max(rr))
+if HAVE_ARRAYS:
+    check_a("code list / question attention in top-64 heads: min", "1.8", min(rr)); check_a("... max", "5.9", max(rr))
 for s_ in ("median (q+src)/2 : ctl = 0.98", "median (q+src)/2 : ctl = 1.01", "median (q+src)/2 : ctl = 1.39",
            "median (q+src)/2 : ctl = 1.89", "codelist: rho(q+src) 0.85", "codelist: rho(q+src) 0.91",
            "question: rho(q+src) 0.75", "question: rho(q+src) 0.87", "rho(q+src - 2 ctl) 0.62", "rho(q+src - 2 ctl) 0.47"):
@@ -1000,7 +1005,11 @@ check("pair resampling: lowest H28a lower bound at the reported layers", "+0.16"
       min(PS["P16"][MOD[m]]["pair"]["by_layer"][str(P16V[m]["L"])]["H28a_lk_minus_sf"][1] for m in M4))
 _READ.clear()
 # committed result rows (supplement: 2.05 million scored forward passes)
-_files = [f for f in subprocess.check_output(["git", "ls-files", "results"]).decode().split() if f.endswith(".jsonl")]
+try:
+    _files = [f for f in subprocess.check_output(["git", "ls-files", "results"], stderr=subprocess.DEVNULL).decode().split()
+              if f.endswith(".jsonl")]
+except (subprocess.CalledProcessError, FileNotFoundError):   # reproducibility package: no git, only committed files
+    _files = sorted(__import__("glob").glob("results/**/*.jsonl", recursive=True))
 check("committed result rows (millions)", "2.65", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
 
 # --------------------------------------------------------------------------------------------- P17 split sources
@@ -1460,6 +1469,8 @@ for s in ["$+0.218$ $[+0.180, +0.260]$", "0.40--0.58", "0.37--0.61", "0.29--0.50
 
 _tbd = len(re.findall(r"\\TBD\{", TEX + open("paper/table_p15.tex").read()))
 print(f"pending \\TBD markers in the paper: {_tbd}" + (" (the paper is NOT final)" if _tbd else ""))
+if SKIPPED:
+    print(f"skipped {SKIPPED} checks that need the local attention arrays (results/*/*.npy, not distributed)")
 by = Counter(c[4] for c in checks)
 print(f"{sum(c[3] for c in checks)} / {len(checks)} checks pass ("
       + ", ".join(f"{by[k]} {k}" for k in ("raw", "summary", "arrays", "report", "text") if by[k]) + ")")
