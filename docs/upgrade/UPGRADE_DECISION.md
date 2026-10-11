@@ -213,3 +213,9 @@ Multiplicity is declared in the registration.
   tokens and truncation, P21 binary identity; raw recomputation) and its six reworded text checks updated:
   1326/1326 on the corrected pre-restructure paper. The 8 Oct co-author briefing page could not be read from this
   account (artifact not found or not shared); a new briefing will be built at the end instead.
+- 21:20 IST: candidate **P24** (development only until registered): do over-updates after one-feature *exchanges*
+  (P15's core paradigm) disappear when the untouched feature is asked as a field of a two-field response? P22 tested
+  only copies (InternVL: one-feature-copy shape asked alone 0.63 correct vs 0.99 as a field). Behaviour only, P22's
+  interfaces; development grids 2880–2899 (InternVL, Gemma; job `176z_dev_p24.sh`, gate prints only validity and the
+  RB/M2 controls); confirmation would use grids 2760–2879 and run after the 32B confirmation, before the 14 Oct 18:00
+  cutoff. Decision to register after Gemma's P22 and the development gates.
