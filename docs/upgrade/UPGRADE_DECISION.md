@@ -186,3 +186,16 @@ Multiplicity is declared in the registration.
   a sticky object pointer. H33d +0.027 (an instruction effect, small). The one-feature copy (S1c): separate shape
   question 0.631 (over-update) against 0.99 for the shape field of a two-field response. The over-update depends on
   the question naming one feature.
+- 18:58 IST: Gemma CLEVR behaviour (registered H34h, complete behaviour file; its interchange still running): readback
+  0.900 / 0.964; identifiable intrusion +0.013 [−0.016, +0.041] → **NONE** (X1u: own colour 0.877, partner 0.032; M1
+  0.019). InternVL: +0.627 (INTRUSION). In rendered scenes the over-update is model-specific.
+- 19:00 IST: teaser panel (c) replaced (old file kept as `paper/figs/fig1_teaser_old.tex`): real tagged-grid stimuli
+  (confirmation group 2600|01|0) and measured shares from `figures/make_teaser_c.py`. New figure `fig_where`.
+  Restructured draft `paper/main_new.tex` (body ends on page 7 before the new figures).
+- 19:52 IST: Gemma arm C confirmation (158 pairs; validator 0 errors). Registered: H34a ADDRESS TRANSFERS (+0.133
+  [+0.073, +0.196]); H34b FEATURE-SPECIFIC (E +0.195, Dc +0.235, Dl +0.130); H34c CONTENT (+0.392; sf answers at the
+  source's value 0.430); H34d DAMAGE (0.899 → 0.114); H34e LOCATION (+0.071 [+0.021, +0.123]); tag-following −0.158.
+  Addendum 34b (prospective): H34i NOT SHOWN with s0 (+0.082 [−0.040, +0.200]; s2cs +0.139, x1u +0.090 at 95%);
+  H34j SHAPE-KEYED (+0.085 [+0.027, +0.146]). Post hoc per object: under s0, Gemma's b 0.256 vs other same-shape
+  objects 0.222 vs other shapes 0.128, so the registered address verdicts are carried by the pairing's shape
+  correspondence, not by a tag reference (InternVL: b 0.122 vs same-shape others 0.273).

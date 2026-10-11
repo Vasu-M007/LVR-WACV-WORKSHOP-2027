@@ -92,9 +92,79 @@ def fig_joint():
     save(fig, "fig_joint")
 
 
+def fig_where():
+    """Where a transplanted question state (s0 source: whole copy from b) sends the target's answer, at P19's L*.
+    Stacked shares per model; three settings: tagged grid with aligned tags, tagged grid with moved tags, CLEVR scenes.
+    Categories are exclusive in the order listed (an answer counted once)."""
+    import math
+    from experiments.escape.p23_tagged_grid import groups
+    G = {g["key"]: g for g in groups(2600, 2759)}
+    P = {p["pair"]: p for p in json.load(open("data/clevr/p23_pairs.json"))["pairs"]}
+    cats = [("named", "addressed tile (named)", "#1b7f5a"), ("pos", "source's position", "#2a78d6"),
+            ("role", "target instruction's source", "#eb6834"), ("content", "source's value", "#7b3fbf"),
+            ("own", "target's own value", "#9a9a9a")]
+    data = {}
+    for m, name in MODELS:
+        try:
+            RG = [json.loads(l) for l in open(f"results/{m}/p23g_routes_conf.jsonl")]
+            RC = [json.loads(l) for l in open(f"results/{m}/p23_routes_conf.jsonl")]
+        except FileNotFoundError:
+            continue
+        for ov in ("aligned", "permuted"):
+            rows = [r for r in RG if r["stype"] == "s0" and r["overlay"] == ov and r["layer"] == r["lstar"]]
+            cnt = {c[0]: 0 for c in cats}
+            for r in rows:
+                g = G["|".join(r["id"].split("|")[:4])]
+                x = g["target"][ov]
+                etag = int(x["prompt"].split("of tile ")[1].split(".")[0])
+                epos = {v: k for k, v in x["arr"].items()}[etag]
+                v = r["pred"]
+                for k, hit in (("named", r["at_name_pos"]), ("pos", r["at_src_pos"]), ("role", v == r["vals"][epos]),
+                               ("content", r["at_content"]), ("own", r["correct"])):
+                    if hit:
+                        cnt[k] += 1
+                        break
+            data[(m, ov)] = {k: c / len(rows) for k, c in cnt.items()}
+        rows = [r for r in RC if r.get("overlay") == "orig" and r.get("feat") == "color" and r["stype"] == "s0" and r["layer"] == r["lstar"]]
+        cnt = {c[0]: 0 for c in cats}
+        for r in rows:
+            p = P[r["pair"]]
+            T = next(mm for mm in p["members"] if mm["image_index"] == r["scene"])
+            S = next(mm for mm in p["members"] if mm["image_index"] == r["s_scene"])
+            xy = S["objects"][S["roles"]["b"]]["pixel_coords"][:2]
+            j = min(range(len(T["objects"])), key=lambda i: math.dist(T["objects"][i]["pixel_coords"][:2], xy))
+            v = r["pred"]
+            for k, hit in (("named", r["phys_b"]), ("pos", v == T["objects"][j]["color"]), ("role", r["phys_e"]),
+                           ("content", r["at_content"]), ("own", r["correct"])):
+                if hit:
+                    cnt[k] += 1
+                    break
+        data[(m, "scene")] = {k: c / len(rows) for k, c in cnt.items()}
+    settings = [("aligned", "grid, tags as in source"), ("permuted", "grid, tags moved"), ("scene", "CLEVR, other layout")]
+    fig, axs = plt.subplots(1, 3, figsize=(COL2, 1.6), sharey=True, gridspec_kw=dict(wspace=0.08))
+    for ax, (st, title) in zip(axs, settings):
+        ms = [(m, n) for m, n in MODELS if (m, st) in data]
+        for i, (m, n) in enumerate(ms):
+            left = 0
+            for k, lab, col in cats:
+                w = data[(m, st)][k]
+                ax.barh(i, w, left=left, color=col, height=0.62, label=lab if (st == "aligned" and i == 0) else None)
+                left += w
+        ax.set_yticks(range(len(ms)), [n for _, n in ms], fontsize=6.4)
+        ax.set_xlim(0, 1)
+        ax.invert_yaxis()
+        ax.set_title(title, fontsize=7)
+        ax.set_xlabel("share of patched answers", fontsize=6.2)
+    fig.legend(loc="lower center", ncol=5, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.17))
+    save(fig, "fig_where")
+    json.dump({f"{m}|{st}": v for (m, st), v in data.items()}, open("results/p23_where.json", "w"), indent=1)
+
+
 if __name__ == "__main__":
     want = sys.argv[1:] or ["transfer", "joint"]
     if "transfer" in want:
         fig_transfer()
     if "joint" in want:
         fig_joint()
+    if "where" in want:
+        fig_where()

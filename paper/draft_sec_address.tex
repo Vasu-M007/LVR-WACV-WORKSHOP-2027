@@ -5,7 +5,21 @@
 
 Every interchange so far patched between grids with the same layout and the same cell names, so ``address'' could mean
 a position in the image, a name in the text, or something more abstract. Two registered tests separate these, with
-P19's layers frozen (no layer search)\reg.
+P19's layers frozen (no layer search)\reg\ (\cref{fig:where}).
+
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_where.pdf}
+  \caption{\textbf{Where a transplanted question state sends the answer} (registered; fresh items; P19's frozen layer).
+  The source's question state (``tile/object $q$ takes the colour and the shape of $b$'') replaces the target's question
+  state; shares of the target's answers, each counted once in the order listed. Left: tagged grids, tags as in the
+  source (position and name agree). Middle: the same targets with every tag moved to another tile: answers follow the
+  source's position. Right: CLEVR scene pairs with different layouts: answers go to the object nearest the source
+  object's location, to the object that the target's own instruction copies from, and to the target's $b$ (confounded
+  with shape; supplement).}
+  \label{fig:where}
+\end{figure*}
 
 \paragraph{Tags moved, tiles fixed.} Each tile of a feature grid carries a number tag, and the text names only tags
 (``Tile~4 takes the color of tile~7 and the shape of tile~2''). A target is shown either with the source's tag
