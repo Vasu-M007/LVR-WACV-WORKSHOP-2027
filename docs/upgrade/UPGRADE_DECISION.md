@@ -219,3 +219,7 @@ Multiplicity is declared in the registration.
   interfaces; development grids 2880–2899 (InternVL, Gemma; job `176z_dev_p24.sh`, gate prints only validity and the
   RB/M2 controls); confirmation would use grids 2760–2879 and run after the 32B confirmation, before the 14 Oct 18:00
   cutoff. Decision to register after Gemma's P22 and the development gates.
+- 21:42 IST: Gemma P22 labelled text (complete L block; images running): B_sep 0.887, J2f 0.866, JX 0.867, J9 0.071.
+  H33a JOINT-CODE COST (+0.795 [+0.764, +0.824]); H33b NO ONE-RESPONSE COST (+0.022 [−0.002, +0.046]); H33c
+  INDEPENDENT FIELDS (K −0.033); H33d NO INSTRUCTION EFFECT. Both primary models: the deficit is the single joint code;
+  one response naming both features costs nothing (Gemma) or helps (InternVL, −0.248).
