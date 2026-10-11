@@ -1,0 +1,13 @@
+1. Nearest target object to the source's role object (316 directions): source q: b 44, c 49, d 55, e 44, other 70, q 54; source b: b 54, c 39, d 46, e 53, other 75, q 49; source c: b 45, c 54, d 47, e 48, other 76, q 46
+== internvl3.5-8b
+  2. sf: other shape, other object: 0.094 (n = 498); same shape, other object: 0.170 (n = 182); same shape, role c: 0.216 (n = 167)
+  2. s0: other shape, other object: 0.122 (n = 515); same shape, other object: 0.273 (n = 176); same shape, role b: 0.122 (n = 156)
+  2. s2cs: other shape, other object: 0.140 (n = 515); same shape, other object: 0.273 (n = 176); same shape, role b: 0.077 (n = 156)
+  2. s2sc: other shape, other object: 0.130 (n = 515); same shape, other object: 0.278 (n = 176); same shape, role b: 0.115 (n = 156)
+  3. P19 grids: none: d/e 0.030, b 0.009; sf: d/e 0.098, b 0.057; s0: d/e 0.266, b 0.388; s2cs: d/e 0.312, b 0.107; x1u: d/e 0.274, b 0.250
+== gemma3-27b-4bit
+  2. sf: other shape, other object: 0.112 (n = 498); same shape, other object: 0.198 (n = 182); same shape, role c: 0.198 (n = 167)
+  2. s0: other shape, other object: 0.128 (n = 515); same shape, other object: 0.222 (n = 176); same shape, role b: 0.256 (n = 156)
+  2. s2cs: other shape, other object: 0.148 (n = 515); same shape, other object: 0.233 (n = 176); same shape, role b: 0.205 (n = 156)
+  2. s2sc: other shape, other object: 0.151 (n = 515); same shape, other object: 0.199 (n = 176); same shape, role b: 0.212 (n = 156)
+  3. P19 grids: none: d/e 0.045, b 0.016; sf: d/e 0.136, b 0.097; s0: d/e 0.194, b 0.319; s2cs: d/e 0.201, b 0.180; x1u: d/e 0.236, b 0.193
