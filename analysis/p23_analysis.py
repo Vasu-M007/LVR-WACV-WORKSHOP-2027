@@ -6,7 +6,8 @@ five different colours by construction); arm G pools colour and shape (all nine 
 
 ARM C (results/<model>/p23_routes_<tag>.jsonl, overlay "orig" unless stated; unpatched = stype none):
   H34a address transfer (positive control): A0 = share at b | s0 - share at b | sf.  ADDRESS TRANSFERS if lower > 0
-       and A0 >= 0.05; NO TRANSFER if the interval lies inside [-0.05, +0.05]; else INCONCLUSIVE.
+       and A0 >= 0.05; NO TRANSFER if the upper bound is < 0.10 (under a third of every model's P19 grid positive
+       control, +0.31 to +0.51); else INCONCLUSIVE.
   H34b split-source address (P19's E on colour; D_c, D_l on the collision-free cohort): measured only where H34a is
        ADDRESS TRANSFERS; verdicts as P19 (FEATURE-SPECIFIC ADDRESS / MIXED / INCONCLUSIVE).
   H34c value carried: Ct = share at the source's answer | sf patch - share at the same value | unpatched target.
@@ -96,7 +97,7 @@ for M in MODELS:
         res["C_A0"] = boot(by, lambda G: mean(r["phys_b"] for r in col(G, "s0")) - mean(r["phys_b"] for r in col(G, "sf")), lvl)
         a0 = res["C_A0"]
         res["H34a"] = ("ADDRESS TRANSFERS" if a0[1] > 0 and a0[0] >= 0.05 else
-                       "NO TRANSFER" if -0.05 <= a0[1] and a0[2] <= 0.05 else "INCONCLUSIVE")
+                       "NO TRANSFER" if a0[2] < 0.10 else "INCONCLUSIVE")
 
         def E(G):
             s2 = [r for r in flat(G) if r["feat"] == "color" and r["stype"] in ("s2cs", "s2sc") and r["overlay"] == "orig"]

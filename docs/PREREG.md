@@ -1021,6 +1021,160 @@ untouched-feature error (partial stratum) 0.70 vs 0.55 and 0.35 vs 0.50. The rul
 repair claim is made and P20b is not run on confirmation grids (2260–2299 stay unused). The development numbers are
 reported as development data only.
 
+## Amendment 33 (Sun 11 Oct 2026, 16:43 IST, committed and pushed before any of its confirmatory data): where does the joint answer fail? (P22)
+**Why.** P20a (amendment 31) found two separate feature questions answered correctly more often than one nine-way
+whole-tile question (G = +0.18 to +0.71, text). The 11 Oct review notes that the two interfaces differ in the number of
+calls, the candidate count and the code books, so G cannot say whether the failure lies in naming both features in one
+response or in mapping a pair onto one joint code. A post hoc check (`analysis/post_review_sensitivity.py`) showed that
+decoding the stored nine-way scores by their marginal modes does not recover the separate-query accuracy (0.22 / 0.06 /
+0.08 / 0.34 vs 0.44 / 0.24 / 0.79 / 0.64, text). P22 adds a one-response, two-field answer on the same items, which
+splits G into Δ2 = B_sep − J2f (two calls versus one response naming both features) and Δ1 = J2f − J9 (two fields versus
+one joint code). A forced-first-field arm asks whether the second field follows the OBJECT named by the first
+(a response-level object pointer) or is retrieved independently.
+**Development (practice-style grids 2300–2319, never used before; four models; `results/<model>/p22_dev.jsonl`).**
+Engineering on grid 2300 only, with option mass measured and correctness not inspected: the first response format
+"<model prefix>color=K, shape=M" gave InternVL image letter mass down to 0.001 (54% of rows ≥ 0.5), because the model
+mixed the two code books. "Color code: K. Shape code: M." gave a minimum of 0.93 (InternVL) and 1.00 (Gemma) in text
+and images, and every interface now uses this response style with its own field prefill (no model-specific prefix).
+The development gate (`analysis/p22_gate.py`, which prints only validity and the RB and E2 two-field controls):
+| development (grids 2300–2319) | min. validity L / A | two-field readback (RB) L / A | two-field stated combination (E2) L / A | gate L / A |
+|---|---|---|---|---|
+| InternVL3.5-8B | 0.986 / 0.983 | 1.000 / 0.983 | 1.000 / 1.000 | PASS / PASS |
+| Gemma-3-27B (4-bit) | 1.000 / 0.989 | 1.000 / 1.000 | 0.992 / 0.992 | PASS / PASS |
+| Qwen2.5-VL-7B | 0.986 / 0.989 | 0.975 / 0.942 | 0.975 / 0.967 | PASS / PASS |
+| Qwen2.5-VL-32B (4-bit) | recorded in an addendum before its confirmation data (its development job runs after this registration) | | | |
+Validator (`analysis/p22_validate.py`): 0 errors on 5,040 rows per model. Its first version took the queried cell from
+the operation sentence and reported 60 false mismatches; it was fixed to read the question line, and the generator was
+unchanged (logged in `docs/upgrade/UPGRADE_DECISION.md`). Runtime per 20 grids: InternVL 9 min, Gemma 22 min, 7B 14 min.
+No split-copy, S0, S1c or forced-arm outcome was computed on development data.
+**Design** (`experiments/escape/p22_fields.py`; fresh grids **2400–2559**, never used; 160 grids). P17 feature grids;
+labelled lines (L, primary) and image (A, secondary); per grid three triples (seed `p22trip-<grid>`); sequences RB, E2,
+S0, S1c, S2cs, S2sc (P20a sentences). One colour code book and one shape code book per item context (grid, triple,
+sequence, condition) is shared by C, S and every two-field interface. Both code lines are shown, and these
+interfaces differ only in the question sentence and the answer form. Interfaces: C, S (one field each); TFcs, TFsc
+(neutral two-field question, colour first / shape first); TXcs, TXsc (feature-explicit two-field question: "work out
+the color … and, separately, its shape: follow each feature on its own"); J9 (one letter among the nine colour–shape
+combinations, its own letters). Every interface answers "<Field> code: <letter>" after the prefill "<Field> code:".
+Two-field answers use constrained greedy decoding: the argmax first letter, then " <letter>. <Second> code:" and the
+second field. Forced arm (TFcs/TFsc on RB, E2, S2cs, S2sc): the second field is also scored after each of the three
+possible first letters. Models and order: InternVL3.5-8B, Gemma-3-27B (4-bit) (primary), Qwen2.5-VL-7B,
+Qwen2.5-VL-32B (4-bit) (secondary). 40,320 item rows per model (252 per grid). Jobs `jobs/queue/18x_conf_p22p23_<model>.sh` (P22 and P23 together; primary models first).
+**N.** 160 grids. P20a's per-grid SD of G (text) projects 98.75% half-widths of 0.049 (InternVL, SD 0.249) and 0.037
+(Gemma, SD 0.187) at 160 grids, and 0.05–0.06 at 95% for the secondary models.
+**Estimands and decisions** (`analysis/p22_analysis.py`; split copies S2cs + S2sc pooled; grid-cluster bootstrap, 4000
+resamples; primary models at 98.75% = Bonferroni over two tests × two models; secondary models at 95%; the image
+condition is tested at the same levels only where it passed the development gate, otherwise described):
+- **H33a** Δ1 = J2f − J9: JOINT-CODE COST if lower > 0; NO JOINT-CODE COST if the interval lies inside [−0.05, +0.05];
+  otherwise INCONCLUSIVE.
+- **H33b** Δ2 = B_sep − J2f: ONE-RESPONSE COST if lower > 0; NO ONE-RESPONSE COST if inside [−0.05, +0.05]; otherwise
+  INCONCLUSIVE.
+- **H33c** (secondary, 95%) object carry-over K (formula in the script): OBJECT CARRY-OVER if the lower bounds of K
+  on split items and of K(split) − K(E2) are > 0; INDEPENDENT FIELDS if K(split) lies inside [−0.05, +0.05];
+  otherwise INCONCLUSIVE.
+- **H33d** (secondary, 95%) D_split = JX − J2f: INSTRUCTION EFFECT if lower > 0; NO INSTRUCTION EFFECT if inside
+  [−0.05, +0.05]. D_specific (minus the same on E2) is reported.
+**Reported, not tested.** G = Δ1 + Δ2 (the P20a contrast under a common response style); E2-adjusted Δ1 and Δ2; every
+sequence's B_sep, J2f, JX, J9, C, S and per-field accuracies by field order; K on RB and E2; tokens per prompt.
+"General" = the same verdict in both primary models and in at least three of the four.
+**Interpretation fixed in advance.** JOINT-CODE COST with NO ONE-RESPONSE COST: the P20a gap lies in mapping a
+retrieved pair onto one joint code; two features can be returned together. ONE-RESPONSE COST: naming both features in
+one response costs accuracy in itself; OBJECT CARRY-OVER would attribute this to the second field following the first
+field's object. Neither outcome shows whether a joint representation exists internally.
+**Kill / narrow.** If the labelled-text gate fails in a model, that model is reported descriptively. No model, rule or
+parser is changed after the data; an unparseable answer is impossible by construction, since every field is scored
+over its listed letters, and letter mass is reported. Independent validator `analysis/p22_validate.py`: prompts are
+rebuilt from the seeds; targets, options, field orders and shared code books are recomputed from the prompt text with
+`analysis/provenance.py`; the forced arm must contain the greedy answer; exit status 1 on any error.
+
+## Amendment 34 (Sun 11 Oct 2026, 16:43 IST, committed and pushed before any of its confirmatory data): what does a question state carry to another image: an address, a value, a position or a name? (P23)
+**Why.** P12/P16/P17/P19 interpret interchange at the question tokens as transferring an *address*: which original
+entry to read. Every one of those tests patched between grids with the **same layout and the same cell names**, so a
+pointer to a position, a pointer to a name and an abstract address were never separated. The 11 Oct upgrade plan asked
+whether P19's frozen configuration transfers to rendered scenes (E2). P23 asks two questions with P19's layers frozen
+(InternVL 22, 7B 22, Gemma 37, 32B 51; neighbours reported only). (C) In CLEVR scene pairs with different layouts, what
+does the question state carry? (G) In tagged grids with the same layout, when the tags are deranged, does the transferred
+state follow the source's **position** or the **name** (tag)?
+**Development and the change of design (disclosed).** Arm C was first built as E2. Its development gate (24
+development pairs; `analysis/p23_gate.py`, which printed only competence, identity and the positive control) gave:
+
+| arm C development (24 pairs) | readback colour / shape | swapped-tag readback | no image (chance 0.125 / 0.33) | S0 copy colour / shape | valid | identity | positive control at L* (95%) | gate |
+|---|---|---|---|---|---|---|---|---|
+| InternVL3.5-8B | 0.910 / 0.951 | 0.889 / 0.951 | 0.097 / 0.326 | 0.896 / 0.979 | 0.996 | exact (288) | +0.000 [−0.17, +0.17] | FAIL (positive control) |
+| Gemma-3-27B (4-bit) | 0.903 / 0.965 | 0.882 / 0.979 | 0.104 / 0.340 | 0.875 / 0.896 | 1.000 | exact (288) | +0.083 [−0.06, +0.23] | PASS (point rule) |
+| Qwen2.5-VL-7B | 0.924 / 0.951 | 0.931 / 0.931 | 0.104 / 0.375 | 1.000 / 0.979 | 1.000 | exact (288) | +0.125 [−0.04, +0.31] | PASS (point rule) |
+| Qwen2.5-VL-32B (4-bit) | recorded in an addendum before its confirmation data | | | | | | | |
+Validators: 0 errors (InternVL, Gemma, 7B). The gate script crashed once on source rows (fixed; no data affected).
+Control and positive-control rows were then inspected (development only; no split-copy, x1u or swapped-overlay
+outcome was computed). Even the control source (same question, unrelated update, other scene) changed most target
+answers: accuracy 0.85 → 0.19 (InternVL), 0.875 → 0.19 (Gemma). In Gemma the patched answer was mostly the source's
+own answer (0.54); in InternVL it was more often the colour of the target object at the source's addressed location
+(0.36, against 0.14 for any other colour; n = 44). The 7B's control and positive-control rows were not inspected. For comparison, in P19's grids (confirmation data, already
+published in this log) the same control patch cost less (0.78–0.89 → 0.36–0.64) and carried the source's answer
+0.18–0.39 of the time. These development observations motivate the hypotheses below. The confirmation scenes and grids
+are disjoint from them. Arm G was designed after the arm C development gate, to separate position from name with the
+layout held fixed. Its development gate: 
+| arm G development (grids 2560–2599, 20 pairs) | tag readback colour aligned / deranged | shape aligned / deranged | valid | unpatched s0 source colour / shape | identity | aligned positive control at L* (95%) | gate |
+|---|---|---|---|---|---|---|---|
+| InternVL3.5-8B | 1.000 / 1.000 | 0.996 / 0.992 | 0.998 | 1.000 / 0.988 | exact (320) | +0.400 [+0.32, +0.49] | PASS |
+| Gemma-3-27B (4-bit) | 0.983 / 0.996 | 1.000 / 1.000 | 1.000 | 0.975 / 0.975 | exact (320) | +0.119 [+0.01, +0.24] | PASS |
+| Qwen2.5-VL-7B, Qwen2.5-VL-32B (4-bit) | recorded in an addendum before their confirmation data | | | | | | |
+The gate script prints only these numbers. No deranged-overlay patched outcome (the position-or-name contrast) was
+computed on development data. Validator (`analysis/p23g_validate.py`): 0 errors (InternVL, Gemma).
+**Arm C design** (`tools/p23_select.py`, frozen before any model output on these scenes; `data/clevr/p23_pairs.json`,
+sha256 7998776a…). Fresh CLEVR v1.0 validation scenes, disjoint from every P21-selected or P21-fetched scene; 48
+development and 320 confirmation scenes; **158 confirmation pairs** formed by metadata only. In each pair the q/b/c
+colours of the two scenes are six different colours, S.shape[c] = T.shape[q] and T.shape[c] = S.shape[q], roles carry
+the same tag numbers, and colour code books make the address, content, letter, stale and other-source predictions five
+different colours. `experiments/transfer/p23_scene_routes.py`. Behaviour (each scene; image A and no image N):
+readback of q, b, c; S0; S2cs/S2sc; X1u (the other feature of q and b exchanged; the asked one untouched); M1 (q and b
+mentioned, nothing changes); W (unrelated update); readback on the swapped-tag overlay. Interchange: targets after W
+ask feature f of q; question positions ("After the change" … answer) replaced at one layer by a source on the partner
+scene: s2cs, s2sc, s0, sf (W on the source scene), x1u, self (identity at 0 and L*); the swapped-tag overlay (tags of b
+and c exchanged in the target image) at L*.
+**Arm G design** (`experiments/escape/p23_tagged_grid.py`; fresh feature grids **2600–2759**, 80 disjoint pairs
+g ↔ g + 80; development grids 2560–2599). P17 feature grids shown only as an image, each tile carrying a number tag
+1–9; operations and questions name tags only ("Tile 4 takes the color of tile 7 and the shape of tile 2."). Per pair
+one tag arrangement for the source (seed `p23gtag-<pair>`); the target is rendered with the same arrangement
+(**aligned**: position and name agree) and with a derangement of it (**deranged**, seed `p23gperm-<pair>-<dir>`: every
+tag moves to another tile); the target text is identical in both. Targets: unrelated update W (two fixed non-role
+tags), question about the tile carrying q's tag. Sources on the partner grid: s2cs, s2sc, s0, sf, self. Two triples per
+target grid, both features, both directions: 640 target groups per model.
+**Hypotheses** (`analysis/p23_analysis.py`; pair-cluster bootstrap, 4000 resamples; InternVL and Gemma primary at
+97.5%, the 7B and the 32B secondary at 95%; "general" = the same verdict in both primary models and in at least three of
+the four):
+- **H34a** (arm C, colour; address across layouts) A0 = share at b | s0 − share at b | sf: ADDRESS TRANSFERS if lower > 0
+  and A0 ≥ 0.05; NO TRANSFER if the upper bound is below 0.10, i.e. under a third of every model's P19 grid positive
+  control (+0.31 to +0.51); otherwise INCONCLUSIVE. (A ±0.05 equivalence band was considered and rejected: the
+  development between-pair SD of 0.37–0.44, with two colour rows per pair, projects a half-width of about 0.07 at 158
+  pairs, so that band could never be reached.)
+- **H34b** (arm C, colour) P19's E with D_c and D_l: measured only where H34a is ADDRESS TRANSFERS.
+- **H34c** (arm C) value carried: share at the source's answer | sf − share at that value | unpatched. CONTENT CARRIED if
+  lower > 0.
+- **H34d** (arm C) control damage: accuracy unpatched − accuracy | sf. DAMAGE if lower > 0.
+- **H34e** (arm C, secondary 95%) location: share at the colour of the target object nearest the source's addressed
+  object (q for sf, b for s0), minus the mean share over the other colours in the target scene, on rows where that
+  colour is none of the correct value, the addressed role's colour, the source's answer and the letter's value.
+  LOCATION-FOLLOWING if lower > 0.
+- **H34f** (arm G, primary) position or name, s0 source, deranged overlay: PN = [share at the source's addressed
+  position − share at the tile carrying the addressed tag] patched − the same unpatched. POSITION if lower > 0; NAME if
+  upper < 0; otherwise MIXED. NOT MEASURABLE where the aligned positive control (share at b, s0 − sf) is below 0.05.
+- **H34g** (arm G, secondary 95%) the control source in the deranged overlay: PN with sf, and accuracy damage
+  (deranged; aligned reported alongside). A position pointer predicts damage and answers at the source's q position.
+- **H34h** (behaviour, arm C) identifiable intrusion, colour asked after q and b swap shapes: I = [P(b) − P(c)] | X1u
+  − [P(b) − P(c)] | M1. INTRUSION if lower > 0; NONE if inside [−0.05, +0.05]; otherwise INCONCLUSIVE.
+**Reported, not tested.** Arm C: per-layer profiles, shape questions, x1u route, swapped-overlay tag-following, profiles
+of every source (correct, at b, at c, content, letter); split following in behaviour (P21 H32a replication on fresh
+scenes); no-image chance. Arm G: aligned-overlay E (P19 with tags), s2 PN, per feature.
+**Measurability.** Arm C: colour readback ≥ 0.80 on the confirmation scenes. Arm G: tag readback ≥ 0.80 per feature in
+both overlays (behaviour items run first).
+Jobs: the same `18x_conf_p22p23_<model>.sh` files (P23 steps run before P22 in each job).
+**Kill / narrow.** No layer search, no model or rule change after the data. If H34a is NO TRANSFER in both primary
+models, the paper reports that P19's address-like effect did not transfer to rendered scenes at the frozen
+configuration and describes what the state carried (H34c–e). If H34f is POSITION, the paper's "address" is described
+as a position-bound pointer; if NAME, as a reference resolved through the image's labels; if MIXED, both. Validators
+`analysis/p23_validate.py` (arm C) and `analysis/p23g_validate.py` (arm G) recompute every target and prediction from
+the prompt text, the metadata and the drawn tag arrangement; exit status 1 on any error.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
