@@ -26,6 +26,7 @@
 \large Supplementary Material}
 \author{Anonymous submission}
 
+\newcommand{\TBD}[1]{\textcolor{red}{#1}}   % DRAFT marker
 \begin{document}
 \maketitle
 
@@ -112,11 +113,13 @@ measure perception.
   P14 where vs what (4 models) & 520--579 & 31{,}680 / model \\
   P15 over-updates: grids / framed photos / boxes, people & 580--619 / 640--679 / sets 1000--1119 & 32{,}640 / model \\
   P16 interchange on over-updates & 680--719 & 19{,}680 / model \\
-  P17 split sources: behaviour / interchange / written & 720--759, sets 1120--1239 & 12{,}240 / 9{,}840 / 40 per model \\
-  P19 image interchange (pilot: practice 1900--1939) & 2000--2159 (80 pairs) & 22{,}080 / model (pilot 3{,}600) \\
-  P20a separate vs joint queries (development: practice 1800--1819) & 2200--2259 & 10{,}800 / model \\
-  P20b ledger, development only (InternVL, Gemma) & practice 1820--1839 & 240--1{,}440 / model \\
-  P21 CLEVR scenes (development: 30 scenes) & 120 scenes & 5{,}880 / model (development 1{,}470) \\
+  P17 split sources (behaviour / interchange / written) & 720--759, sets 1120--1239 & 12{,}240 / 9{,}840 / 40 \\
+  P19 image interchange (pilot: 1900--1939) & 2000--2159 (80 pairs) & 22{,}080 / model \\
+  P20a separate vs joint queries (dev.\ 1800--1819) & 2200--2259 & 10{,}800 / model \\
+  P20b ledger, development only & 1820--1839 & 240--1{,}440 / model \\
+  P21 CLEVR scenes (dev.\ 30 scenes) & 120 scenes & 5{,}880 / model \\
+  P22 joint answers (dev.\ 2300--2319) & 2400--2559 & 40{,}320 / model \\
+  P23 scenes / tagged grids (dev.\ 24 pairs / 2560--2599) & 158 pairs / 2600--2759 & 32{,}232 / 16{,}640 / model \\
   \bottomrule
   \end{tabular}
   \caption{Grid ranges and item counts (rows of scored forward passes; development and pilot rows are never used for
@@ -669,6 +672,33 @@ generic interference of the update, or from the shape's source when C and B shar
   95\% intervals). F: feature-following; O: over-update; I: inconclusive; n.m.: not measurable (material readback
   below 0.80).}
   \label{tab:s-p21}
+\end{table*}
+
+\input{supp_p22_p23_methods}
+
+\input{supp_p23_results}
+
+\begin{table*}[t]
+  \centering\scriptsize
+  \input{table_s_p23}
+  \caption{\textbf{P23: registered estimates} (CLEVR: 158 confirmation pairs; tagged grids: 80 pairs; P19's frozen
+  layers; pair-cluster bootstrap, 97.5\% for the primary models ($^\dagger$), 95\% otherwise). Verdict codes: A address
+  transfers, M mixed, F feature-specific, L location-following, P position, R role pointer, S shape-keyed, N none, (disc.)
+  discovery sample of addendum 34b (reported, not tested). The scene address tests are confounded with shape (text).}
+  \label{tab:s-p23}
+\end{table*}
+
+\paragraph{P22 results.} \TBD{pending all four models}
+
+\begin{table*}[t]
+  \centering\scriptsize
+  \resizebox{\textwidth}{!}{\input{table_s_p22}}
+  \caption{\textbf{P22: registered estimates} (fresh grids 2400--2559, 160 grids; split copies; grid-cluster bootstrap;
+  98.75\% for $\Delta_1$ and $\Delta_2$ in the primary models ($^\dagger$), 95\% otherwise). $B_{\mathrm{sep}}$: both
+  separate answers right; $J_{2f}$: both fields of one response right; $J_X$: the same with the feature-explicit
+  question; $J_9$: tile code right. Codes: J joint-code cost, O one-response cost, K carry-over, I independent fields,
+  X instruction effect, N none, ? inconclusive.}
+  \label{tab:s-p22}
 \end{table*}
 
 \paragraph{Where vs what (P14, Amendment 26).} On the same items (fresh grids 520--579; one swap, three swaps and the

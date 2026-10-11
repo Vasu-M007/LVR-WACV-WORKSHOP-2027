@@ -1,0 +1,44 @@
+== internvl3.5-8b arm C (CLEVR; L* 22; 158 pairs; primary level 0.975)
+  H34a address transfer A0 +0.079 [+0.006, +0.155] -> ADDRESS TRANSFERS
+  H34b split E (colour) +0.187 [+0.079, +0.291], Dc +0.101 [+0.013, +0.192], Dl +0.070 [-0.013, +0.155] -> MIXED ROUTING
+  H34c content carried (sf) +0.136 [+0.085, +0.187] -> CONTENT CARRIED
+  H34d control damage (sf) +0.737 [+0.671, +0.797] -> DAMAGE
+  H34e location +0.198 [+0.132, +0.264] (n = 308 rows) -> LOCATION-FOLLOWING
+  x1u over-update route (colour) +0.044 [-0.009, +0.095]; swapped overlay tag-following (s0) -0.206 [-0.301, -0.111]
+  profile none  (colour, n 316): correct 0.911 at b 0.019 at c 0.019 content 0.000 letter 0.000
+  profile sf    (colour, n 316): correct 0.174 at b 0.146 at c 0.282 content 0.168 letter 0.076
+  profile s0    (colour, n 316): correct 0.149 at b 0.225 at c 0.168 content 0.149 letter 0.085
+  profile s2cs  (colour, n 316): correct 0.130 at b 0.196 at c 0.155 content 0.161 letter 0.076
+  profile s2sc  (colour, n 316): correct 0.130 at b 0.222 at c 0.161 content 0.127 letter 0.082
+  profile x1u   (colour, n 316): correct 0.152 at b 0.190 at c 0.218 content 0.133 letter 0.057
+== internvl3.5-8b behaviour (CLEVR): readback colour 0.916 shape 0.943
+  H34h intrusion (colour, X1u vs M1) +0.627 [+0.557, +0.693] -> INTRUSION
+  split following colour +0.533 [+0.460, +0.603], shape +0.717 [+0.655, +0.775]
+== internvl3.5-8b arm G (tagged grids; L* 22; 80 pairs)
+  gate: aligned positive control +0.463 [+0.400, +0.527]
+  H34f position or name (s0, deranged) PN +0.280 [+0.203, +0.356] -> POSITION
+  H34g control source, deranged: PN +1.356 [+1.278, +1.434]; accuracy damage +0.828 [+0.789, +0.866] (aligned +0.328 [+0.277, +0.381])
+  split sources: PN (deranged) +0.101 [+0.062, +0.138]; E (aligned) +0.095 [+0.062, +0.128]
+  arm G tag readback (minimum over feature x overlay) 0.995
+== gemma3-27b-4bit arm C (CLEVR; L* 37; 158 pairs; primary level 0.975)
+  H34a address transfer A0 +0.133 [+0.073, +0.196] -> ADDRESS TRANSFERS
+  H34b split E (colour) +0.195 [+0.106, +0.282], Dc +0.235 [+0.113, +0.355], Dl +0.130 [+0.052, +0.211] -> FEATURE-SPECIFIC ADDRESS
+  H34c content carried (sf) +0.392 [+0.316, +0.468] -> CONTENT CARRIED
+  H34d control damage (sf) +0.785 [+0.725, +0.842] -> DAMAGE
+  H34e location +0.071 [+0.021, +0.123] (n = 316 rows) -> LOCATION-FOLLOWING
+  x1u over-update route (colour) +0.028 [+0.000, +0.057]; swapped overlay tag-following (s0) -0.158 [-0.237, -0.076]
+  profile none  (colour, n 316): correct 0.899 at b 0.009 at c 0.000 content 0.000 letter 0.000
+  profile sf    (colour, n 316): correct 0.114 at b 0.063 at c 0.158 content 0.430 letter 0.066
+  profile s0    (colour, n 316): correct 0.108 at b 0.196 at c 0.098 content 0.364 letter 0.066
+  profile s2cs  (colour, n 316): correct 0.095 at b 0.209 at c 0.098 content 0.326 letter 0.060
+  profile s2sc  (colour, n 316): correct 0.092 at b 0.187 at c 0.098 content 0.342 letter 0.076
+  profile x1u   (colour, n 316): correct 0.142 at b 0.092 at c 0.165 content 0.348 letter 0.066
+== gemma3-27b-4bit behaviour (CLEVR): readback colour 0.900 shape 0.964
+  H34h intrusion (colour, X1u vs M1) +0.013 [-0.016, +0.041] -> NONE
+  split following colour +0.790 [+0.742, +0.835], shape +0.943 [+0.911, +0.970]
+== gemma3-27b-4bit arm G (tagged grids; L* 37; 80 pairs)
+  gate: aligned positive control +0.152 [+0.102, +0.205]
+  H34f position or name (s0, deranged) PN -0.061 [-0.130, +0.012] -> MIXED
+  H34g control source, deranged: PN +1.067 [+1.005, +1.131]; accuracy damage +0.856 [+0.820, +0.889] (aligned +0.667 [+0.614, +0.714])
+  split sources: PN (deranged) -0.041 [-0.086, +0.006]; E (aligned) +0.150 [+0.109, +0.191]
+  arm G tag readback (minimum over feature x overlay) 0.989

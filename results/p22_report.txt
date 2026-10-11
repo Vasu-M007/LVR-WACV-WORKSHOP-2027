@@ -1,0 +1,26 @@
+== internvl3.5-8b L (160 grids; primary level 0.9875)
+  split: B_sep 0.594  J2f 0.842  JX 0.869  J9 0.252
+  H33a Delta1 = J2f - J9  +0.590 [+0.549, +0.631]  -> JOINT-CODE COST   (E2-adjusted +0.588 [+0.555, +0.621])
+  H33b Delta2 = B_sep - J2f -0.248 [-0.287, -0.209]  -> INCONCLUSIVE   (E2-adjusted -0.234 [-0.268, -0.199])
+  G = B_sep - J9 +0.342 [+0.300, +0.384]
+  H33c K split -0.135 [-0.151, -0.120], E2 +0.002 [-0.004, +0.007], split - E2 -0.137 [-0.153, -0.121], RB +0.014 [+0.008, +0.019] -> INCONCLUSIVE
+  H33d D_split +0.027 [+0.012, +0.041], D_specific +0.030 [+0.015, +0.045] -> INSTRUCTION EFFECT
+  RB    B_sep 0.973 J2f 0.986 JX 0.995 J9 0.998 | C 0.981 S 0.992 | colour-first f1/f2 0.977/0.994 shape-first f1/f2 0.996/1.000
+  E2    B_sep 0.977 J2f 0.992 JX 0.989 J9 0.990 | C 0.977 S 1.000 | colour-first f1/f2 1.000/1.000 shape-first f1/f2 1.000/0.983
+  S0    B_sep 0.971 J2f 0.979 JX 0.810 J9 0.952 | C 0.979 S 0.990 | colour-first f1/f2 0.996/0.994 shape-first f1/f2 0.996/0.971
+  S1c   B_sep 0.571 J2f 0.985 JX 0.979 J9 0.094 | C 0.917 S 0.631 | colour-first f1/f2 0.996/0.990 shape-first f1/f2 0.992/0.994
+  S2cs  B_sep 0.669 J2f 0.928 JX 0.958 J9 0.275 | C 0.696 S 0.969 | colour-first f1/f2 0.938/0.998 shape-first f1/f2 0.998/0.921
+  S2sc  B_sep 0.519 J2f 0.756 JX 0.779 J9 0.229 | C 0.771 S 0.713 | colour-first f1/f2 0.965/0.698 shape-first f1/f2 0.854/0.990
+== internvl3.5-8b A (160 grids; primary level 0.9875)
+  split: B_sep 0.302  J2f 0.428  JX 0.341  J9 0.109
+  H33a Delta1 = J2f - J9  +0.318 [+0.279, +0.356]  -> JOINT-CODE COST   (E2-adjusted +0.310 [+0.271, +0.346])
+  H33b Delta2 = B_sep - J2f -0.126 [-0.164, -0.089]  -> INCONCLUSIVE   (E2-adjusted -0.084 [-0.115, -0.052])
+  G = B_sep - J9 +0.193 [+0.160, +0.224]
+  H33c K split +0.016 [+0.004, +0.028], E2 -0.001 [-0.007, +0.005], split - E2 +0.017 [+0.004, +0.030], RB +0.035 [+0.026, +0.045] -> OBJECT CARRY-OVER
+  H33d D_split -0.087 [-0.107, -0.067], D_specific -0.058 [-0.080, -0.035] -> INCONCLUSIVE
+  RB    B_sep 0.927 J2f 0.951 JX 0.935 J9 0.912 | C 0.944 S 0.975 | colour-first f1/f2 0.946/0.988 shape-first f1/f2 0.958/0.981
+  E2    B_sep 0.929 J2f 0.971 JX 0.942 J9 0.963 | C 0.933 S 0.996 | colour-first f1/f2 0.979/1.000 shape-first f1/f2 0.994/0.969
+  S0    B_sep 0.717 J2f 0.691 JX 0.277 J9 0.771 | C 0.812 S 0.815 | colour-first f1/f2 0.802/0.790 shape-first f1/f2 0.708/0.810
+  S1c   B_sep 0.404 J2f 0.746 JX 0.686 J9 0.098 | C 0.758 S 0.583 | colour-first f1/f2 0.804/0.873 shape-first f1/f2 0.892/0.902
+  S2cs  B_sep 0.321 J2f 0.490 JX 0.440 J9 0.119 | C 0.479 S 0.740 | colour-first f1/f2 0.592/0.860 shape-first f1/f2 0.831/0.562
+  S2sc  B_sep 0.283 J2f 0.366 JX 0.242 J9 0.100 | C 0.692 S 0.448 | colour-first f1/f2 0.802/0.252 shape-first f1/f2 0.631/0.871

@@ -46,33 +46,43 @@ def p22():
 def p23():
     R = json.load(open("results/p23_registered.json"))
     A = json.load(open("results/p23_addendum.json"))
-    rows = []
-    for m, name in MODELS:
-        r, a = R.get(m, {}), A.get(m, {})
-        if "C_A0" not in r:
-            continue
-        disc = m == "internvl3.5-8b"
-        rows.append(
-            f"{name} & {ci(r['C_A0'])} {short(r['H34a'])} & {ci(r['C_E_colour'])} {short(r['H34b'])} & "
-            f"{ci(r['C_content_sf'])} & {ci(r['C_damage_sf'])} & {ci(r['C_location'])} {short(r['H34e'])} & "
-            f"{ci(a['H34i_IR_C_s0'])} {'(disc.)' if disc else short(a['H34i'])} & "
-            f"{ci(a['H34j_SK'])} {'(disc.)' if disc else short(a['H34j'])} & {ci(r['C_swap_tagfollow_s0'])} \\\\")
-    tex = ("\\begin{tabular}{@{}l c c c c c c c c@{}}\n\\toprule\n"
-           " & \\multicolumn{8}{c}{\\emph{CLEVR scene pairs (layouts differ)}} \\\\\n"
-           "model & address (H34a) & split $E$ (H34b) & value (H34c) & damage (H34d) & location (H34e) & "
-           "instruction role (H34i) & shape key (H34j) & tag-following \\\\\n\\midrule\n" + "\n".join(rows) +
-           "\n\\midrule\n & \\multicolumn{8}{c}{\\emph{tagged grids (same layout; tags aligned or deranged)}} \\\\\n"
-           "model & aligned address & position $-$ name, $s_0$ (H34f) & position $-$ name, control & damage deranged / aligned & "
-           "instruction role (H34k) & split, deranged & split $E$, aligned & tag readback \\\\\n\\midrule\n")
-    rows = []
-    for m, name in MODELS:
-        r, a = R.get(m, {}), A.get(m, {})
-        if "G_gate_A0" not in r:
-            continue
-        rows.append(f"{name} & {ci(r['G_gate_A0'])} & {ci(r['G_PN_s0'])} {short(r['H34f'])} & {ci(r['G_PN_sf'])} & "
-                    f"{r['G_damage_sf'][0]:.2f} / {r['G_damage_sf_aligned'][0]:.2f} & {ci(a['H34k_IR_G'])} {short(a['H34k'])} & "
-                    f"{ci(r['G_PN_s2'])} & {ci(r['G_E_aligned'])} & {r.get('G_readback', float('nan')):.2f} \\\\")
-    tex += "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n"
+    have = [(m, n) for m, n in MODELS if m in R]
+    def cell(m, key, verdict=None, src="R", d=2, disc=False):
+        r = (R if src == "R" else A).get(m, {})
+        if key not in r:
+            return "--"
+        v = ci(r[key], d)
+        if disc:
+            return v + " (disc.)"
+        if verdict and verdict in r:
+            v += " " + short(r[verdict])
+        return v
+    rows = [("\\emph{CLEVR scene pairs (layouts differ)}", None),
+            ("address: at $b$, whole copy $-$ control (H34a)", lambda m: cell(m, "C_A0", "H34a")),
+            ("split copy $E$, colour (H34b)", lambda m: cell(m, "C_E_colour", "H34b")),
+            ("source's value carried, control patch (H34c)", lambda m: cell(m, "C_content_sf", "H34c")),
+            ("accuracy lost to the control patch (H34d)", lambda m: cell(m, "C_damage_sf", "H34d")),
+            ("source object's location (H34e)", lambda m: cell(m, "C_location", "H34e")),
+            ("target instruction's source object (H34i)", lambda m: cell(m, "H34i_IR_C_s0", "H34i", "A", disc=(m == "internvl3.5-8b"))),
+            ("source object's shape, control patch (H34j)", lambda m: cell(m, "H34j_SK", "H34j", "A", disc=(m == "internvl3.5-8b"))),
+            ("tag-following, tags of $b$, $c$ exchanged (reported)", lambda m: cell(m, "C_swap_tagfollow_s0")),
+            ("over-update after a shape exchange (behaviour, H34h)", lambda m: cell(m, "B_intrusion", "H34h")),
+            ("\\emph{tagged grids (same layout)}", None),
+            ("aligned tags: at $b$, whole copy $-$ control (gate)", lambda m: cell(m, "G_gate_A0")),
+            ("tags moved: position $-$ name, whole copy (H34f)", lambda m: cell(m, "G_PN_s0", "H34f")),
+            ("accuracy lost to the control patch, moved / aligned", lambda m: (f"{R[m]['G_damage_sf'][0]:.2f} / {R[m]['G_damage_sf_aligned'][0]:.2f}" if "G_damage_sf" in R.get(m, {}) else "--")),
+            ("target instruction's source tile (H34k)", lambda m: cell(m, "H34k_IR_G", "H34k", "A")),
+            ("split copy: position $-$ name, tags moved", lambda m: cell(m, "G_PN_s2")),
+            ("split copy $E$, aligned tags", lambda m: cell(m, "G_E_aligned")),
+            ("tag readback (minimum)", lambda m: (f"{R[m]['G_readback']:.3f}" if "G_readback" in R.get(m, {}) else "--"))]
+    lines = []
+    for lab, f in rows:
+        if f is None:
+            lines.append(f"\\midrule\\multicolumn{{{len(have) + 1}}}{{l}}{{{lab}}} \\\\")
+        else:
+            lines.append(lab + " & " + " & ".join(f(m) for m, _ in have) + " \\\\")
+    tex = ("\\begin{tabular}{@{}l" + " c" * len(have) + "@{}}\n\\toprule\n & " + " & ".join(n for _, n in have) +
+           " \\\\\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")
     open("paper/table_s_p23.tex", "w").write(tex)
     print("wrote paper/table_s_p23.tex")
 
