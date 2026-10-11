@@ -1235,12 +1235,7 @@ for m, v in (("IVL", "INCONCLUSIVE"), ("7B", "OVER-UPDATE"), ("GEM", "NOT MEASUR
     flag(f"P21 {m}: H32b verdict", v, P21J[MOD[m]]["H32b"], P21J[MOD[m]]["H32b"] == v)
 _READ.add("raw")
 for i, m in enumerate(M4):
-    check(f"Table 3 CLEVR own - other {m}", T3["CLEVR: own - other\\reg"][i].replace("+.", "+0."), P21V[m]["delta"])
-    cell = T3["CLEVR: material spill\\reg"][i]
-    if cell == "n.m.":
-        flag(f"Table 3 CLEVR material n.m. {m}", "< 0.80", round(P21V[m]["rb_mat"], 3), P21V[m]["rb_mat"] < 0.80)
-    else:
-        check(f"Table 3 CLEVR material spill {m}", cell.replace("+.", "+0."), P21V[m]["ou"])
+    check(f"Table 3 CLEVR own - other {m}", T3["own - other source\\reg"][i].replace("+.", "+0."), P21V[m]["delta"])
 check("P21 Delta min", "+0.61", min(v["delta"] for v in P21V.values())); check("P21 Delta max", "+0.95", max(v["delta"] for v in P21V.values()))
 check("P21 OU 7B", "+0.11", P21V["7B"]["ou"]); check("P21 OU 32B", "+0.13", P21V["32B"]["ou"]); check("P21 OU InternVL", "+0.01", P21V["IVL"]["ou"])
 check("P21 Gemma material readback", "0.71", P21V["GEM"]["rb_mat"])
@@ -1398,6 +1393,14 @@ for (m, c), txt in ((("IVL", "L"), "0.443 0.244 0.026 0.015 +0.19 0.64 0.74 0.23
     keys = ("X_single", "X_field", "M2_single", "M2_field", "D", "X_mv_single", "X_mv_field", "X_first", "X_second")
     for k, t in zip(keys, txt.split()):
         check(f"P24 {m} {c} {k}", t, _p24[(m, c)][k])
+for i, m in enumerate(M4):   # Table 3 row "asked as a field" (P24, labelled text): alone -> field, from the raw rows
+    cell = T3["asked as a field\\reg"][i]
+    if cell.startswith("\\TBD"):
+        flag(f"Table 3 P24 {m} pending", "pending", cell, True)
+    elif cell != "n.c.":
+        a_, b_ = cell.split("^")[0].split("\\to")
+        check(f"Table 3 P24 {m} alone", a_.replace(".", "0.", 1), p24(m, "L")["X_single"])
+        check(f"Table 3 P24 {m} field", b_.replace(".", "0.", 1), p24(m, "L")["X_field"])
 _READ.clear()
 P24J = json.load(open("results/p24_registered.json"))
 for m, c, lo, hi in (("IVL", "L", "+0.14", "+0.23"), ("GEM", "L", "+0.08", "+0.13"), ("GEM", "A", "-0.03", "+0.00")):
@@ -1424,6 +1427,14 @@ check("P23 arm G Gemma value share (deranged)", "0.51", p23g("GEM", "permuted", 
 _READ.clear()
 P23J = json.load(open("results/p23_registered.json"))
 P23A = json.load(open("results/p23_addendum.json"))
+for i, m in enumerate(M4):   # Table 3 row "over-update" in CLEVR (P23, H34h), from the registered summary
+    cell = T3["over-update\\reg"][i]
+    if cell.startswith("\\TBD"):
+        flag(f"Table 3 H34h {m} pending", "pending", cell, True)
+    else:
+        _READ.add("summary"); check(f"Table 3 H34h {m}", cell.split("^")[0].replace("+.", "+0.").replace("-.", "-0."), P23J[MOD[m]]["B_intrusion"][0])
+        _READ.add("summary"); flag(f"Table 3 H34h {m} mark", "x" if "times" in cell else "", P23J[MOD[m]]["H34h"],
+                                   ("times" in cell) == (P23J[MOD[m]]["H34h"] != "INTRUSION"))
 _READ.add("summary"); check("P23 H34f InternVL", "+0.28", P23J[MOD["IVL"]]["G_PN_s0"][0])
 _READ.add("summary"); check("P23 H34f Gemma", "-0.06", P23J[MOD["GEM"]]["G_PN_s0"][0])
 _READ.add("summary"); check("P23 H34f Gemma lower", "-0.13", P23J[MOD["GEM"]]["G_PN_s0"][1])
@@ -1447,6 +1458,8 @@ for s in ["$+0.218$ $[+0.180, +0.260]$", "0.40--0.58", "0.37--0.61", "0.29--0.50
           "0.01--0.07", "0.22--0.40", "$+0.11$ to $+0.29$", "0.6--0.8 of depth", "at most 0.002", "($+0.14$ above"]:
     intex(s)
 
+_tbd = len(re.findall(r"\\TBD\{", TEX + open("paper/table_p15.tex").read()))
+print(f"pending \\TBD markers in the paper: {_tbd}" + (" (the paper is NOT final)" if _tbd else ""))
 by = Counter(c[4] for c in checks)
 print(f"{sum(c[3] for c in checks)} / {len(checks)} checks pass ("
       + ", ".join(f"{by[k]} {k}" for k in ("raw", "summary", "arrays", "report", "text") if by[k]) + ")")

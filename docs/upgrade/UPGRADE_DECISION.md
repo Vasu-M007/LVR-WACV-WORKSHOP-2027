@@ -251,3 +251,9 @@ Multiplicity is declared in the registration.
   Verifier gains independent raw recomputation of P24 and of the arm G shares (1385/1385). P22/P23 registered outputs
   regenerated for the primary models (P23 identical; P22 adds Gemma's blocks). Supplement: P22 paragraph now reports
   the 32B's failed gate and descriptive development numbers; a stale cross-reference (sec:format) fixed.
+- 04:10 IST (12 Oct): Table 3 regenerated: new row "asked as a field" (P24, alone → field, text) and the CLEVR
+  block now shows P23's identifiable over-update (H34h) in place of P21's binary material spill (which could not
+  identify the source of the errors; P21 remains in the supplement). Figure 6 (joint answers) regenerated with Gemma
+  (it showed InternVL only; the figure script writes to figures/ and the copy to paper/figs had been missed); bars
+  centred on the models present; caption notes the 32B's failed gate. Verifier: Table 3 checks for the new rows (P24
+  from raw rows), a counter of pending \TBD markers (17); 1393/1393.

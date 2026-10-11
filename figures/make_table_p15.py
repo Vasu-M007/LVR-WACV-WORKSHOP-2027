@@ -32,11 +32,30 @@ def ko():
     return out
 
 
+P24 = json.load(open("results/p24_registered.json")) if os.path.exists("results/p24_registered.json") else {}
+
+
+def p24_cells():
+    """Amendment 35: over-update asked alone -> as a field of a two-field answer (labelled text; fresh grids).
+    Pending models print \\TBD{?}; a model whose own development gate failed prints n.c. (not confirmed)."""
+    out = []
+    for m in MODELS:
+        d = P24.get(f"{m}|L")
+        if d:
+            out.append(f"{f2(d['OU_single'])}$\\to${f2(d['OU_field'])}" + ("" if d["H35a"] == "FIELD REMOVES" else "$^\\times$"))
+        elif os.path.exists(f"logs/p24_gate_{m}.txt") and "GATE L: FAIL" in open(f"logs/p24_gate_{m}.txt").read():
+            out.append("n.c.")
+        else:
+            out.append("\\TBD{?}")
+    return out
+
+
 rows = [("\\multicolumn{5}{l}{\\emph{over-update / moved feature correct (one exchange)}}", None),
         ("grid, text", task("grid L")), ("grid, image", task("grid A")), ("boxes, text", task("boxes")),
         ("framed photos, text", task("photo L")), ("framed photos, image", task("photo A")),
         ("\\midrule\\multicolumn{5}{l}{\\emph{grid, text}}", None),
         ("partner entry hidden", ko()),
+        ("asked as a field\\reg", p24_cells()),
         ("``changed?'' $\\to$ no", [f2(R[m]["H27d"]["est"][0]) for m in MODELS]),
         ("re-addressed / stale\\expl", [f"{f2(C[m]['all_correct']['est'])}/{f2(C[m]['all_stale']['est'])}" for m in MODELS]),
         ("possessions $-$ bystander", [s2(R[m]["H27i"]["est"][0]) for m in MODELS])]
@@ -57,9 +76,11 @@ if P17:   # amendment 29: one operation gives the colour and the shape different
     rows.append(("interchange, text\\reg", [s2(P17[m]["interchange"]["E"][0]) for m in MODELS]))
     rows.append(("interchange, image\\reg", [s2(P19[m]["main"]["E"][0]) for m in MODELS]))
     rows.append(("both features $-$ tile\\reg", [s2(P20A[m]["L S2"]["G"][0]) for m in MODELS]))
-    rows.append(("CLEVR: own $-$ other\\reg", [s2(P21[m]["H32a Delta"][0]) for m in MODELS]))
-    rows.append(("CLEVR: material spill\\reg", [s2(P21[m]["H32b OU material"][0]) if P21[m]["measurable H32b"] else "n.m."
-                                                for m in MODELS]))
+    rows.append(("\\midrule\\multicolumn{5}{l}{\\emph{CLEVR scenes}}", None))
+    rows.append(("own $-$ other source\\reg", [s2(P21[m]["H32a Delta"][0]) for m in MODELS]))
+    P23 = json.load(open("results/p23_registered.json"))    # amendment 34: identifiable over-update in scenes (H34h)
+    rows.append(("over-update\\reg", [(s2(P23[m]["B_intrusion"][0]) + ("" if P23[m]["H34h"] == "INTRUSION" else "$^\\times$"))
+                                             if m in P23 and "B_intrusion" in P23[m] else "\\TBD{?}" for m in MODELS]))
 lines = ["\\begin{tabular}{@{}l@{\\hspace{4pt}}cccc@{}}", "\\toprule",
          " & InternVL & 7B & Gemma & 32B \\\\", "\\midrule"]
 for name, vals in rows:

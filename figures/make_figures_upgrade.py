@@ -66,13 +66,12 @@ def fig_joint():
     ax = axs[0]
     keys = [("B_sep", "two separate\nquestions"), ("J2f", "one response,\ntwo fields"), ("JX", "two fields,\nexplicit"),
             ("J9", "one tile\ncode")]
-    w = 0.19
-    for j, (m, name) in enumerate(MODELS):
-        r = R.get(f"{m}|L")
-        if not r:
-            continue
+    have = [(m, name) for m, name in MODELS if f"{m}|L" in R]   # models with a registered P22 confirmation
+    w = 0.76 / len(have)
+    for j, (m, name) in enumerate(have):
+        r = R[f"{m}|L"]
         vals = [(r[f"S2cs:{k}"] + r[f"S2sc:{k}"]) / 2 for k, _ in keys]
-        ax.bar([i + (j - 1.5) * w for i in range(len(keys))], vals, width=w, color=COLS[m], label=name)
+        ax.bar([i + (j - (len(have) - 1) / 2) * w for i in range(len(keys))], vals, width=w, color=COLS[m], label=name)
     ax.set_xticks(range(len(keys)), [k[1] for k in keys], fontsize=6.4)
     ax.set_ylabel("both features right\n(split copies, labelled text)", fontsize=6.4)
     ax.set_ylim(0, 1)
@@ -81,10 +80,8 @@ def fig_joint():
     rows = [("Δ2: separate − two fields", "Delta2"), ("Δ1: two fields − tile code", "Delta1"),
             ("object carry-over K", "K_split")]
     for i, (lab, key) in enumerate(rows):
-        for j, (m, name) in enumerate(MODELS):
-            r = R.get(f"{m}|L")
-            if r:
-                point(ax, i + (j - 1.5) * 0.15, r[key], m)
+        for j, (m, name) in enumerate(have):
+            point(ax, i + (j - (len(have) - 1) / 2) * 0.2, R[f"{m}|L"][key], m)
     ax.axvline(0, color="#999999", lw=0.6)
     ax.set_yticks(range(len(rows)), [r[0] for r in rows], fontsize=6.4)
     ax.set_ylim(len(rows) - 0.5, -0.6)
