@@ -62,7 +62,7 @@ def fig_transfer():
 
 def fig_joint():
     R = json.load(open("results/p22_registered.json"))
-    fig, axs = plt.subplots(1, 2, figsize=(COL2, 1.75), gridspec_kw=dict(width_ratios=[1.6, 1.0], wspace=0.35))
+    fig, axs = plt.subplots(1, 2, figsize=(COL2, 1.75), gridspec_kw=dict(width_ratios=[1.35, 1.0], wspace=0.75))
     ax = axs[0]
     keys = [("B_sep", "two separate\nquestions"), ("J2f", "one response,\ntwo fields"), ("JX", "two fields,\nexplicit"),
             ("J9", "one tile\ncode")]
@@ -141,7 +141,8 @@ def fig_where():
                     break
         data[(m, "scene")] = {k: c / len(rows) for k, c in cnt.items()}
     settings = [("aligned", "grid, tags as in source"), ("permuted", "grid, tags moved"), ("scene", "CLEVR, other layout")]
-    fig, axs = plt.subplots(1, 3, figsize=(COL2, 1.6), sharey=True, gridspec_kw=dict(wspace=0.08))
+    nm = max(1, len({m for (m, _) in data}))
+    fig, axs = plt.subplots(1, 3, figsize=(COL2, 0.55 + 0.26 * nm), sharey=True, gridspec_kw=dict(wspace=0.08))
     for ax, (st, title) in zip(axs, settings):
         ms = [(m, n) for m, n in MODELS if (m, st) in data]
         for i, (m, n) in enumerate(ms):
@@ -154,8 +155,9 @@ def fig_where():
         ax.set_xlim(0, 1)
         ax.invert_yaxis()
         ax.set_title(title, fontsize=7)
-        ax.set_xlabel("share of patched answers", fontsize=6.2)
-    fig.legend(loc="lower center", ncol=5, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.17))
+        ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0", "", "0.5", "", "1"], fontsize=6.2)
+    axs[1].set_xlabel("share of patched answers (whole-copy source)", fontsize=6.2)
+    fig.legend(loc="upper center", ncol=5, fontsize=6, frameon=False, bbox_to_anchor=(0.5, -0.2))
     save(fig, "fig_where")
     json.dump({f"{m}|{st}": v for (m, st), v in data.items()}, open("results/p23_where.json", "w"), indent=1)
 
