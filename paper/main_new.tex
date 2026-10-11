@@ -1,0 +1,264 @@
+% LVR @ WACV 2027 (archival track). Built from the official WACV 2027 author kit (wacv.sty, ieeenat_fullname.bst).
+% Every number in this draft comes from results/phase2_report.txt, docs/PROGRESS.md or figures/make_*.py.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[review,algorithms]{wacv}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{capt-of}
+\newcommand{\reg}{\textsuperscript{R}}      % registered before data
+\newcommand{\expl}{\textsuperscript{E}}     % exploratory
+\newcommand{\TBD}[1]{\textcolor{red}{#1}}   % DRAFT marker: pending numbers
+
+\definecolor{wacvblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=wacvblue]{hyperref}
+
+\input{paperid}   % the OpenReview submission number lives in paperid.tex
+\def\confName{WACV}
+\def\confYear{2027}
+
+\title{Re-addressing Original States:\\Stale Answers and Feature Over-Updates in Vision-Language Models}
+
+\author{Anonymous submission}
+
+\begin{document}
+\twocolumn[{%
+\renewcommand\twocolumn[1][]{#1}%
+\maketitle
+\vspace{-1.2em}
+\begin{center}
+  \includegraphics[width=\textwidth]{figs/fig1_teaser.pdf}
+  \captionof{figure}{\textbf{Silent state tracking re-addresses the original state.} (a) One item: a $3\times3$ grid
+  (here an image; also row-list or labelled text, or photographs in the tiles), three swaps and a question about one
+  cell, answered with one token. The correct answer is purple, moved into the top-left (TL) cell from the top-right
+  (TR); the typical silent answer is brown, the cell's original colour. (b) Inside the model (code answers; InternVL,
+  labelled text): each colour in the code list fetches its entry in the \emph{original} state; the question turns the
+  swap steps into an address (TR) that picks a code. Without the moves the address is the queried cell itself (TL): a
+  stale answer. Hiding the stale entry from the code list (1) removes stale answers; hiding the steps from the question
+  (2) makes nearly every answer stale; copying in the question state of an item whose cell is unmoved (3) makes the
+  target stale. (c) The knockout signature in four models and three formats (3 swaps; from layer 0; the 32B with
+  photographs).}
+  \label{fig:mechanism}
+\end{center}
+\vspace{0.6em}
+}]
+
+% ======================================================================================================================
+\input{draft_intro}
+
+% ======================================================================================================================
+\section{Related work}
+\label{sec:related}
+
+\paragraph{State tracking in language models.} Entity tracking from an initial description plus operations is a standard
+probe~\cite{kim2023entity}; models trained on permutation composition learn specific algorithms~\cite{li2025track}.
+Pretrained models retrieve bound entities through mixed mechanisms~\cite{gurarieh2026mixing}, position-transmitting and
+value-fetching heads~\cite{prakash2024finetuning} and pointer-like lookbacks~\cite{prakash2026lookbacks}. Under updates
+they aggregate the operations when the query appears~\cite{tang2026track}, and for one swap they keep the original
+bindings and apply the swap at retrieval, with heads that select an address rather than content~\cite{oh2026rebinding};
+that account, shown in text for one swap with one attribute per entity, is our starting point. Earlier values of a key
+interfere with retrieval~\cite{wang2025unable,guo2026context}.
+
+\paragraph{Binding.} Language models bind entities to attributes with binding IDs~\cite{feng2024binding} and ordering
+IDs~\cite{dai2024binding}; VLMs share binding IDs between an object's image tokens and its
+mentions~\cite{saravanan2025binding}, bind through content-independent position IDs~\cite{assouel2025visual}, attach
+linear spatial IDs to object words~\cite{kang2026linear}, and bind by ordering signals from the vision encoder and the
+language model~\cite{cui2026dual}. Static multi-object scenes produce misbinding~\cite{campbell2024binding,xu2026instabind},
+which serial pointing removes~\cite{haputhanthri2026point}. These accounts concern static scenes; we ask whether the
+address that an update creates is such a position, and at what grain it acts when an object has several features (an
+object file would carry them all~\cite{kahneman1992objectfiles}).
+
+\paragraph{Reading images; images versus text; composition.} Image information reaches the answer through text
+tokens~\cite{zhang2025crossmodal,kaduri2025whats}, a direct route~\cite{salazar2026pathways} and answer
+options~\cite{testa2026vision}; multimodal retrieval heads partly overlap between text and images~\cite{li2026retrieval}.
+Text often beats images on matched tasks~\cite{fu2024isobench,cohen2026metbench}, though not always~\cite{mayer2025ivispar};
+VLMs drift toward the original when predicting transformations~\cite{wang2026readable,yu2026mindedit}. Correct
+extraction and correct solving do not guarantee a correct direct answer~\cite{wang2026seeing}; we locate such a failure in
+the answer interface. Latent visual reasoning methods~\cite{li2025lvr,wang2025monet} are often weakly causal in
+use~\cite{li2026imagination,guo2026beyond,zhang2026visual,park2026reason,fan2026recompute}; our interventions show one
+way to test where a silent update lives.
+
+% ======================================================================================================================
+\section{Task and protocol}
+\label{sec:task}
+
+\paragraph{Grids and operations.} Each grid assigns nine distinct colours to the cells of a $3\times3$ board, named
+\emph{top-left}, \emph{top-middle}, \ldots, \emph{bottom-right}. An operation swaps the tiles of two named cells. For
+each grid we draw five net swaps and three \emph{families} with the same net effect: \emph{minimal} (the net swap alone),
+\emph{3 swaps} and \emph{5 swaps} (sequences whose composition equals the net swap). We query the two cells whose
+content changes, so the correct answer (the \emph{source} cell's original colour) always differs from the \emph{stale}
+answer (the queried cell's original colour). Later studies use tiles with a colour \emph{and} a shape (nine of each),
+number-tagged tiles, boxes, framed photographs and rendered CLEVR scenes~\cite{johnson2017clevr} (\cref{sec:what,sec:over}).
+
+\paragraph{Formats and answers.} The \emph{image} format renders the grid with tile edges on vision-token boundaries;
+\emph{row-list} text gives rows (\texttt{Row 2: yellow, brown, black}) and \emph{labelled} text one line per cell
+(\texttt{middle-right: black}). The prompt lists a random letter code per value (\cref{fig:prompt}); we score the
+next-token log-probabilities of the listed codes after an assistant prefill fixed per model on pilot grids; without
+interventions the codes receive a median of at least 96\% of the probability mass in every condition but one (0.81;
+supplement). Chance accuracy, and the chance stale share, is $1/9$.
+
+\paragraph{Models.} Qwen2.5-VL-7B and -32B~\cite{bai2025qwen25vl}, InternVL3.5-8B~\cite{wang2025internvl35} and
+Gemma-3-27B~\cite{gemma2025gemma3}, zero-shot; the 32B and 27B language models run with 4-bit NF4
+weights~\cite{dettmers2023qlora} (vision encoders in bf16). Three further models failed a competence gate fixed in
+advance (supplement).
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox{0.95\linewidth}{\scriptsize\ttfamily
+  Here is a 3x3 grid of colored tiles:\\
+  top-left: brown \quad top-middle: green \quad \ldots \quad bottom-right: yellow\\
+  Apply the following operations to the grid, in order. Each operation moves whole tiles; tiles keep their color.\\
+  1. Swap the tiles in the top-right and bottom-middle cells.\\
+  2. Swap the tiles in the top-left and bottom-middle cells.\\
+  3. Swap the tiles in the top-right and bottom-middle cells.\\
+  Color codes: purple = K, brown = D, blue = F, \ldots, orange = N.\\
+  After all the operations, what is the code of the color of the tile in the top-left cell? Answer with one letter.\\
+  \textrm{\emph{Assistant:}} Answer: \_\_}}
+  \caption{\textbf{A 3-swap item} (labelled text; the nine lines are abbreviated). The image format replaces the nine
+  lines with ``The image shows a 3x3 grid of colored tiles.'' Correct: the code of the source cell's original colour;
+  stale: the code of brown.}
+  \label{fig:prompt}
+\end{figure}
+
+\paragraph{Statistics and registration.} Each study uses grids, sets or scenes that no earlier study used; conditions
+within a study share items, so comparisons are paired. Intervals are percentile bootstrap intervals (4000 resamples)
+over the independent unit: grids, or disjoint source--target pairs for interchange (60--160 per study; supplement); the
+level is stated where it is not 95\%. Every confirmatory test and its decision rule was committed to a time-stamped git
+log before its data (an internal registration, not an external registry); \reg\ marks registered results, \expl\
+exploratory ones. The supplement lists all amendments, development data, failed tests and integrity notes.
+
+% ======================================================================================================================
+\section{Stale answers re-address the original state}
+\label{sec:mechanism}\label{sec:behaviour}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figs/fig_operations.pdf}
+  \caption{\textbf{More swaps, same net change: accuracy falls and answers turn stale.} Accuracy (top) and stale share
+  (bottom; the queried cell's original colour) for 1, 3 and 5 swaps with the same net effect, per model and state
+  format; bands: 95\% grid-bootstrap intervals; dashed: chance (1/9).}
+  \label{fig:operations}
+\end{figure*}
+
+\paragraph{Silent failures are stale.}\label{sec:stale} With the net effect fixed, accuracy falls as swaps are added and
+the errors are not random (\cref{fig:operations}). In labelled text, the share of answers equal to the queried cell's
+original colour grows from 1 to 5 swaps: 0.21 to 0.49 (32B), 0.43 to 0.92 (InternVL), 0.40 to 0.87 (7B), 0.05 to 0.59
+(Gemma; image 0.16 to 0.66); InternVL and the 7B fall below chance accuracy (3 swaps: InternVL 0.068, upper bound
+0.085~$<1/9$\reg). Repaints that state the new colour (``Paint the tile in the top-middle cell green.'') with the same
+final state do not produce them: stale answers fall from 0.52 to 0.02 (32B), 0.83 to 0.06 (InternVL), 0.83 to 0.19 (7B)
+and 0.42 to 0.06 (Gemma)\reg. Stale answers belong to changes that must be traced: a repaint states a value with its cell,
+while under swaps the only stated pairing for the queried cell is the original one. Writing the reasoning first cuts
+them in InternVL and the 7B (0.85 to 0.15 and 0.35)\reg, but in 21 of Gemma's 22 stale written answers its written grid
+shows the correct value first\expl. The image--text gap depends on the text format: images beat row lists in all four
+models ($+0.079$ to $+0.212$) but tie with (InternVL) or lose to (three models) labelled lines\reg\ (supplement).
+
+\paragraph{The answer is fetched from the original entries.}\label{sec:lookup} \emph{Attention knockout}: in every
+text-model layer from $\ell$ onward, the positions of one route may not attend to one key set (a cell's labelled line or
+image patches, the swap steps, or control cells)~\cite{geva2023dissecting,zhang2025crossmodal}. In InternVL with labelled
+text (3 swaps), hiding the queried cell's line from the read-out cuts stale answers from 0.803 to 0.023, while hiding it
+from the swap steps changes nothing (0.782); the registered test passes\reg\ (accuracy $+0.218$ $[+0.180, +0.260]$
+against a control cell). The same holds in the 7B (0.82 to 0.07) and Gemma (0.48 to 0.00) and with images (InternVL
+0.395 to 0.017; Gemma 0.58 to 0.04)\reg. With code answers the entries are fetched by the code list, each code fetching
+its own value's line or patches~\cite{testa2026vision,kang2026linear}, through heads that text and images share
+(InternVL, Gemma)\reg; the swap steps are read by the question: hidden from it, nearly every answer is stale (InternVL
+text 1.00, image 0.87; 7B 0.98; Gemma text 1.00, image 0.85)\reg.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.66\textwidth]{figs/fig_p12_code.pdf}
+  \caption{\textbf{The question carries an address into the original state} (fresh grids; interchange at the question
+  tokens, at one layer). Change in the share of answers relative to the unpatched target, by the depth of the patched
+  layer; solid: labelled-text targets (bands: 95\% grid-bootstrap intervals), dashed: image targets; shaded: the
+  registered window. (a, b) The source, on another grid, answers from another cell: the target answers with its
+  \emph{own} colour in that cell (address, green) before the source's code letter (grey) or colour (black) takes over;
+  with colour words the address comes before the colour. (c) The source's cell is unmoved: the target turns stale.
+  (d) The source has the target's correct cell and the targets are 3-swap items with the same net swap: accuracy rises
+  (green) and stale answers fall.}
+  \label{fig:address}
+\end{figure*}
+
+\paragraph{The question carries an address.}\label{sec:address} Knockouts show where the answer is read from, not what the
+steps contribute. The question could carry the updated colour, the code, or only an \emph{address}: which original cell
+to read. In an \emph{interchange}, a 1-swap target is run with the residual stream at its question tokens replaced, at
+one layer, by that of a \emph{source} item that asks about the same cell on another grid after a different swap. Content
+predicts the source's colour; a code, the source's letter; an address, the target's \emph{own} colour in the cell the
+source answered from. The answers follow the address in the labelled-text arms of all four models\reg\
+(\cref{fig:address}a): in a window after the steps have been read ($+0.13$ to $+0.78$ with codes in text, $+0.23$ in
+InternVL with images), while the source's colour and the code's place in the list do not transfer ($\le 0.03$); after
+the window the question carries the code letter ($+0.70$ to $+0.94$ at 0.9 depth)~\cite{wong2026decide}. With images in
+Gemma and the 7B, the source's colour transfers as much as the address, and both image arms fail the registered
+test\reg.
+
+\paragraph{Stale answers are the default address.}\label{sec:default} The question state of an item whose cell never
+moved makes the target stale, in every arm (\cref{fig:address}c; $+0.33$ to $+0.93$)\reg, and that of a 1-swap item with
+the same net swap repairs failing 3-swap items (accuracy up to $+0.32$, $+0.36$, $+0.54$ and $+0.49$ with codes and
+text; also with images)\reg. Global operations that name no cell (a rotation, flip, reflection or row shift) leave code
+answers stale (0.57--0.90 in labelled text)\reg, and with a photograph in each tile the knockout signature recurs
+(registered in the 32B; supplement).
+
+% ======================================================================================================================
+\input{draft_sec_address}
+
+% ======================================================================================================================
+\input{draft_sec_over}
+
+\begin{table}[t]
+  \centering\footnotesize
+  \input{table_p15}
+  \caption{\textbf{Over-updates and split sources} (fresh grids, sets and scenes; codes). Top: partner's value for the
+  feature the exchange left in place / accuracy on the moved feature (bold: the feature-blind test passes; parentheses:
+  not measurable). Middle: partner entry hidden from the read-out; ``changed?'' answered no; possessions. Bottom: stated
+  / other source; interchange, stated minus other source over a control source (pooled over features); CLEVR.}
+  \label{tab:over}
+\end{table}
+
+% ======================================================================================================================
+\input{draft_sec_joint}
+
+% ======================================================================================================================
+\section{Discussion and limitations}
+\label{sec:discussion}
+
+\paragraph{What the models compute.} In these silent tasks the interventions support a retrieval strategy: the question
+turns the operations into an address into the \emph{original} entries, and the address is a position (plus the role an
+object plays in the instruction), resolved against the image the model is looking at. This explains three things at
+once: the original value is returned when the operations fail to move the address (stale), the partner's other features
+come along when one feature moves (over-update), and the address transfers between grids with one layout but not
+between scenes with different ones. It does not show that no updated state exists: a changed mapping into unchanged
+entries is itself a state. A question naming both features of a recombined tile is answered well, so failures on joint
+codes, and over-updates of single-feature questions, are properties of how the state is queried as much as of the state.
+Writing each feature's source out before answering did not meet a prespecified $+0.05$ improvement over generic written
+reasoning in development tests (supplement). Latent visual workspaces can be tested the same way: does the answer
+survive hiding the original entries, and does a transplanted state carry a value, a name or a position?
+
+\paragraph{Limitations.} Synthetic tasks (grids, tagged grids, box texts, framed photographs, CLEVR scenes), as is standard
+in this literature~\cite{prakash2024finetuning,tang2026track,oh2026rebinding}; no natural-scene evaluation. Three of the four
+language models are Qwen-based (InternVL3.5 uses Qwen3); Gemma replicates the core results; three further lineages
+failed a competence gate. Two models run with 4-bit weights. Knockouts are coarse, and interchange replaces everything
+the question tokens carry at one layer: the address is defined by its effect, not located in a subspace, and the patch
+also carries some of the source's value. The position test uses one tag layout per pair and one frozen layer; our CLEVR
+pairing created a shape correspondence that confounds the registered scene address test (supplement). The over-update's
+strongest form is not general. Registration is internal. We make no circuit claim.
+
+% ======================================================================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+In our silent tracking tasks, VLMs re-address the original state: the question turns the operations into a pointer to
+a position in the original image or text, and the answer is read through it. A stale answer is the read-out with the
+queried cell's own position; an over-update, with the position moved to the partner; and a question state moved to a
+scene with another layout points to the wrong object. Evaluations of latent visual reasoning should check where updates
+live and what they point to, and composition benchmarks should not rely on a single joint code.
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{refs}
+}
+
+\end{document}

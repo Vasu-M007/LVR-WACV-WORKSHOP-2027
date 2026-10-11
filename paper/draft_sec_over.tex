@@ -1,0 +1,34 @@
+% DRAFT (11 Oct): condensed over-update / split-source section (P15, P16, P17, P19, P21, P23 behaviour).
+\section{Over-updates: what reading through positions predicts}
+\label{sec:over}
+
+If the operations act by changing which original position the question reads, and that position does not also select
+the feature, an instruction that moves one feature of two tiles is followed too far: re-addressing a question to the
+partner's position brings the partner's other features along. Perfectly selective re-binding of the moved feature would
+not do this, and binding accounts of static scenes leave the grain open (\cref{sec:related}). Each tile shows a coloured
+shape (nine colours $\times$ nine shapes); one operation swaps two tiles, only their colours (``Swap the colors of the
+tiles in the top-left and bottom-middle cells; the shapes do not move.''), or only their shapes, and the question asks one
+feature of one of the two cells. An \emph{over-update} is the partner's value for the feature that did not move.
+
+All four models over-update (\cref{tab:over})\reg: in labelled text the untouched feature is reported from the partner
+0.40--0.58 of the time, against at most 0.01 for any other value present, and in the image arms that update often enough
+to measure (0.22--0.40). They read the state back correctly (0.89--1.00) and, in a separate probe, say the untouched
+feature did not change (0.94--1.00). Hiding the partner's entry from the read-out removes the error (0.53--0.73 to
+0.00--0.04)\reg, and interchange shows the question carrying the partner's address ($+0.23$ to $+0.45$ over a control
+source)\reg. The error recurs in a text task about boxes (0.37--0.61) and with photographs in coloured frames, but not
+for possessions of people in three of four models\reg.
+
+\paragraph{One address per object, or one per feature?} Giving a tile the colour of a second tile and the shape of a
+third separates the two\reg: each feature comes mostly from its own source ($+0.26$ to $+0.84$ in text), yet the other
+source still intrudes ($+0.08$ to $+0.24$; registered verdict \emph{partial} in all four). Interchange places the choice
+in the question: patched into a target on another grid, the question state moves colour and shape questions to
+different tiles ($+0.20$ to $+0.68$ in text)\reg. With the grid only as an image the pooled contrast is positive in all
+four models ($+0.07$ to $+0.21$)\reg, beyond the source's answer and its letter, but it varies by feature (in the 7B it
+comes from shape questions) and the same patch also carries part of the source's value (supplement). In fresh CLEVR
+scenes, attributes follow their stated sources ($+0.53$ to \TBD{}; P21: $+0.61$ to $+0.95$)\reg, and the untouched colour
+after a shape exchange is answered with the partner's colour far above a mention-only control (InternVL $+0.63$
+[$+0.56$, $+0.69$], \TBD{}; this identifiable version replaces P21's binary material test).
+
+Single-feature questions are what spill. Asked alone after a one-feature copy, InternVL answers the unchanged shape with
+the copied tile's shape 0.37 of the time; as the second field of a response that names both features it is right 0.99 of
+the time (\cref{sec:joint}).
