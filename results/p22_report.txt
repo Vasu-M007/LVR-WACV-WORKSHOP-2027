@@ -24,3 +24,29 @@
   S1c   B_sep 0.404 J2f 0.746 JX 0.686 J9 0.098 | C 0.758 S 0.583 | colour-first f1/f2 0.804/0.873 shape-first f1/f2 0.892/0.902
   S2cs  B_sep 0.321 J2f 0.490 JX 0.440 J9 0.119 | C 0.479 S 0.740 | colour-first f1/f2 0.592/0.860 shape-first f1/f2 0.831/0.562
   S2sc  B_sep 0.283 J2f 0.366 JX 0.242 J9 0.100 | C 0.692 S 0.448 | colour-first f1/f2 0.802/0.252 shape-first f1/f2 0.631/0.871
+== gemma3-27b-4bit L (160 grids; primary level 0.9875)
+  split: B_sep 0.887  J2f 0.866  JX 0.867  J9 0.071
+  H33a Delta1 = J2f - J9  +0.795 [+0.764, +0.824]  -> JOINT-CODE COST   (E2-adjusted +0.717 [+0.688, +0.745])
+  H33b Delta2 = B_sep - J2f +0.022 [-0.002, +0.046]  -> NO ONE-RESPONSE COST   (E2-adjusted +0.021 [+0.000, +0.040])
+  G = B_sep - J9 +0.817 [+0.791, +0.843]
+  H33c K split -0.033 [-0.040, -0.026], E2 -0.003 [-0.006, -0.001], split - E2 -0.030 [-0.038, -0.023], RB +0.001 [+0.000, +0.002] -> INDEPENDENT FIELDS
+  H33d D_split +0.002 [-0.012, +0.015], D_specific +0.002 [-0.012, +0.015] -> NO INSTRUCTION EFFECT
+  RB    B_sep 1.000 J2f 1.000 JX 1.000 J9 0.990 | C 1.000 S 1.000 | colour-first f1/f2 1.000/1.000 shape-first f1/f2 1.000/1.000
+  E2    B_sep 0.996 J2f 0.995 JX 0.995 J9 0.917 | C 0.996 S 1.000 | colour-first f1/f2 0.994/1.000 shape-first f1/f2 0.998/0.998
+  S0    B_sep 0.908 J2f 0.947 JX 0.956 J9 0.602 | C 0.965 S 0.942 | colour-first f1/f2 0.992/0.948 shape-first f1/f2 0.956/0.988
+  S1c   B_sep 0.990 J2f 0.996 JX 0.995 J9 0.106 | C 0.990 S 1.000 | colour-first f1/f2 0.994/1.000 shape-first f1/f2 1.000/0.998
+  S2cs  B_sep 0.892 J2f 0.874 JX 0.891 J9 0.075 | C 0.896 S 0.992 | colour-first f1/f2 0.952/0.996 shape-first f1/f2 0.977/0.817
+  S2sc  B_sep 0.883 J2f 0.857 JX 0.844 J9 0.067 | C 0.935 S 0.944 | colour-first f1/f2 0.977/0.823 shape-first f1/f2 0.900/1.000
+== gemma3-27b-4bit A (160 grids; primary level 0.9875)
+  split: B_sep 0.572  J2f 0.645  JX 0.646  J9 0.070
+  H33a Delta1 = J2f - J9  +0.575 [+0.530, +0.618]  -> JOINT-CODE COST   (E2-adjusted +0.531 [+0.494, +0.568])
+  H33b Delta2 = B_sep - J2f -0.073 [-0.106, -0.042]  -> INCONCLUSIVE   (E2-adjusted -0.069 [-0.095, -0.042])
+  G = B_sep - J9 +0.502 [+0.461, +0.541]
+  H33c K split -0.018 [-0.026, -0.009], E2 +0.000 [+0.000, +0.000], split - E2 -0.018 [-0.026, -0.009], RB +0.072 [+0.057, +0.089] -> INDEPENDENT FIELDS
+  H33d D_split +0.002 [-0.014, +0.017], D_specific +0.003 [-0.013, +0.018] -> NO INSTRUCTION EFFECT
+  RB    B_sep 0.948 J2f 0.969 JX 0.951 J9 0.779 | C 0.950 S 0.985 | colour-first f1/f2 0.967/0.977 shape-first f1/f2 0.977/0.973
+  E2    B_sep 0.996 J2f 1.000 JX 0.999 J9 0.956 | C 0.996 S 1.000 | colour-first f1/f2 1.000/1.000 shape-first f1/f2 1.000/1.000
+  S0    B_sep 0.619 J2f 0.815 JX 0.865 J9 0.429 | C 0.881 S 0.650 | colour-first f1/f2 0.942/0.919 shape-first f1/f2 0.738/0.890
+  S1c   B_sep 0.829 J2f 0.898 JX 0.895 J9 0.148 | C 0.854 S 0.971 | colour-first f1/f2 0.925/0.965 shape-first f1/f2 0.971/0.929
+  S2cs  B_sep 0.646 J2f 0.760 JX 0.728 J9 0.077 | C 0.785 S 0.808 | colour-first f1/f2 0.910/0.896 shape-first f1/f2 0.796/0.869
+  S2sc  B_sep 0.498 J2f 0.529 JX 0.565 J9 0.062 | C 0.721 S 0.677 | colour-first f1/f2 0.825/0.688 shape-first f1/f2 0.546/0.887

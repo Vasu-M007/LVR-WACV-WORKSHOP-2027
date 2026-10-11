@@ -1,0 +1,16 @@
+== internvl3.5-8b L (120 grids; level 0.975)
+  over-update: single 0.443, field 0.244 (u first 0.231, u second 0.258); mention control single 0.026, field 0.015
+  H35a D +0.187 [+0.144, +0.226] -> FIELD REMOVES
+  moved feature right: single 0.640, field 0.744; single - field -0.103 [-0.138, -0.070]
+== internvl3.5-8b A (120 grids; level 0.975)
+  over-update: single 0.296, field 0.210 (u first 0.175, u second 0.246); mention control single 0.207, field 0.132
+  H35a D +0.010 [-0.033, +0.054] -> INCONCLUSIVE
+  moved feature right: single 0.447, field 0.644; single - field -0.197 [-0.232, -0.163]
+== gemma3-27b-4bit L (120 grids; level 0.975)
+  over-update: single 0.143, field 0.040 (u first 0.078, u second 0.001); mention control single 0.000, field 0.001
+  H35a D +0.104 [+0.082, +0.126] -> FIELD REMOVES
+  moved feature right: single 0.883, field 0.854; single - field +0.029 [+0.007, +0.051]
+== gemma3-27b-4bit A (120 grids; level 0.975)
+  over-update: single 0.083, field 0.093 (u first 0.128, u second 0.058); mention control single 0.019, field 0.015
+  H35a D -0.014 [-0.030, +0.003] -> NO DIFFERENCE
+  moved feature right: single 0.632, field 0.685; single - field -0.053 [-0.086, -0.024]

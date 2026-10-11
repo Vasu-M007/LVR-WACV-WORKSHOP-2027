@@ -242,3 +242,12 @@ Multiplicity is declared in the registration.
   (6 Oct 10:47 UTC) captured the pilot while it was still writing (843 rows, text, grids 0–17); the run finished at
   10:50 with 1,077 more rows (text grids 18–19, image condition). The committed prefix is unchanged; the full pilot file
   is committed. No registered analysis or paper number reads pilot files (they read `_conf`).
+- 04:30 IST (12 Oct): **P24 confirmation, primary models** (job 179; validators 0 errors on 18,000 rows each). Text:
+  H35a FIELD REMOVES in both (InternVL over-update 0.443 asked alone vs 0.244 as a field, D +0.187 [+0.144, +0.226];
+  Gemma 0.143 vs 0.040, D +0.104 [+0.082, +0.126]); a reduction, not removal (InternVL 0.24 remains; mention control
+  0.015). Images: Gemma NO DIFFERENCE (0.083 vs 0.093); InternVL described (image gate failed), D +0.010. Moved feature:
+  InternVL better as a field (0.64 → 0.74), Gemma slightly worse (0.88 → 0.85). Paper: section 6 paragraph, intro (iv),
+  discussion sentence (over-updates only partly an interface property), supplement `supp_p24.tex`, registration row 35.
+  Verifier gains independent raw recomputation of P24 and of the arm G shares (1385/1385). P22/P23 registered outputs
+  regenerated for the primary models (P23 identical; P22 adds Gemma's blocks). Supplement: P22 paragraph now reports
+  the 32B's failed gate and descriptive development numbers; a stale cross-reference (sec:format) fixed.

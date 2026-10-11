@@ -35,19 +35,20 @@ Vanya Cohen and Raymond Mooney.
 \newblock In \emph{International Conference on Machine Learning (ICML)}, 2026.
 \newblock arXiv:2502.10886.
 
+\bibitem[Cui et~al.(2026)Cui, Prakash, Messica, Raina, Bau, Torralba, and
+  Shaham]{cui2026dual}
+Kelly Cui, Nikhil Prakash, Shoval Messica, Ayush Raina, David Bau, Antonio
+  Torralba, and Tamar~Rott Shaham.
+\newblock {The Dual Mechanisms of Spatial Variable Binding in Vision-Language
+  Models}.
+\newblock arXiv:2603.22278, 2026.
+
 \bibitem[Dai et~al.(2024)Dai, Heinzerling, and Inui]{dai2024binding}
 Qin Dai, Benjamin Heinzerling, and Kentaro Inui.
 \newblock {Representational Analysis of Binding in Language Models}.
 \newblock In \emph{Conference on Empirical Methods in Natural Language
   Processing (EMNLP)}, 2024.
 \newblock arXiv:2409.05448.
-
-\bibitem[Deng et~al.(2009)Deng, Dong, Socher, Li, Li, and
-  Fei-Fei]{deng2009imagenet}
-Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, and Li Fei-Fei.
-\newblock {ImageNet: A Large-Scale Hierarchical Image Database}.
-\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition
-  (CVPR)}, 2009.
 
 \bibitem[Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and
   Zettlemoyer]{dettmers2023qlora}
@@ -132,11 +133,15 @@ Udith Haputhanthri, Declan Campbell, Rim Assouel, Jonathan~D. Cohen, and
 \newblock {Binding Visual Features Point by Point}.
 \newblock arXiv:2605.25427, 2026.
 
-\bibitem[Howard(2019)]{howard2019imagenette}
-Jeremy Howard.
-\newblock {Imagenette}: A subset of 10 easily classified classes from
-  {ImageNet}.
-\newblock \url{https://github.com/fastai/imagenette}, 2019.
+\bibitem[Johnson et~al.(2017)Johnson, Hariharan, van~der Maaten, Fei-Fei,
+  Zitnick, and Girshick]{johnson2017clevr}
+Justin Johnson, Bharath Hariharan, Laurens van~der Maaten, Li Fei-Fei,
+  C.~Lawrence Zitnick, and Ross Girshick.
+\newblock {CLEVR: A Diagnostic Dataset for Compositional Language and
+  Elementary Visual Reasoning}.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition
+  (CVPR)}, 2017.
+\newblock arXiv:1612.06890.
 
 \bibitem[Kaduri et~al.(2025)Kaduri, Bagon, and Dekel]{kaduri2025whats}
 Omri Kaduri, Shai Bagon, and Tali Dekel.
@@ -216,14 +221,6 @@ Soyoung Oh and Vera Demberg.
   tracking in large language models}.
 \newblock arXiv:2606.08644, 2026.
 
-\bibitem[Osaka et~al.(2026)Osaka, Taniguchi, Minegishi, Yamashita, Suzuki, and
-  Matsuo]{osaka2026vab}
-Hiroto Osaka, Shohei Taniguchi, Gouki Minegishi, Kai Yamashita, Masahiro
-  Suzuki, and Yutaka Matsuo.
-\newblock {Visual Access Boundaries in Vision-Language Model Reasoning}.
-\newblock arXiv:2607.12815v1, 2026.
-\newblock Version 1 (14 Jul 2026); later versions are retitled.
-
 \bibitem[Park et~al.(2026)Park, Jung, and Kang]{park2026reason}
 Suhyeong Park, Junha Jung, and Jaewoo Kang.
 \newblock {Reason Through the Latent! Making Latent Visual Reasoning
@@ -288,11 +285,12 @@ Chupei Wang and Jiaqiu~Vince Sun.
 \newblock In \emph{ICML Workshop on Long-Context Foundation Models}, 2025.
 \newblock arXiv:2506.08184.
 
-\bibitem[Wang et~al.(2026)Wang, Liu, Wang, Guo, and Cheng]{wang2026readable}
+\bibitem[Wang et~al.(2026{\natexlab{a}})Wang, Liu, Wang, Guo, and
+  Cheng]{wang2026readable}
 Lexin Wang, Shenghua Liu, Yiwei Wang, Jiafeng Guo, and Xueqi Cheng.
 \newblock {Readable Yet Unpredictable: Rotated-Outcome Prediction in
   Vision-Language Models}.
-\newblock arXiv:2606.07641, 2026.
+\newblock arXiv:2606.07641, 2026{\natexlab{a}}.
 
 \bibitem[Wang et~al.(2025{\natexlab{a}})Wang, Shi, Wang, Zhang, Wan, Gai, Ying,
   and Wang]{wang2025monet}
@@ -308,6 +306,12 @@ Weiyun Wang, Zhangwei Gao, Lixin Gu, Hengjun Pu, Long Cui, Xingguang Wei,
 \newblock {InternVL3.5: Advancing Open-Source Multimodal Models in Versatility,
   Reasoning, and Efficiency}.
 \newblock arXiv:2508.18265, 2025{\natexlab{b}}.
+
+\bibitem[Wang et~al.(2026{\natexlab{b}})Wang, Xie, Liu, Wu, Li, and
+  Dai]{wang2026seeing}
+Ziheng Wang, Mingxuan Xie, Yilin Liu, Dayan Wu, Yang Li, and Pengwen Dai.
+\newblock {Seeing and Solving Are Not Enough for Vision-Language Models}.
+\newblock arXiv:2609.33694, 2026{\natexlab{b}}.
 
 \bibitem[Wong et~al.(2026)Wong, Nouwen, and Gatt]{wong2026decide}
 Hugh~Mee Wong, Rick Nouwen, and Albert Gatt.

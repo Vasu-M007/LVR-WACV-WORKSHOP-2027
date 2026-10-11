@@ -27,7 +27,8 @@ from scipy.stats import spearmanr
 
 R = "results"
 MOD = {"32B": "qwen2.5-vl-32b-4bit", "IVL": "internvl3.5-8b", "7B": "qwen2.5-vl-7b", "GEM": "gemma3-27b-4bit"}
-TEX = open("paper/main.tex").read() + open("paper/figs/fig1_teaser.tex").read() + open("paper/supplementary.tex").read()
+TEX = (open("paper/main.tex").read() + open("paper/figs/fig1_teaser.tex").read() + open("paper/supplementary.tex").read()
+       + "".join(open(f).read() for f in sorted(__import__("glob").glob("paper/supp_*.tex"))))   # \input files
 REPORT = open("results/phase2_report.txt").read()
 P = ["minimal", "noncancel3"]
 checks, fails = [], []
@@ -1000,7 +1001,7 @@ check("pair resampling: lowest H28a lower bound at the reported layers", "+0.16"
 _READ.clear()
 # committed result rows (supplement: 2.05 million scored forward passes)
 _files = [f for f in subprocess.check_output(["git", "ls-files", "results"]).decode().split() if f.endswith(".jsonl")]
-check("committed result rows (millions)", "2.37", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
+check("committed result rows (millions)", "2.65", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
 
 # --------------------------------------------------------------------------------------------- P17 split sources
 # Recomputed from the raw rows (results/<model>/p17_conf*.jsonl), independently of analysis/p17_analysis.py.
@@ -1357,6 +1358,87 @@ check("P21 C material = B material (%)", "58", 100 * p21_binary("IVL")[1])
 _READ.clear()
 for s_ in ["574 (reasoning) vs 633 (ledger)", "364 vs 385", "13\\% and\n7\\%", "58\\% of the selected rows"]:
     intex(s_)
+
+# --------------------------------------------------------------------------------------------- P24 (amendment 35)
+# Recomputed from the raw rows (results/<model>/p24_conf.jsonl), independently of analysis/p24_analysis.py.
+_READ.add("raw")
+def p24(m, cond):
+    by = defaultdict(dict)
+    for r in _rows(m, "p24_conf"):
+        if r["cond"] == cond:
+            by[(r["grid"], r["t"], r["seq"])][r["iface"]] = r
+    out = defaultdict(list)
+    for (g, t, seq), d in by.items():
+        if seq not in ("X1c", "X1s", "M2"):
+            continue
+        for u in (("shape", "color"), ("color", "shape")) if seq == "M2" else ((("shape", "color"),) if seq == "X1c" else (("color", "shape"),)):
+            un, mv = u
+            partner = d["C"]["svals"][1] if un == "shape" else d["C"]["cvals"][1]   # b's value of the untouched feature
+            single = d["S" if un == "shape" else "C"]
+            fields = []
+            for o in ("TFcs", "TFsc"):
+                r = d[o]
+                k = r["order"].index(un) + 1
+                fields.append((float(r[f"pred{k}"] == partner), k == 1, float(r[f"correct{3 - k}"])))
+            key = "M2" if seq == "M2" else "X"
+            out[key + "_single"].append(float(single["pred"] == partner))
+            out[key + "_field"].append(np.mean([f[0] for f in fields]))
+            out[key + "_first"] += [f[0] for f in fields if f[1]]
+            out[key + "_second"] += [f[0] for f in fields if not f[1]]
+            out[key + "_mv_single"].append(float(d["C" if mv == "color" else "S"]["correct"]))
+            out[key + "_mv_field"].append(np.mean([f[2] for f in fields]))
+    v = {k: float(np.mean(x)) for k, x in out.items()}
+    v["D"] = (v["X_single"] - v["X_field"]) - (v["M2_single"] - v["M2_field"])
+    return v
+_p24 = {(m, c): p24(m, c) for m in ("IVL", "GEM") for c in ("L", "A")}
+for (m, c), txt in ((("IVL", "L"), "0.443 0.244 0.026 0.015 +0.19 0.64 0.74 0.23 0.26"),
+                    (("GEM", "L"), "0.143 0.040 0.000 0.001 +0.10 0.88 0.85 0.078 0.001"),
+                    (("GEM", "A"), "0.083 0.093 0.019 0.015 -0.01"),
+                    (("IVL", "A"), "0.30 0.21 0.21 0.13 +0.01")):
+    keys = ("X_single", "X_field", "M2_single", "M2_field", "D", "X_mv_single", "X_mv_field", "X_first", "X_second")
+    for k, t in zip(keys, txt.split()):
+        check(f"P24 {m} {c} {k}", t, _p24[(m, c)][k])
+_READ.clear()
+P24J = json.load(open("results/p24_registered.json"))
+for m, c, lo, hi in (("IVL", "L", "+0.14", "+0.23"), ("GEM", "L", "+0.08", "+0.13"), ("GEM", "A", "-0.03", "+0.00")):
+    _READ.add("summary"); check(f"P24 {m} {c} D lower", lo, P24J[f"{MOD[m]}|{c}"]["D"][1])
+    _READ.add("summary"); check(f"P24 {m} {c} D upper", hi, P24J[f"{MOD[m]}|{c}"]["D"][2])
+for m, c, verdict in (("IVL", "L", "FIELD REMOVES"), ("GEM", "L", "FIELD REMOVES"), ("GEM", "A", "NO DIFFERENCE")):
+    _READ.add("summary"); flag(f"P24 {m} {c} verdict", verdict, P24J[f"{MOD[m]}|{c}"]["H35a"], P24J[f"{MOD[m]}|{c}"]["H35a"] == verdict)
+for s_ in ["from 0.44 to 0.24 (InternVL) and from 0.14 to 0.04 (Gemma)", "control $+0.19$ [$+0.14$, $+0.23$] and $+0.10$ [$+0.08$, $+0.13$]",
+           "(0.64 to 0.74; 0.88 to 0.85)", "(0.08 vs.\\ 0.09; registered \\emph{no difference})"]:
+    intex(s_)
+
+# --------------------------------------------------------------------------------------------- P23 arm G shares
+# Recomputed from the raw rows (results/<model>/p23g_routes_conf.jsonl; whole-copy source s0 at L*).
+_READ.add("raw")
+def p23g(m, ov, clean):
+    rr = [r for r in _rows(m, "p23g_routes_conf") if r["stype"] == "s0" and r["overlay"] == ov and r["layer"] == r["lstar"]]
+    if clean:
+        rr = [r for r in rr if r["src_pos"] != r["own_pos"] and (ov == "aligned" or r["name_pos"] != r["own_pos"])]
+    return {k: float(np.mean([bool(r[k]) for r in rr])) for k in ("at_src_pos", "at_name_pos", "at_content")}
+check("P23 arm G InternVL position share (deranged, clean)", "0.46", p23g("IVL", "permuted", True)["at_src_pos"])
+check("P23 arm G InternVL name share (deranged, clean)", "0.05", p23g("IVL", "permuted", True)["at_name_pos"])
+check("P23 arm G Gemma value share (aligned)", "0.53", p23g("GEM", "aligned", False)["at_content"])
+check("P23 arm G Gemma value share (deranged)", "0.51", p23g("GEM", "permuted", False)["at_content"])
+_READ.clear()
+P23J = json.load(open("results/p23_registered.json"))
+P23A = json.load(open("results/p23_addendum.json"))
+_READ.add("summary"); check("P23 H34f InternVL", "+0.28", P23J[MOD["IVL"]]["G_PN_s0"][0])
+_READ.add("summary"); check("P23 H34f Gemma", "-0.06", P23J[MOD["GEM"]]["G_PN_s0"][0])
+_READ.add("summary"); check("P23 H34f Gemma lower", "-0.13", P23J[MOD["GEM"]]["G_PN_s0"][1])
+_READ.add("summary"); check("P23 H34f Gemma upper", "+0.01", P23J[MOD["GEM"]]["G_PN_s0"][2])
+_READ.add("summary"); check("P23 aligned gate InternVL", "+0.46", P23J[MOD["IVL"]]["G_gate_A0"][0])
+_READ.add("summary"); check("P23 aligned gate Gemma", "+0.15", P23J[MOD["GEM"]]["G_gate_A0"][0])
+_READ.add("summary"); check("P23 control damage deranged Gemma", "0.86", P23J[MOD["GEM"]]["G_damage_sf"][0])
+_READ.add("summary"); check("P23 control damage aligned Gemma", "0.67", P23J[MOD["GEM"]]["G_damage_sf_aligned"][0])
+_READ.add("summary"); check("P23 control damage deranged InternVL", "0.83", P23J[MOD["IVL"]]["G_damage_sf"][0])
+_READ.add("summary"); check("P23 control damage aligned InternVL", "0.33", P23J[MOD["IVL"]]["G_damage_sf_aligned"][0])
+_READ.add("summary"); check("P23 H34k Gemma", "+0.06", P23A[MOD["GEM"]]["H34k_IR_G"][0])
+_READ.add("summary"); check("P23 H34k InternVL", "+0.17", P23A[MOD["IVL"]]["H34k_IR_G"][0])
+_rbmin = min(P23J[MOD[m]]["G_readback"] for m in ("IVL", "GEM"))
+_READ.add("summary"); flag("P23 arm G readback >= 0.98 (primary)", ">= 0.98", round(_rbmin, 4), _rbmin >= 0.98)
+intex("(readback $\\ge 0.98$)")
 
 # --------------------------------------------------------------------------------------------- text snippets
 for s in ["$+0.218$ $[+0.180, +0.260]$", "0.40--0.58", "0.37--0.61", "0.29--0.50", "0.09--0.40", "0.44--0.79",

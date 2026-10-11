@@ -85,8 +85,9 @@ source's cell; a stale answer is the default address (\cref{sec:mechanism}). (ii
 portable name. With tags moved over fixed tiles it follows the source's position (InternVL) or carries the retrieved
 value (Gemma); between scenes with different layouts it points to the source object's location, shape and value, and to
 the object that the target's own instruction names, not to the named object (\cref{sec:what}). (iv) Reading through an address predicts \emph{over-updates}: exchanging one
-feature of two tiles makes a question about the untouched feature retrieve the partner's value; with a separate source
-per feature the address is chosen per feature (\cref{sec:over}). (v) Joint answers fail at the joint code: two fields of one response are right as often as two separate questions or more often, and a single tile code fails (\cref{sec:joint}).
+feature of two tiles makes a question about the untouched feature retrieve the partner's value, less often but still
+when it is a field of a two-field answer; with a separate source per feature the address is chosen per feature
+(\cref{sec:over}). (v) Joint answers fail at the joint code: two fields of one response are right as often as two separate questions or more often, and a single tile code fails (\cref{sec:joint}).
 
 \paragraph{Contributions.}
 \begin{itemize}\setlength\itemsep{1pt}
@@ -285,7 +286,7 @@ separate these, with P19's layers frozen (no layer search)\reg\ (\cref{fig:where
 \paragraph{Tags moved, tiles fixed.} Each tile of a feature grid carries a number tag, and the text names only tags
 (``Tile~4 takes the color of tile~7 and the shape of tile~2''). A target is shown either with the source's tag
 arrangement (\emph{aligned}: position and name agree) or with every tag moved to another tile (\emph{deranged}); tiles
-and text are unchanged, and models read the tags (readback $\ge 0.99$). With aligned tags the patch moves answers to the
+and text are unchanged, and models read the tags (readback $\ge 0.98$). With aligned tags the patch moves answers to the
 source's tile, as in P19 ($+0.46$ InternVL, $+0.15$ Gemma). With deranged tags, InternVL's answers follow the
 \emph{position}: 0.46 go to the tile at the source's position and 0.05 to the tile that now carries the named tag
 (registered contrast $+0.28$ [$+0.20$, $+0.36$]). Gemma's do not separate (contrast $-0.06$ [$-0.13$, $+0.01$], \emph{mixed}):
@@ -353,10 +354,14 @@ answers with the partner's colour 0.64 of the time (registered contrast over a m
 $+0.69$]), Gemma 0.03 ($+0.01$ [$-0.02$, $+0.04$], \emph{none}) \TBD{7B, 32B}. This three-colour test replaces P21's
 binary material test, which could not identify the source of the errors.
 
-Single-feature questions are what spill. Asked alone after a one-feature copy, InternVL answers the unchanged shape with
-the copied tile's shape 0.37 of the time; as the second field of a response that names both features it is right 0.99 of
-the time (\cref{sec:joint}). A registered test with P15's exchanges (P24) asks whether this holds for the
-paradigm itself: \TBD{pending}.
+Part of the spill belongs to the question. Asked alone after a one-feature copy, InternVL answers the unchanged shape
+with the copied tile's shape 0.37 of the time; as the second field of a response that names both features it is right
+0.99 of the time (\cref{sec:joint}). After P15's exchanges (P24, fresh grids), a two-field response lowers the partner's
+value on the untouched feature in text from 0.44 to 0.24 (InternVL) and from 0.14 to 0.04 (Gemma) (net of a mention-only
+control $+0.19$ [$+0.14$, $+0.23$] and $+0.10$ [$+0.08$, $+0.13$], 97.5\%), while the moved feature changes little
+(0.64 to 0.74; 0.88 to 0.85)\reg. The reduction is partial: InternVL still over-updates in a quarter of its two-field
+answers, and with images Gemma's smaller over-update is unchanged (0.08 vs.\ 0.09; registered \emph{no difference})
+\TBD{7B, 32B}.
 
 
 \begin{table}[t]
@@ -419,7 +424,8 @@ The address is not a portable name: in InternVL it is a position (plus the role 
 resolved against the image the model is looking at, and in Gemma the same state mostly carries the retrieved value; in
 neither does it survive a change of layout. This does not show that no updated state exists: a changed mapping into unchanged
 entries is itself a state. A question naming both features of a recombined tile is answered well, so failures on joint
-codes, and over-updates of single-feature questions, are properties of how the state is queried as much as of the state.
+codes are a property of how the state is queried; over-updates are so only in part (two-field answers reduce them in
+text, by about half in InternVL, and not with images).
 Writing each feature's source out before answering did not meet a prespecified $+0.05$ improvement over generic written
 reasoning in development tests (supplement). Latent visual workspaces can be tested the same way: does the answer
 survive hiding the original entries, and does a transplanted state carry a value, a name or a position?

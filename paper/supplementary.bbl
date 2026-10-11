@@ -1,4 +1,4 @@
-\begin{thebibliography}{3}
+\begin{thebibliography}{4}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -18,6 +18,16 @@ Jeremy Howard.
 \newblock {Imagenette}: A subset of 10 easily classified classes from
   {ImageNet}.
 \newblock \url{https://github.com/fastai/imagenette}, 2019.
+
+\bibitem[Johnson et~al.(2017)Johnson, Hariharan, van~der Maaten, Fei-Fei,
+  Zitnick, and Girshick]{johnson2017clevr}
+Justin Johnson, Bharath Hariharan, Laurens van~der Maaten, Li Fei-Fei,
+  C.~Lawrence Zitnick, and Ross Girshick.
+\newblock {CLEVR: A Diagnostic Dataset for Compositional Language and
+  Elementary Visual Reasoning}.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition
+  (CVPR)}, 2017.
+\newblock arXiv:1612.06890.
 
 \bibitem[Li et~al.(2025)Li, Sun, Liu, Wang, Wu, Yu, Chen, Barsoum, Chen, and
   Liu]{li2025lvr}
