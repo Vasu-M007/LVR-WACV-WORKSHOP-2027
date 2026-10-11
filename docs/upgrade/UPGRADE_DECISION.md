@@ -228,3 +228,7 @@ Multiplicity is declared in the registration.
   Both primary models, both conditions: the joint code fails; one response naming both features never costs accuracy.
 - 23:58 IST: P24 development gate, InternVL: PASS in text (two-field RB 0.992, M2 0.967; validity ≥ 0.987); FAIL in
   images (M2 two-field 0.725), so a P24 image arm would be described, not tested, for InternVL.
+- 00:05 IST (12 Oct): Gemma P24 development gate PASS (L and A). Raw P22/P23/P24 result files committed (they had not
+  been, 36 files). **P24 registered as amendment 35** (00:06 IST, 3a9d102), before any of its confirmation data; jobs
+  179 (InternVL, Gemma, after the 32B development jobs) and 186 (7B, 32B: own development gate decides; held with the
+  32B confirmation until the 32B addendum). Waits on GPU jobs now run as background tasks (user request).

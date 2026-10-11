@@ -222,6 +222,19 @@ measure perception.
   32 & P21 & CLEVR scenes (4 models; 120 scenes): attributes follow their stated sources (H32a); untouched material
   from the colour's source (H32b) & H32a in all four; H32b in the 7B and 32B, inconclusive in InternVL, not measurable
   in Gemma (material readback 0.71); binary material cannot identify the source of the errors \\
+  33 & P22 & separate questions, one two-field response and one tile code on the same split copies (4 models; fresh
+  grids 2400--2559): joint-code cost (H33a), one-response cost (H33b), object carry-over (H33c), instruction (H33d) &
+  H33a joint-code cost in InternVL and Gemma; H33b none in Gemma, inconclusive in InternVL (two fields better, $-0.25$);
+  H33c complementary (InternVL) / independent (Gemma); \TBD{7B, 32B} \\
+  34 & P23 & what a transplanted question state carries (CLEVR pairs with other layouts; tagged grids with moved tags):
+  address across layouts (H34a), split $E$ (H34b), value (H34c), damage (H34d), location (H34e), position or name
+  (H34f), identifiable intrusion (H34h) & H34f position (InternVL), mixed (Gemma); H34a passes but is confounded with
+  shape; H34c, H34d in both; H34e in both; H34h intrusion (InternVL), none (Gemma); \TBD{7B, 32B} \\
+  34a, 34b & P23 & 7B gates; instruction-role pointer, shape key and arm G role pointer (found in InternVL, tested in the
+  other models) & H34j shape-keyed (Gemma); H34i not shown with the whole copy (Gemma); H34k role pointer (InternVL,
+  Gemma); \TBD{7B, 32B} \\
+  35 & P24 & over-updates after one-feature exchanges: single question vs a field of a two-field response (fresh grids
+  2760--2879) & \TBD{pending} \\
   \bottomrule
   \end{tabularx}
   \caption{Every registered test and its outcome (continued: amendments 21--32).}
