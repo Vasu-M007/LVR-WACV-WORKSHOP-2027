@@ -232,3 +232,8 @@ Multiplicity is declared in the registration.
   been, 36 files). **P24 registered as amendment 35** (00:06 IST, 3a9d102), before any of its confirmation data; jobs
   179 (InternVL, Gemma, after the 32B development jobs) and 186 (7B, 32B: own development gate decides; held with the
   32B confirmation until the 32B addendum). Waits on GPU jobs now run as background tasks (user request).
+- 01:55 IST (12 Oct): 32B development gates. P23 arm C PASS (point rule; PC at L* +0.146 [−0.02, +0.31]); arm G PASS
+  (PC +0.269 [+0.13, +0.40]); P22 FAIL in text and images: letter mass ≥ 0.5 in only 0.49 (J9), 0.74 (C), 0.83 (S) of
+  text rows; every two-field interface valid (1.000). Under amendment 33 the 32B's P22 is descriptive (development rows);
+  its P22 confirmation is dropped from job 183 (≈4 GPU h for no interpretable estimate). Validators 0 errors.
+  **Addendum 34c** registered before any 32B confirmatory data; jobs 183 (P23 only) and 186 (P24 secondary) released.

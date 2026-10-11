@@ -1210,6 +1210,26 @@ and 32B 95%; InternVL reported as the discovery sample for H34i/H34j):
 - **H34k** (arm G, all four models including InternVL) IR_G = P(answer = value of the target tile carrying the target
   instruction's copied-from tag | s0) − P(same | sf), both overlays pooled. ROLE POINTER if lower > 0.
 
+**Addendum 34c (Mon 12 Oct 2026, 01:55 IST, before any Qwen2.5-VL-32B (4-bit) confirmatory data of P22 or P23): the
+32B's development gates.** P23 arm C (24 pairs): readback 0.938 (colour) / 0.958 (shape); swapped-tag readback 0.965 /
+0.979; no image 0.090 / 0.285 (chance 0.125 / 0.33); S0 copy 0.979 / 1.000; valid 1.000; identity exact (288
+self-patches); positive control at L* = 51: +0.146 [−0.02, +0.31] (layer 45 +0.083, layer 58 −0.021): PASS on the point
+rule, as for the 7B. P23 arm G (grids 2560–2599, 20 pairs): tag readback 1.000 for both features in both overlays; valid
+1.000; unpatched s0 source 1.000 / 1.000; identity exact (320); aligned positive control at L* = 51: +0.269 [+0.13,
++0.40] (layer 45 +0.169, layer 58 +0.075): PASS. P22 (grids 2300–2319): **FAIL in both conditions.** Labelled text:
+validity 0.744 (C), 0.828 (S), 0.489 (J9), 1.000 on every two-field interface; two-field readback 1.000; stated
+combination 1.000. Image: validity 0.933 (C), 0.953 (J9), 0.972 (TFsc), at least 0.994 elsewhere; readback 1.000; stated
+combination 1.000. The failure lies only in letter mass on the single-field interfaces (below 0.5 in up to half the
+rows). Validators: 0 errors (P22 5,040 rows; arm C 2,016 behaviour and 2,880 route rows; arm G 960 behaviour and 3,200
+route rows).
+Consequences, decided from the gate output alone: under amendment 33's kill rule the 32B is reported descriptively for
+P22, from its development rows. Its P22 confirmation is not run: Δ2 and Δ1 would rest on single-field interfaces whose
+probability lies mostly outside the listed letters, so 4 GPU hours would buy no interpretable estimate. No rule,
+prompt or threshold is changed. The 32B enters every registered P23 test (H34a–k) as a secondary model; its
+confirmation job (`183_conf_p22p23_qwen2.5-vl-32b-4bit.sh`, P22 steps removed) and the P24 secondary job
+(`186_p24_secondary.sh`, which runs the 32B's own P24 development gate as registered in amendment 35) are released to
+the queue after this addendum is pushed.
+
 ## Amendment 35 (Mon 12 Oct 2026, 00:06 IST, committed and pushed before any of its confirmatory data): do over-updates belong to single-feature questions? (P24)
 **Why.** P15 (amendment 27) found the over-update with single-feature questions after one-feature exchanges: asked about
 the feature that did not move, all four models often answer with the partner's value. P22 (amendment 33) found, for
