@@ -205,9 +205,16 @@ measure perception.
   four \\
   30a & gate & competence gate for Molmo2-O-7B (OLMo-3 language model) & fails (one whole-tile swap 0.221 / 0.208
   $<$ 0.50); not run \\
+  31 & P20a & one answer format (4 models; fresh grids 2200--2259): both features right minus whole tile right, split
+  copy vs a stated new combination (H31a) & composition boundary in all four models \\
+  31a & P20b & feature-wise ledger vs generic written reasoning, development rule (ledger $\ge$ reasoning $+0.05$) &
+  rule not met (InternVL $-0.07$, Gemma $+0.02$); not run \\
+  32 & P21 & CLEVR scenes (4 models; 120 scenes): attributes follow their stated sources (H32a); untouched material
+  from the colour's source (H32b) & H32a in all four; H32b in the 7B and 32B, inconclusive in InternVL, not measurable
+  in Gemma (material readback 0.71) \\
   \bottomrule
   \end{tabularx}
-  \caption{Every registered test and its outcome (continued: amendments 21--30).}
+  \caption{Every registered test and its outcome (continued: amendments 21--32).}
 \end{table*}
 
 % ======================================================================================================================
@@ -283,7 +290,7 @@ printed two whole-tile answers and one one-feature-copy answer, disclosed in the
 Ministral-3-14B, queued behind its gate, was stopped when the gate failed and deleted unread. After the registered runs,
 two code fixes affected only the exploratory Idefics3 arm (its decoder layers are named differently, and its tokenizer
 merges the prompt's first word with the chat template, so the question positions are aligned from the question
-onwards); the four registered models' outputs were produced before either fix and their code path is unchanged. For P19, the layer was chosen on practice grids from the positive control alone; before the pilot, an 8-group smoke test on practice grids printed, for every source type, how often targets answered at $b$, at $c$, the source's value and its letter (disclosed in the amendment; those rows were deleted). After the InternVL data, the identity report was corrected to compare the patched answer with the unpatched one among the nine codes (4 of 1{,}920 rows had been flagged because the unpatched top option was a letter outside the code book; scores identical); no estimand uses it. Molmo2-O-7B's first gate attempt stopped before scoring (a missing output directory) and produced no data.
+onwards); the four registered models' outputs were produced before either fix and their code path is unchanged. For P19, the layer was chosen on practice grids from the positive control alone; before the pilot, an 8-group smoke test on practice grids printed, for every source type, how often targets answered at $b$, at $c$, the source's value and its letter (disclosed in the amendment; those rows were deleted). After the InternVL data, the identity report was corrected to compare the patched answer with the unpatched one among the nine codes (4 of 1{,}920 rows had been flagged because the unpatched top option was a letter outside the code book; scores identical); no estimand uses it. Molmo2-O-7B's first gate attempt stopped before scoring (a missing output directory) and produced no data. For P20b, the token budget and the arm set were changed on development data (every InternVL reasoning arm hit the 256-token limit; the direct arm was dropped) before the ledger was compared, and the stopping rule was applied as fixed in the plan. For P21, the tag-placement rule was revised after a visual audit and before any model output, and measurability was fixed per hypothesis after the development gate (Gemma's material readback) and before any confirmation data; the development scenes produced only gate numbers.
 
 
 % ======================================================================================================================
@@ -566,6 +573,67 @@ matters in opposite directions in InternVL ($+0.31$ for the feature named last) 
   \label{tab:s-p19}
 \end{table*}
 
+\paragraph{One answer format for features and tiles (P20a, Amendment 31).} Fresh feature grids 2200--2259; the P17
+grids, labelled lines, images and operation sentences. Each item asks about the tile in $q$ three times on \emph{one}
+candidate set: the cells $q$, $b$, $c$ give three colours and three shapes; the tile question lists all nine
+colour--shape combinations, the colour and shape questions the same three values each (letters and listing order drawn
+per item and question). Sequences: no operation; an explicitly stated new combination (``The tile in the $q$ cell
+changes: its color is now \emph{blue} and its shape is now a \emph{star}.''); whole copy; one-feature copies; split
+copy (both clause orders); two exchanges; two whole-tile swaps. H31a (labelled text): $G$ = P(colour and shape both
+right) $-$ P(tile right) over split copies, and $G - G_E$ with $G_E$ the same over stated new combinations;
+\emph{composition boundary} if both lower bounds exceed 0, \emph{interface} if $G$ lies within $\pm 0.05$. P17's
+whole-tile question offered six tiles against nine codes per feature, so its gap mixed the two. \emph{Results}
+(\cref{tab:s-p20a}): a composition boundary in all four models: $G$ is $+0.18$ to $+0.71$, beyond the stated-combination
+control ($+0.12$ to $+0.61$), and images agree ($+0.11$ to $+0.42$). A stated new combination is named as a whole
+(0.87--0.99), so the nine-way tile answer is not itself the obstacle; among items with both features right the tile
+is right only 0.07--0.38 of the time, and wrong tile answers often name an original tile (0.17--0.62 in text,
+0.55--0.70 with images). After a one-feature copy, Gemma and the 32B also name both features right without naming the
+tile ($+0.43$ to $+0.88$), InternVL and the 7B hardly ($-0.02$ to $+0.11$).
+
+\begin{table*}[t]
+  \centering\scriptsize
+  \resizebox{\textwidth}{!}{\input{table_s_p20a}}
+  \caption{\textbf{P20a: registered estimates} (fresh grids 2200--2259; one candidate set per item; grid bootstrap, 95\%
+  intervals; 360 split-copy and 180 stated-combination items per model and condition). C: composition boundary.}
+  \label{tab:s-p20a}
+\end{table*}
+
+\paragraph{A feature-wise ledger (P20b, development only).} The plan tested whether writing each feature's source out
+before answering repairs the errors beyond ordinary written reasoning at the same token budget, and continued only if,
+on development items, the ledger beat generic reasoning on whole-tile accuracy by at least 0.05. Development items
+(practice grids 1820--1839, images, three operations over four cells, one letter among the 16 combinations of their
+colours and shapes, 60 items per model): whole-tile accuracy silent / generic reasoning / ledger / correct sources
+stated (silent) was 0.15 / 0.40 / 0.33 / 0.22 (InternVL) and 0.12 / 0.55 / 0.57 / 0.28 (Gemma). The rule was not met,
+so no repair is claimed and no confirmation was run (addendum 31a). At 256 new tokens every InternVL reasoning arm hit
+the limit, so the budget was raised to 1024 for every reasoning arm before the ledger was compared; a ``direct'' arm
+(write the colour, the shape and the letter) was dropped because InternVL reasoned at length regardless.
+
+\paragraph{Rendered scenes (P21, Amendment 32).} CLEVR v1.0 validation images and scene metadata (CC BY 4.0), read from
+the official archive; a derived forward-update task, not a CLEVR benchmark score. Scenes were chosen by a rule frozen
+before any model output (ordered by a hash of the scene index; three objects A, B, C whose centres and number tags are
+clear of other objects, with three colours, three shapes, and A's material different from B's); 30 development scenes,
+120 confirmation scenes. Only objects whose tag is clear of neighbours carry a number tag; a manual audit of the 30
+development scenes found every tag on the object the metadata gives it. Only the initial image is shown; the change is
+named by tags (``Object 3 takes the color of object 5 and the shape of object 1; its material does not change.''),
+never by attributes; each question asks one attribute as a letter code among all its values. Development gate (image
+readback $\ge 0.80$ per attribute): InternVL, the 7B and the 32B pass; Gemma fails on material (0.73), so measurability
+was fixed per hypothesis before the confirmation (material is needed only for H32b). \emph{Results}
+(\cref{tab:s-p21}): without the image every attribute is at chance, and the answer follows another scene's image when
+it is shown (0.88--0.95). After a split copy each attribute follows its own source in all four models (H32a,
+$+0.61$ to $+0.95$). The material, which nothing changes, comes from the colour's source in the 7B and the 32B
+($+0.11$, $+0.13$ over mention only; H32b), not in InternVL ($+0.01$ [$-0.04$, $+0.05$], inconclusive); Gemma's
+material readback (0.71) makes H32b not measurable. A one-feature colour copy carries B's material in InternVL and the
+7B ($+0.28$, $+0.49$), which giving each attribute a source reduces, as in P17.
+
+\begin{table*}[t]
+  \centering\scriptsize
+  \resizebox{\textwidth}{!}{\input{table_s_p21}}
+  \caption{\textbf{P21: registered estimates} (CLEVR, 120 confirmation scenes; image unless stated; scene bootstrap,
+  95\% intervals). F: feature-following; O: over-update; I: inconclusive; n.m.: not measurable (material readback
+  below 0.80).}
+  \label{tab:s-p21}
+\end{table*}
+
 \paragraph{Where vs what (P14, Amendment 26).} On the same items (fresh grids 520--579; one swap, three swaps and the
 eight global operations), the models were asked the colour code of the queried tile, the cell code of the cell its tile
 started in, or the colour code after one sentence naming the correct (or a wrong) starting cell. Naming the starting
@@ -832,7 +900,8 @@ cell did not lower accuracy: 0.557 vs.\ 0.552); no conclusion was drawn, and P3c
 redundant with existing contrasts.
 \item A fifth model (Pixtral-12B) was considered and not run. For P17, Ministral-3-14B (Mistral line) and Idefics3-8B
 (Llama-3.1 language model) failed a competence gate fixed in advance (one whole-tile swap 0.425 and 0.463, below 0.50;
-the four models score 0.535--0.873 on the same task); Llama-3.2-11B-Vision was not accessible.
+the four models score 0.535--0.873 on the same task); Llama-3.2-11B-Vision was not accessible. Molmo2-O-7B (OLMo-3 language model) failed the same gate (0.221 and 0.208 with the two prefills; addendum 30a) and was not run.
+\item P20b, a feature-wise provenance ledger, did not beat generic written reasoning on development items and was stopped by its rule (addendum 31a).
 \item Pilots on practice grids only (not used for any claim). As a first use of the latent-workspace tests proposed in
 \cref{M-sec:discussion}, a released latent-visual-reasoning checkpoint
 (LVR-7B~\cite{li2025lvr}, built on Qwen2.5-VL-7B), scored with its latent loop (images, codes, grids 0--19): four latent

@@ -1251,6 +1251,59 @@ for s_ in ["($+0.18$ to $+0.71$, text; images agree)", "(0.87--0.99)", "($+0.61$
            "(Mistral, Llama and OLMo lines)"]:
     intex(s_)
 
+# --------------------------------------------------------------------------------------------- P20a / P20b / P21 supplement
+_READ.add("summary")
+TSA = table_rows("paper/table_s_p20a.tex")
+TSC = table_rows("paper/table_s_p21.tex")
+COLS = ("IVL", "7B", "GEM", "32B")
+for label, cond in (("\\quad G = both - tile", "L"),):
+    for m, cell in zip(COLS, TSA[label]):
+        est, rest = cell.split(" [")
+        lo, hi = rest.rstrip("]").split(", ")
+        g = P20AJ[MOD[m]][f"{cond} S2"]["G"]
+        check(f"Table S-P20a G {m}", est, g[0]); check(f"Table S-P20a G {m} lower", lo, g[1]); check(f"Table S-P20a G {m} upper", hi, g[2])
+for m, cell in zip(COLS, TSC["H32b material from B, split copy - mention only"]):
+    est, rest = cell.split(" [")
+    lo, hi = rest.rstrip("]").split(", ")
+    o = P21J[MOD[m]]["H32b OU material"]
+    check(f"Table S-P21 OU {m}", est, o[0]); check(f"Table S-P21 OU {m} lower", lo, o[1]); check(f"Table S-P21 OU {m} upper", hi, o[2])
+gi = [P20AJ[MOD[m]]["A S2"]["G"][0] for m in COLS]
+check("P20a image G min", "+0.11", min(gi)); check("P20a image G max", "+0.42", max(gi))
+ge = [P20AJ[MOD[m]]["L G - G_E"][0] for m in COLS]
+check("P20a G-GE min", "+0.12", min(ge)); check("P20a G-GE max", "+0.61", max(ge))
+jb = [P20AJ[MOD[m]]["L S2"]["J_given_both"][0] for m in COLS]
+check("P20a tile|both min", "0.07", min(jb)); check("P20a tile|both max", "0.38", max(jb))
+ow = [P20AJ[MOD[m]]["L S2"]["original_tile_when_wrong"][0] for m in COLS]
+check("P20a original when wrong min (text)", "0.17", min(ow)); check("P20a original when wrong max (text)", "0.62", max(ow))
+oa = [P20AJ[MOD[m]]["A S2"]["original_tile_when_wrong"][0] for m in COLS]
+check("P20a original when wrong min (image)", "0.55", min(oa)); check("P20a original when wrong max (image)", "0.70", max(oa))
+s1 = {m: [P20AJ[MOD[m]]["L S1c"]["G"][0], P20AJ[MOD[m]]["L S1s"]["G"][0]] for m in COLS}
+check("P20a S1 G Gemma/32B min", "+0.43", min(s1["GEM"] + s1["32B"])); check("P20a S1 G Gemma/32B max", "+0.88", max(s1["GEM"] + s1["32B"]))
+check("P20a S1 G InternVL/7B min", "-0.02", min(s1["IVL"] + s1["7B"])); check("P20a S1 G InternVL/7B max", "+0.11", max(s1["IVL"] + s1["7B"]))
+ao = [P21J[MOD[m]]["AO readback"][0] for m in COLS]
+check("P21 AO min", "0.88", min(ao)); check("P21 AO max", "0.95", max(ao))
+check("P21 InternVL OU lower", "-0.04", P21J[MOD["IVL"]]["H32b OU material"][1]); check("P21 InternVL OU upper", "+0.05", P21J[MOD["IVL"]]["H32b OU material"][2])
+check("P21 S1c material InternVL", "+0.28", P21J[MOD["IVL"]]["S1c over-update material"][0])
+check("P21 S1c material 7B", "+0.49", P21J[MOD["7B"]]["S1c over-update material"][0])
+_READ.clear()
+_READ.add("raw")
+def p20b(m, f):
+    R20 = _rows(m, f)
+    return [float(np.mean([r["correct"] for r in R20 if r["arm"] == a and r["cond"] == "A" and r["nops"] == 3]))
+            for a in ("silent", "cot", "ledger", "oracle")]
+for m, f, txt in (("IVL", "p20b_dev2", "0.15 / 0.40 / 0.33 / 0.22"), ("GEM", "p20b_dev", "0.12 / 0.55 / 0.57 / 0.28")):
+    for v, t in zip(p20b(m, f), txt.split(" / ")):
+        check(f"P20b development {m}", t, v)
+_dev = _rows("GEM", "p21_dev")
+check("P21 development Gemma material readback", "0.73",
+      float(np.mean([r["correct"] for r in _dev if r["cond"] == "A" and r["seq"] == "RB" and r["attr"] == "material"])))
+_READ.clear()
+for s_ in ["$G$ is $+0.18$ to $+0.71$", "($+0.12$ to $+0.61$)", "($+0.11$ to $+0.42$)", "only 0.07--0.38 of the time",
+           "(0.17--0.62 in text,\n0.55--0.70 with images)", "($+0.43$ to $+0.88$)", "($-0.02$ to $+0.11$)",
+           "0.15 / 0.40 / 0.33 / 0.22", "0.12 / 0.55 / 0.57 / 0.28", "(0.88--0.95)", "($+0.01$ [$-0.04$, $+0.05$], inconclusive)",
+           "($+0.28$, $+0.49$)", "Gemma fails on material (0.73)"]:
+    intex(s_)
+
 # --------------------------------------------------------------------------------------------- text snippets
 for s in ["$+0.218$ $[+0.180, +0.260]$", "0.40--0.58", "0.37--0.61", "0.29--0.50", "0.09--0.40", "0.44--0.79",
           "0.00--0.15", "$+0.23$ to $+0.45$", "$+0.44$ to $+0.65$", "$+0.40$ to $+0.68$", "$+0.28$ to $+0.48$",
