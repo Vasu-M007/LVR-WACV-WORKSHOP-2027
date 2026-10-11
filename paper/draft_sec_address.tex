@@ -31,14 +31,17 @@ the named tag 0.05 (registered contrast $+0.28$ [$+0.20$, $+0.36$], \emph{positi
 makes this vivid: it asks about the same tag after an unrelated change, and in the aligned grid it leaves 0.61 of answers
 correct, but with deranged tags 0.54 go to the tile at the source's position and 0.08 remain correct.
 
-\paragraph{Scenes with different layouts.} In fresh CLEVR scene pairs (158 pairs; objects named by tags carried by the
-same roles in both scenes), the same intervention no longer delivers a portable reference. A control patch from another
-scene destroys the target's answer (InternVL 0.91 $\to$ 0.17; \TBD{Gemma}); answers go to the target object at the
-source object's \emph{location} ($+0.20$ over other objects), to the object the target's \emph{own} instruction names as
-the source (``Object 2 takes the color \ldots\ of object 3''; \TBD{Gemma $+$}, prospective test of a pattern found in
-InternVL), and to the source's value ($+0.14$). Exchanging two tags in the target image does not move them
-(tag-following $-0.21$). The registered address test passes only weakly ($+0.08$) and is confounded by a shape
-correspondence in our pairing (supplement).
+\paragraph{Scenes with different layouts.} In fresh CLEVR scene pairs (158 pairs; objects named by number tags that
+the same roles carry in both scenes), the same intervention no longer delivers a portable reference\reg. A control patch
+from another scene, which asks about the same tag after an unrelated change, destroys the target's answer (InternVL 0.91
+$\to$ 0.17, Gemma 0.90 $\to$ 0.11). The answers go to the source's value (Gemma 0.43, InternVL 0.17), to the target
+object nearest the source object's \emph{location} ($+0.20$ and $+0.07$ over other objects), to objects that share the
+source object's \emph{shape} (prospectively confirmed in Gemma, $+0.09$), and, in InternVL, to the object the target's own
+instruction copies from (``Object 2 takes the color \ldots\ of object 3''; $+0.48$, a pattern found in its data and not
+confirmed with this source in Gemma, $+0.08$ [$-0.04$, $+0.20$]). Exchanging two tags in the target image does not move
+them (tag-following $-0.21$ and $-0.16$). The registered scene address tests pass ($+0.08$ and $+0.13$), but our pairing
+made the source's addressed object share its shape with the target's, and per object the target's tagged object is chosen
+no more often than other objects of that shape (supplement): the passes are carried by shape, not by the tag.
 
 Together: the question state that re-addresses the original state carries a position in the image and a role in the
 instruction, plus some of the value, and the target resolves these in its own context. Between images with the same

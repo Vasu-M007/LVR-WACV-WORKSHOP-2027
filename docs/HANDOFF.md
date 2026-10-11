@@ -1,22 +1,22 @@
 # Session handoff — LVR @ WACV 2027 paper
 
-**11 Oct 2026 (research upgrade, in progress; read this block first).** Plan: the 11 Oct research upgrade plan (`docs/*RESEARCH_UPGRADE_PLAN_2026_10_11.md`)
-(+ experiment specs, scorecard, 11 Oct review). Decision memo and running log: `docs/upgrade/UPGRADE_DECISION.md`; review
-disposition: `docs/upgrade/REVIEW_DISPOSITION.md`; directions memo (written first): `docs/upgrade/DIRECTIONS_MEMO_2026_10_11.md`.
-- Studies: **P22** (E1: separate vs two-field vs nine-way answers; dev grids 2300–2319, confirmation 2400–2559;
-  `experiments/escape/p22_fields.py`, `analysis/p22_{gate,analysis,validate}.py`); **P23** (E2, reframed: what a
-  question state carries to another image; arm C = fresh CLEVR scene pairs `tools/p23_select.py` →
-  `data/clevr/p23_pairs.json`, `experiments/transfer/p23_scene_routes.py`; arm G = tagged grids, position vs name,
-  dev 2560–2599, confirmation 2600–2759, `experiments/escape/p23_tagged_grid.py`; `analysis/p23_{gate,analysis,validate}.py`,
-  `analysis/p23g_{gate,validate}.py`). E3 dropped (novelty; see decision memo).
-- Development finding (11 Oct): in CLEVR the P19 configuration does not transfer an address (InternVL positive control
-  +0.00; Gemma +0.08, weak); a control patch from another scene destroys the target answer; Gemma's state carries the
-  source's value. Arm G was added to separate position from name. Registration amendments 33 (P22) and 34 (P23) are
-  drafted (scratchpad) and go into PREREG.md after all development gates; then `jobs/make_p22_p23_jobs.py conf`.
-- Review corrections applied to main.tex and supplementary.tex (11 Oct); post hoc numbers in
-  `results/post_review_sensitivity.txt`. Still to do: §6 content co-transfer wording (disposition 3d), teaser, rebalance,
-  manifest, package, briefing.
-- Runner: started 11 Oct 14:52 IST in tmux `runner` (jobs/STOP present → it exits when the queue empties).
+**11 Oct 2026, 20:00 IST (research upgrade, in progress; read this block first).** Plan: the 11 Oct research upgrade
+plan (`docs/*RESEARCH_UPGRADE_PLAN_2026_10_11.md`, with its experiment specs, scorecard and the 11 Oct review). Running log:
+`docs/upgrade/UPGRADE_DECISION.md`; review disposition `docs/upgrade/REVIEW_DISPOSITION.md`.
+- Registered: amendment 33 (**P22**, joint answers; grids 2400–2559), amendment 34 (**P23**, what a transplanted question
+  state carries: CLEVR pairs `data/clevr/p23_pairs.json` + tagged grids 2600–2759), addendum 34a (7B gates), addendum 34b
+  (H34i–k, prospective tests found in InternVL's arm C data). Next free grids 2760+.
+- Results so far (confirmation): InternVL complete (P23 arm G **POSITION**; scenes: no portable reference, location,
+  role pointer, value; P22: two-field 0.84 > separate 0.59 > tile code 0.25, text). Gemma arm C done (value, shape key,
+  location; no over-update in scenes); Gemma arm G and P22 running (job 176). Then 32B dev (177, 178), 7B conf (182),
+  32B conf (183 in `jobs/hold/`: needs an addendum with the 32B gates first).
+- Paper: restructured draft `paper/main_new.tex` (+ `body_new.tex`, `draft_*.tex`; \TBD marks pending numbers); teaser
+  panel (c) replaced (`figures/make_teaser_c.py`); new figures `figures/make_figures_upgrade.py` (where, joint, transfer).
+  Old `paper/main.tex` still holds the corrected pre-restructure paper (tag `pre-restructure-2026-10-11`).
+- Still to do: swap in main_new, supplement P22/P23 sections and tables (`figures/make_table_s_p22_p23.py`),
+  verifier update (6 text checks fail after rewording), manifest, package (`tools/make_package.py`), briefing,
+  final reassessment.
+- Runner: tmux `runner` (jobs/STOP present → exits when the queue empties).
 
 ## Earlier state (8–10 Oct)
 
