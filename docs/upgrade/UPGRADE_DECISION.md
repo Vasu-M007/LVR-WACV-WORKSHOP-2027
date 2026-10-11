@@ -223,3 +223,8 @@ Multiplicity is declared in the registration.
   H33a JOINT-CODE COST (+0.795 [+0.764, +0.824]); H33b NO ONE-RESPONSE COST (+0.022 [−0.002, +0.046]); H33c
   INDEPENDENT FIELDS (K −0.033); H33d NO INSTRUCTION EFFECT. Both primary models: the deficit is the single joint code;
   one response naming both features costs nothing (Gemma) or helps (InternVL, −0.248).
+- 23:46 IST: Gemma P22 images (validator 0 errors on 40,320 rows): B_sep 0.572, J2f 0.645, J9 0.070; H33a JOINT-CODE
+  COST (+0.575 [+0.530, +0.618]); Δ2 −0.073 [−0.106, −0.042] (inconclusive by rule; two fields better); K −0.018.
+  Both primary models, both conditions: the joint code fails; one response naming both features never costs accuracy.
+- 23:58 IST: P24 development gate, InternVL: PASS in text (two-field RB 0.992, M2 0.967; validity ≥ 0.987); FAIL in
+  images (M2 two-field 0.725), so a P24 image arm would be described, not tested, for InternVL.

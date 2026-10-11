@@ -399,8 +399,7 @@ are not tied to one object: in Gemma the second field is independent of the firs
 field is forced to one source's colour, the shape field moves to the \emph{other} source's shape (carry-over $K=-0.14$).
 In InternVL a one-feature copy shows the same: asked alone, the unchanged shape is answered with the copied tile's shape
 0.37 of the time (an over-update), but as a field of a two-field response it is right 0.99 of the time. A
-feature-explicit question adds little ($+0.03$, $+0.00$). Images agree in direction (InternVL: two fields 0.43, separate
-0.30, tile code 0.11; \TBD{Gemma}).
+feature-explicit question adds little ($+0.03$, $+0.00$). Images agree (two fields 0.43 and 0.65, separate questions 0.30 and 0.57, tile code 0.11 and 0.07).
 
 So the models can report the recombined tile field by field, and the questions about one feature or about a whole tile are what fail: a
 one-feature question can spill to the partner's other feature, and a whole-tile code points to an original tile (wrong
