@@ -1210,6 +1210,44 @@ and 32B 95%; InternVL reported as the discovery sample for H34i/H34j):
 - **H34k** (arm G, all four models including InternVL) IR_G = P(answer = value of the target tile carrying the target
   instruction's copied-from tag | s0) − P(same | sf), both overlays pooled. ROLE POINTER if lower > 0.
 
+## Amendment 35 (Mon 12 Oct 2026, 00:06 IST, committed and pushed before any of its confirmatory data): do over-updates belong to single-feature questions? (P24)
+**Why.** P15 (amendment 27) found the over-update with single-feature questions after one-feature exchanges: asked about
+the feature that did not move, all four models often answer with the partner's value. P22 (amendment 33) found, for
+one-feature *copies*, that InternVL's over-update (the unchanged shape asked alone: 0.63 correct) disappears when the
+same feature is a field of a two-field response (0.99). Gemma does not over-update after copies, but it does after
+exchanges (P15). If over-updates are produced by questions that name one feature, a two-field response should remove
+them after exchanges too. If they reflect the state the model holds, both interfaces should show them.
+**Development (grids 2880–2899, never used before; InternVL and Gemma; `results/<model>/p24_dev.jsonl`).**
+`analysis/p24_gate.py` printed only validity and the RB and M2 controls of the two-field interface:
+| development (grids 2880–2899) | min. validity L / A | two-field RB L / A | two-field M2 L / A | gate L / A |
+|---|---|---|---|---|
+| InternVL3.5-8B | 0.987 / 0.997 | 0.992 / 0.917 | 0.967 / 0.725 | PASS / **FAIL** (image arm described, not tested) |
+| Gemma-3-27B (4-bit) | 0.997 / 0.993 | 1.000 / 0.992 | 1.000 / 0.967 | PASS / PASS |
+Validator (`analysis/p24_validate.py`): 0 errors on 3,000 rows per model. The analysis script was run on the
+development rows with its output discarded (exit status only). Qwen2.5-VL-7B and -32B: their development run and gate
+are part of their job; their confirmation runs only if their labelled-text gate passes (same thresholds), and the
+image arm is tested only where the image gate passes.
+No exchange or whole-swap outcome was computed on development data.
+**Design** (`experiments/escape/p24_exchange_fields.py`; fresh grids **2760–2879**, never used; 120 grids). P17 feature
+grids; labelled lines (L, primary) and image (A, secondary); per grid three pairs (q, b) with a bystander c for the code
+books (seed `p24pair-<grid>`); sequences RB, X1c (colours of q and b exchanged; P15 sentence), X1s (shapes exchanged),
+W (whole tiles swapped), M2 (q and b named, nothing changes); interfaces C, S, TFcs, TFsc and J9 as in P22 (shared code
+books, "<Field> code:" prefills, constrained greedy decoding; forced arm on every sequence). Models: InternVL3.5-8B,
+Gemma-3-27B (4-bit) (primary), Qwen2.5-VL-7B, Qwen2.5-VL-32B (4-bit) (secondary). 18,000 item rows per model.
+Jobs `jobs/queue/179_conf_p24_primary.sh`, `jobs/queue/186_p24_secondary.sh`.
+**Estimands** (`analysis/p24_analysis.py`; X1c and X1s pooled; the untouched feature u of q, whose correct value is q's
+own; grid-cluster bootstrap, 4000 resamples):
+- OU_single = P(single question about u answered with b's value); OU_field = the same for u as a field of a two-field
+  response, averaged over the two field orders.
+- **H35a** D = OU_single − OU_field (minus the same on M2): FIELD REMOVES if lower > 0; NO DIFFERENCE if inside
+  [−0.05, +0.05]; otherwise INCONCLUSIVE. Primary models 97.5%, secondary 95%.
+- **H35b** (secondary, 95%) the moved feature: P(moved feature right) single vs field (a two-field response must not trade
+  the moved feature for the untouched one). Reported with the field-order split (u first vs u second).
+**Reported, not tested.** Over-update per field order; J9 on exchanges (original tile among wrong answers); W and RB
+controls; forced arm (u after the moved field is forced to q's or b's value).
+**Kill / narrow.** No model, rule or parser changed after the data. Independent validator `analysis/p24_validate.py`
+(targets and options recomputed from the prompt text with `analysis/provenance.py`).
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
