@@ -1,0 +1,100 @@
+== internvl3.5-8b: 120 scenes; H32a FEATURE-FOLLOWING; H32b INCONCLUSIVE
+  n_scenes: 120
+  readback A color: (0.9472, 0.9194, 0.9694)
+  S0 A color: (0.9167, 0.8667, 0.9583)
+  readback A shape: (0.9528, 0.9306, 0.9722)
+  S0 A shape: (0.8583, 0.7917, 0.9167)
+  readback A material: (0.9667, 0.9472, 0.9833)
+  S0 A material: (0.9083, 0.85, 0.9583)
+  readback N color: (0.1111, 0.0806, 0.1444)
+  S0 N color: (0.1833, 0.1167, 0.2583)
+  readback N shape: (0.3639, 0.3194, 0.4083)
+  S0 N shape: (0.3333, 0.25, 0.4167)
+  readback N material: (0.5417, 0.4889, 0.5944)
+  S0 N material: (0.55, 0.4583, 0.6333)
+  AO readback: (0.9333, 0.8833, 0.975)
+  H32a Delta: (0.6083, 0.5458, 0.6646)
+  H32a named last - first: (0.2542, 0.2042, 0.3043)
+  H32b OU material: (0.0083, -0.0375, 0.0542)
+  S2 material correct: (0.9417, 0.9042, 0.9708)
+  S1c over-update shape: (0.0167, 0.0, 0.0417)
+  S1c over-update material: (0.275, 0.1917, 0.3667)
+  measurable H32a: True
+  measurable H32b: True
+  H32a: FEATURE-FOLLOWING
+  H32b: INCONCLUSIVE
+== qwen2.5-vl-7b: 120 scenes; H32a FEATURE-FOLLOWING; H32b OVER-UPDATE
+  n_scenes: 120
+  readback A color: (0.9667, 0.9472, 0.9833)
+  S0 A color: (0.95, 0.9083, 0.9833)
+  readback A shape: (0.9611, 0.9417, 0.9806)
+  S0 A shape: (0.8667, 0.8083, 0.925)
+  readback A material: (0.9667, 0.9472, 0.9833)
+  S0 A material: (0.8917, 0.8333, 0.9417)
+  readback N color: (0.1111, 0.0806, 0.1417)
+  S0 N color: (0.1083, 0.0583, 0.1667)
+  readback N shape: (0.3528, 0.3306, 0.375)
+  S0 N shape: (0.4417, 0.3583, 0.5333)
+  readback N material: (0.5167, 0.4639, 0.5694)
+  S0 N material: (0.5167, 0.425, 0.6083)
+  AO readback: (0.9333, 0.8833, 0.975)
+  H32a Delta: (0.7875, 0.7271, 0.8417)
+  H32a named last - first: (-0.1083, -0.15, -0.0667)
+  H32b OU material: (0.1125, 0.0625, 0.1625)
+  S2 material correct: (0.8542, 0.8, 0.9042)
+  S1c over-update shape: (0.05, 0.0167, 0.0917)
+  S1c over-update material: (0.4917, 0.4, 0.5833)
+  measurable H32a: True
+  measurable H32b: True
+  H32a: FEATURE-FOLLOWING
+  H32b: OVER-UPDATE
+== gemma3-27b-4bit: 120 scenes; H32a FEATURE-FOLLOWING; H32b NOT MEASURABLE
+  n_scenes: 120
+  readback A color: (0.9111, 0.8806, 0.9389)
+  S0 A color: (0.8417, 0.775, 0.9083)
+  readback A shape: (0.9639, 0.9444, 0.9806)
+  S0 A shape: (0.8917, 0.8333, 0.9417)
+  readback A material: (0.7056, 0.6611, 0.7472)
+  S0 A material: (0.6833, 0.5917, 0.7667)
+  readback N color: (0.0972, 0.0667, 0.1278)
+  S0 N color: (0.1333, 0.075, 0.1917)
+  readback N shape: (0.3583, 0.325, 0.3944)
+  S0 N shape: (0.2917, 0.2083, 0.375)
+  readback N material: (0.45, 0.3972, 0.5028)
+  S0 N material: (0.575, 0.4833, 0.6667)
+  AO readback: (0.8833, 0.825, 0.9333)
+  H32a Delta: (0.8458, 0.7979, 0.8917)
+  H32a named last - first: (0.0542, 0.0167, 0.0958)
+  H32b OU material: (-0.1083, -0.1833, -0.0333)
+  S2 material correct: (0.7583, 0.6875, 0.825)
+  S1c over-update shape: (0.0, -0.025, 0.025)
+  S1c over-update material: (0.0833, 0.0, 0.175)
+  measurable H32a: True
+  measurable H32b: False
+  H32a: FEATURE-FOLLOWING
+  H32b: NOT MEASURABLE
+== qwen2.5-vl-32b-4bit: 120 scenes; H32a FEATURE-FOLLOWING; H32b OVER-UPDATE
+  n_scenes: 120
+  readback A color: (0.9722, 0.9556, 0.9861)
+  S0 A color: (0.975, 0.9417, 1.0)
+  readback A shape: (0.975, 0.9583, 0.9889)
+  S0 A shape: (0.9833, 0.9583, 1.0)
+  readback A material: (0.9722, 0.9528, 0.9889)
+  S0 A material: (0.975, 0.9417, 1.0)
+  readback N color: (0.1278, 0.0944, 0.1639)
+  S0 N color: (0.175, 0.1083, 0.25)
+  readback N shape: (0.3222, 0.2861, 0.3583)
+  S0 N shape: (0.375, 0.2917, 0.4583)
+  readback N material: (0.5389, 0.4861, 0.5889)
+  S0 N material: (0.5917, 0.5, 0.675)
+  AO readback: (0.95, 0.9083, 0.9833)
+  H32a Delta: (0.9521, 0.9187, 0.9792)
+  H32a named last - first: (0.0042, -0.0125, 0.0208)
+  H32b OU material: (0.1333, 0.0792, 0.1917)
+  S2 material correct: (0.7917, 0.7208, 0.8583)
+  S1c over-update shape: (-0.0083, -0.025, 0.0)
+  S1c over-update material: (0.075, 0.0083, 0.1417)
+  measurable H32a: True
+  measurable H32b: True
+  H32a: FEATURE-FOLLOWING
+  H32b: OVER-UPDATE
