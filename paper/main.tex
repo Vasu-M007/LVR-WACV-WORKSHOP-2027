@@ -127,7 +127,7 @@ object file would carry them all~\cite{kahneman1992objectfiles}).
 
 \paragraph{Reading images; images versus text; composition.} Image information reaches the answer through text
 tokens~\cite{zhang2025crossmodal,kaduri2025whats}, a direct route~\cite{salazar2026pathways} and answer
-options~\cite{testa2026vision}; multimodal retrieval heads partly overlap between text and images~\cite{li2026retrieval}.
+options~\cite{testa2026vision}, and is needed only up to a depth~\cite{osaka2026vab}; multimodal retrieval heads partly overlap between text and images~\cite{li2026retrieval}.
 Text often beats images on matched tasks~\cite{fu2024isobench,cohen2026metbench}, though not always~\cite{mayer2025ivispar};
 VLMs drift toward the original when predicting transformations~\cite{wang2026readable,yu2026mindedit}. Correct
 extraction and correct solving do not guarantee a correct direct answer~\cite{wang2026seeing}; we locate such a failure in
@@ -145,7 +145,7 @@ each grid we draw five net swaps and three \emph{families} with the same net eff
 \emph{3 swaps} and \emph{5 swaps} (sequences whose composition equals the net swap). We query the two cells whose
 content changes, so the correct answer (the \emph{source} cell's original colour) always differs from the \emph{stale}
 answer (the queried cell's original colour). Later studies use tiles with a colour \emph{and} a shape (nine of each),
-number-tagged tiles, boxes, framed photographs and rendered CLEVR scenes~\cite{johnson2017clevr} (\cref{sec:what,sec:over}).
+number-tagged tiles, boxes, framed Imagenette photographs~\cite{howard2019imagenette} and rendered CLEVR scenes~\cite{johnson2017clevr} (\cref{sec:what,sec:over}).
 
 \paragraph{Formats and answers.} The \emph{image} format renders the grid with tile edges on vision-token boundaries;
 \emph{row-list} text gives rows (\texttt{Row 2: yellow, brown, black}) and \emph{labelled} text one line per cell

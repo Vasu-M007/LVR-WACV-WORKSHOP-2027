@@ -49,8 +49,8 @@ concl = [p for p, t in pages.items() if re.search(r"\d\.\s*Conclusion", t)]
 need(concl and max(concl) <= 8, "main: the body (through the Conclusion) ends by page 8", f"Conclusion on page {concl}")
 refs = [p for p, t in pages.items() if "References" in t]
 need(refs and min(refs) in (8, 9), "main: references start on page 8 or 9", f"page {refs[:1]}")
-need("Introduction" in pages[2].split("\n", 6)[-1][:400] or "1. Introduction" in pages[2],
-     "main: the abstract ends on page 1 (page 2 opens with the Introduction)")
+need("1. Introduction" in pages[1] or "Introduction" in pages[2].split("\n", 6)[-1][:400],
+     "main: the abstract ends on page 1 (the Introduction starts on page 1 or opens page 2)")
 supp = run("pdftotext", f"{P}/supplementary.pdf", "-")
 need("COCO" not in supp, "supplement: no COCO results (WACV: no results on additional datasets)")
 maintext = "".join(pages.values())

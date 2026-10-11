@@ -257,3 +257,8 @@ Multiplicity is declared in the registration.
   (it showed InternVL only; the figure script writes to figures/ and the copy to paper/figs had been missed); bars
   centred on the models present; caption notes the 32B's failed gate. Verifier: Table 3 checks for the new rows (P24
   from raw rows), a counter of pending \TBD markers (17); 1393/1393.
+- 04:14 IST (12 Oct): submission checker run early. Two citations dropped in the restructure are restored in
+  the main text: Osaka et al. (image information needed only up to a depth; relevant to the knockouts) and Imagenette
+  as the source of the framed photographs (WACV: datasets in the supplement must be introduced in the main paper).
+  The checker's abstract test assumed the old layout (Introduction on page 2); it now accepts the Introduction on page
+  1. Only the paper-ID check fails (author-supplied). Body still ends on page 8.
