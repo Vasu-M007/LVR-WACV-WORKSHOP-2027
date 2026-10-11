@@ -1,0 +1,32 @@
+% DRAFT (11 Oct): new main-text section on what the transferred question state is (P23). Numbers marked \TBD come from
+% results/p23_report.txt / p23_addendum_report.txt once Gemma, the 7B and the 32B are complete.
+\section{What the address is: a position, not a name}
+\label{sec:what}
+
+Every interchange so far patched between grids with the same layout and the same cell names, so ``address'' could mean
+a position in the image, a name in the text, or something more abstract. Two registered tests separate these, with
+P19's layers frozen (no layer search)\reg.
+
+\paragraph{Tags moved, tiles fixed.} Each tile of a feature grid carries a number tag, and the text names only tags
+(``Tile~4 takes the color of tile~7 and the shape of tile~2''). A target is shown either with the source's tag
+arrangement (\emph{aligned}: position and name agree) or with every tag moved to another tile (\emph{deranged}); the
+tiles and the text are unchanged. Models read the tags (readback \TBD{0.99--1.00}). With aligned tags the patch moves
+answers to the source's stated tile as in P19 ($+0.46$ InternVL, \TBD{Gemma}). With deranged tags it follows the
+\emph{position}: InternVL answers with the tile at the source's position 0.45 of the time and with the tile that carries
+the named tag 0.05 (registered contrast $+0.28$ [$+0.20$, $+0.36$], \emph{position}; \TBD{Gemma}). The control source
+makes this vivid: it asks about the same tag after an unrelated change, and in the aligned grid it leaves 0.61 of answers
+correct, but with deranged tags 0.54 go to the tile at the source's position and 0.08 remain correct.
+
+\paragraph{Scenes with different layouts.} In fresh CLEVR scene pairs (158 pairs; objects named by tags carried by the
+same roles in both scenes), the same intervention no longer delivers a portable reference. A control patch from another
+scene destroys the target's answer (InternVL 0.91 $\to$ 0.17; \TBD{Gemma}); answers go to the target object at the
+source object's \emph{location} ($+0.20$ over other objects), to the object the target's \emph{own} instruction names as
+the source (``Object 2 takes the color \ldots\ of object 3''; \TBD{Gemma $+$}, prospective test of a pattern found in
+InternVL), and to the source's value ($+0.14$). Exchanging two tags in the target image does not move them
+(tag-following $-0.21$). The registered address test passes only weakly ($+0.08$) and is confounded by a shape
+correspondence in our pairing (supplement).
+
+Together: the question state that re-addresses the original state carries a position in the image and a role in the
+instruction, plus some of the value, and the target resolves these in its own context. Between images with the same
+layout this behaves like an address; across layouts it points to the wrong object. This links re-addressing to the
+position-based binding found in static scenes~\cite{assouel2025visual,cui2026dual}.

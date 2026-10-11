@@ -235,6 +235,25 @@ for M in MODELS:
         lines.append(f"  H34g control source, deranged: PN {f3(res['G_PN_sf'])}; accuracy damage {f3(res['G_damage_sf'])} "
                      f"(aligned {f3(res['G_damage_sf_aligned'])})")
         lines.append(f"  split sources: PN (deranged) {f3(res['G_PN_s2'])}; E (aligned) {f3(res['G_E_aligned'])}")
+    # measurability (amendment 34): arm C needs colour readback >= 0.80 on the confirmation scenes; arm G needs tag
+    # readback >= 0.80 per feature in both overlays. A model that misses it keeps its estimates but no verdict.
+    try:
+        BG = [json.loads(l) for l in open(f"results/{M}/p23g_behaviour_{TAG}.jsonl")]
+    except FileNotFoundError:
+        BG = []
+    if BG:
+        rb = [mean(r["correct"] for r in BG if r["feat"] == f and r["overlay"] == ov)
+              for f in ("color", "shape") for ov in ("aligned", "permuted")]
+        res["G_readback"] = min(rb)
+        if res["G_readback"] < 0.80:
+            for h in ("H34f",):
+                if h in res:
+                    res[h] = "NOT MEASURABLE (tag readback)"
+        lines.append(f"  arm G tag readback (minimum over feature x overlay) {res['G_readback']:.3f}")
+    if "B_readback" in res and res["B_readback"]["color"] < 0.80:
+        for h in ("H34a", "H34b", "H34c", "H34d", "H34e", "H34h"):
+            if h in res:
+                res[h] = "NOT MEASURABLE (colour readback)"
     out[M] = res
 print("\n".join(lines))
 if not DRY:
