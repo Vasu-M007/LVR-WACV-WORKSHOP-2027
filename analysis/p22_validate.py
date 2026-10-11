@@ -51,8 +51,8 @@ for it in want:
             err(f"{it['id']}: image prompt lists the grid")
         init = {GRID_CELLS[k]: {"color": G["cols"][k], "shape": G["shapes"][k]} for k in range(9)}
     ops = parse_ops("\n".join(l for l in p.split("\n") if re.match(r"^\d+\. ", l)), GRID_CELLS)
-    cell = re.search(r"of the tile in the ([a-z-]+) cell|the tile in the ([a-z-]+) cell", p)
-    cell = cell[1] or cell[2]
+    qline = p.rsplit("\n", 1)[1]   # the question is the last line; operation sentences also mention cells
+    cell = re.search(r"the tile in the ([a-z-]+) cell", qline)[1]
     fin = run(init, ops, ("color", "shape"))[0][cell]
     ctx = (it["cond"], it["grid"], it["t"], it["seq"])
     cb, sb, tb = codes(p, "Color"), codes(p, "Shape"), codes(p, "Tile")

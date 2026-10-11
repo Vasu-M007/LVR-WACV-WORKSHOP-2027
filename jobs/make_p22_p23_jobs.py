@@ -57,3 +57,19 @@ if mode == "devG":
             ("p23g gate", f"$PY analysis/p23g_gate.py {m} dev"),
         ]
         write(170 + k, f"devG_p23g_{m}", "P23 arm G development (tagged grids 2560-2599)", m, steps)
+
+if mode == "conf":
+    # P22 (amendment 33): grids 2400-2559; P23 (amendment 34): CLEVR confirmation pairs, tagged grids 2600-2759
+    for k, (m, pre, layers, ls) in enumerate(MODELS):
+        q = "'" + pre + "'"
+        steps = [
+            ("p23 behaviour conf", f"$PY experiments/transfer/p23_scene_routes.py --model {m} --prefix {q} --split conf --mode behaviour"),
+            ("p23 routes conf", f"$PY experiments/transfer/p23_scene_routes.py --model {m} --prefix {q} --split conf --mode routes --layers {layers} --lstar {ls}"),
+            ("p23 validate", f"$PY analysis/p23_validate.py {m} conf"),
+            ("p23g behaviour conf", f"$PY experiments/escape/p23_tagged_grid.py --model {m} --prefix {q} --grids 2600-2759 --mode behaviour --tag conf"),
+            ("p23g routes conf", f"$PY experiments/escape/p23_tagged_grid.py --model {m} --prefix {q} --grids 2600-2759 --mode routes --layers {layers} --lstar {ls} --tag conf"),
+            ("p23g validate", f"$PY analysis/p23g_validate.py {m} 2600-2759 conf"),
+            ("p22 conf", f"$PY experiments/escape/p22_fields.py --model {m} --prefix {q} --grids 2400-2559 --exp p22_conf"),
+            ("p22 validate", f"$PY analysis/p22_validate.py results/{m}/p22_conf.jsonl 2400-2559"),
+        ]
+        write(180 + k, f"conf_p22p23_{m}", "P22 (amendment 33) and P23 (amendment 34) confirmation", m, steps)

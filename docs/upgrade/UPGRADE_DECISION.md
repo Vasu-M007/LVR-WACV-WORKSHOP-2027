@@ -141,3 +141,20 @@ Multiplicity is declared in the registration.
   deranged overlay: a position pointer answers the target's value at the source's addressed **position**; a name
   pointer answers the value of the tile carrying the addressed **tag**. With the control source: position → wrong
   (value at the source's q position); name → correct. Fresh grids: development 2560–2599, confirmation 2600–2759.
+- 15:12 IST: P23 development gate, Gemma: PASS on the point rule only. Positive control at L* = 37: +0.083
+  [−0.06, +0.23] (layer 31 +0.04, layer 43 +0.06). Readback 0.90/0.97, swapped 0.88/0.98, no-image 0.10/0.34,
+  S0 copy 0.88/0.90, valid 1.000, identity exact (288). Control and positive-control rows only: sf also damages the
+  target (accuracy 0.875 → 0.19, 77% of answers change), but here the patched answer is the **source's own answer**
+  (content share 0.54 for sf, 0.42 for s0 at L*; letter 0.00). Location-following is absent (0.02 against 0.17 for
+  other colours). So in scenes, at P19's layer, Gemma's question state already carries the retrieved value, as in
+  Gemma's P12 image arm, while InternVL's carries a layout-bound signal. Neither carries an address that the target
+  resolves through its own tags.
+  **Reframing of the P23 scene arm (before any confirmation data):** the frozen-configuration question becomes
+  "what does a scene question state carry to another scene at the grid-calibrated layer: an address, the value
+  (content), the code letter, or a location?". Each is scored against its own baseline under sf and s0 patches. The
+  split-source E remains registered but is measurable only where the positive control passes on confirmation data.
+- 15:36 IST: P22 development gate, Gemma: PASS in L and A (validity ≥ 0.989 for every interface; two-field RB 1.000,
+  E2 0.992 in both conditions). The independent validator first reported 60 label mismatches: **its** regular
+  expression took the queried cell from the operation sentence ("…of the tile in the bottom-left cell") instead of the
+  question line. Fixed in the validator (the question is the last line); the generator's labels were right: 0 errors on
+  5,040 rows. P23 development validator, Gemma: 0 errors.
