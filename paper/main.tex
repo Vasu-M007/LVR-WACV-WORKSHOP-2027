@@ -34,15 +34,14 @@
 \begin{center}
   \includegraphics[width=\textwidth]{figs/fig1_teaser.pdf}
   \captionof{figure}{\textbf{Silent state tracking re-addresses the original state.} (a) One item: a $3\times3$ grid
-  (here an image; also row-list or labelled text, or photographs in the tiles), three swaps and a question about one
-  cell, answered with one token. The correct answer is purple, moved into the top-left (TL) cell from the top-right
-  (TR); the typical silent answer is brown, the cell's original colour. (b) Inside the model (code answers; InternVL,
-  labelled text): each colour in the code list fetches its entry in the \emph{original} state; the question turns the
-  swap steps into an address (TR) that picks a code. Without the moves the address is the queried cell itself (TL): a
-  stale answer. Hiding the stale entry from the code list (1) removes stale answers; hiding the steps from the question
-  (2) makes nearly every answer stale; copying in the question state of an item whose cell is unmoved (3) makes the
-  target stale. (c) The knockout signature in four models and three formats (3 swaps; from layer 0; the 32B with
-  photographs).}
+  (here an image; also text or photographs), three swaps and a question about one cell, answered with one token; the
+  typical silent answer is the cell's original colour (stale). (b) Inside the model (code answers; InternVL, labelled
+  text): each colour in the code list fetches its entry in the \emph{original} state, and the question turns the swaps
+  into an address that picks a code; without the moves the address is the queried cell itself (stale). Knockouts (1, 2)
+  and interchange (3) test each step. (c) What a transplanted question state carries (registered): copied into another
+  grid whose number tags are as in the source or moved to other tiles, InternVL's answers follow the source's
+  \emph{position}, Gemma's mostly return the source's \emph{value}; shares of patched answers on items where neither
+  marked tile holds the correct answer.}
   \label{fig:mechanism}
 \end{center}
 \vspace{0.6em}
@@ -50,17 +49,16 @@
 
 % ======================================================================================================================
 \begin{abstract}
-How does a vision-language model (VLM) answer a question about a scene it was told has changed, when it may not write
-anything down? We study this with a controlled diagnostic (a $3\times3$ grid given as an image or as text, a list of
-operations, one question answered with one token) and causal interventions. In four VLMs the characteristic silent
-error is \emph{stale}: the queried cell's original content. Knockouts show that the answer is read from the original
-entries, text lines or image patches, and interchange interventions show that the question carries an \emph{address}
-into them; a stale answer is the default address. That address is not a reference to a named object: when number tags
-are moved over fixed tiles, a transplanted question state selects the source's \emph{position} in InternVL, while in
-Gemma it mostly carries the retrieved value; between rendered 3-D scenes with different layouts it selects the named
-object in no model. Reading through an address predicts an error that selective feature updates would not: after a one-feature
-exchange, a question about the untouched feature retrieves the partner's value (0.40--0.58 in text). Yet the models can report recombined objects: one response that names both features of a split-copied tile is right as
-often as two separate questions (Gemma) or more often (InternVL), while a single tile code for the same tile fails. All tests were registered internally before their data.
+How does a vision-language model (VLM) answer a question about a scene it was told has changed, when it cannot write
+anything down? With a controlled diagnostic (a $3\times3$ grid as image or text, a list of operations, one question
+answered with one token) and causal interventions, we find that in four VLMs the characteristic silent error is
+\emph{stale}: the queried cell's original content. The answer is read from the original entries, text lines or image
+patches, and the question carries an \emph{address} into them; a stale answer is the default address. That address is
+not a portable name: with number tags moved over fixed tiles, a transplanted question state follows the source's
+position in InternVL and carries the retrieved value in Gemma, and across rendered scenes with other layouts it never
+selects the named object. Reading through an address predicts over-updates: after a one-feature exchange, a question
+about the untouched feature retrieves the partner's value. Recombined tiles are reported correctly field by field, but
+not through one joint code. All tests were registered internally before their data.
 \end{abstract}
 
 \section{Introduction}
