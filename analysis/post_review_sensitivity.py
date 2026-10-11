@@ -120,6 +120,19 @@ for M in MODELS:
     nf = sum(clean(r) for g in by_pair.values() for r in g if r["stype"] == "sf")
     print(f"   matched collision-free cohort (split {n2} rows, control {nf} rows): Dc {fmt(boot(by_pair, D('at_content')))}  "
           f"Dl {fmt(boot(by_pair, D('at_letter')))}")
+    # ---------------- P19: what the control patch carries (added 11 Oct; disposition item 3d)
+    allr = rows(f"results/{M}/p19_routes_conf.jsonl")
+    none = {(r["grid"], r["t"], r["feat"]): r for r in allr if r["stype"] == "none"}
+    by_sf = defaultdict(list)
+    for r in allr:
+        if r["stype"] == "sf" and r["layer"] == LSTAR[M]:
+            by_sf[r["pair"]].append((none[(r["grid"], r["t"], r["feat"])], r))
+    acc = boot(by_sf, lambda L: mean(u["correct"] for g in L for u, _ in g) - mean(p["correct"] for g in L for _, p in g))
+    cont = boot(by_sf, lambda L: mean(p["at_content"] for g in L for _, p in g) -
+                mean(u["pred"] == p["s_pred"] for g in L for u, p in g))
+    print(f"   control patch (sf, L*): accuracy unpatched {mean(u['correct'] for g in by_sf.values() for u, _ in g):.3f} -> "
+          f"{mean(p['correct'] for g in by_sf.values() for _, p in g):.3f} (drop {fmt(acc)}); share at the source's answer "
+          f"{mean(p['at_content'] for g in by_sf.values() for _, p in g):.3f} (minus unpatched {fmt(cont)})")
     # ---------------- P21
     R = [r for r in rows(f"results/{M}/p21_conf.jsonl") if r["cond"] == "A" and r["attr"] == "material"
          and r["seq"] in ("S2cs", "S2sc")]

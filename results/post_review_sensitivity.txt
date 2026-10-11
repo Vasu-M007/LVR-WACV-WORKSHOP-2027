@@ -7,6 +7,7 @@ P19 L*=22: E +0.065 [+0.043, +0.088] (97.5% primary / 95% secondary)
    E s2cs only (vs sf): +0.025 [-0.001, +0.052]
    E s2sc only (vs sf): +0.105 [+0.077, +0.134]
    matched collision-free cohort (split 1142 rows, control 642 rows): Dc +0.263 [+0.211, +0.316]  Dl +0.213 [+0.172, +0.255]
+   control patch (sf, L*): accuracy unpatched 0.881 -> 0.645 (drop +0.236 [+0.190, +0.283]); share at the source's answer 0.178 (minus unpatched +0.079 [+0.053, +0.106])
 P21 split material: 14 wrong of 240; all wrong = B's material: True; C's material = B's in 0.575 of rows
 ===== qwen2.5-vl-7b
 P20a L split: joint 0.058  both-separate 0.242  both marginal modes of joint 0.061  G +0.183 [+0.139, +0.231]  original tiles among wrong joint answers 209/339 = 0.617 (uniform 0.375)
@@ -17,6 +18,7 @@ P19 L*=22: E +0.070 [+0.043, +0.098] (97.5% primary / 95% secondary)
    E s2cs only (vs sf): +0.083 [+0.051, +0.118]
    E s2sc only (vs sf): +0.056 [+0.027, +0.086]
    matched collision-free cohort (split 1122 rows, control 650 rows): Dc +0.320 [+0.258, +0.382]  Dl +0.252 [+0.209, +0.295]
+   control patch (sf, L*): accuracy unpatched 0.882 -> 0.502 (drop +0.380 [+0.335, +0.425]); share at the source's answer 0.227 (minus unpatched +0.131 [+0.102, +0.161])
 P21 split material: 35 wrong of 240; all wrong = B's material: True; C's material = B's in 0.575 of rows
 ===== gemma3-27b-4bit
 P20a L split: joint 0.083  both-separate 0.792  both marginal modes of joint 0.081  G +0.708 [+0.661, +0.756]  original tiles among wrong joint answers 176/330 = 0.533 (uniform 0.375)
@@ -27,6 +29,7 @@ P19 L*=37: E +0.195 [+0.156, +0.233] (97.5% primary / 95% secondary)
    E s2cs only (vs sf): +0.202 [+0.165, +0.240]
    E s2sc only (vs sf): +0.188 [+0.148, +0.225]
    matched collision-free cohort (split 1258 rows, control 653 rows): Dc +0.327 [+0.259, +0.391]  Dl +0.219 [+0.180, +0.257]
+   control patch (sf, L*): accuracy unpatched 0.885 -> 0.365 (drop +0.521 [+0.476, +0.564]); share at the source's answer 0.388 (minus unpatched +0.270 [+0.232, +0.306])
 P21 split material: 58 wrong of 240; all wrong = B's material: True; C's material = B's in 0.575 of rows
 ===== qwen2.5-vl-32b-4bit
 P20a L split: joint 0.361  both-separate 0.644  both marginal modes of joint 0.342  G +0.283 [+0.206, +0.364]  original tiles among wrong joint answers 38/230 = 0.165 (uniform 0.375)
@@ -37,4 +40,5 @@ P19 L*=51: E +0.214 [+0.176, +0.252] (97.5% primary / 95% secondary)
    E s2cs only (vs sf): +0.251 [+0.214, +0.291]
    E s2sc only (vs sf): +0.176 [+0.135, +0.218]
    matched collision-free cohort (split 1267 rows, control 633 rows): Dc +0.380 [+0.304, +0.457]  Dl +0.304 [+0.259, +0.349]
+   control patch (sf, L*): accuracy unpatched 0.779 -> 0.416 (drop +0.364 [+0.311, +0.417]); share at the source's answer 0.256 (minus unpatched +0.143 [+0.107, +0.178])
 P21 split material: 50 wrong of 240; all wrong = B's material: True; C's material = B's in 0.575 of rows

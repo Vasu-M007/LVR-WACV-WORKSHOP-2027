@@ -1,0 +1,38 @@
+% P22 / P23 methods (11 Oct upgrade); \input from supplementary.tex. Results paragraphs follow in supplementary.tex.
+\paragraph{Where the joint answer fails (P22, Amendment 33).} Fresh feature grids 2400--2559 (160 grids; development
+grids 2300--2319); labelled lines (primary) and images. Per grid three triples $(q,b,c)$ and six sequences (no
+operation; an explicitly stated new combination; whole copy; colour copy; split copy in both clause orders). One
+colour code book (the three colours of $q,b,c$) and one shape code book (their three shapes) per item serve every
+interface except the tile code; both code lines are shown, so the interfaces differ only in the question and the
+answer form. Interfaces: two separate questions (colour; shape); one response with two fields, in both field orders,
+with a neutral question (``what are the codes of the color and the shape of the tile in the top-left cell? Answer in
+the form: Color code: $\langle$letter$\rangle$. Shape code: $\langle$letter$\rangle$.'') or a feature-explicit one
+(``work out the color \ldots\ and, separately, its shape: follow each feature on its own''); and one tile code among
+the nine colour--shape combinations (P20a's candidate set). Every answer is scored after the prefill
+``$\langle$Field$\rangle$ code:'' over its listed letters; a two-field answer takes the first field's most probable
+letter, appends it, and scores the second field (constrained greedy decoding). A development check of the first format
+(``color=K'') found letters of the wrong code book in images (InternVL letter mass down to 0.001), so every interface
+uses the ``code:'' form, whose letter mass is at least 0.93 in development. On the split copy, $B_{\mathrm{sep}}$ is
+both separate answers right, $J_{2f}$ both fields of one response right (mean over field orders) and $J_9$ the tile
+code right; $\Delta_2 = B_{\mathrm{sep}} - J_{2f}$ and $\Delta_1 = J_{2f} - J_9$ add up to P20a's gap. In the
+\emph{forced} arm the second field is also scored after each possible first letter: object carry-over $K$ is the
+change in the second field's agreement with an object ($b$ or $c$) when the first field is forced to that object's
+value rather than the other's (0 if the fields are independent). Decisions: 98.75\% grid-cluster intervals for
+InternVL and Gemma (two tests, two models), 95\% for the 7B and the 32B.
+
+\paragraph{What a question state carries to another image (P23, Amendment 34).} P19's layers are frozen (InternVL 22, 7B
+22, Gemma 37, 32B 51); the patched span is the question (``After the change'' to the answer position), as in P19.
+\emph{Scenes (arm C).} Fresh CLEVR v1.0 validation scenes~\cite{johnson2017clevr}, disjoint from P21, chosen and
+paired by a rule fixed before any model output (metadata only): five tagged objects with roles $q,b,c,d,e$; in a
+pair, the roles carry the same tag numbers, the six $q/b/c$ colours of the two scenes all differ, and the colour code
+books make the address (the target's colour at $b$), the source's answer, its letter, the stale answer and the other
+source five different colours. 158 confirmation pairs (24 development). A target asks the colour (or shape) of $q$ after
+an unrelated change of $d$ (``Object 2 takes the color and the shape of object 3.''); its question is replaced by that
+of a source on the partner scene: a split copy (both orders), a whole copy from $b$, the same unrelated change
+(control), the other feature of $q$ and $b$ exchanged, or itself (identity). Each scene is also shown with the tags of
+$b$ and $c$ exchanged. \emph{Tagged grids (arm G).} Fresh feature grids 2600--2759 (80 pairs; development 2560--2599)
+shown as images in which every tile carries a number tag; the text names tags only (``Tile 4 takes the color of tile
+7 and the shape of tile 2.''). The target is rendered with the source's tag arrangement (\emph{aligned}) and with every
+tag moved to another tile (\emph{deranged}); its text is identical in both. When the tags are deranged, a pointer to a
+\emph{position} predicts the target's value at the source's addressed position, and a pointer to a \emph{name} the
+value of the tile that now carries the addressed tag.
