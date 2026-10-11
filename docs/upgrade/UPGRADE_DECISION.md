@@ -262,3 +262,9 @@ Multiplicity is declared in the registration.
   as the source of the framed photographs (WACV: datasets in the supplement must be introduced in the main paper).
   The checker's abstract test assumed the old layout (Introduction on page 2); it now accepts the Introduction on page
   1. Only the paper-ID check fails (author-supplied). Body still ends on page 8.
+- 04:36 IST (12 Oct): package trial in an isolated directory. The builder had started refusing to archive
+  (it found its own list of forbidden strings in tools/make_package.py, now excluded). Inside the extracted package the
+  verifier crashed on the local attention arrays (not distributed, 3.5 GB) and needed git for the row count: it now
+  skips the 7 array checks with a printed note and counts the package's result files. Result inside the package:
+  1386/1386 (7 skipped); P24 analysis reproduces. 597 files, 113 MB. Hash-like strings left in the packaged PREREG
+  are model revisions and a data checksum, not commits. Rebuild at freeze.
