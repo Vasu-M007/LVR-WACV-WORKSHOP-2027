@@ -101,7 +101,8 @@ def fig_where():
             ("role", "target instruction's source", "#eb6834"), ("content", "source's value", "#7b3fbf"),
             ("own", "target's own value", "#9a9a9a")]
     data = {}
-    for m, name in MODELS:
+    REG = json.load(open("results/p23_registered.json"))   # only models whose P23 confirmation was analysed
+    for m, name in [(m, n) for m, n in MODELS if m in REG]:
         try:
             RG = [json.loads(l) for l in open(f"results/{m}/p23g_routes_conf.jsonl")]
             RC = [json.loads(l) for l in open(f"results/{m}/p23_routes_conf.jsonl")]
