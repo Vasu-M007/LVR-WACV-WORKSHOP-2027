@@ -211,13 +211,14 @@ measure perception.
   four \\
   30a & gate & competence gate for Molmo2-O-7B (OLMo-3 language model) & fails (one whole-tile swap 0.221 / 0.208
   $<$ 0.50); not run \\
-  31 & P20a & one answer format (4 models; fresh grids 2200--2259): both features right minus whole tile right, split
-  copy vs a stated new combination (H31a) & composition boundary in all four models \\
+  31 & P20a & matched feature vocabularies, separate calls (4 models; fresh grids 2200--2259): both features right minus
+  whole tile right, split copy vs a stated new combination (H31a) & composition boundary (operational verdict) in all
+  four models \\
   31a & P20b & feature-wise ledger vs generic written reasoning, development rule (ledger $\ge$ reasoning $+0.05$) &
   rule not met (InternVL $-0.07$, Gemma $+0.02$); not run \\
   32 & P21 & CLEVR scenes (4 models; 120 scenes): attributes follow their stated sources (H32a); untouched material
   from the colour's source (H32b) & H32a in all four; H32b in the 7B and 32B, inconclusive in InternVL, not measurable
-  in Gemma (material readback 0.71) \\
+  in Gemma (material readback 0.71); binary material cannot identify the source of the errors \\
   \bottomrule
   \end{tabularx}
   \caption{Every registered test and its outcome (continued: amendments 21--32).}

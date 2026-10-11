@@ -2,7 +2,9 @@
 (results/<model>/esc_*_conf.jsonl), computes H27a-H27i per model with grid/set-clustered bootstrap (4000 resamples,
 95% intervals), applies the measurability rule and the "general" / kill rules, and writes results/p15_report.txt and
 results/p15_registered.json.  Usage: PYTHONPATH=$PWD .venv/bin/python analysis/p15_analysis.py"""
-import json, os, random
+import json
+import os
+import tempfile, os, random
 import numpy as np
 
 MODELS = ["internvl3.5-8b", "qwen2.5-vl-7b", "gemma3-27b-4bit", "qwen2.5-vl-32b-4bit"]
@@ -176,5 +178,5 @@ kill_mention = [m for m in MODELS if REG.get(m, {}).get("mention") and REG[m].ge
 kill_word = [m for m in MODELS if REG.get(m, {}).get("grid word answers L (secondary)") and not REG[m]["grid word answers L (secondary)"]["a_pass"]]
 log(f"  kill rule, mention-only > 0.5 x leak: {kill_mention} (C16 dropped if >= 2)")
 log(f"  narrow rule, no leak with word answers: {kill_word} (narrowed if >= 2)")
-open("results/p15_report.txt" if TAG == "conf" else f"/tmp/claude-1002/p15_report_{TAG}.txt", "w").write("\n".join(OUT) + "\n")
-json.dump(REG, open("results/p15_registered.json" if TAG == "conf" else f"/tmp/claude-1002/p15_registered_{TAG}.json", "w"), indent=1)
+open("results/p15_report.txt" if TAG == "conf" else os.path.join(tempfile.gettempdir(), f"p15_report_{TAG}.txt"), "w").write("\n".join(OUT) + "\n")
+json.dump(REG, open("results/p15_registered.json" if TAG == "conf" else os.path.join(tempfile.gettempdir(), f"p15_registered_{TAG}.json"), "w"), indent=1)

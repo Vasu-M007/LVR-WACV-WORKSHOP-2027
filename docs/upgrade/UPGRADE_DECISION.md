@@ -176,3 +176,13 @@ Multiplicity is declared in the registration.
   Emerging account: the transplanted question state carries a bundle of position, role-in-the-instruction, feature and
   value cues that the target re-resolves in its own context. In grids with the same layout these agree with the address;
   across scenes they come apart. Arm G (tags deranged on a fixed layout) is the clean test of position against name.
+- 17:43 IST: InternVL arm G confirmation (80 pairs; validator 0 errors; tag readback ≥ 0.995): aligned positive control
+  +0.463; H34f **POSITION** (+0.280 [+0.203, +0.356]); with deranged tags the control patch sends 0.54 of answers to the
+  tile at the source's position (0.08 stay correct; aligned: 0.61 correct); H34k ROLE POINTER (+0.173).
+- 18:05 IST: InternVL P22 labelled text (160 grids; analysis of the complete L block while A was still running):
+  split copies B_sep 0.594, J2f 0.842, JX 0.869, J9 0.252. H33a JOINT-CODE COST (+0.590 [+0.549, +0.631]). H33b is
+  INCONCLUSIVE by the registered rule, but the estimate is −0.248 [−0.287, −0.209]: one two-field response beats two
+  separate questions. K = −0.135: the second field takes the *other* source (complementary assignment), the opposite of
+  a sticky object pointer. H33d +0.027 (an instruction effect, small). The one-feature copy (S1c): separate shape
+  question 0.631 (over-update) against 0.99 for the shape field of a two-field response. The over-update depends on
+  the question naming one feature.
