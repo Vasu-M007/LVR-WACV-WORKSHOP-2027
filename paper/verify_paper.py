@@ -19,7 +19,7 @@ import json
 import re
 import subprocess
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 
 import numpy as np
 import pandas as pd
@@ -1000,7 +1000,7 @@ check("pair resampling: lowest H28a lower bound at the reported layers", "+0.16"
 _READ.clear()
 # committed result rows (supplement: 2.05 million scored forward passes)
 _files = [f for f in subprocess.check_output(["git", "ls-files", "results"]).decode().split() if f.endswith(".jsonl")]
-check("committed result rows (millions)", "2.29", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
+check("committed result rows (millions)", "2.37", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
 
 # --------------------------------------------------------------------------------------------- P17 split sources
 # Recomputed from the raw rows (results/<model>/p17_conf*.jsonl), independently of analysis/p17_analysis.py.
@@ -1060,10 +1060,9 @@ _READ.clear()
 f2v = lambda x: f"{x:.2f}".replace("0.", ".", 1)
 T3 = table_rows("paper/table_p15.tex")
 for i, m in enumerate(M4):   # Table 3, split-source rows, parsed from the .tex
-    st, ot = T3["own / other\\reg"][i].split("/")
+    st, ot = T3["own / other, text\\reg"][i].split("/")
     check(f"Table 3 own {m}", "0" + st, P17V[m]["stated"]); check(f"Table 3 other {m}", "0" + ot, P17V[m]["other"])
-    check(f"Table 3 interchange {m}", T3["interchange\\reg"][i].replace("+.", "+0."), P17V[m]["E"])
-    check(f"Table 3 new whole tile {m}", "0" + T3["new whole tile\\expl"][i], P17V[m]["tile"]["conj"])
+    check(f"Table 3 interchange {m}", T3["interchange, text\\reg"][i].replace("+.", "+0."), P17V[m]["E"])
 check("P17 stated-other min", "+0.26", min(v["delta"] for v in P17V.values())); check("P17 stated-other max", "+0.84", max(v["delta"] for v in P17V.values()))
 check("P17 intrusion min", "+0.08", min(v["intr"] for v in P17V.values())); check("P17 intrusion max", "+0.24", max(v["intr"] for v in P17V.values()))
 check("P17 interchange min", "+0.20", min(v["E"] for v in P17V.values())); check("P17 interchange max", "+0.68", max(v["E"] for v in P17V.values()))
@@ -1177,6 +1176,80 @@ for s in ["E $+0.07$ to $+0.21$", "InternVL $+0.07$ [$+0.04$, $+0.09$]", "Gemma 
           "InternVL $+0.07$ vs $+0.25$; Gemma $+0.19$ vs $+0.68$", "($+0.31$ for the feature named last)", "the 7B ($-0.10$)",
           "readback 0.89--1.00 per feature, whole copy 0.67--0.98"]:
     intex(s)
+
+# --------------------------------------------------------------------------------------------- P20a one answer interface
+# Recomputed from the raw rows (results/<model>/p20a_conf.jsonl), independently of analysis/p20a_analysis.py.
+def p20a(m):
+    _READ.add("raw")
+    by = defaultdict(dict)
+    for r in _rows(m, "p20a_conf"):
+        by[(r["cond"], r["grid"], r["t"], r["seq"])][r["qtype"]] = r
+    def G(cond, seqs):
+        its = [v for k, v in by.items() if k[0] == cond and k[3] in seqs]
+        both = [v["C"]["correct"] and v["S"]["correct"] for v in its]
+        return float(np.mean(both)) - float(np.mean([v["J"]["correct"] for v in its])), its
+    gL, _ = G("L", ("S2cs", "S2sc")); gA, _ = G("A", ("S2cs", "S2sc")); gE, e2 = G("L", ("E2",))
+    return dict(GL=gL, GA=gA, GE=gE, E2J=float(np.mean([v["J"]["correct"] for v in e2])))
+
+
+P20AV = {m: p20a(m) for m in M4}
+P20AJ = summary_json(f"{R}/p20a_registered.json")
+_READ.clear()
+for m in M4:
+    j = P20AJ[MOD[m]]
+    flag(f"P20a {m}: G equals registered summary", round(P20AV[m]["GL"], 4), j["L S2"]["G"][0], abs(P20AV[m]["GL"] - j["L S2"]["G"][0]) < 1e-4)
+    flag(f"P20a {m}: H31a composition boundary", "COMPOSITION BOUNDARY", j["verdict"], j["verdict"] == "COMPOSITION BOUNDARY")
+_READ.add("raw")
+for i, m in enumerate(M4):
+    check(f"Table 3 both features - tile {m}", T3["both features - tile\\reg"][i].replace("+.", "+0."), P20AV[m]["GL"])
+check("P20a G min", "+0.18", min(v["GL"] for v in P20AV.values())); check("P20a G max", "+0.71", max(v["GL"] for v in P20AV.values()))
+check("P20a E2 joint min", "0.87", min(v["E2J"] for v in P20AV.values())); check("P20a E2 joint max", "0.99", max(v["E2J"] for v in P20AV.values()))
+flag("P20a images agree (G > 0 in all four)", True, all(v["GA"] > 0 for v in P20AV.values()), all(v["GA"] > 0 for v in P20AV.values()))
+_READ.clear()
+
+# --------------------------------------------------------------------------------------------- P21 CLEVR
+# Recomputed from the raw rows (results/<model>/p21_conf.jsonl), independently of analysis/p21_analysis.py.
+def p21(m):
+    _READ.add("raw")
+    R21 = _rows(m, "p21_conf")
+    sel = lambda seq, attr=None: [r for r in R21 if r["cond"] == "A" and r["seq"].startswith(seq) and (attr is None or r["attr"] == attr)]
+    src = {"color": ("B", "C"), "shape": ("C", "B")}
+    s2 = [r for r in sel("S2") if r["attr"] in src]
+    delta = float(np.mean([(r["pred"] == r["vals"][src[r["attr"]][0]][r["attr"]]) - (r["pred"] == r["vals"][src[r["attr"]][1]][r["attr"]]) for r in s2]))
+    bmat = lambda rows: float(np.mean([r["pred"] == r["vals"]["B"]["material"] for r in rows]))
+    ou = bmat(sel("S2", "material")) - bmat(sel("M0", "material"))
+    rb_mat = float(np.mean([r["correct"] for r in sel("RB", "material")]))
+    return dict(delta=delta, ou=ou, rb_mat=rb_mat)
+
+
+P21V = {m: p21(m) for m in M4}
+P21J = summary_json(f"{R}/p21_registered.json")
+_READ.clear()
+for m in M4:
+    j = P21J[MOD[m]]
+    flag(f"P21 {m}: Delta equals registered summary", round(P21V[m]["delta"], 4), j["H32a Delta"][0], abs(P21V[m]["delta"] - j["H32a Delta"][0]) < 1e-4)
+    flag(f"P21 {m}: OU equals registered summary", round(P21V[m]["ou"], 4), j["H32b OU material"][0], abs(P21V[m]["ou"] - j["H32b OU material"][0]) < 1e-4)
+    flag(f"P21 {m}: H32a feature-following", "FEATURE-FOLLOWING", j["H32a"], j["H32a"] == "FEATURE-FOLLOWING")
+for m, v in (("IVL", "INCONCLUSIVE"), ("7B", "OVER-UPDATE"), ("GEM", "NOT MEASURABLE"), ("32B", "OVER-UPDATE")):
+    flag(f"P21 {m}: H32b verdict", v, P21J[MOD[m]]["H32b"], P21J[MOD[m]]["H32b"] == v)
+_READ.add("raw")
+for i, m in enumerate(M4):
+    check(f"Table 3 CLEVR own - other {m}", T3["CLEVR: own - other\\reg"][i].replace("+.", "+0."), P21V[m]["delta"])
+    cell = T3["CLEVR: material spill\\reg"][i]
+    if cell == "n.m.":
+        flag(f"Table 3 CLEVR material n.m. {m}", "< 0.80", round(P21V[m]["rb_mat"], 3), P21V[m]["rb_mat"] < 0.80)
+    else:
+        check(f"Table 3 CLEVR material spill {m}", cell.replace("+.", "+0."), P21V[m]["ou"])
+check("P21 Delta min", "+0.61", min(v["delta"] for v in P21V.values())); check("P21 Delta max", "+0.95", max(v["delta"] for v in P21V.values()))
+check("P21 OU 7B", "+0.11", P21V["7B"]["ou"]); check("P21 OU 32B", "+0.13", P21V["32B"]["ou"]); check("P21 OU InternVL", "+0.01", P21V["IVL"]["ou"])
+check("P21 Gemma material readback", "0.71", P21V["GEM"]["rb_mat"])
+for i, m in enumerate(M4):   # Table 3 image interchange row (P19)
+    check(f"Table 3 interchange, image {m}", T3["interchange, image\\reg"][i].replace("+.", "+0."), P19V[m]["E"])
+_READ.clear()
+for s_ in ["($+0.18$ to $+0.71$, text; images agree)", "(0.87--0.99)", "($+0.61$ to $+0.95$)", "($+0.11$, $+0.13$ over mention only)",
+           "not in InternVL ($+0.01$)", "material reliably (0.71)", "the material spills in two of three measurable models",
+           "(Mistral, Llama and OLMo lines)"]:
+    intex(s_)
 
 # --------------------------------------------------------------------------------------------- text snippets
 for s in ["$+0.218$ $[+0.180, +0.260]$", "0.40--0.58", "0.37--0.61", "0.29--0.50", "0.09--0.40", "0.44--0.79",
