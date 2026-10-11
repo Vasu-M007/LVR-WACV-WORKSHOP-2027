@@ -1,6 +1,6 @@
 # Session handoff — LVR @ WACV 2027 paper
 
-**11 Oct 2026 (research upgrade, in progress; read this block first).** Plan: `docs/CLAUDE_RESEARCH_UPGRADE_PLAN_2026_10_11.md`
+**11 Oct 2026 (research upgrade, in progress; read this block first).** Plan: the 11 Oct research upgrade plan (`docs/*RESEARCH_UPGRADE_PLAN_2026_10_11.md`)
 (+ experiment specs, scorecard, 11 Oct review). Decision memo and running log: `docs/upgrade/UPGRADE_DECISION.md`; review
 disposition: `docs/upgrade/REVIEW_DISPOSITION.md`; directions memo (written first): `docs/upgrade/DIRECTIONS_MEMO_2026_10_11.md`.
 - Studies: **P22** (E1: separate vs two-field vs nine-way answers; dev grids 2300–2319, confirmation 2400–2559;

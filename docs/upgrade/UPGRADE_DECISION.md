@@ -1,7 +1,7 @@
 # Upgrade decision (11 Oct 2026)
 
-Inputs: `docs/CLAUDE_RESEARCH_UPGRADE_PLAN_2026_10_11.md`, `docs/RESEARCH_UPGRADE_EXPERIMENTS_2026_10_11.md`,
-`docs/RESEARCH_UPGRADE_SCORECARD_2026_10_11.md`, the 11 Oct review, PREREG amendments 30–32, the review's
+Inputs: the 11 Oct research upgrade plan (`docs/*RESEARCH_UPGRADE_PLAN_2026_10_11.md`), `docs/RESEARCH_UPGRADE_EXPERIMENTS_2026_10_11.md`,
+`docs/RESEARCH_UPGRADE_SCORECARD_2026_10_11.md`, the 11 Oct post-implementation review, PREREG amendments 30–32, the review's
 independent audit (`docs/reviews/validation_2026_10_11/`), and my own memo `docs/upgrade/DIRECTIONS_MEMO_2026_10_11.md`
 (written before re-reading the old brainstorming files).
 Starting state: HEAD `6640eaf`; dirty files present at start, left untouched: `figures/table_p15.tex`, `paper/main.bbl`,
