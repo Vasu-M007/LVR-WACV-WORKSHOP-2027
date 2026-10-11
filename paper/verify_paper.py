@@ -1246,8 +1246,8 @@ check("P21 Gemma material readback", "0.71", P21V["GEM"]["rb_mat"])
 for i, m in enumerate(M4):   # Table 3 image interchange row (P19)
     check(f"Table 3 interchange, image {m}", T3["interchange, image\\reg"][i].replace("+.", "+0."), P19V[m]["E"])
 _READ.clear()
-for s_ in ["($+0.18$ to $+0.71$, text; images agree)", "(0.87--0.99)", "($+0.61$ to $+0.95$)", "($+0.11$, $+0.13$ over mention only)",
-           "not in InternVL ($+0.01$)", "material reliably (0.71)", "the material spills in two of three measurable models",
+for s_ in ["($+0.18$ to $+0.71$\nin text; images agree)", "(0.87--0.99)", "($+0.61$ to $+0.95$)", "($+0.11$, $+0.13$; InternVL inconclusive",
+           "material reliably, 0.71)", "binary material cannot identify the source of untouched-attribute errors",
            "(Mistral, Llama and OLMo lines)"]:
     intex(s_)
 
@@ -1299,9 +1299,63 @@ check("P21 development Gemma material readback", "0.73",
       float(np.mean([r["correct"] for r in _dev if r["cond"] == "A" and r["seq"] == "RB" and r["attr"] == "material"])))
 _READ.clear()
 for s_ in ["$G$ is $+0.18$ to $+0.71$", "($+0.12$ to $+0.61$)", "($+0.11$ to $+0.42$)", "only 0.07--0.38 of the time",
-           "(0.17--0.62 in text,\n0.55--0.70 with images)", "($+0.43$ to $+0.88$)", "($-0.02$ to $+0.11$)",
+           "0.49--0.62 of the time in text for InternVL, the 7B and Gemma, but only 0.17 for the 32B, and 0.55--0.70 with\nimages", "($+0.43$ to $+0.88$)", "($-0.02$ to $+0.11$)",
            "0.15 / 0.40 / 0.33 / 0.22", "0.12 / 0.55 / 0.57 / 0.28", "(0.88--0.95)", "($+0.01$ [$-0.04$, $+0.05$], inconclusive)",
            "($+0.28$, $+0.49$)", "Gemma fails on material (0.73)"]:
+    intex(s_)
+
+# --------------------------------------------------------------------------------------------- 11 Oct review corrections
+# Recomputed from the raw rows (post hoc numbers in the supplement; analysis/post_review_sensitivity.py prints the same).
+_READ.add("raw")
+def p19_feat(m, feat):
+    I = [r for r in _rows(m, "p19_routes_conf") if r["stype"] in ("s2cs", "s2sc", "sf") and r["layer"] == P19_LAYER[m]
+         and r["feat"] == feat]
+    at = lambda r, k: float(r["pred"] == r["vals"][r[k]])
+    s2 = [at(r, "m") - at(r, "o") for r in I if r["stype"] != "sf"]
+    sf = [at(r, "m") - at(r, "o") for r in I if r["stype"] == "sf"]
+    return float(np.mean(s2)) - float(np.mean(sf))
+check("P19 colour E InternVL", "+0.04", p19_feat("IVL", "color")); check("P19 colour E 7B", "-0.06", p19_feat("7B", "color"))
+check("P19 shape E 7B", "+0.20", p19_feat("7B", "shape"))
+def p20a_marg(m):
+    by = defaultdict(dict)
+    for r in _rows(m, "p20a_conf"):
+        if r["cond"] == "L" and r["seq"] in ("S2cs", "S2sc"):
+            by[(r["grid"], r["t"], r["seq"])][r["qtype"]] = r
+    marg, joint, sep = [], [], []
+    for d in by.values():
+        J = d["J"]
+        z = max(J["scores"].values())
+        pr = {k: np.exp(v - z) for k, v in J["scores"].items()}
+        pc, ps = defaultdict(float), defaultdict(float)
+        for k, v in pr.items():
+            c_, s_ = k.split(" ", 1); pc[c_] += v; ps[s_] += v
+        marg.append(max(pc, key=pc.get) == J["final"][0] and max(ps, key=ps.get) == J["final"][1])
+        joint.append(J["correct"]); sep.append(d["C"]["correct"] and d["S"]["correct"])
+    return float(np.mean(marg)), float(np.mean(joint)), float(np.mean(sep))
+_pm = {m: p20a_marg(m) for m in M4}
+for k, txt in ((0, "0.22 / 0.06 / 0.08 / 0.34"), (1, "0.24 / 0.06 / 0.08 / 0.36"), (2, "0.44 / 0.24 / 0.79 / 0.64")):
+    for m, t in zip(("IVL", "7B", "GEM", "32B"), txt.split(" / ")):
+        check(f"P20a post hoc {k} {m}", t, _pm[m][k])
+    intex(txt)
+def p20b_tokens(m, f, arm):
+    R20 = [r for r in _rows(m, f) if r["arm"] == arm]
+    return (float(np.mean([r["n_gen"] for r in R20])), float(np.mean([bool(r.get("hit_limit")) for r in R20])),
+            float(np.mean([not r["parsed"] for r in R20])))
+for m, f, arm, tok in (("IVL", "p20b_dev2", "cot", "574"), ("IVL", "p20b_dev2", "ledger", "633"), ("GEM", "p20b_dev", "cot", "364"),
+                       ("GEM", "p20b_dev", "ledger", "385")):
+    check(f"P20b tokens {m} {arm}", tok, p20b_tokens(m, f, arm)[0])
+check("P20b InternVL CoT at limit (%)", "13", 100 * p20b_tokens("IVL", "p20b_dev2", "cot")[1])
+check("P20b InternVL ledger at limit (%)", "7", 100 * p20b_tokens("IVL", "p20b_dev2", "ledger")[1])
+def p21_binary(m):
+    R21 = [r for r in _rows(m, "p21_conf") if r["cond"] == "A" and r["attr"] == "material" and r["seq"] in ("S2cs", "S2sc")]
+    wrong = [r for r in R21 if not r["correct"]]
+    return all(r["pred"] == r["vals"]["B"]["material"] for r in wrong), float(np.mean([r["vals"]["C"]["material"] == r["vals"]["B"]["material"] for r in R21]))
+for m in M4:
+    ok, frac = p21_binary(m)
+    flag(f"P21 {m}: every wrong split-copy material answer is B's material", True, ok, ok)
+check("P21 C material = B material (%)", "58", 100 * p21_binary("IVL")[1])
+_READ.clear()
+for s_ in ["574 (reasoning) vs 633 (ledger)", "364 vs 385", "13\\% and\n7\\%", "58\\% of the selected rows"]:
     intex(s_)
 
 # --------------------------------------------------------------------------------------------- text snippets

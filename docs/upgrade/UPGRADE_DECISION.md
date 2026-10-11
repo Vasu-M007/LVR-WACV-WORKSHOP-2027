@@ -209,3 +209,7 @@ Multiplicity is declared in the registration.
   position and a role in the instruction, not a name. The 7B and 32B (secondary) remain to run.
   Note on H34g: with the control source, the PN contrast is dominated by the loss of the correct answer (the named tile
   is the correct one), so it is not a clean position measure; H34f (s0) is the registered primary.
+- 21:35 IST: verifier extended with the review-correction numbers (P19 per-feature E, P20a marginal decoding, P20b
+  tokens and truncation, P21 binary identity; raw recomputation) and its six reworded text checks updated:
+  1326/1326 on the corrected pre-restructure paper. The 8 Oct co-author briefing page could not be read from this
+  account (artifact not found or not shared); a new briefing will be built at the end instead.
