@@ -120,3 +120,24 @@ Multiplicity is declared in the registration.
   rows; no split, x1u or overlay outcome computed.
 - 14:42 IST: p22 smoke (InternVL, development grid 2300, 42 items): option mass only (format problem found).
 - 14:44 IST: p22 format test (InternVL, development grids 2300–2301, 24 two-field items per condition): mass only.
+- 14:53 IST: first P23 development gate, InternVL (24 development pairs). Fails at the frozen L* = 22 on the
+  positive control only (b-share, s0 − sf, = +0.000 [−0.17, +0.17]; layer 18 +0.06, layer 25 −0.02). Everything
+  else passes: readback colour/shape 0.91/0.95, swapped-overlay readback 0.89/0.95, no-image 0.10/0.33 (chance),
+  S0 copy 0.90/0.98, valid 0.996, identity exact in 288 self-patches. Validator: 0 errors. The gate script crashed on
+  source rows the first time (KeyError; fixed), which stopped the job before its P22 step.
+  Positive-control and control rows only (no split, x1u or overlay outcome computed): even the control source sf (same
+  question, unrelated update, other scene) changes 79% of target answers, and accuracy drops from 0.85 unpatched to
+  0.19. In P19's grids a control source left targets intact. A tag reference resolved in the target predicts sf
+  patches change nothing. A **position-like pointer** carried from the source predicts exactly this damage when
+  layouts differ (the D1 "location" account, written before any data).
+  Diagnostic (development, small n): at L* the patched answer equals the colour of the target object nearest the
+  source's addressed object 0.36 (sf, n = 44) / 0.28 (s0, n = 32), against 0.14 for any other colour in the scene and
+  0.14 / 0.12 for the target's own tagged object.
+  **Consequence (decided before any further data):** the frozen rule makes CLEVR "a non-transferring configuration"
+  for InternVL, with no layer search. The scientifically decisive question becomes **position versus name**. CLEVR cannot
+  answer it alone: layouts, rendering and tags all differ between scenes. Hence **arm G**: tagged feature grids
+  (`experiments/escape/p23_tagged_grid.py`). The layout is identical; tiles carry number tags; the text names only
+  tags; the target image is shown with tags aligned to the source's arrangement or deranged. Predictions in the
+  deranged overlay: a position pointer answers the target's value at the source's addressed **position**; a name
+  pointer answers the value of the tile carrying the addressed **tag**. With the control source: position → wrong
+  (value at the source's q position); name → correct. Fresh grids: development 2560–2599, confirmation 2600–2759.

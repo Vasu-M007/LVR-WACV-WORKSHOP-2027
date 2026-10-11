@@ -105,6 +105,25 @@ def parse_ops(text, entities, features=("color", "shape")):
             ops.append(("copy", _ent(m[1], entities), {FEATURE_WORDS[m[2]]: _ent(m[3], entities),
                                                        FEATURE_WORDS[m[4]]: _ent(m[5], entities)}))
             continue
+        # CLEVR objects, P23 (colour and shape only; no material clause)
+        m = re.fullmatch(rf"Object ({E}) takes the color and the shape of object ({E})\.", s)
+        if m:
+            ops.append(("copy", _ent(m[1], entities), {"color": _ent(m[2], entities), "shape": _ent(m[2], entities)}))
+            continue
+        m = re.fullmatch(rf"Object ({E}) takes the (\w+) of object ({E}) and the (\w+) of object ({E})\.", s)
+        if m:
+            assert FEATURE_WORDS[m[2]] != FEATURE_WORDS[m[4]]
+            ops.append(("copy", _ent(m[1], entities), {FEATURE_WORDS[m[2]]: _ent(m[3], entities),
+                                                       FEATURE_WORDS[m[4]]: _ent(m[5], entities)}))
+            continue
+        m = re.fullmatch(rf"Objects ({E}) and ({E}) swap their (\w+); their (\w+) do not change\.", s)
+        if m:
+            assert FEATURE_WORDS[m[3]] != FEATURE_WORDS[m[4]]
+            ops.append(("xf", FEATURE_WORDS[m[3]], _ent(m[1], entities), _ent(m[2], entities)))
+            continue
+        if re.fullmatch(rf"Objects ({E}) and ({E}) are compared; nothing changes\.", s):
+            ops.append(("none",))
+            continue
         if re.fullmatch(r"Compare objects .*; nothing changes\.", s):
             ops.append(("none",))
             continue

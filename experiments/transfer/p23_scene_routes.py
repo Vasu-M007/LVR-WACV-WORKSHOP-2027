@@ -37,7 +37,7 @@ import time
 import torch
 from PIL import Image, ImageDraw, ImageFont
 
-PAIRS = "data_ext/clevr/p23_pairs.json"
+PAIRS = "data/clevr/p23_pairs.json"   # committed copy of the tools/p23_select.py output (sha256 7998776a...)
 IMDIR = "data_ext/clevr_p23/CLEVR_v1.0/images/val"
 COLORS = ["gray", "red", "blue", "green", "brown", "purple", "cyan", "yellow"]
 SHAPES = ["cube", "sphere", "cylinder"]

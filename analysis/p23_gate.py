@@ -46,7 +46,7 @@ src_acc = {st: mean(r["correct"] for r in R if r["stype"] == f"source:{st}" and 
 print(f"source runs (colour): s0 correct {src_acc['s0']:.3f}, sf correct {src_acc['sf']:.3f}")
 by = {}
 for r in R:
-    if r["overlay"] == "orig" and r["feat"] == "color" and r["stype"] in ("s0", "sf"):
+    if r.get("overlay") == "orig" and r["feat"] == "color" and r["stype"] in ("s0", "sf"):
         by.setdefault((r["layer"], r["pair"]), {}).setdefault(r["stype"], []).append(r["phys_b"])
 for L in sorted({k[0] for k in by}):
     pairs = sorted(p for (l, p) in by if l == L)

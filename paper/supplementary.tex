@@ -112,9 +112,15 @@ measure perception.
   P14 where vs what (4 models) & 520--579 & 31{,}680 / model \\
   P15 over-updates: grids / framed photos / boxes, people & 580--619 / 640--679 / sets 1000--1119 & 32{,}640 / model \\
   P16 interchange on over-updates & 680--719 & 19{,}680 / model \\
+  P17 split sources: behaviour / interchange / written & 720--759, sets 1120--1239 & 12{,}240 / 9{,}840 / 40 per model \\
+  P19 image interchange (pilot: practice 1900--1939) & 2000--2159 (80 pairs) & 22{,}080 / model (pilot 3{,}600) \\
+  P20a separate vs joint queries (development: practice 1800--1819) & 2200--2259 & 10{,}800 / model \\
+  P20b ledger, development only (InternVL, Gemma) & practice 1820--1839 & 240--1{,}440 / model \\
+  P21 CLEVR scenes (development: 30 scenes) & 120 scenes & 5{,}880 / model (development 1{,}470) \\
   \bottomrule
   \end{tabular}
-  \caption{Grid ranges and item counts. Each block of studies used grids that no earlier block had used; studies within a
+  \caption{Grid ranges and item counts (rows of scored forward passes; development and pilot rows are never used for
+  claims). Each block of studies used grids that no earlier block had used; studies within a
   block share items, so their comparisons are paired (P7 and P5$'$ use the P1 grids; P3f, P3e and P11 the P3c items; P9,
   P9b and P9c the P8 items).}
   \label{tab:s-counts}
@@ -253,9 +259,12 @@ are evaluated on grids 250--279. Transfer (P3e-transfer) applies the other forma
 
 Unless stated otherwise, intervals are 95\% percentile intervals from a paired bootstrap with 4000 resamples that
 resamples grids (sets in the box and people tasks) with replacement; every condition of a resampled grid enters with the
-same weight, so differences are paired. The interchange tests (P12, P16) use 99\% intervals, Bonferroni over the five
+same weight, so differences are paired. The interchange tests P12 and P16 use 99\% intervals, Bonferroni over the five
 window layers; corrections hold within a test, not across the project's tests, and effects reported at the best passing
-layer are selected (\cref{sec:s-results} gives the profiles). Rates are ratios of sums within each resample. The statistic $U$ of P3c is the share of correct answers among
+layer are selected (\cref{sec:s-results} gives the profiles). Later studies differ: P17 and P20a use 40 and 60 grids;
+P19 uses one layer fixed on practice grids, 80 disjoint pair clusters and 97.5\% intervals for its two primary models
+(95\% for the two secondary ones); P21 uses 120 scenes as clusters. Counts of queries, layers or interventions are not
+counts of independent samples: every interval resamples the stated clusters. Rates are ratios of sums within each resample. The statistic $U$ of P3c is the share of correct answers among
 non-stale answers (chance $1/8$). Item-level bootstraps are used for the 40-item written-reasoning comparison. Within an
 experiment, secondary contrasts are reported with their intervals and are not used for claims unless marked.
 
@@ -551,16 +560,24 @@ $c$; both clause orders), whole copy from $b$ (positive control), a whole-tile s
 exchange of the \emph{other} feature of $q$ and $b$ (the asked feature untouched: the P16 over-update route), and the
 target itself (identity). The layer was fixed on practice grids (1920--1939) from the positive control alone, as the
 0.5--0.9-depth layer with the largest effect (InternVL 22 of 36, 7B 22 of 28, Gemma 37 of 62, 32B 51 of 64); the
-split-copy and over-update sources were not run on practice grids. Competence on practice grids 1900--1919: image
+split-copy and over-update sources were not evaluated in the layer-selection pilot (an earlier 8-group engineering
+smoke test did run them; see \cref{sec:s-reg}). Competence on practice grids 1900--1919: image
 readback 0.89--1.00 per feature, whole copy 0.67--0.98, valid answers $\ge 0.998$. \emph{Measures:} E = (share of
 target answers at the stated source of the asked feature $-$ share at the other source) for split-copy sources minus
 the same for the control source; 97.5\% pair-cluster intervals for the two primary models (InternVL, Gemma), 95\% for
 the 7B and the 32B. A patch could instead copy the source's answer: on items where the source's answer, and the value
 the target's code book gives the source's letter, differ from the target's values at both sources, the stated source
 must also beat the source's value (D$_c$) and its letter (D$_l$). Over-update route: share at $b$ under the
-other-feature exchange minus the control. \emph{Results} (\cref{tab:s-p19}): In all four models the patch moves answers to the stated source of the asked feature more than to the other source (E $+0.07$ to $+0.21$; InternVL $+0.07$ [$+0.04$, $+0.09$] and Gemma $+0.19$ [$+0.16$, $+0.23$], 97.5\%), and the stated source beats the source's value ($+0.24$ to $+0.38$) and its letter ($+0.20$ to $+0.30$): H30a is a feature-specific address in all four. Exchanging the other feature moves answers to $b$ ($+0.10$ to $+0.21$): the over-update route (H30b) also exists when the grid is an image. The identity patch reproduces
+other-feature exchange minus the control. \emph{Results} (\cref{tab:s-p19}): In all four models the patch moves answers to the stated source of the asked feature more than to the other source (E $+0.07$ to $+0.21$; InternVL $+0.07$ [$+0.04$, $+0.09$] and Gemma $+0.19$ [$+0.16$, $+0.23$], 97.5\%), and the stated source beats the source's value ($+0.24$ to $+0.38$) and its letter ($+0.20$ to $+0.30$): H30a is a feature-specific address in all four. This is the pooled contrast: by feature
+(reported, not tested) the colour interval reaches zero in InternVL ($+0.04$ [$0.00$, $+0.08$]) and lies at or below
+zero in the 7B ($-0.06$ [$-0.11$, $-0.001$]), whose pooled effect comes from shape ($+0.20$); Gemma and the 32B are positive for
+both features. A post hoc matched cohort that also removes items where the source's \emph{correct} value collides
+with the target's values at $m$ or $o$ (split and control rows filtered by the same rule) keeps D$_c$ at $+0.26$ to
+$+0.38$ and D$_l$ at $+0.21$ to $+0.30$ (all 95\% lower bounds $\ge +0.17$; \texttt{analysis/post\_review\_sensitivity.py});
+this changes the cohort and does not show that no content is ever carried. Exchanging the other feature moves answers to $b$ ($+0.10$ to $+0.21$): the over-update route (H30b) also exists when the grid is an image. The identity patch reproduces
 every unpatched answer with identical scores (1,920 of 1,920 per model). Answers name the stated source of the asked
-feature less often than in labelled text (InternVL $+0.07$ vs $+0.25$; Gemma $+0.19$ vs $+0.68$), and the clause order
+feature less often than in labelled text (InternVL $+0.07$ vs $+0.25$; Gemma $+0.19$ vs $+0.68$; descriptive only: the
+two studies use different grids and layer-selection setups), and the clause order
 matters in opposite directions in InternVL ($+0.31$ for the feature named last) and the 7B ($-0.10$).
 
 \begin{table*}[t]
@@ -573,38 +590,52 @@ matters in opposite directions in InternVL ($+0.31$ for the feature named last) 
   \label{tab:s-p19}
 \end{table*}
 
-\paragraph{One answer format for features and tiles (P20a, Amendment 31).} Fresh feature grids 2200--2259; the P17
-grids, labelled lines, images and operation sentences. Each item asks about the tile in $q$ three times on \emph{one}
-candidate set: the cells $q$, $b$, $c$ give three colours and three shapes; the tile question lists all nine
-colour--shape combinations, the colour and shape questions the same three values each (letters and listing order drawn
-per item and question). Sequences: no operation; an explicitly stated new combination (``The tile in the $q$ cell
+\paragraph{Separate-feature and joint queries with matched feature vocabularies (P20a, Amendment 31).} Fresh
+feature grids 2200--2259; the P17 grids, labelled lines, images and operation sentences. Each item asks about the tile
+in $q$ three times, in three separate model calls, with matched feature vocabularies: the cells $q$, $b$, $c$ give
+three colours and three shapes; the tile question lists all nine colour--shape combinations (9 candidates), the colour
+and shape questions the same three values each (3 candidates); letters and listing order are drawn independently per
+question. Chance is $1/9$ both for two right separate answers and for a right tile answer, but the interfaces still
+differ in candidate count, code book and number of calls. Sequences: no operation; an explicitly stated new combination (``The tile in the $q$ cell
 changes: its color is now \emph{blue} and its shape is now a \emph{star}.''); whole copy; one-feature copies; split
 copy (both clause orders); two exchanges; two whole-tile swaps. H31a (labelled text): $G$ = P(colour and shape both
 right) $-$ P(tile right) over split copies, and $G - G_E$ with $G_E$ the same over stated new combinations;
-\emph{composition boundary} if both lower bounds exceed 0, \emph{interface} if $G$ lies within $\pm 0.05$. P17's
+\emph{composition boundary} if both lower bounds exceed 0, \emph{interface} if $G$ lies within $\pm 0.05$. ``Composition
+boundary'' is the registered operational verdict for a query-dependent gap, not evidence that the model lacks a joint
+representation. P17's
 whole-tile question offered six tiles against nine codes per feature, so its gap mixed the two. \emph{Results}
 (\cref{tab:s-p20a}): a composition boundary in all four models: $G$ is $+0.18$ to $+0.71$, beyond the stated-combination
 control ($+0.12$ to $+0.61$), and images agree ($+0.11$ to $+0.42$). A stated new combination is named as a whole
-(0.87--0.99), so the nine-way tile answer is not itself the obstacle; among items with both features right the tile
-is right only 0.07--0.38 of the time, and wrong tile answers often name an original tile (0.17--0.62 in text,
-0.55--0.70 with images). After a one-feature copy, Gemma and the 32B also name both features right without naming the
+(0.87--0.99): models can copy a supplied combination into the nine-way answer, which does not show that mapping a
+\emph{retrieved} pair onto nine alternatives is as easy. Among items with both features right the tile is right only
+0.07--0.38 of the time. Wrong tile answers name an original tile (three of the eight wrong combinations; 0.375 if
+uniform) 0.49--0.62 of the time in text for InternVL, the 7B and Gemma, but only 0.17 for the 32B, and 0.55--0.70 with
+images. \emph{Post hoc decoder check:} renormalising the nine tile scores, summing them over shapes and over colours and
+taking each marginal's mode gives both features right in 0.22 / 0.06 / 0.08 / 0.34 of split items (text; InternVL /
+7B / Gemma / 32B), close to the tile answer itself (0.24 / 0.06 / 0.08 / 0.36) and far below two separate questions
+(0.44 / 0.24 / 0.79 / 0.64): the gap is not removed by decoding the joint scores differently (scores are normalised over
+the listed candidates, not calibrated beliefs). After a one-feature copy, Gemma and the 32B also name both features right without naming the
 tile ($+0.43$ to $+0.88$), InternVL and the 7B hardly ($-0.02$ to $+0.11$).
 
 \begin{table*}[t]
   \centering\scriptsize
   \resizebox{\textwidth}{!}{\input{table_s_p20a}}
-  \caption{\textbf{P20a: registered estimates} (fresh grids 2200--2259; one candidate set per item; grid bootstrap, 95\%
+  \caption{\textbf{P20a: registered estimates} (fresh grids 2200--2259; matched feature vocabularies, three separate calls; grid bootstrap, 95\%
   intervals; 360 split-copy and 180 stated-combination items per model and condition). C: composition boundary.}
   \label{tab:s-p20a}
 \end{table*}
 
 \paragraph{A feature-wise ledger (P20b, development only).} The plan tested whether writing each feature's source out
-before answering repairs the errors beyond ordinary written reasoning at the same token budget, and continued only if,
-on development items, the ledger beat generic reasoning on whole-tile accuracy by at least 0.05. Development items
+before answering repairs the errors beyond ordinary written reasoning at the same maximum token allowance, and
+continued only if, on development items, the ledger beat generic reasoning on whole-tile accuracy by at least 0.05. Development items
 (practice grids 1820--1839, images, three operations over four cells, one letter among the 16 combinations of their
 colours and shapes, 60 items per model): whole-tile accuracy silent / generic reasoning / ledger / correct sources
-stated (silent) was 0.15 / 0.40 / 0.33 / 0.22 (InternVL) and 0.12 / 0.55 / 0.57 / 0.28 (Gemma). The rule was not met,
-so no repair is claimed and no confirmation was run (addendum 31a). At 256 new tokens every InternVL reasoning arm hit
+stated (silent) was 0.15 / 0.40 / 0.33 / 0.22 (InternVL) and 0.12 / 0.55 / 0.57 / 0.28 (Gemma). The ledger did not meet the prespecified improvement threshold over generic reasoning
+($-0.07$ and $+0.02$, against $+0.05$), so no repair is claimed and no confirmation was run (addendum 31a); this does not
+show that ledgers cannot help. The allowance was equal but the realised computation was not: mean generated tokens
+574 (reasoning) vs 633 (ledger) in InternVL and 364 vs 385 in Gemma; InternVL reached the 1024-token limit on 13\% and
+7\% of items and its final letter could not be parsed on 2\% and 3\% (Gemma: 2\% and 0\% at the limit, 3\% and 0\%
+unparsed; unparsed answers count as wrong). At 256 new tokens every InternVL reasoning arm hit
 the limit, so the budget was raised to 1024 for every reasoning arm before the ledger was compared; a ``direct'' arm
 (write the colour, the shape and the letter) was dropped because InternVL reasoned at length regardless.
 
@@ -622,7 +653,12 @@ was fixed per hypothesis before the confirmation (material is needed only for H3
 it is shown (0.88--0.95). After a split copy each attribute follows its own source in all four models (H32a,
 $+0.61$ to $+0.95$). The material, which nothing changes, comes from the colour's source in the 7B and the 32B
 ($+0.11$, $+0.13$ over mention only; H32b), not in InternVL ($+0.01$ [$-0.04$, $+0.05$], inconclusive); Gemma's
-material readback (0.71) makes H32b not measurable. A one-feature colour copy carries B's material in InternVL and the
+material readback (0.71) makes H32b not measurable. \emph{Limitation of H32b:} material has two values and the
+selection requires A's material to differ from B's, so every wrong material answer equals B's material by construction
+(verified in all four models), and C's material equals B's in 58\% of the selected rows. H32b therefore measures an
+increase in material errors relative to mention only; it cannot tell copying from the colour's source apart from
+generic interference of the update, or from the shape's source when C and B share material. An identifiable version
+(three colours, colour untouched) is part of P23. A one-feature colour copy carries B's material in InternVL and the
 7B ($+0.28$, $+0.49$), which giving each attribute a source reduces, as in P17.
 
 \begin{table*}[t]
@@ -901,7 +937,7 @@ redundant with existing contrasts.
 \item A fifth model (Pixtral-12B) was considered and not run. For P17, Ministral-3-14B (Mistral line) and Idefics3-8B
 (Llama-3.1 language model) failed a competence gate fixed in advance (one whole-tile swap 0.425 and 0.463, below 0.50;
 the four models score 0.535--0.873 on the same task); Llama-3.2-11B-Vision was not accessible. Molmo2-O-7B (OLMo-3 language model) failed the same gate (0.221 and 0.208 with the two prefills; addendum 30a) and was not run.
-\item P20b, a feature-wise provenance ledger, did not beat generic written reasoning on development items and was stopped by its rule (addendum 31a).
+\item P20b, a feature-wise provenance ledger, did not meet its prespecified development threshold (+0.05 over generic written reasoning; observed $-0.07$ and $+0.02$) and was stopped by its rule (addendum 31a); no confirmatory repair study was run.
 \item Pilots on practice grids only (not used for any claim). As a first use of the latent-workspace tests proposed in
 \cref{M-sec:discussion}, a released latent-visual-reasoning checkpoint
 (LVR-7B~\cite{li2025lvr}, built on Qwen2.5-VL-7B), scored with its latent loop (images, codes, grids 0--19): four latent

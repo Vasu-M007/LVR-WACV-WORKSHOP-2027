@@ -5,7 +5,9 @@ Writes results/MANIFEST.json with
   models       Hugging Face repository and the snapshot revision in the local cache (the only snapshot of each of the
                four models, downloaded on 2 Oct 2026 before any confirmatory run), as pinned in gridsim/harness.py
   data         Imagenette (not in git): file count per split and a SHA-256 over the sorted (path, file SHA-256) list
-  results      every committed results/**/*.jsonl: rows, SHA-256, category (study, pilot, smoke, unused), and the
+  data (CLEVR) selected-scene metadata hashes (data/clevr), image tree hashes, the Molmo2 bf16 copy's source record
+  results      every committed results/**/*.jsonl: rows, SHA-256, category (study, development, pilot, smoke, unused,
+               excluded model), and the
                first and last commit that touched it (hash and time)
   jobs         every job script in jobs/done (and jobs/failed): SHA-256 and the START/END times in logs/runner.log.
                Runner END lines before 7 Oct 2026 always say "exit 0" (see jobs/runner.sh): they are not evidence of
@@ -46,6 +48,10 @@ def category(path):
         return "unused (P14 prefill accident; see the registration log)"
     if re.search(r"pilot|practice|/E0|/E0p|/E0b", path):
         return "pilot"
+    if re.search(r"_dev\d*\.jsonl$|_dev_|_gate\.jsonl$|_gate_prefix", path):
+        return "development (gates, engineering and design checks; never used for claims)"
+    if "molmo2" in path or "idefics3" in path or "ministral3" in path:
+        return "excluded model (failed the competence gate; exploratory at most)"
     return "study"
 
 
@@ -75,6 +81,23 @@ if os.path.isdir(img_root):
     data["imagenette2-320"] = dict(source="https://github.com/fastai/imagenette (imagenette2-320)", files=len(files),
                                    per_split=dict(Counter(os.path.relpath(p, img_root).split(os.sep)[0] for p in files)),
                                    tree_sha256=tree)
+
+for name in ("p21_scenes.json", "p23_pairs.json"):
+    path = f"data/clevr/{name}"
+    if os.path.exists(path):
+        data[f"clevr:{name}"] = dict(
+            source="CLEVR v1.0 validation scene file (Johnson et al., CVPR 2017), CC BY 4.0; images read from "
+                   "https://dl.fbaipublicfiles.com/clevr/CLEVR_v1.0.zip with HTTP range requests (tools/clevr_fetch.py)",
+            selection_tool={"p21_scenes.json": "tools/p21_select.py", "p23_pairs.json": "tools/p23_select.py"}[name],
+            sha256=sha(path))
+for d in ("data_ext/clevr/CLEVR_v1.0/images/val", "data_ext/clevr_p23/CLEVR_v1.0/images/val"):
+    if os.path.isdir(d):
+        fs = sorted(os.listdir(d))
+        data[f"clevr images: {d}"] = dict(files=len(fs), tree_sha256=hashlib.sha256(
+            "\n".join(f"{f} {sha(os.path.join(d, f))}" for f in fs).encode()).hexdigest())
+if os.path.exists("models_local/molmo2-o-7b-bf16/SOURCE.json"):
+    data["molmo2-o-7b local bf16 copy (gate only)"] = dict(json.load(open("models_local/molmo2-o-7b-bf16/SOURCE.json")),
+                                                           environment=".venv-molmo (transformers 4.57.1)")
 
 results = []
 for path in sorted(f for f in git("ls-files", "results").split("\n") if f.endswith(".jsonl")):

@@ -58,8 +58,8 @@ contribute an \emph{address} into the original state: copied to an item on anoth
 makes it answer from the source's answer cell, not with the source's colour; a stale answer is the read-out with the default address. The address predicts an opposite error: told to exchange one feature of two objects, all four models often report the partner's value for the unmoved
 feature (0.40--0.58 in text grids), though they say it did not change. Hiding the partner's entry removes this
 \emph{over-update}, and the question carries the partner's address. With a separate source per feature, the question
-carries an address for each, in text and images; yet both features of such a tile are named correctly more often than
-the tile itself, and in rendered 3-D scenes the untouched attribute can still spill. Tests were registered internally
+carries an address for each, in text and images; yet two separate feature questions are answered correctly more often
+than one whole-tile question, and in rendered 3-D scenes errors on the untouched attribute increase. Tests were registered internally
 beforehand.
 \end{abstract}
 
@@ -102,8 +102,8 @@ which names no cell, almost never moves it (\cref{sec:global}). (v) Reading thro
 error, the \emph{over-update}: told to exchange only the colours of two tiles, models often report the partner's shape,
 while stating that it did not change, in a second text task and with photographs too; the partner's entry causes it,
 and interchange shows the question carrying the partner's address; given a separate source for each feature, it
-carries a separate address for each, in text and in images, while the whole recombined tile is named less often than
-its two features; the pattern recurs in rendered 3-D scenes (\cref{sec:over}). (vi) Images beat row-list text
+carries a separate address for each, in text and in images (pooled over features), while separate feature questions
+are answered correctly more often than a whole-tile question; attributes follow their sources in rendered 3-D scenes (\cref{sec:over}). (vi) Images beat row-list text
 in all four models but tie with or lose to labelled lines (\cref{sec:format}).
 
 \paragraph{Contributions.}
@@ -116,7 +116,8 @@ shows the address, its timing, and that stale answers are its default.
 \item An error that reading through a cell address predicts and perfectly selective feature updating would not, confirmed in four
 models and three tasks: exchanging one feature moves the partner's other feature too (over-update), although static
 read-out and the stated rule are correct; it rides on the same address as stale answers, which is chosen per feature
-when each feature is given its own source (text and images), while the recombined tile itself is not named reliably.
+when each feature is given its own source (text and images), while a whole-tile question about the recombined tile
+is answered less reliably than two feature questions.
 \item All confirmatory tests were registered internally before data, on fresh grids per block; failed tests, including
 the cross-format transfer of the address and the strongest (feature-blind) form of the over-update, are reported.
 \end{itemize}
@@ -447,11 +448,12 @@ agree), yet the other source still intrudes ($+0.08$ to $+0.24$ above bystanders
 registered verdict is \emph{partial} in all four. Interchange places the choice in the question\reg: the question state of such an
 item moves a target on another grid to its own value in the tile stated for the asked feature more than in the other
 ($+0.20$ to $+0.68$ over a control source, P16 layer), so colour and shape questions about one tile carry different
-addresses. With the grid only as an image the test passes too\reg ($+0.07$ to $+0.21$; the patch carries the address,
-not the source's answer or its letter), and so does P16's partner address ($+0.10$ to $+0.21$). Yet the recombined
-tile is not retrieved as a whole\reg: asked about colour, shape and the whole tile on one set of candidates, models
-name both features right more often than the tile ($+0.18$ to $+0.71$, text; images agree), although a stated new
-combination is named (0.87--0.99), and wrong tile answers often name an original tile. Feature-specific retrieval
+addresses. With the grid only as an image the pooled contrast is positive in all four models\reg\ ($+0.07$ to $+0.21$),
+beyond the source's answer and its letter; it varies by feature and clause order (in the 7B it comes from shape
+questions; supplement), and P16's partner address also appears ($+0.10$ to $+0.21$). Yet separate feature questions
+outperform a whole-tile question with the same feature vocabulary and all nine combinations\reg\ ($+0.18$ to $+0.71$
+in text; images agree), beyond the gap for a stated new combination (named 0.87--0.99): a query-dependent composition
+deficit, although separate and joint questions still differ in candidate count and number of calls. Feature-specific retrieval
 is thus available, but one-feature exchanges can redirect retrieval of untouched features, and this spill depends on
 the operation and the query: after a one-feature \emph{copy}, which also leaves the other feature without a source,
 InternVL and the 7B carry the source's other feature (0.58, 0.90) but Gemma and the 32B hardly do (0.02, 0.03), and the
@@ -459,8 +461,9 @@ question's wording changes the intrusion in two models (supplement).
 
 \paragraph{Rendered scenes.} In CLEVR images~\cite{johnson2017clevr} (120 scenes; objects named by number tags), one
 object takes the colour of a second and the shape of a third\reg: each attribute follows its own source in all four
-models ($+0.61$ to $+0.95$), and the material, which nothing changes, comes from the colour's source in the 7B and the
-32B ($+0.11$, $+0.13$ over mention only), not in InternVL ($+0.01$); Gemma does not read material reliably (0.71).
+models ($+0.61$ to $+0.95$). Errors on the material, which nothing changes, increase over mention only in the 7B and
+the 32B ($+0.11$, $+0.13$; InternVL inconclusive; Gemma does not read material reliably, 0.71); as material is binary,
+this test cannot tell which source causes them.
 
 % ======================================================================================================================
 \section{Discussion and limitations}
@@ -471,8 +474,8 @@ strategy: the question turns the operations into an address into the \emph{origi
 to redirect it, the original value is returned (stale); when one feature moves, redirecting it can bring the partner's
 other features too (over-update). This does not show that no updated state exists: a changed mapping into unchanged entries is itself a state,
 and re-addressing is such a mapping, formed at the question, for objects or for single features. Writing each feature's source out before answering
-did not beat generic written reasoning at the same token budget in development tests, so we propose no repair
-(supplement). Latent visual workspaces can be tested the same way: does the answer survive hiding the original entries, and does the question carry content or an
+did not meet a prespecified $+0.05$ improvement over generic written reasoning in development tests, so we propose no
+repair (supplement). Latent visual workspaces can be tested the same way: does the answer survive hiding the original entries, and does the question carry content or an
 address, per feature or per object?
 
 \paragraph{Limitations.} Synthetic tasks (grids of colours, shapes or cropped photographs in fixed tiles; box and
@@ -484,7 +487,7 @@ and blocking can take models off-distribution or onto other routes~\cite{salazar
 and tokens bound this. Interchange replaces all the question tokens carry at one layer: the address is defined by its
 effect, not located in a subspace, and the patch may move other computation with it. Repaints are not
 difficulty-matched to swaps; the novel-value control uses one value per feature. The over-update's strongest form is
-not general, and in CLEVR the material spills in two of three measurable models. Three further models (Mistral, Llama
+not general, and in CLEVR binary material cannot identify the source of untouched-attribute errors. Three further models (Mistral, Llama
 and OLMo lines) failed a competence gate fixed in advance (supplement). We make no circuit claim.
 
 % ======================================================================================================================
