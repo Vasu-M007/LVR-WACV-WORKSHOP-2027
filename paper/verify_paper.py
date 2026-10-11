@@ -1246,9 +1246,9 @@ check("P21 Gemma material readback", "0.71", P21V["GEM"]["rb_mat"])
 for i, m in enumerate(M4):   # Table 3 image interchange row (P19)
     check(f"Table 3 interchange, image {m}", T3["interchange, image\\reg"][i].replace("+.", "+0."), P19V[m]["E"])
 _READ.clear()
-for s_ in ["($+0.18$ to $+0.71$\nin text; images agree)", "(0.87--0.99)", "($+0.61$ to $+0.95$)", "($+0.11$, $+0.13$; InternVL inconclusive",
-           "material reliably, 0.71)", "binary material cannot identify the source of untouched-attribute errors",
-           "(Mistral, Llama and OLMo lines)"]:
+for s_ in ["($+0.18$ to $+0.71$ in text\\reg; P20a)", "(0.87--0.99)", "P21: $+0.61$ to $+0.95$", "($+0.11$, $+0.13$ over mention only; H32b)",
+           "material readback (0.71) makes H32b not measurable", "binary material test, which could not identify the source of the errors",
+           "three further lineages\nfailed a competence gate"]:
     intex(s_)
 
 # --------------------------------------------------------------------------------------------- P20a / P20b / P21 supplement
