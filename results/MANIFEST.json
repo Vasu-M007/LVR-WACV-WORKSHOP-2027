@@ -54,10 +54,8 @@
   "idefics3-8b": {
    "repo": "HuggingFaceM4/Idefics3-8B-Llama3",
    "revision": "fddb4ff79181e55a994674777e06cd5456ce3dc3",
-   "cached_snapshots": [
-    "fddb4ff79181e55a994674777e06cd5456ce3dc3"
-   ],
-   "cached_matches_pin": true
+   "cached_snapshots": [],
+   "cached_matches_pin": false
   }
  },
  "data": {
@@ -70,6 +68,30 @@
     "val": 3925
    },
    "tree_sha256": "137011ba2c71064db42ef583cf452a04249492a22f7b4507bed30d3a737b8607"
+  },
+  "clevr:p21_scenes.json": {
+   "source": "CLEVR v1.0 validation scene file (Johnson et al., CVPR 2017), CC BY 4.0; images read from https://dl.fbaipublicfiles.com/clevr/CLEVR_v1.0.zip with HTTP range requests (tools/clevr_fetch.py)",
+   "selection_tool": "tools/p21_select.py",
+   "sha256": "02578c3e64e5c8fdb6feccc737c2feb16f1bb243d5f7e1d8ccc45134024bc63f"
+  },
+  "clevr:p23_pairs.json": {
+   "source": "CLEVR v1.0 validation scene file (Johnson et al., CVPR 2017), CC BY 4.0; images read from https://dl.fbaipublicfiles.com/clevr/CLEVR_v1.0.zip with HTTP range requests (tools/clevr_fetch.py)",
+   "selection_tool": "tools/p23_select.py",
+   "sha256": "7998776a2792961b32a00a671952cfd624924ea97555f826f5c22d4f81b7b372"
+  },
+  "clevr images: data_ext/clevr/CLEVR_v1.0/images/val": {
+   "files": 189,
+   "tree_sha256": "663015ad2b8b00670a40a624ddbe57f64f25f0b110d54a833754a8dbbcc58865"
+  },
+  "clevr images: data_ext/clevr_p23/CLEVR_v1.0/images/val": {
+   "files": 364,
+   "tree_sha256": "5e656a52985ed41a3ff75f93d50bbacc544fbb23a446f59860213e789c7a19e5"
+  },
+  "molmo2-o-7b local bf16 copy (gate only)": {
+   "repo": "allenai/Molmo2-O-7B",
+   "revision": "784410650d12be9bc086118fdefa32d2c3bced86",
+   "dtype": "bfloat16 (converted from the repository's weights)",
+   "environment": ".venv-molmo (transformers 4.57.1)"
   }
  },
  "results": [
@@ -151,7 +173,7 @@
    "sha256": "9854dc1e6b9c7b0fe8fc8f0867c32aeb5f6f6580e21b1bff060e3e440fb66361",
    "category": "pilot",
    "first_commit": "dfacaba 2026-10-06T10:47:44+00:00",
-   "last_commit": "dfacaba 2026-10-06T10:47:44+00:00"
+   "last_commit": "53032f1 2026-10-11T22:09:50+00:00"
   },
   {
    "path": "results/gemma3-27b-4bit/esc_feature_conf.jsonl",
@@ -346,12 +368,172 @@
    "last_commit": "3686157 2026-10-08T10:02:27+00:00"
   },
   {
+   "path": "results/gemma3-27b-4bit/p19_gate.jsonl",
+   "rows": 1320,
+   "sha256": "563cd90797226001d6613e4da73475192af5d1ee75e65c6e9430e1aa93bc0367",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "13f31b8 2026-10-10T17:39:03+00:00",
+   "last_commit": "13f31b8 2026-10-10T17:39:03+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p19_routes_conf.jsonl",
+   "rows": 22080,
+   "sha256": "146fbf0035f4fc9c1c80843c326d4ab95739d4971d9aff6d05b5fb7f5d63ccc7",
+   "category": "study",
+   "first_commit": "fbbd800 2026-10-10T21:59:24+00:00",
+   "last_commit": "fbbd800 2026-10-10T21:59:24+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p19_routes_pilot.jsonl",
+   "rows": 2280,
+   "sha256": "e5e9fbf5b1db662c9416e25c27fea538473bc6a9d23d6506fe772ecdb1c65a32",
+   "category": "pilot",
+   "first_commit": "13f31b8 2026-10-10T17:39:03+00:00",
+   "last_commit": "13f31b8 2026-10-10T17:39:03+00:00"
+  },
+  {
    "path": "results/gemma3-27b-4bit/p1_labelled.jsonl",
    "rows": 35520,
    "sha256": "6eddcc61fcbb25dca3d7acae8a46b3e063e667915a632a2fc418b9b59fb79083",
    "category": "study",
    "first_commit": "1fedfc0 2026-10-03T10:59:19+00:00",
    "last_commit": "1fedfc0 2026-10-03T10:59:19+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p20a_conf.jsonl",
+   "rows": 10800,
+   "sha256": "580eaa468ae1c2d72d10fb9d8814b8be7f3cb00a86e1e110cf7725d40ed9aae4",
+   "category": "study",
+   "first_commit": "5f2a34c 2026-10-11T08:00:33+00:00",
+   "last_commit": "5f2a34c 2026-10-11T08:00:33+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p20a_dev.jsonl",
+   "rows": 3600,
+   "sha256": "b7234b85208c013000d4e9396a196b8f9bdc938ac38edc26988603934aa2edf9",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "8838875 2026-10-10T22:40:52+00:00",
+   "last_commit": "8838875 2026-10-10T22:40:52+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p20b_dev.jsonl",
+   "rows": 240,
+   "sha256": "8cbcd01754c61218d7726a4412db4aa1626dc54d88c87897e30ca8c37219c3e5",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "2c2c7f3 2026-10-10T23:11:34+00:00",
+   "last_commit": "2c2c7f3 2026-10-10T23:11:34+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p21_conf.jsonl",
+   "rows": 5880,
+   "sha256": "c0f5bc6030670d2901decc7907211965df8c602d053651d4635c623b57621f12",
+   "category": "study",
+   "first_commit": "5f2a34c 2026-10-11T08:00:33+00:00",
+   "last_commit": "5f2a34c 2026-10-11T08:00:33+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p21_dev.jsonl",
+   "rows": 1470,
+   "sha256": "64ee3f86b8b6fe15c19f302adddd1f003bed25b0a41aa81e640d197e99a27f90",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "bd3e08e 2026-10-10T23:39:54+00:00",
+   "last_commit": "bd3e08e 2026-10-10T23:39:54+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p22_conf.jsonl",
+   "rows": 40320,
+   "sha256": "91edee10d58cda290699fc65dc3a5ba4bb758adb6114a91a2e78ed4342bd016a",
+   "category": "study",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p22_dev.jsonl",
+   "rows": 5040,
+   "sha256": "0032fa2b8daf26528412267e21839380596cc9ffaae2497bf780152770a96ffd",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p23_behaviour_conf.jsonl",
+   "rows": 13272,
+   "sha256": "b115a04c015786dbd24cd7e9e6fc3dd98769f5622762f87367c4e4415b2ce49b",
+   "category": "study",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p23_behaviour_dev.jsonl",
+   "rows": 2016,
+   "sha256": "a22650f4d0183ba5417a1d3acb531a139105c5ce70ff1e86291828cafcd0f288",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p23_routes_conf.jsonl",
+   "rows": 19592,
+   "sha256": "40856b2d16b3ff96b869e8d10d344894e9d63f5542b5ae1c691d1986a5ab38cb",
+   "category": "study",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p23_routes_dev.jsonl",
+   "rows": 2976,
+   "sha256": "111b5fd750268a4df7590d6f36eb01042ee1ff9b84d03efb811b60d4f222b081",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p23g_behaviour_conf.jsonl",
+   "rows": 3840,
+   "sha256": "cb07c8d65abdf3fd0e3092c55ae309370bac4bccf0d63c1e21b900259cfdf7aa",
+   "category": "study",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p23g_behaviour_dev.jsonl",
+   "rows": 960,
+   "sha256": "581c2a51c6869feacc5ba18f29a9348a4b33c5d980b4c43ed1e437bda8eae63e",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p23g_routes_conf.jsonl",
+   "rows": 12800,
+   "sha256": "537f0b73f39b1f9f041cb62d6ca68a34df8a601fd56f53423ec2169530a46d81",
+   "category": "study",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p23g_routes_dev.jsonl",
+   "rows": 3200,
+   "sha256": "9dc1777e692a3b663777baf40aedacece6f9f0bb94553e4cb593fe1477b29dc5",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p24_conf.jsonl",
+   "rows": 18000,
+   "sha256": "083a9f1407e2741142411e0dc64d96c97bb8bc2b80a3fafd4790970947197de3",
+   "category": "study",
+   "first_commit": "b774c38 2026-10-11T22:26:23+00:00",
+   "last_commit": "b774c38 2026-10-11T22:26:23+00:00"
+  },
+  {
+   "path": "results/gemma3-27b-4bit/p24_dev.jsonl",
+   "rows": 3000,
+   "sha256": "ac378ebe60554d1f6adc886eb0daf351b6fa2b443819807a102c2bcce036f087",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
   },
   {
    "path": "results/gemma3-27b-4bit/p3c_knockout.jsonl",
@@ -469,7 +651,7 @@
    "path": "results/idefics3-8b/p17_conf.jsonl",
    "rows": 12240,
    "sha256": "baedc4b554ca2f07894cef2b3491c15398794c6dffbafa928b937460a4d14315",
-   "category": "study",
+   "category": "excluded model (failed the competence gate; exploratory at most)",
    "first_commit": "48eb2ab 2026-10-08T12:50:37+00:00",
    "last_commit": "48eb2ab 2026-10-08T12:50:37+00:00"
   },
@@ -477,7 +659,7 @@
    "path": "results/idefics3-8b/p17_conf_written.jsonl",
    "rows": 40,
    "sha256": "441ab2fb2b53f8ff6749dea42adc6abff836d44e79318e28f362b2d1021d6e1c",
-   "category": "study",
+   "category": "excluded model (failed the competence gate; exploratory at most)",
    "first_commit": "48eb2ab 2026-10-08T12:50:37+00:00",
    "last_commit": "48eb2ab 2026-10-08T12:50:37+00:00"
   },
@@ -485,7 +667,7 @@
    "path": "results/idefics3-8b/p17_gate_prefix1.jsonl",
    "rows": 1800,
    "sha256": "7efe2cbb3d84354ac1308084f071469ecd875551e7adca05a40012ce0e970b5d",
-   "category": "study",
+   "category": "development (gates, engineering and design checks; never used for claims)",
    "first_commit": "0579468 2026-10-08T10:26:38+00:00",
    "last_commit": "0579468 2026-10-08T10:26:38+00:00"
   },
@@ -493,7 +675,7 @@
    "path": "results/idefics3-8b/p17_gate_prefix2.jsonl",
    "rows": 1800,
    "sha256": "a903c1665df469ff3ab1164a7709ab97e443c35279bbec2d4aedd52fcc1d113e",
-   "category": "study",
+   "category": "development (gates, engineering and design checks; never used for claims)",
    "first_commit": "0579468 2026-10-08T10:26:38+00:00",
    "last_commit": "0579468 2026-10-08T10:26:38+00:00"
   },
@@ -501,7 +683,7 @@
    "path": "results/idefics3-8b/p17_interchange_conf.jsonl",
    "rows": 9840,
    "sha256": "79de72a2334ab5b14ba6989d076aef4854ccd3604b06cf24fc3a2a89d138b861",
-   "category": "study",
+   "category": "excluded model (failed the competence gate; exploratory at most)",
    "first_commit": "48eb2ab 2026-10-08T12:50:37+00:00",
    "last_commit": "48eb2ab 2026-10-08T12:50:37+00:00"
   },
@@ -882,12 +1064,180 @@
    "last_commit": "3686157 2026-10-08T10:02:27+00:00"
   },
   {
+   "path": "results/internvl3.5-8b/p19_gate.jsonl",
+   "rows": 1320,
+   "sha256": "c3b437e7144f3f2daa44bcee9194f7706c49e9cfa8e572ecab489619895ffde0",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "13f31b8 2026-10-10T17:39:03+00:00",
+   "last_commit": "13f31b8 2026-10-10T17:39:03+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p19_routes_conf.jsonl",
+   "rows": 22080,
+   "sha256": "7e15dae5ef2b66a6764e426e556fa11b024e358d543fb366a458088f3ba751a1",
+   "category": "study",
+   "first_commit": "fbbd800 2026-10-10T21:59:24+00:00",
+   "last_commit": "fbbd800 2026-10-10T21:59:24+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p19_routes_pilot.jsonl",
+   "rows": 2280,
+   "sha256": "fb85eb549e94db4de249fa7b1ddd6fc9a8b7991106101f8878eb0d55c4444b2f",
+   "category": "pilot",
+   "first_commit": "13f31b8 2026-10-10T17:39:03+00:00",
+   "last_commit": "13f31b8 2026-10-10T17:39:03+00:00"
+  },
+  {
    "path": "results/internvl3.5-8b/p1_labelled.jsonl",
    "rows": 35520,
    "sha256": "20e11043965077b146d3c2ff75a69237853c494bdb0a85edc099753b1b609e4c",
    "category": "study",
    "first_commit": "7249e1b 2026-10-03T09:29:20+00:00",
    "last_commit": "7249e1b 2026-10-03T09:29:20+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p20a_conf.jsonl",
+   "rows": 10800,
+   "sha256": "2b7566c711f57e98779fb619fd88b7c33487b260329cc96bedc795453c6d37f4",
+   "category": "study",
+   "first_commit": "5f2a34c 2026-10-11T08:00:33+00:00",
+   "last_commit": "5f2a34c 2026-10-11T08:00:33+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p20a_dev.jsonl",
+   "rows": 3600,
+   "sha256": "3c0e6cec56da6506702cba7b81c13c6e573a3a02b5d2e4b6d52199937eac1bca",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "67c3098 2026-10-10T22:30:43+00:00",
+   "last_commit": "67c3098 2026-10-10T22:30:43+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p20b_dev.jsonl",
+   "rows": 1200,
+   "sha256": "8b44a6f12dd7676392624372f5b36e5f2a85a5bb6da6692098d7828427f3215c",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "67c3098 2026-10-10T22:30:43+00:00",
+   "last_commit": "67c3098 2026-10-10T22:30:43+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p20b_dev2.jsonl",
+   "rows": 240,
+   "sha256": "33b3cb89f2c4c8061616902cbcd1ab40279dcc0b4dbd28b079f3a9279b07b188",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "727c082 2026-10-10T23:51:23+00:00",
+   "last_commit": "727c082 2026-10-10T23:51:23+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p21_conf.jsonl",
+   "rows": 5880,
+   "sha256": "457443e818842d6277c75adc8fd47a0e14b945667e9a5c02323c4a64ade65f70",
+   "category": "study",
+   "first_commit": "5f2a34c 2026-10-11T08:00:33+00:00",
+   "last_commit": "5f2a34c 2026-10-11T08:00:33+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p21_dev.jsonl",
+   "rows": 1470,
+   "sha256": "9410fe40c4c3ce51e0b6854bd98f50e0aa6c9f34b48456ee18c2fb0c05235625",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "bd3e08e 2026-10-10T23:39:54+00:00",
+   "last_commit": "bd3e08e 2026-10-10T23:39:54+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p22_conf.jsonl",
+   "rows": 40320,
+   "sha256": "38a5148536f3f1f4f3d026ca2277a7b0eda326eb756725822729a7f4dfa2c47a",
+   "category": "study",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p22_dev.jsonl",
+   "rows": 5040,
+   "sha256": "b1976868dc3ee4efe4097ae8d2777b0a4ce7a57bdf4aa6ae4287916c2cecbec9",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p23_behaviour_conf.jsonl",
+   "rows": 13272,
+   "sha256": "7ef46482ab45900222ccd2b6e7e2fa490bcbd74885ff1dedfbe4020bf833cfc3",
+   "category": "study",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p23_behaviour_dev.jsonl",
+   "rows": 2016,
+   "sha256": "2ef207aca852f63f3520bc090157e9dc755c7dc5411ddb5f89e5b8c7cba32d35",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p23_routes_conf.jsonl",
+   "rows": 19592,
+   "sha256": "80d494a423fe1f983b0726d6cbf2241a5cb6e465bac6118b49e8ba3fe3fc22e7",
+   "category": "study",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p23_routes_dev.jsonl",
+   "rows": 2976,
+   "sha256": "ff80c5d1abf22ac99d95c000cf6394131fef2be857c43b66a7d3da681e3a10b7",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p23g_behaviour_conf.jsonl",
+   "rows": 3840,
+   "sha256": "ea0dba1aa00a34df4ca7039f084de1242093fdc4889abb3833ec54dd22e0e1fb",
+   "category": "study",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p23g_behaviour_dev.jsonl",
+   "rows": 960,
+   "sha256": "e4e0daf33d918b93e596f329336adefc36f1c2c2fac75ffa57f6bb5dcf4a7bf2",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p23g_routes_conf.jsonl",
+   "rows": 12800,
+   "sha256": "d72ad2245270648a10bbdd8ea26c4cbc9a0badf10b497fe2b19f8230ae362d7d",
+   "category": "study",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p23g_routes_dev.jsonl",
+   "rows": 3200,
+   "sha256": "d2b0aad04f81d3b9c297c7fa61bc15f101be0d43cfc20f97eb7b7b2cd407b5e6",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p24_conf.jsonl",
+   "rows": 18000,
+   "sha256": "eabb092e4001bf034e2e8ef517808e2e99e1cb9a94328e11abce1a2cb274efac",
+   "category": "study",
+   "first_commit": "b774c38 2026-10-11T22:26:23+00:00",
+   "last_commit": "b774c38 2026-10-11T22:26:23+00:00"
+  },
+  {
+   "path": "results/internvl3.5-8b/p24_dev.jsonl",
+   "rows": 3000,
+   "sha256": "0a3d137e01f844cf8ac6d678785ab0a0f13d369ba11dc13ca4aa7949e801b2c7",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
   },
   {
    "path": "results/internvl3.5-8b/p3_hidden_meta.jsonl",
@@ -1117,7 +1467,7 @@
    "path": "results/ministral3-14b/p17_gate_prefix1.jsonl",
    "rows": 1800,
    "sha256": "1a25eeb0b6770746d29ce7d9c0bc4bb41eadb0136c0a5953efe3b308610b6731",
-   "category": "study",
+   "category": "development (gates, engineering and design checks; never used for claims)",
    "first_commit": "3686157 2026-10-08T10:02:27+00:00",
    "last_commit": "3686157 2026-10-08T10:02:27+00:00"
   },
@@ -1125,9 +1475,25 @@
    "path": "results/ministral3-14b/p17_gate_prefix2.jsonl",
    "rows": 1800,
    "sha256": "333b60c7c35558410fbcda25d9a94f1c7a3db3a42aeebc5495c7f0870436de49",
-   "category": "study",
+   "category": "development (gates, engineering and design checks; never used for claims)",
    "first_commit": "3686157 2026-10-08T10:02:27+00:00",
    "last_commit": "3686157 2026-10-08T10:02:27+00:00"
+  },
+  {
+   "path": "results/molmo2-o-7b/p17_gate_prefix1.jsonl",
+   "rows": 1800,
+   "sha256": "6d69e4585141987087fa5cb617e01741a45460e50b3150bedc019cdfb7e2846b",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "ab93674 2026-10-10T20:11:43+00:00",
+   "last_commit": "ab93674 2026-10-10T20:11:43+00:00"
+  },
+  {
+   "path": "results/molmo2-o-7b/p17_gate_prefix2.jsonl",
+   "rows": 1800,
+   "sha256": "a99c50305b1fb522a6e439f0c5fad599fe566e11f52fbfb483b2047b29533a37",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "ab93674 2026-10-10T20:11:43+00:00",
+   "last_commit": "ab93674 2026-10-10T20:11:43+00:00"
   },
   {
    "path": "results/qwen2.5-7b-instruct/esc_pilot.jsonl",
@@ -1338,12 +1704,140 @@
    "last_commit": "9b94ee3 2026-10-08T12:17:58+00:00"
   },
   {
+   "path": "results/qwen2.5-vl-32b-4bit/p19_gate.jsonl",
+   "rows": 1320,
+   "sha256": "4d9ee5a58583138b9b9d688d1ea341471c2e2b0a2123fa0a0685f49f04d63e81",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "13f31b8 2026-10-10T17:39:03+00:00",
+   "last_commit": "13f31b8 2026-10-10T17:39:03+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p19_routes_conf.jsonl",
+   "rows": 22080,
+   "sha256": "514b10b33069fea04858e83bc9af7841b07f293623f21216cd7aa2a6d6820ecd",
+   "category": "study",
+   "first_commit": "fbbd800 2026-10-10T21:59:24+00:00",
+   "last_commit": "fbbd800 2026-10-10T21:59:24+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p19_routes_pilot.jsonl",
+   "rows": 2280,
+   "sha256": "00e8d1fc62ea338d48a45e313e9ee5e7fd5ca48a8a323d9dde64737d11f74c74",
+   "category": "pilot",
+   "first_commit": "13f31b8 2026-10-10T17:39:03+00:00",
+   "last_commit": "13f31b8 2026-10-10T17:39:03+00:00"
+  },
+  {
    "path": "results/qwen2.5-vl-32b-4bit/p1_labelled.jsonl",
    "rows": 35520,
    "sha256": "c1305f4dc55820665e1fdf8206d36ed5a5141758ba1aa0deb2a7433c85319ed6",
    "category": "study",
    "first_commit": "eadf6e2 2026-10-03T08:56:54+00:00",
    "last_commit": "eadf6e2 2026-10-03T08:56:54+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p20a_conf.jsonl",
+   "rows": 10800,
+   "sha256": "1ed4dd2bd142eb5dcb04aa06d16cc986144ebbb279d81154baf81d634f92d1ed",
+   "category": "study",
+   "first_commit": "5f2a34c 2026-10-11T08:00:33+00:00",
+   "last_commit": "5f2a34c 2026-10-11T08:00:33+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p21_conf.jsonl",
+   "rows": 5880,
+   "sha256": "fa862fe8f13e8e50cdf0db6ec9326a8c3ea8ed416002c0d82eb7a413301c3d73",
+   "category": "study",
+   "first_commit": "5f2a34c 2026-10-11T08:00:33+00:00",
+   "last_commit": "5f2a34c 2026-10-11T08:00:33+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p21_dev.jsonl",
+   "rows": 1470,
+   "sha256": "49070adb50bb75e2bb20a9a0e2d0c4e437f4ccf783c33047490490ca103af137",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "bd3e08e 2026-10-10T23:39:54+00:00",
+   "last_commit": "bd3e08e 2026-10-10T23:39:54+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p22_dev.jsonl",
+   "rows": 5040,
+   "sha256": "9c63c60593f9a8a1547770f0ab477091fd970ede0b0e5b968228c640be8f2d35",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "fd8516c 2026-10-11T20:23:09+00:00",
+   "last_commit": "fd8516c 2026-10-11T20:23:09+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p23_behaviour_conf.jsonl",
+   "rows": 13272,
+   "sha256": "6241e0a728f302be997ab2fa7e5213768b9e552955f87bbb3031b4130f51803e",
+   "category": "study",
+   "first_commit": "a810256 2026-10-12T07:16:40+00:00",
+   "last_commit": "a810256 2026-10-12T07:16:40+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p23_behaviour_dev.jsonl",
+   "rows": 2016,
+   "sha256": "90c2f2351c82343468dd16cdc6e61815b3be6ce37b8b598bca320ebd2fcc7331",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "fd8516c 2026-10-11T20:23:09+00:00",
+   "last_commit": "fd8516c 2026-10-11T20:23:09+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p23_routes_conf.jsonl",
+   "rows": 19592,
+   "sha256": "008ffebcd8393871f6e92451d47058ccab714960b4864fc28fe79a39ba47a85d",
+   "category": "study",
+   "first_commit": "a810256 2026-10-12T07:16:40+00:00",
+   "last_commit": "a810256 2026-10-12T07:16:40+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p23_routes_dev.jsonl",
+   "rows": 2976,
+   "sha256": "d2d212c710dd348e40f2f1e82f60a10e9a897260c13e18b31e962920ec216407",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "fd8516c 2026-10-11T20:23:09+00:00",
+   "last_commit": "fd8516c 2026-10-11T20:23:09+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p23g_behaviour_conf.jsonl",
+   "rows": 3840,
+   "sha256": "5aab7e8d715a33b1f46a0ddbe4aef3ae4c2d9a0110f1e8369a75dde4e1fa3de4",
+   "category": "study",
+   "first_commit": "a810256 2026-10-12T07:16:40+00:00",
+   "last_commit": "a810256 2026-10-12T07:16:40+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p23g_behaviour_dev.jsonl",
+   "rows": 960,
+   "sha256": "8f7a789357a98cbe93b5773e13e834807a23c0051bb1cdff1a11d7a08140d5f7",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "fd8516c 2026-10-11T20:23:09+00:00",
+   "last_commit": "fd8516c 2026-10-11T20:23:09+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p23g_routes_conf.jsonl",
+   "rows": 12800,
+   "sha256": "464b93be7a657d3594adc85e451ad772d5c23a906f565a0bcd4a55ea0db56d99",
+   "category": "study",
+   "first_commit": "a810256 2026-10-12T07:16:40+00:00",
+   "last_commit": "a810256 2026-10-12T07:16:40+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p23g_routes_dev.jsonl",
+   "rows": 3200,
+   "sha256": "53e666fff6d2d6d8a2863d15553c2c3dd5d00c1d194df2ff73bd57c6a1f6fa95",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "fd8516c 2026-10-11T20:23:09+00:00",
+   "last_commit": "fd8516c 2026-10-11T20:23:09+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-32b-4bit/p24_dev.jsonl",
+   "rows": 3000,
+   "sha256": "3f7505bd22e7bdb20dac29a96f8e755f5fce4fb440d644d9a4b0682508faead3",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "c94baf1 2026-10-12T11:33:04+00:00",
+   "last_commit": "c94baf1 2026-10-12T11:33:04+00:00"
   },
   {
    "path": "results/qwen2.5-vl-32b-4bit/p3_hidden_meta.jsonl",
@@ -1778,12 +2272,156 @@
    "last_commit": "9b94ee3 2026-10-08T12:17:58+00:00"
   },
   {
+   "path": "results/qwen2.5-vl-7b/p19_gate.jsonl",
+   "rows": 1320,
+   "sha256": "60b34ff128a3afce41c4e6420c78c9291e4352caef11f8cf36f6d01a15302719",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "13f31b8 2026-10-10T17:39:03+00:00",
+   "last_commit": "13f31b8 2026-10-10T17:39:03+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p19_routes_conf.jsonl",
+   "rows": 22080,
+   "sha256": "49b0affb4b22d475c9502ae96b01f71c4a66810606b1819a131070b4ccb33849",
+   "category": "study",
+   "first_commit": "fbbd800 2026-10-10T21:59:24+00:00",
+   "last_commit": "fbbd800 2026-10-10T21:59:24+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p19_routes_pilot.jsonl",
+   "rows": 2280,
+   "sha256": "49e60a438a25912ace9d3284997fbae9b6440ced5a7a7ef39ed8a192394e6151",
+   "category": "pilot",
+   "first_commit": "13f31b8 2026-10-10T17:39:03+00:00",
+   "last_commit": "13f31b8 2026-10-10T17:39:03+00:00"
+  },
+  {
    "path": "results/qwen2.5-vl-7b/p1_labelled.jsonl",
    "rows": 35520,
    "sha256": "35931e3549a91de5acd7f98392ab061f78fbecfc25ab94a42e247e5771ddd508",
    "category": "study",
    "first_commit": "7249e1b 2026-10-03T09:29:20+00:00",
    "last_commit": "7249e1b 2026-10-03T09:29:20+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p20a_conf.jsonl",
+   "rows": 10800,
+   "sha256": "751d336c5c92435775207f47801d448ac68438adf4d2b6a489d05fae1c9413bf",
+   "category": "study",
+   "first_commit": "5f2a34c 2026-10-11T08:00:33+00:00",
+   "last_commit": "5f2a34c 2026-10-11T08:00:33+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p21_conf.jsonl",
+   "rows": 5880,
+   "sha256": "7479b13154f0de00700030200c0a68f15ebce8a8a129f71dad13ef56ed712039",
+   "category": "study",
+   "first_commit": "5f2a34c 2026-10-11T08:00:33+00:00",
+   "last_commit": "5f2a34c 2026-10-11T08:00:33+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p21_dev.jsonl",
+   "rows": 1470,
+   "sha256": "2cf98e010ab5e97d64464deeab953e52c57dd487c4239e7c007f534e94459c98",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "bd3e08e 2026-10-10T23:39:54+00:00",
+   "last_commit": "bd3e08e 2026-10-10T23:39:54+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p22_conf.jsonl",
+   "rows": 40320,
+   "sha256": "4ac0d6371660595272088a0a7f0ebeac92414277cbb7b489b10e71446382355b",
+   "category": "study",
+   "first_commit": "3ef1d0f 2026-10-12T09:31:34+00:00",
+   "last_commit": "3ef1d0f 2026-10-12T09:31:34+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p22_dev.jsonl",
+   "rows": 5040,
+   "sha256": "e1dc739076a2d446e486788e07e82c7a2e655ab2254d6cdb2592b80b0b1c35aa",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p23_behaviour_conf.jsonl",
+   "rows": 13272,
+   "sha256": "ca7e4594b2b6422c8ea9895f566ff31a16d3d9198347c72522d0c3c042965549",
+   "category": "study",
+   "first_commit": "4324889 2026-10-12T00:54:21+00:00",
+   "last_commit": "4324889 2026-10-12T00:54:21+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p23_behaviour_dev.jsonl",
+   "rows": 2016,
+   "sha256": "07cb3b5c9a3a467779696f2f09366c1d876e1717c7a622e6bde8f9af38c9d62e",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p23_routes_conf.jsonl",
+   "rows": 19592,
+   "sha256": "18569cca7cde314781fe877c400e6b203b10dfae5dc8c7a0733a25861577d962",
+   "category": "study",
+   "first_commit": "4324889 2026-10-12T00:54:21+00:00",
+   "last_commit": "4324889 2026-10-12T00:54:21+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p23_routes_dev.jsonl",
+   "rows": 2976,
+   "sha256": "2c8a850be6c1a4da4fd18632bf22c3404f4fdec8859d4d61527f6f987a9679ad",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p23g_behaviour_conf.jsonl",
+   "rows": 3840,
+   "sha256": "b0e0c400d5837f2d049cc8f161b322beba2feb5d43528c53fc21e1a685838406",
+   "category": "study",
+   "first_commit": "3ef1d0f 2026-10-12T09:31:34+00:00",
+   "last_commit": "3ef1d0f 2026-10-12T09:31:34+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p23g_behaviour_dev.jsonl",
+   "rows": 960,
+   "sha256": "e9a73019711dbb5022f53589f7e50299d9cfc3dca9bc6017ae766dca400f5156",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p23g_routes_conf.jsonl",
+   "rows": 12800,
+   "sha256": "cead6e53af13a5b0a713d0eabc5662260b39c9d09be094a1faa282dfaca10a05",
+   "category": "study",
+   "first_commit": "3ef1d0f 2026-10-12T09:31:34+00:00",
+   "last_commit": "3ef1d0f 2026-10-12T09:31:34+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p23g_routes_dev.jsonl",
+   "rows": 3200,
+   "sha256": "18168db10fcaf47f4763b57218a141ce6f87affd3bad8fca00c191e4e88a6345",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "5086bc1 2026-10-11T18:35:39+00:00",
+   "last_commit": "5086bc1 2026-10-11T18:35:39+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p24_conf.jsonl",
+   "rows": 18000,
+   "sha256": "f9c75050d1f40dfd746ec27d7f9a9a95ea800edac3f7883d3774cb02800316de",
+   "category": "study",
+   "first_commit": "c94baf1 2026-10-12T11:33:04+00:00",
+   "last_commit": "c94baf1 2026-10-12T11:33:04+00:00"
+  },
+  {
+   "path": "results/qwen2.5-vl-7b/p24_dev.jsonl",
+   "rows": 3000,
+   "sha256": "5406e5dcb6b07bf99d43c5b938474208ef98f2d7771af06b1bafde1c6aa6319a",
+   "category": "development (gates, engineering and design checks; never used for claims)",
+   "first_commit": "c94baf1 2026-10-12T11:33:04+00:00",
+   "last_commit": "c94baf1 2026-10-12T11:33:04+00:00"
   },
   {
    "path": "results/qwen2.5-vl-7b/p3c_knockout.jsonl",
@@ -2090,10 +2728,238 @@
    "end": "2026-10-03 09:56:19 UTC"
   },
   {
+   "job": "jobs/done/110_p19pilot_0_internvl3.5-8b.sh",
+   "sha256": "dd93710c1530e5663fa207c782307dd8e28784a923d869a2118f9bf668e108cc",
+   "start": "2026-10-10 14:44:30 UTC",
+   "end": "2026-10-10 14:47:57 UTC"
+  },
+  {
+   "job": "jobs/done/111_p19pilot_1_qwen2.5-vl-7b.sh",
+   "sha256": "a6b6c4c09d00d0e8673237677c83f11fd77d9ba2be6eb9035780758c7eec1536",
+   "start": "2026-10-10 14:47:57 UTC",
+   "end": "2026-10-10 14:59:05 UTC"
+  },
+  {
+   "job": "jobs/done/112_p19pilot_2_gemma3-27b-4bit.sh",
+   "sha256": "6e97aa86f40bb91d6b1c606b1791d700575a702cba847868e12555556e7054a4",
+   "start": "2026-10-10 14:59:05 UTC",
+   "end": "2026-10-10 15:13:34 UTC"
+  },
+  {
+   "job": "jobs/done/113_p19pilot_3_qwen2.5-vl-32b-4bit.sh",
+   "sha256": "153d705fe359b07bb1e9d4a102f464a9de5a4d439c398f7cb4177c49f4344abe",
+   "start": "2026-10-10 15:13:34 UTC",
+   "end": "2026-10-10 15:38:14 UTC"
+  },
+  {
+   "job": "jobs/done/120_p19conf_0_internvl3.5-8b.sh",
+   "sha256": "559a0e6a0000023823ad791a92c6de06478bbd8e1ad1fde678efa55e341ca9f4",
+   "start": "2026-10-10 17:39:09 UTC",
+   "end": "2026-10-10 17:57:53 UTC"
+  },
+  {
+   "job": "jobs/done/121_p19conf_1_qwen2.5-vl-7b.sh",
+   "sha256": "f3c5ed95593bbf076abf4d1ad6d56de141557c72f9b54dac54f0c2d688fcd53f",
+   "start": "2026-10-10 17:57:53 UTC",
+   "end": "2026-10-10 18:57:40 UTC"
+  },
+  {
+   "job": "jobs/done/1225_gate_molmo2-o-7b.sh",
+   "sha256": "605a2d2e2687faf56582a46a2cd4beb48097f8d6f84f4c96f4f8d8a13d69ce4b",
+   "start": "2026-10-10 20:08:28 UTC",
+   "end": "2026-10-10 20:10:58 UTC"
+  },
+  {
+   "job": "jobs/done/122_p19conf_2_gemma3-27b-4bit.sh",
+   "sha256": "e70655cba5fdf857b221d4936a0184f8ad4ca18544d32b23ac0462972a28109a",
+   "start": "2026-10-10 18:57:52 UTC",
+   "end": "2026-10-10 20:08:28 UTC"
+  },
+  {
+   "job": "jobs/done/123_p19conf_3_qwen2.5-vl-32b-4bit.sh",
+   "sha256": "10f082d23871c9d8dc32618b81679da4b62451c124fe6d9433e5ed9913a82a96",
+   "start": "2026-10-10 20:10:58 UTC",
+   "end": "2026-10-10 21:58:40 UTC"
+  },
+  {
+   "job": "jobs/done/130_dev_p20_internvl3.5-8b.sh",
+   "sha256": "b1e9d62a5b731322641bf17f5f80f4cc5cd5fe3e4a813e3da8021c6250e130e3",
+   "start": "2026-10-10 21:58:40 UTC",
+   "end": "2026-10-10 22:29:05 UTC"
+  },
+  {
+   "job": "jobs/done/131_dev_p20_gemma3-27b-4bit.sh",
+   "sha256": "d4ff608a729a605bce92b065ed0846a6f47a34b9c8d2aaa72a01370f7995f033",
+   "start": "2026-10-10 22:29:05 UTC",
+   "end": "2026-10-10 23:10:44 UTC"
+  },
+  {
+   "job": "jobs/done/132_dev_p21_internvl3.5-8b.sh",
+   "sha256": "313be6681470744113c642e85f9c9269be9627c173cfad0d53553a5ae846dfc5",
+   "start": "2026-10-10 23:10:44 UTC",
+   "end": "2026-10-10 23:12:37 UTC"
+  },
+  {
+   "job": "jobs/done/133_dev_p21_qwen2.5-vl-7b.sh",
+   "sha256": "736f6f6ec11af65b47db6857b77cad6ebb3bc8618d8c77cfabbf963dba911798",
+   "start": "2026-10-10 23:12:37 UTC",
+   "end": "2026-10-10 23:18:20 UTC"
+  },
+  {
+   "job": "jobs/done/134_dev_p21_gemma3-27b-4bit.sh",
+   "sha256": "4379eeb3bafc8a1e09ffad04fd9197c50eacd93a155365ebaec0fd72598d5895",
+   "start": "2026-10-10 23:18:20 UTC",
+   "end": "2026-10-10 23:24:25 UTC"
+  },
+  {
+   "job": "jobs/done/135_dev_p21_qwen2.5-vl-32b-4bit.sh",
+   "sha256": "43b920caca43cf026e7762be3549c7f60fa0a4b4c44023cb793006edfe29287e",
+   "start": "2026-10-10 23:24:25 UTC",
+   "end": "2026-10-10 23:38:46 UTC"
+  },
+  {
+   "job": "jobs/done/137_dev_p20b_internvl3.5-8b.sh",
+   "sha256": "b1ff7c1f6ffb6b7cb7e8025868a7085f28be37f009ebc239e9868929f0511e05",
+   "start": "2026-10-10 23:38:47 UTC",
+   "end": "2026-10-10 23:50:31 UTC"
+  },
+  {
+   "job": "jobs/done/140_p20a_0_internvl3.5-8b.sh",
+   "sha256": "f42c2de32fcda275ca5234d484bc979ea25bbd54afe9eab3d3433e87b23ec2df",
+   "start": "2026-10-10 23:50:31 UTC",
+   "end": "2026-10-10 23:57:03 UTC"
+  },
+  {
+   "job": "jobs/done/141_p20a_1_qwen2.5-vl-7b.sh",
+   "sha256": "a90c662a69cecabbf7d181b7019af5e568ea8500fa56786f449f0e33c85a5f82",
+   "start": "2026-10-10 23:57:03 UTC",
+   "end": "2026-10-11 00:13:53 UTC"
+  },
+  {
+   "job": "jobs/done/142_p20a_2_gemma3-27b-4bit.sh",
+   "sha256": "c0af694bc42fda2ff61808381230a66a111f7426c8e17a85bff4a3e45731b3b0",
+   "start": "2026-10-11 00:13:53 UTC",
+   "end": "2026-10-11 00:39:59 UTC"
+  },
+  {
+   "job": "jobs/done/143_p20a_3_qwen2.5-vl-32b-4bit.sh",
+   "sha256": "e7394e0e72be8e61ac8669cfbb599eceda1ed8ffbfa2579e424f3463786fe3c6",
+   "start": "2026-10-11 00:39:59 UTC",
+   "end": "2026-10-11 01:17:13 UTC"
+  },
+  {
+   "job": "jobs/done/150_p21_0_internvl3.5-8b.sh",
+   "sha256": "e7f885b5a1e0d91a9220ee9459ebe63b786f02b2218b690f343bcb47b5baff80",
+   "start": "2026-10-11 01:17:13 UTC",
+   "end": "2026-10-11 01:21:13 UTC"
+  },
+  {
+   "job": "jobs/done/151_p21_1_qwen2.5-vl-7b.sh",
+   "sha256": "24e1a130b3a4e8e6b2d45b3a59f8776ae84158857fc070a2e82c9660aa7c0ccc",
+   "start": "2026-10-11 01:21:13 UTC",
+   "end": "2026-10-11 01:40:08 UTC"
+  },
+  {
+   "job": "jobs/done/152_p21_2_gemma3-27b-4bit.sh",
+   "sha256": "650f40a68b662b273f1092b8eeb75c17d305daef2f37af58b8349d8a88ea95fe",
+   "start": "2026-10-11 01:40:08 UTC",
+   "end": "2026-10-11 01:54:04 UTC"
+  },
+  {
+   "job": "jobs/done/153_p21_3_qwen2.5-vl-32b-4bit.sh",
+   "sha256": "ea512b52dbc1e06eddb915d8bbc9c0154518ce3f0745fca415ecd6e312436c38",
+   "start": "2026-10-11 01:54:04 UTC",
+   "end": "2026-10-11 02:28:06 UTC"
+  },
+  {
    "job": "jobs/done/15_g27_p1.sh",
    "sha256": "8ee9967cefef4c3250b387c9721af18889ec23297a1d1500975866f05d0d4b26",
    "start": "2026-10-03 09:56:19 UTC",
    "end": "2026-10-03 10:54:39 UTC"
+  },
+  {
+   "job": "jobs/done/161_dev_p22p23_gemma3-27b-4bit.sh",
+   "sha256": "a0a5c215588909bb05d69ce1266bb7e70c0892a4f2399a79fed14d62f76ac5c7",
+   "start": "2026-10-11 09:26:29 UTC",
+   "end": "2026-10-11 10:04:12 UTC"
+  },
+  {
+   "job": "jobs/done/162_dev_p22p23_qwen2.5-vl-7b.sh",
+   "sha256": "791faade19cc421c5db6146cfc75c7b54a857e0641e957bdd0b7f45734acb57b",
+   "start": "2026-10-11 10:04:12 UTC",
+   "end": "2026-10-11 10:43:41 UTC"
+  },
+  {
+   "job": "jobs/done/170_devG_p23g_internvl3.5-8b.sh",
+   "sha256": "883c89fae9c55bb1410ca3a40fca407b0886dfedb0370bc7a7672ab8c40fa05c",
+   "start": "2026-10-11 10:43:41 UTC",
+   "end": "2026-10-11 10:54:35 UTC"
+  },
+  {
+   "job": "jobs/done/171_devG_p23g_gemma3-27b-4bit.sh",
+   "sha256": "8e81bfd4dacc58d06cd01e33a1a6102b64d098405c7ffa34a1eb8f49211df00b",
+   "start": "2026-10-11 10:54:35 UTC",
+   "end": "2026-10-11 11:12:20 UTC"
+  },
+  {
+   "job": "jobs/done/172_devG_p23g_qwen2.5-vl-7b.sh",
+   "sha256": "f0022f714185a99c1429192ad3da4b0d74713a6a71cd666db3683e81a246077f",
+   "start": "2026-10-11 11:12:20 UTC",
+   "end": "2026-10-11 11:26:21 UTC"
+  },
+  {
+   "job": "jobs/done/175_conf_p22p23_internvl3.5-8b.sh",
+   "sha256": "6e9c067579d611c10b676bbb6ae379d632e2eb37f880e0795b78a6e0cf03b267",
+   "start": "2026-10-11 11:26:21 UTC",
+   "end": "2026-10-11 12:50:28 UTC"
+  },
+  {
+   "job": "jobs/done/176_conf_p22p23_gemma3-27b-4bit.sh",
+   "sha256": "0670559487ff6df1276a1f787334a7157ee45f3b30895355a187d71a7e777f23",
+   "start": "2026-10-11 12:50:28 UTC",
+   "end": "2026-10-11 18:14:11 UTC"
+  },
+  {
+   "job": "jobs/done/176z_dev_p24.sh",
+   "sha256": "d9607481790e5533ea36778b00e5ee977f830c55274b403c0a3bfcdd926e98a7",
+   "start": "2026-10-11 18:14:11 UTC",
+   "end": "2026-10-11 18:34:40 UTC"
+  },
+  {
+   "job": "jobs/done/177_devG_p23g_qwen2.5-vl-32b-4bit.sh",
+   "sha256": "c31c11b014275445c1e4eb4b16c97e033709ee407778b49abffacba22c7a63f0",
+   "start": "2026-10-11 18:34:40 UTC",
+   "end": "2026-10-11 19:05:07 UTC"
+  },
+  {
+   "job": "jobs/done/178_dev_p22p23_qwen2.5-vl-32b-4bit.sh",
+   "sha256": "a9a50040d11c2d317e86ee8b133c5db7b587917083ffa94b64d3605170bf2442",
+   "start": "2026-10-11 19:05:07 UTC",
+   "end": "2026-10-11 20:20:11 UTC"
+  },
+  {
+   "job": "jobs/done/179_conf_p24_primary.sh",
+   "sha256": "2972a30a3ded461e018bdb4e9ca15997233c9dd308dc833bd79d6e9f4643f932",
+   "start": "2026-10-11 20:20:11 UTC",
+   "end": "2026-10-11 22:11:20 UTC"
+  },
+  {
+   "job": "jobs/done/183_conf_p22p23_qwen2.5-vl-32b-4bit.sh",
+   "sha256": "de1bf5c1c21983ad81beae11625135e1332eeb1ab0e28985497664733f298d09",
+   "start": "2026-10-12 00:50:29 UTC",
+   "end": "2026-10-12 06:43:37 UTC"
+  },
+  {
+   "job": "jobs/done/184_conf_7b_rest.sh",
+   "sha256": "324f53e5f57cd4faaf6a28b451d978642b65578da9512da84af820fb3cac8949",
+   "start": "2026-10-12 06:43:37 UTC",
+   "end": "2026-10-12 09:29:40 UTC"
+  },
+  {
+   "job": "jobs/done/186_p24_secondary.sh",
+   "sha256": "7ffd2c18de3ef95eb7b6ecf29f25b0f370fb7a1747c1990cf0e15fa8c5ac5a94",
+   "start": "2026-10-12 09:29:40 UTC",
+   "end": "2026-10-12 10:58:50 UTC"
   },
   {
    "job": "jobs/done/31_p3_dump.sh",
@@ -2297,15 +3163,35 @@
    "sha256": "c643a33f5fdd323cdd26b318b07c475c65b6f739a16ffb33d0ca2d5ceccbbb1b",
    "start": "2026-10-04 23:20:47 UTC",
    "end": "2026-10-04 23:27:28 UTC"
+  },
+  {
+   "job": "jobs/failed/1215_gate_molmo2-o-7b.sh",
+   "sha256": "605a2d2e2687faf56582a46a2cd4beb48097f8d6f84f4c96f4f8d8a13d69ce4b",
+   "start": "2026-10-10 18:57:40 UTC",
+   "end": "2026-10-10 18:57:52 UTC"
+  },
+  {
+   "job": "jobs/failed/160_dev_p22p23_internvl3.5-8b.sh",
+   "sha256": "c07b4df174d7cb66d0cdb138f527ed0dea0e823c657a9b80db10067ff76135de",
+   "start": "2026-10-11 09:22:28 UTC",
+   "end": "2026-10-11 09:26:29 UTC"
+  },
+  {
+   "job": "jobs/failed/182_conf_p22p23_qwen2.5-vl-7b.sh",
+   "sha256": "5b6a745fc54e2e3405b7f402d4ccd883cf0f347a6acd0f1aa3c4ce4085dd5776",
+   "start": "2026-10-11 22:11:20 UTC",
+   "end": "2026-10-12 00:50:29 UTC"
   }
  ],
  "totals": {
-  "result_files": 233,
-  "rows": 2182737,
+  "result_files": 310,
+  "rows": 2812281,
   "rows_by_category": {
-   "pilot": 277231,
+   "development (gates, engineering and design checks; never used for claims)": 99608,
+   "excluded model (failed the competence gate; exploratory at most)": 22120,
+   "pilot": 286351,
    "smoke": 1114,
-   "study": 1870440,
+   "study": 2369136,
    "unused (P14 prefill accident; see the registration log)": 33952
   }
  }
