@@ -137,8 +137,15 @@ if "routes" in modes:
                 tb = tv["c"] if ov == "swap" else tv["b"]
                 if r["tag_b"] != (r["pred"] == tb):
                     err(f"{r['id']}: tag_b")
-                if r["stype"] == "self" and not (r["same_as_none"] and r["max_abs_score_diff"] <= 1e-3):
-                    err(f"{r['id']}: identity patch not exact")
+                if r["stype"] == "self":
+                    # recomputed from the stored rows: same in-book prediction and the same scores as the unpatched
+                    # run. (The generator's same_as_none flag compared the row's in-book prediction with the
+                    # scorer's argmax over all scored letters, off-book "x:" letters included, so it is False
+                    # whenever an off-book letter scores highest; fixed 12 Oct, see docs/PREREG.md, note 34d.)
+                    n_ = next(x for x in rr if x["id"] == f"{key}|{ov}|none|None")
+                    diff = max(abs(r["scores"][k] - n_["scores"][k]) for k in n_["scores"])
+                    if r["pred"] != n_["pred"] or set(r["scores"]) != set(n_["scores"]) or diff > 1e-3:
+                        err(f"{r['id']}: identity patch not exact")
         for st, seq in (("s2cs", "S2cs"), ("s2sc", "S2sc"), ("s0", "S0"), ("sf", "W"), ("x1u", "X1u")):
             S = g["S"]
             tgt, f, _ = derive(g["src"][st]["prompt"], S, "orig")

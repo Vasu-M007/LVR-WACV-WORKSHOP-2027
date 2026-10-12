@@ -1230,6 +1230,20 @@ confirmation job (`183_conf_p22p23_qwen2.5-vl-32b-4bit.sh`, P22 steps removed) a
 (`186_p24_secondary.sh`, which runs the 32B's own P24 development gate as registered in amendment 35) are released to
 the queue after this addendum is pushed.
 
+**Note 34d (Mon 12 Oct 2026, 06:24 IST; integrity note, no rule changed): a validator false alarm stopped the 7B's job.**
+The 7B's arm C confirmation rows were complete (13,272 behaviour, 18,960 route rows) when `analysis/p23_validate.py`
+reported 6 errors, all "identity patch not exact" in 2 of 632 groups (shape questions; layers 0 and 22), and the job
+stopped before arm G and P22. In each case the self-patched row has exactly the unpatched scores (largest difference
+0.0) and the same prediction. The generator's `same_as_none` flag compared the row's prediction (argmax over the
+item's listed options) with the scorer's argmax over every scored letter, which includes off-book code letters
+recorded for the letter-route measure ("x:" keys); where an off-book letter scores highest (here the 7B's "S"), the flag
+is False although nothing differs. The validator now recomputes identity from the stored rows (same prediction, same
+scored options, scores within 1e-3 of the unpatched row) instead of trusting the flag; with it, the 7B, InternVL and
+Gemma confirmation files and the 32B development file have 0 errors. The generator is unchanged (it is running for the
+32B and produced every registered file); its flag is used by no registered analysis, only by the arm C development gate, which passed in every model (the same
+flag issue was found and handled in P19's analysis on 10 Oct; P23's generator reused P19's flag). The 7B's remaining steps (arm G, P22)
+run as job 184 after the 32B's P23 job; its arm C rows are kept and were not analysed before this note.
+
 ## Amendment 35 (Mon 12 Oct 2026, 00:06 IST, committed and pushed before any of its confirmatory data): do over-updates belong to single-feature questions? (P24)
 **Why.** P15 (amendment 27) found the over-update with single-feature questions after one-feature exchanges: asked about
 the feature that did not move, all four models often answer with the partner's value. P22 (amendment 33) found, for

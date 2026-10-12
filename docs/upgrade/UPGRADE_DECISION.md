@@ -274,3 +274,10 @@ Multiplicity is declared in the registration.
   supplement. The verifier now recomputes every P22 number in the text from the raw rows (plus intervals and verdicts
   from the registered JSON) and every P23 scene number (behaviour rates from raw rows; route estimates from the JSON);
   no other discrepancy. Supplement P22 table regenerated with Gemma. 1475/1475.
+- 06:24 IST (12 Oct): **job 182 (7B) stopped** at the arm C validator: 6 "identity not exact" rows, all where the
+  7B's top-scoring letter is off-book ("x:S"); scores identical (diff 0.0) and predictions equal. Cause: the generator's
+  same_as_none flag (reused from P19, where the same issue had been handled in the analysis on 10 Oct) compares the
+  in-book prediction with the scorer's argmax over all letters. Validator now recomputes identity from the rows; all
+  arm C files 0 errors. Note 34d in PREREG. The 32B job (183, same generator) would have stopped the same way at its
+  validator, so the fix had to land before 183 reached validation. The 7B's rest (arm G, P22) is job 184, after 183;
+  arm C rows kept, not analysed yet.
