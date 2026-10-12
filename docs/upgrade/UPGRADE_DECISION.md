@@ -306,3 +306,7 @@ Multiplicity is declared in the registration.
   0.457–0.570, as in P22) and images → no confirmation (amendment 35 rule, applied by the job). Paper: the P24 paragraph
   now says the format changes the spill in a model-dependent direction (reduces in InternVL and Gemma, raises in the
   7B); intro (iv) and the discussion sentence updated accordingly.
+- 17:11 IST (12 Oct): **freeze state.** Final refresh of all outputs (four models): verifier 1595/1595, 0 pending
+  markers; Table 3 overfull (3.5 pt, the 7B's P24 cell) fixed with 5 pt column padding; caption explains n.c. Manifest
+  regenerated (8f38114). Package rebuilt and tested unpacked in isolation: 610 files, 124 MB, verifier 1587/1587 inside
+  (8 checks skipped: local arrays, local logs). Reassessment completed with HEAD and hashes.

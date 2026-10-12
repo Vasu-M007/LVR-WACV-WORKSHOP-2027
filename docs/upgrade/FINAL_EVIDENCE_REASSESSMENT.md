@@ -1,11 +1,13 @@
-# Final evidence reassessment (12 Oct 2026; all registered runs complete; HEAD and hashes at freeze)
+# Final evidence reassessment (12 Oct 2026; all registered runs complete)
 
 Format follows `docs/RESEARCH_UPGRADE_SCORECARD_2026_10_11.md`. Ratings are judgements, not measurements. They were
 written from the evidence first and only then compared with the requested 8.5.
 
 ## 1. State reviewed and scope
 
-HEAD: (fill at freeze). Artifact hashes: `results/MANIFEST.json` (fill at freeze).
+HEAD reviewed: `8f38114` (12 Oct 2026). `results/MANIFEST.json` sha256 `d844255ee34841c6…` (310 result files, 2,812,281 rows);
+anonymous package `package/lvr_repro.tar.gz` sha256 `d4cb5e7a6238c8a6…` (610 files, 124 MB; verifier 1587/1587 inside it,
+8 checks skipped that need local arrays or logs). Repository verifier 1595/1595, 0 pending markers.
 
 Scope in two sentences. In silent forced-choice state tracking, four VLMs answer by re-addressing the original entries
 (a stale answer is the default address; an over-update is the partner's address), and registered tests show that the

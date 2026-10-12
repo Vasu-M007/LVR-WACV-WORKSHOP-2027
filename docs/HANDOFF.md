@@ -1,27 +1,18 @@
 # Session handoff — LVR @ WACV 2027 paper
 
-**12 Oct 2026, 04:15 IST (research upgrade, in progress; read this block first).** Plan: the 11 Oct research upgrade
-plan (`docs/*RESEARCH_UPGRADE_PLAN_2026_10_11.md`, with its experiment specs, scorecard and the 11 Oct review). Running log:
-`docs/upgrade/UPGRADE_DECISION.md`; review disposition `docs/upgrade/REVIEW_DISPOSITION.md`.
-- Registered: amendment 33 (**P22**, joint answers; grids 2400–2559), 34 (**P23**, what a transplanted question state
-  carries: CLEVR pairs `data/clevr/p23_pairs.json` + tagged grids 2600–2759), addenda 34a (7B gates), 34b (H34i–k,
-  prospective tests found in InternVL's arm C data), 34c (32B gates: P23 pass, **P22 fail → 32B P22 descriptive, its
-  P22 confirmation dropped**), 35 (**P24**, over-updates under two-field answers; grids 2760–2879). Next free grids 2900+.
-- Complete (confirmation, registered outputs regenerated): InternVL and Gemma for P22, P23 and P24. P24: two-field
-  answers reduce the over-update in text (InternVL 0.44 → 0.24, Gemma 0.14 → 0.04; FIELD REMOVES by rule, a
-  reduction), not with images (Gemma no difference).
-- Running: job 182 (7B P22+P23 confirmation, started 03:41 IST, ~6 h); queued 183 (32B P23 only), 186 (P24 for the 7B
-  and 32B; each runs its own development gate first). Expected all done Monday evening IST.
-- Paper: `paper/main.tex` (single file; restructured) and `paper/supplementary.tex` (+ `supp_p22_p23_methods.tex`,
-  `supp_p23_results.tex`, `supp_p24.tex`). Red \TBD marks the 7B/32B numbers still pending; `paper/verify_paper.py`
-  prints how many remain (17 at 04:10) and must reach 0. Verifier 1393/1393.
-- When each job ends: validators run inside the job; then `analysis/p22_analysis.py p22_conf`, `p23_analysis.py conf`,
-  `p23_addendum.py conf`, `p24_analysis.py p24_conf` (all models), `figures/make_figures_upgrade.py joint where`
-  (copy `figures/fig_*.pdf` to `paper/figs/`), `figures/make_teaser_c.py`, `figures/make_table_s_p22_p23.py`,
-  `figures/make_table_p15.py` (copy to `paper/` with typeset minus signs), fill \TBD, verifier.
-- Then: manifest, package test (`tools/make_package.py`), `paper/check_submission.py`, co-author briefing,
-  `docs/upgrade/FINAL_EVIDENCE_REASSESSMENT.md`.
-- Runner: tmux `runner` (jobs/STOP present → exits when the queue empties).
+**12 Oct 2026, evening IST (research upgrade complete; read this block first).** Plan: the 11 Oct research upgrade
+(`docs/*RESEARCH_UPGRADE_PLAN_2026_10_11.md`). Log: `docs/upgrade/UPGRADE_DECISION.md`; verdict:
+`docs/upgrade/FINAL_EVIDENCE_REASSESSMENT.md` (overall 8.0; 8.5 not yet justified, mainly the Qwen-lineage objection).
+- All registered runs done; runner stopped (`jobs/STOP` present). Registered: amendments 33 (P22), 34 (P23), 35 (P24);
+  addenda 34a (7B gates), 34b (H34i–k), 34c (32B gates: P22 fail → descriptive), note 34d (validator false alarm).
+- Results: P23 position (not name) in InternVL, 7B, 32B; Gemma carries the value; no transfer across CLEVR layouts.
+  P22 joint-code cost in InternVL, Gemma, 7B. P24: two-field answers reduce over-updates in InternVL and Gemma (text),
+  raise them in the 7B; 32B failed its gates (P22, P24). Role pointer: InternVL, confirmed prospectively in the 7B.
+- Paper final apart from the paper ID: verifier 1595/1595, 0 \TBD markers; `paper/check_submission.py` fails only the
+  paper-ID check (author-supplied, `paper/paperid.tex`). Body ends on page 8.
+- Regenerate everything after any change to results: `tools/refresh_upgrade_outputs.sh <models...>` (refuses a model
+  with a running job). Manifest: `tools/make_manifest.py`. Package: `tools/make_package.py` (tested unpacked in isolation).
+- Open: co-author briefing (offered, not requested yet); paper ID; final read by the authors.
 
 ## Earlier state (8–10 Oct)
 
