@@ -1010,7 +1010,7 @@ try:
               if f.endswith(".jsonl")]
 except (subprocess.CalledProcessError, FileNotFoundError):   # reproducibility package: no git, only committed files
     _files = sorted(__import__("glob").glob("results/**/*.jsonl", recursive=True))
-check("committed result rows (millions)", "2.65", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
+check("committed result rows (millions)", "2.73", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
 
 # --------------------------------------------------------------------------------------------- P17 split sources
 # Recomputed from the raw rows (results/<model>/p17_conf*.jsonl), independently of analysis/p17_analysis.py.
@@ -1421,7 +1421,7 @@ _READ.clear()
 _P23M = [m for m in M4 if MOD[m] in P23J and "B_split_follow" in P23J[MOD[m]]]
 _sf = [P23J[MOD[m]]["B_split_follow"][f][0] for m in _P23M for f in ("color", "shape")]
 _READ.add("summary"); check("P23 split following min (models with data)", "+0.53", min(_sf))
-_READ.add("summary"); check("P23 split following max (models with data)", "+0.94", max(_sf))
+_READ.add("summary"); check("P23 split following max (models with data)", "+0.95", max(_sf))
 for m, key, sub, t in (("IVL", "C_profile_none", "correct", "0.91"), ("IVL", "C_profile_sf", "correct", "0.17"),
                        ("GEM", "C_profile_none", "correct", "0.90"), ("GEM", "C_profile_sf", "correct", "0.11"),
                        ("GEM", "C_profile_sf", "content", "0.43"), ("IVL", "C_profile_sf", "content", "0.17")):
@@ -1439,8 +1439,8 @@ for m, key, t in (("GEM", "H34j_SK", "+0.09"), ("GEM", "H34j_SK", "+0.085"), ("I
     _READ.add("summary"); check(f"P23 addendum {m} {key} ({t})", t, P23A[MOD[m]][key][0])
 _READ.add("summary"); check("P23 Gemma H34i lower", "-0.04", P23A[MOD["GEM"]]["H34i_IR_C_s0"][1])
 _READ.add("summary"); check("P23 Gemma H34i upper", "+0.20", P23A[MOD["GEM"]]["H34i_IR_C_s0"][2])
-for s_ in ["(InternVL 0.91 $\\to$ 0.17,\nGemma 0.90 $\\to$ 0.11)", "(Gemma 0.43 of them, InternVL 0.17)", "($+0.20$, $+0.07$ over other objects)",
-           "(prospective in Gemma, $+0.09$)", "(tag-following $-0.21$, $-0.16$)", "pass ($+0.08$, $+0.13$)", "fresh P23 scenes: $+0.53$ to $+0.94$"]:
+for s_ in ["(InternVL 0.91 $\\to$ 0.17,\nGemma 0.90 $\\to$ 0.11; the 32B 0.94 $\\to$ 0.16)", "(Gemma 0.43 of them, InternVL and the\n32B 0.17, 0.18)",
+           "(prospective in Gemma and the 32B, $+0.09$, $+0.10$)", "(tag-following $-0.21$, $-0.16$, $-0.25$)", "pass ($+0.08$, $+0.13$, $+0.14$)", "fresh P23 scenes: $+0.53$ to $+0.95$"]:
     intex(s_)
 
 # --------------------------------------------------------------------------------------------- P24 (amendment 35)
@@ -1539,6 +1539,34 @@ _READ.add("summary"); check("P23 H34k InternVL", "+0.17", P23A[MOD["IVL"]]["H34k
 _rbmin = min(P23J[MOD[m]]["G_readback"] for m in ("IVL", "GEM"))
 _READ.add("summary"); flag("P23 arm G readback >= 0.98 (primary)", ">= 0.98", round(_rbmin, 4), _rbmin >= 0.98)
 intex("(readback $\\ge 0.98$)")
+
+# 32B (secondary model; amendment 34, addendum 34c): arm G and scene numbers in the text
+_READ.add("raw")
+check("P23 arm G 32B position share (deranged, clean)", "0.39", p23g("32B", "permuted", True)["at_src_pos"])
+check("P23 arm G 32B name share (deranged, clean)", "0.09", p23g("32B", "permuted", True)["at_name_pos"])
+check("P23 32B shape exchange: colour = partner's", "0.32", p23b("32B", "X1u"))
+check("P23 32B mention only: colour = partner's", "0.00", p23b("32B", "M1"))
+_READ.clear()
+J3 = P23J[MOD["32B"]]
+for key, i, t in (("G_PN_s0", 0, "+0.17"), ("G_PN_s0", 1, "+0.10"), ("G_PN_s0", 2, "+0.24"), ("G_gate_A0", 0, "+0.36"),
+                  ("G_damage_sf", 0, "0.90"), ("G_damage_sf_aligned", 0, "0.53"), ("B_intrusion", 0, "+0.33"), ("B_intrusion", 1, "+0.27"),
+                  ("B_intrusion", 2, "+0.38"), ("C_location", 0, "+0.24"), ("C_swap_tagfollow_s0", 0, "-0.25"), ("C_A0", 0, "+0.14")):
+    _READ.add("summary"); check(f"P23 32B {key}[{i}]", t, J3[key][i])
+for sub, t in (("none", "0.94"), ("sf", "0.16")):
+    _READ.add("summary"); check(f"P23 32B profile {sub} correct", t, J3[f"C_profile_{sub}"]["correct"])
+_READ.add("summary"); check("P23 32B source value (sf)", "0.18", J3["C_profile_sf"]["content"])
+A3 = P23A[MOD["32B"]]
+for key, i, t in (("H34j_SK", 0, "+0.10"), ("H34j_SK", 1, "+0.05"), ("H34j_SK", 2, "+0.16"), ("H34i_IR_C_s0", 0, "+0.03"),
+                  ("H34i_IR_C_s0", 1, "-0.06"), ("H34i_IR_C_s0", 2, "+0.13"), ("H34k_IR_G", 0, "+0.03"), ("H34k_IR_G", 1, "-0.01"),
+                  ("H34k_IR_G", 2, "+0.06")):
+    _READ.add("summary"); check(f"P23 32B addendum {key}[{i}]", t, A3[key][i])
+for h, v in (("H34f", "POSITION"), ("H34h", "INTRUSION")):
+    _READ.add("summary"); flag(f"P23 32B {h}", v, J3[h], J3[h] == v)
+for h, v in (("H34j", "SHAPE-KEYED"), ("H34i", "NOT SHOWN"), ("H34k", "NOT SHOWN")):
+    _READ.add("summary"); flag(f"P23 32B {h}", v, A3[h], A3[h].startswith(v))
+for s_ in ["follows the position (0.39 vs.\\ 0.09; $+0.17$ [$+0.10$, $+0.24$], 95\\%)", "the 32B 0.94 $\\to$ 0.16",
+           "($+0.20$, $+0.07$, $+0.24$ over other\nobjects)", "the 32B 0.32 ($+0.33$ [$+0.27$, $+0.38$])"]:
+    intex(s_)
 
 # --------------------------------------------------------------------------------------------- text snippets
 for s in ["$+0.218$ $[+0.180, +0.260]$", "0.40--0.58", "0.37--0.61", "0.29--0.50", "0.09--0.40", "0.44--0.79",

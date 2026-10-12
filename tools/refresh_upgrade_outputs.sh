@@ -14,7 +14,7 @@ for m in $MODELS; do
   if ls jobs/running 2>/dev/null | grep -q -- "$m"; then echo "a job for $m is running ($(ls jobs/running)); refusing"; exit 1; fi
 done
 export PYTHONPATH=$PWD
-PY=.venv/bin/python
+PY="nice -n 19 .venv/bin/python"   # low priority: a GPU job may be preprocessing on the CPU
 $PY analysis/p22_analysis.py p22_conf $MODELS
 $PY analysis/p23_analysis.py conf $MODELS
 $PY analysis/p23_addendum.py conf $MODELS

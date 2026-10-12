@@ -6,3 +6,7 @@
   H34i IR_C (s0 - sf; 122 s0 rows) +0.082 [-0.040, +0.200] -> NOT SHOWN; s2cs +0.139 [+0.025, +0.250], s2sc +0.066 [-0.040, +0.165], x1u +0.090 [+0.033, +0.154]
   H34j shape-keyed (sf) +0.085 [+0.027, +0.146] -> SHAPE-KEYED
 == gemma3-27b-4bit arm G: H34k IR_G (s0 - sf) +0.055 [+0.024, +0.087] -> ROLE POINTER
+== qwen2.5-vl-32b-4bit arm C (level 0.95)
+  H34i IR_C (s0 - sf; 122 s0 rows) +0.033 [-0.058, +0.133] -> NOT SHOWN; s2cs +0.066 [-0.034, +0.172], s2sc +0.066 [-0.026, +0.163], x1u +0.057 [-0.018, +0.142]
+  H34j shape-keyed (sf) +0.104 [+0.049, +0.159] -> SHAPE-KEYED
+== qwen2.5-vl-32b-4bit arm G: H34k IR_G (s0 - sf) +0.026 [-0.005, +0.056] -> NOT SHOWN

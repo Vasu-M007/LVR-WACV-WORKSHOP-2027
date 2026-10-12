@@ -42,3 +42,25 @@
   H34g control source, deranged: PN +1.067 [+1.005, +1.131]; accuracy damage +0.856 [+0.820, +0.889] (aligned +0.667 [+0.614, +0.714])
   split sources: PN (deranged) -0.041 [-0.086, +0.006]; E (aligned) +0.150 [+0.109, +0.191]
   arm G tag readback (minimum over feature x overlay) 0.989
+== qwen2.5-vl-32b-4bit arm C (CLEVR; L* 51; 158 pairs; primary level 0.95)
+  H34a address transfer A0 +0.136 [+0.066, +0.209] -> ADDRESS TRANSFERS
+  H34b split E (colour) +0.233 [+0.136, +0.326], Dc +0.067 [-0.032, +0.166], Dl +0.086 [+0.003, +0.169] -> MIXED ROUTING
+  H34c content carried (sf) +0.174 [+0.133, +0.218] -> CONTENT CARRIED
+  H34d control damage (sf) +0.778 [+0.718, +0.835] -> DAMAGE
+  H34e location +0.241 [+0.170, +0.311] (n = 309 rows) -> LOCATION-FOLLOWING
+  x1u over-update route (colour) +0.098 [+0.044, +0.149]; swapped overlay tag-following (s0) -0.247 [-0.351, -0.142]
+  profile none  (colour, n 316): correct 0.943 at b 0.006 at c 0.009 content 0.000 letter 0.000
+  profile sf    (colour, n 316): correct 0.165 at b 0.146 at c 0.285 content 0.184 letter 0.079
+  profile s0    (colour, n 316): correct 0.114 at b 0.282 at c 0.165 content 0.193 letter 0.063
+  profile s2cs  (colour, n 316): correct 0.133 at b 0.237 at c 0.149 content 0.212 letter 0.095
+  profile s2sc  (colour, n 316): correct 0.108 at b 0.250 at c 0.152 content 0.209 letter 0.092
+  profile x1u   (colour, n 316): correct 0.123 at b 0.244 at c 0.256 content 0.161 letter 0.060
+== qwen2.5-vl-32b-4bit behaviour (CLEVR): readback colour 0.955 shape 0.976
+  H34h intrusion (colour, X1u vs M1) +0.326 [+0.272, +0.380] -> INTRUSION
+  split following colour +0.948 [+0.916, +0.975], shape +0.926 [+0.888, +0.959]
+== qwen2.5-vl-32b-4bit arm G (tagged grids; L* 51; 80 pairs)
+  gate: aligned positive control +0.359 [+0.298, +0.425]
+  H34f position or name (s0, deranged) PN +0.173 [+0.105, +0.244] -> POSITION
+  H34g control source, deranged: PN +1.266 [+1.197, +1.336]; accuracy damage +0.898 [+0.861, +0.931] (aligned +0.531 [+0.475, +0.586])
+  split sources: PN (deranged) +0.173 [+0.122, +0.224]; E (aligned) +0.311 [+0.252, +0.370]
+  arm G tag readback (minimum over feature x overlay) 1.000

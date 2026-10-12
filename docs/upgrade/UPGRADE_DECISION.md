@@ -281,3 +281,11 @@ Multiplicity is declared in the registration.
   arm C files 0 errors. Note 34d in PREREG. The 32B job (183, same generator) would have stopped the same way at its
   validator, so the fix had to land before 183 reached validation. The 7B's rest (arm G, P22) is job 184, after 183;
   arm C rows kept, not analysed yet.
+- 12:46 IST (12 Oct): **32B P23 confirmation** (job 183; validators 0 errors, arm C and arm G). Secondary model,
+  95%: H34f **POSITION** (+0.173 [+0.105, +0.244]; 0.39 at the source's position vs 0.09 at the named tag), H34h
+  **INTRUSION** (scene over-update 0.32, contrast +0.326), H34j SHAPE-KEYED (+0.104), H34i and H34k NOT SHOWN, H34a
+  passes (+0.136, confounded with shape), H34c/d/e as in the other models. Position is now shown in two of three
+  models (InternVL, 32B), the scene over-update in two of three (InternVL, 32B); the role pointer stays InternVL's.
+  Paper updated (abstract, intro (iii), contributions, sections 5 and 6, discussion, limitations, conclusion, teaser
+  caption; supplement P23 paragraph, registration rows). The new verifier checks caught two more of my own double
+  roundings (32B lower bound +0.10 not +0.11; control-patch accuracy 0.16 not 0.17), fixed before commit. 1512/1512.
