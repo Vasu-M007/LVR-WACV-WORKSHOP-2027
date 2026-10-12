@@ -310,3 +310,15 @@ Multiplicity is declared in the registration.
   markers; Table 3 overfull (3.5 pt, the 7B's P24 cell) fixed with 5 pt column padding; caption explains n.c. Manifest
   regenerated (8f38114). Package rebuilt and tested unpacked in isolation: 610 files, 124 MB, verifier 1587/1587 inside
   (8 checks skipped: local arrays, local logs). Reassessment completed with HEAD and hashes.
+- 18:24 IST (12 Oct): **figure redesign for the submission PDF** (user request: visually strong figures). Brief
+  research (SIGGRAPH figure guide; Rougier et al. 2014, "Ten simple rules"; VLM interpretability papers that map effects
+  onto image tokens) → rules: show the real stimuli, one message per figure, type at its printed size (7-8 pt, none
+  below 6), colour with a purpose, colour-vision-safe palette. One visual grammar in `figures/style.py`: colour =
+  meaning in every figure (aqua correct/named, blue address/position, yellow instruction's source, plum value, orange
+  stale, grey other; checked with a protan/deutan/tritan simulation, OKLab distance ≥ 8.8 for pairs that share a plot);
+  models = marker shapes. Changes: teaser recoloured (red/green pair replaced; position box blue, named tile aqua);
+  the monospace prompt box (old Fig. 2) removed (the full prompt is in the supplement); accuracy-vs-swaps and the P12
+  interchange figure redrawn at printed size (the latter had printed at about 3.8 pt); Figure 4 (where answers go)
+  gains a row of real stimuli (tagged grids, CLEVR source/target) with the answer locations outlined in the bar colours;
+  Figure 5 (joint answers) becomes a dot-and-line chart plus a forest plot with model shapes. Float order adjusted so
+  each body page carries one visual. Numbers unchanged (verifier 1595/1595); body ends on page 8; submission.pdf 35 pages.

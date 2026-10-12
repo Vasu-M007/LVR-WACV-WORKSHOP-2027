@@ -135,6 +135,15 @@ the answer interface. Latent visual reasoning methods~\cite{li2025lvr,wang2025mo
 use~\cite{li2026imagination,guo2026beyond,zhang2026visual,park2026reason,fan2026recompute}; our interventions show one
 way to test where a silent update lives.
 
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.74\textwidth]{figs/fig_operations.pdf}
+  \caption{\textbf{More swaps, same net change: accuracy falls and answers turn stale.} Accuracy (top, aqua) and stale
+  share (bottom, orange: the queried cell's original colour) for 1, 3 and 5 swaps with the same net effect, per model;
+  line style and marker give the state format; bands: 95\% grid-bootstrap intervals; dotted: chance (1/9).}
+  \label{fig:operations}
+\end{figure*}
+
 % ======================================================================================================================
 \section{Task and protocol}
 \label{sec:task}
@@ -149,7 +158,7 @@ number-tagged tiles, boxes, framed Imagenette photographs~\cite{howard2019imagen
 
 \paragraph{Formats and answers.} The \emph{image} format renders the grid with tile edges on vision-token boundaries;
 \emph{row-list} text gives rows (\texttt{Row 2: yellow, brown, black}) and \emph{labelled} text one line per cell
-(\texttt{middle-right: black}). The prompt lists a random letter code per value (\cref{fig:prompt}); we score the
+(\texttt{middle-right: black}). The prompt lists a random letter code per value (full prompts in the supplement); we score the
 next-token log-probabilities of the listed codes after an assistant prefill fixed per model on pilot grids; without
 interventions the codes receive a median of at least 96\% of the probability mass in every condition but one (0.81;
 supplement). Chance accuracy, and the chance stale share, is $1/9$.
@@ -159,23 +168,6 @@ Gemma-3-27B~\cite{gemma2025gemma3}, zero-shot; the 32B and 27B language models r
 weights~\cite{dettmers2023qlora} (vision encoders in bf16). Three further models failed a competence gate fixed in
 advance (supplement).
 
-\begin{figure}[t]
-  \centering
-  \fbox{\parbox{0.95\linewidth}{\scriptsize\ttfamily
-  Here is a 3x3 grid of colored tiles:\\
-  top-left: brown \quad top-middle: green \quad \ldots \quad bottom-right: yellow\\
-  Apply the following operations to the grid, in order. Each operation moves whole tiles; tiles keep their color.\\
-  1. Swap the tiles in the top-right and bottom-middle cells.\\
-  2. Swap the tiles in the top-left and bottom-middle cells.\\
-  3. Swap the tiles in the top-right and bottom-middle cells.\\
-  Color codes: purple = K, brown = D, blue = F, \ldots, orange = N.\\
-  After all the operations, what is the code of the color of the tile in the top-left cell? Answer with one letter.\\
-  \textrm{\emph{Assistant:}} Answer: \_\_}}
-  \caption{\textbf{A 3-swap item} (labelled text; the nine lines are abbreviated). The image format replaces the nine
-  lines with ``The image shows a 3x3 grid of colored tiles.'' Correct: the code of the source cell's original colour;
-  stale: the code of brown.}
-  \label{fig:prompt}
-\end{figure}
 
 \paragraph{Statistics and registration.} Each study uses grids, sets or scenes that no earlier study used; conditions
 within a study share items, so comparisons are paired. Intervals are percentile bootstrap intervals (4000 resamples)
@@ -184,18 +176,24 @@ level is stated where it is not 95\%. Every confirmatory test and its decision r
 log before its data (an internal registration, not an external registry); \reg\ marks registered results, \expl\
 exploratory ones. The supplement lists all amendments, development data, failed tests and integrity notes.
 
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_p12_code.pdf}
+  \caption{\textbf{The question carries an address into the original state} (fresh grids; interchange at the question
+  tokens, at one layer). Change in the share of answers relative to the unpatched target, by the depth of the patched
+  layer; solid: labelled-text targets (bands: 95\% grid-bootstrap intervals), dashed: image targets; shaded: the
+  registered window. (a, b) The source, on another grid, answers from another cell: the target answers with its
+  \emph{own} colour in that cell (address, blue) before the source's code letter (grey) or colour (plum) takes over;
+  with colour words the address comes before the colour. (c) The source's cell is unmoved: the target turns stale.
+  (d) The source has the target's correct cell and the targets are 3-swap items with the same net swap: accuracy rises
+  (aqua) and stale answers (orange) fall.}
+  \label{fig:address}
+\end{figure*}
+
 % ======================================================================================================================
 \section{Stale answers re-address the original state}
 \label{sec:mechanism}\label{sec:behaviour}
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.78\textwidth]{figs/fig_operations.pdf}
-  \caption{\textbf{More swaps, same net change: accuracy falls and answers turn stale.} Accuracy (top) and stale share
-  (bottom; the queried cell's original colour) for 1, 3 and 5 swaps with the same net effect, per model and state
-  format; bands: 95\% grid-bootstrap intervals; dashed: chance (1/9).}
-  \label{fig:operations}
-\end{figure*}
 
 \paragraph{Silent failures are stale.}\label{sec:stale} With the net effect fixed, accuracy falls as swaps are added and
 the errors are not random (\cref{fig:operations}). In labelled text, the share of answers equal to the queried cell's
@@ -220,19 +218,6 @@ its own value's line or patches~\cite{testa2026vision,kang2026linear}, through h
 (InternVL, Gemma)\reg; the swap steps are read by the question: hidden from it, nearly every answer is stale (InternVL
 text 1.00, image 0.87; 7B 0.98; Gemma text 1.00, image 0.85)\reg.
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.58\textwidth]{figs/fig_p12_code.pdf}
-  \caption{\textbf{The question carries an address into the original state} (fresh grids; interchange at the question
-  tokens, at one layer). Change in the share of answers relative to the unpatched target, by the depth of the patched
-  layer; solid: labelled-text targets (bands: 95\% grid-bootstrap intervals), dashed: image targets; shaded: the
-  registered window. (a, b) The source, on another grid, answers from another cell: the target answers with its
-  \emph{own} colour in that cell (address, green) before the source's code letter (grey) or colour (black) takes over;
-  with colour words the address comes before the colour. (c) The source's cell is unmoved: the target turns stale.
-  (d) The source has the target's correct cell and the targets are 3-swap items with the same net swap: accuracy rises
-  (green) and stale answers fall.}
-  \label{fig:address}
-\end{figure*}
 
 \paragraph{The question carries an address.}\label{sec:address} Knockouts show where the answer is read from, not what the
 steps contribute. The question could carry the updated colour, the code, or only an \emph{address}: which original cell
@@ -275,11 +260,13 @@ separate these, with P19's layers frozen (no layer search)\reg\ (\cref{fig:where
   \centering
   \includegraphics[width=\textwidth]{figs/fig_where.pdf}
   \caption{\textbf{Where a transplanted question state sends the answer} (registered; fresh items; P19's frozen layer).
-  The source's question state (``tile/object $q$ takes the colour and the shape of $b$'') replaces the target's;
-  shares of the target's answers, each counted once in the order listed. Left: tagged grids, tags as in the source
-  (position and name agree). Middle: the same targets with every tag moved to another tile. Right: CLEVR scene pairs
-  with different layouts (nearest object to the source object's location; the target's $b$ is confounded with shape,
-  see text).}
+  Top: real stimuli of one test item; outlines mark where an answer can come from, in the colours of the bars: the
+  source's position (blue; in scenes, the target object nearest the source object's location), the tile or object that
+  carries the named tag (aqua, dashed), and what the target's own instruction copies from (yellow). Bottom: shares of
+  the patched answers, each counted once in the order of the legend, after the source's question state (``tile/object
+  $q$ takes the colour and the shape of $b$'') replaces the target's. Left: tags as in the source (position and name
+  agree). Middle: every tag moved to another tile. Right: CLEVR pairs with different layouts (the target's $b$ is
+  confounded with shape, see text).}
   \label{fig:where}
 \end{figure*}
 
@@ -388,10 +375,10 @@ reduction or none); the 32B failed the development gate.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{figs/fig_joint.pdf}
+  \includegraphics[width=\textwidth]{figs/fig_joint.pdf}
   \caption{\textbf{Joint answers fail at the joint code} (registered; P22, fresh grids 2400--2559; split copies,
   labelled text). Left: both features right with two separate questions, one two-field response (neutral or
-  feature-explicit question) and one tile code among nine combinations. Right: the registered contrasts with their
+  feature-explicit question) and one tile code among nine combinations; shapes are models. Right: the registered contrasts with their
   intervals (98.75\% for $\Delta_1$, $\Delta_2$ in the primary models, 95\% otherwise) and the carry-over $K$ of the forced arm. The
   32B failed the development gate on single-feature letter validity and is described in the supplement.}
   \label{fig:joint}

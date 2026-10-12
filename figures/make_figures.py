@@ -78,34 +78,45 @@ def fig_signflip():
 
 
 def fig_operations():
-    """Accuracy and stale share against the number of swaps (endpoint fixed), per model and state format."""
+    """Accuracy and stale share against the number of swaps (endpoint fixed), per model and state format.
+    Drawn at its printed width (0.78 text width). Colour = outcome (accuracy aqua, stale orange); format = line style."""
+    import figures.style as ST
+    ST.apply()
     fams, xs = ["minimal", "noncancel3", "noncancel5"], [1, 3, 5]
-    fig, axes = plt.subplots(2, 4, figsize=(COL2, 2.75), sharex=True, sharey="row")
-    for j, (m, name) in enumerate(MODELS):
+    fmt = {"A_img_grid": ("image", "-", "o"), "L_txt_labelled": ("labelled text", (0, (4, 1.6)), "s"),
+           "B_txt_rows": ("row-list text", (0, (1, 1.4)), "^")}
+    order = [m for m, _ in ST.MODELS]
+    names = dict(ST.MODELS)
+    fig, axes = plt.subplots(2, 4, figsize=(0.78 * ST.TEXTW, 2.25), sharex=True, sharey="row",
+                             gridspec_kw=dict(wspace=0.12, hspace=0.22))
+    for j, m in enumerate(order):
         d = load(f"results/{m}/p1_labelled.jsonl")
         d = d[d["mode"] == "code"]
         B = Boot(d)
-        for cond in ("A_img_grid", "B_txt_rows", "L_txt_labelled"):
-            for r, col in enumerate(("correct", "capture")):
+        for r, (col, colr) in enumerate((("correct", ST.SEM["correct"]), ("capture", ST.SEM["stale"]))):
+            ax = axes[r, j]
+            for cond in ("A_img_grid", "L_txt_labelled", "B_txt_rows"):
+                lab, ls, mk = fmt[cond]
                 vals = [ci(B.rate(cond, [f], col)) for f in fams]
-                e = [v[0] for v in vals]
-                axes[r, j].fill_between(xs, [v[1] for v in vals], [v[2] for v in vals], color=C[cond], alpha=0.15, lw=0)
-                axes[r, j].plot(xs, e, "-o", color=C[cond], ms=2.8, lw=1.2, label=FMT[cond])
-        axes[0, j].axhline(CHANCE, color=C["muted"], lw=0.6, ls=(0, (2, 2)))
-        axes[0, j].set_title(name, loc="left")
-        axes[1, j].set_xlabel("swaps (same net change)")
-        for r in range(2):
-            axes[r, j].set_ylim(0, 1)
-            axes[r, j].set_xticks(xs)
-            axes[r, j].grid(axis="y", color="#eeeeee", lw=0.5)
-    axes[0, 0].set_ylabel("accuracy")
-    axes[1, 0].set_ylabel("stale answers\n(original colour)")
-    hs, ls_ = axes[0, 3].get_legend_handles_labels()
-    hs.append(plt.Line2D([], [], color=C["muted"], lw=0.6, ls=(0, (2, 2))))
-    ls_.append("chance (1/9)")
-    axes[0, 3].legend(hs, ls_, loc="upper right", frameon=False, handlelength=1.4)
+                ax.fill_between(xs, [v[1] for v in vals], [v[2] for v in vals], color=colr, alpha=0.10, lw=0)
+                ax.plot(xs, [v[0] for v in vals], color=colr, ls=ls, lw=1.3, marker=mk, ms=3.2, mfc="white",
+                        mew=0.9, label=lab)
+            if r == 0:
+                ax.axhline(CHANCE, color=ST.SEM["muted"], lw=0.6, ls=(0, (2, 2)))
+                ax.set_title(names[m], fontsize=7.3)
+            ax.set_ylim(0, 1)
+            ax.set_xticks(xs)
+            ax.set_yticks([0, 0.5, 1], ["0", ".5", "1"])
+            ax.grid(axis="y", color=ST.SEM["band"], lw=0.6)
+            ax.set_axisbelow(True)
+    fig.supxlabel("swaps in the sequence (same net change)", fontsize=7.2, y=0.0)
+    axes[0, 0].set_ylabel("accuracy", color=ST.SEM["ink"])
+    axes[1, 0].set_ylabel("stale answers", color=ST.SEM["ink"])
+    h = [plt.Line2D([], [], color="#555555", ls=fmt[c][1], marker=fmt[c][2], ms=3.2, mfc="white", lw=1.2, label=fmt[c][0])
+         for c in ("A_img_grid", "L_txt_labelled", "B_txt_rows")]
+    h.append(plt.Line2D([], [], color=ST.SEM["muted"], lw=0.6, ls=(0, (2, 2)), label="chance (1/9)"))
+    fig.legend(handles=h, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.96))
     save(fig, "fig_operations")
-
 
 
 def fig_paint():
@@ -573,27 +584,35 @@ def fig_p12(mode="code"):
     """P12: what the question carries. Effects of patching the question positions from another item, by depth.
     mode="code": main figure, columns (a) another cell, code answers (address vs letter); (b) another cell, colour words
     (address vs colour); (c) own cell unmoved (stale); (d) correct cell into 3-swap items (accuracy, stale).
-    mode="colour": supplement, the four source types with colour words."""
-    rows = [("internvl3.5-8b", "InternVL3.5-8B"), ("qwen2.5-vl-7b", "Qwen2.5-VL-7B"), ("gemma3-27b-4bit", "Gemma-3-27B"),
+    mode="colour": supplement, the four source types with colour words. Drawn at the printed width (full text width);
+    colour = outcome (address blue, source's colour plum, source's letter grey, stale orange, accuracy aqua),
+    line style = target format."""
+    import figures.style as ST
+    ST.apply()
+    rows = [("internvl3.5-8b", "InternVL3.5-8B"), ("gemma3-27b-4bit", "Gemma-3-27B"), ("qwen2.5-vl-7b", "Qwen2.5-VL-7B"),
             ("qwen2.5-vl-32b-4bit", "Qwen2.5-VL-32B")]
     data = [(m, lab, _p12_effects(m)) for m, lab in rows]
     data = [(m, lab, x) for m, lab, x in data if x is not None and (x["mode"] == "code").any()]
     if mode == "code":
         cols = [("code", "diff", "minimal", "(a) another cell, code answers"), ("colour", "diff", "minimal", "(b) another cell, colour words"),
-                ("code", "self", "minimal", "(c) source's cell unmoved"), ("code", "same", "noncancel3", "(d) correct cell, into 3 swaps")]
+                ("code", "self", "minimal", "(c) source's cell unmoved"), ("code", "same", "noncancel3", "(d) correct cell into 3 swaps")]
     else:
         cols = [("colour", "diff", "minimal", "(a) another cell"), ("colour", "xdiff", "minimal", "(b) same, source in other format"),
                 ("colour", "self", "minimal", "(c) source's cell unmoved"), ("colour", "same", "noncancel3", "(d) correct cell, into 3 swaps")]
         data = [(m, lab, x) for m, lab, x in data if (x["mode"] == "colour").any()]
-    fig, axes = plt.subplots(len(data), len(cols), figsize=(COL2, 1.15 * len(data) + 0.3), sharex=True, sharey=True,
-                             squeeze=False, gridspec_kw={"wspace": 0.12, "hspace": 0.38})
-    LS = {"L_txt_labelled": "-", "A_img_grid": "--"}
+    E = ST.SEM
+    fig, axes = plt.subplots(len(data), len(cols), figsize=(ST.TEXTW, (0.56 if len(data) > 2 else 0.72) * len(data) + 0.42), sharex=True, sharey=True,
+                             squeeze=False, gridspec_kw={"wspace": 0.06, "hspace": 0.14})
+    short = {"internvl3.5-8b": "InternVL", "gemma3-27b-4bit": "Gemma", "qwen2.5-vl-7b": "Qwen 7B", "qwen2.5-vl-32b-4bit": "Qwen 32B"}
+    LS = {"L_txt_labelled": "-", "A_img_grid": (0, (3, 1.5))}
     for r, (m, lab, x) in enumerate(data):
         for c, (md, st, fam, title) in enumerate(cols):
             ax = axes[r][c]
+            ax.axvspan(0.5, 0.9, color=E["band"], zorder=-2, lw=0)
+            ax.axhline(0, color=E["rule"], lw=0.6, zorder=-1)
             z0 = x[(x["mode"] == md) & (x.stype == st) & (x.family == fam)]
             if z0.empty:
-                ax.text(0.5, 0.0, "not run", ha="center", va="center", fontsize=6.5, color=C["muted"])
+                ax.text(0.5, 0.0, "not run", ha="center", va="center", fontsize=6.5, color=E["muted"])
             for cond in ("L_txt_labelled", "A_img_grid"):
                 z = z0[z0.cond == cond]
                 if z.empty:
@@ -602,34 +621,37 @@ def fig_p12(mode="code"):
                 nl = int(z.n_layers.iloc[0])
                 xs = [l / nl for l in L]
                 if st in ("diff", "xdiff"):
-                    lines = [("e_address", C["correct"]), ("e_content", C["ink"])] + ([("e_letter", C["muted"])] if md == "code" else [])
+                    lines = [("e_address", E["address"]), ("e_content", E["value"])] + ([("e_letter", E["letter"])] if md == "code" else [])
                     zz = z[z.dset]
                 elif st == "self":
-                    lines, zz = [("e_stale", C["stale"])], z
+                    lines, zz = [("e_stale", E["stale"])], z
                 else:
-                    lines, zz = [("e_acc", C["correct"]), ("e_stale", C["stale"])], z
+                    lines, zz = [("e_acc", E["correct"]), ("e_stale", E["stale"])], z
                 for col, colr in lines:
                     est = [_band(zz[zz.layer == l], col) for l in L]
-                    ax.plot(xs, [e[0] for e in est], LS[cond], color=colr, lw=1.1)
+                    lw = 1.5 if col in ("e_address", "e_stale", "e_acc") else 1.0
+                    ax.plot(xs, [e[0] for e in est], ls=LS[cond], color=colr, lw=lw, solid_capstyle="round")
                     if cond == "L_txt_labelled":
-                        ax.fill_between(xs, [e[1] for e in est], [e[2] for e in est], color=colr, alpha=0.15, lw=0)
-            ax.axhline(0, color="#cccccc", lw=0.5)
-            ax.axvspan(0.5, 0.9, color="#f3f3f3", zorder=-1)
+                        ax.fill_between(xs, [e[1] for e in est], [e[2] for e in est], color=colr, alpha=0.14, lw=0)
             if r == 0:
-                ax.set_title(title, fontsize=7, loc="left")
+                ax.set_title(title, fontsize=7.2)
             if c == 0:
-                ax.set_ylabel(f"{lab}\nchange in share", fontsize=6.6)
-            if r == len(data) - 1:
-                ax.set_xlabel("patched at depth", fontsize=6.6)
+                ax.set_ylabel(short[m], fontsize=7.2, labelpad=1)
             ax.set_ylim(-1.05, 1.05)
-            ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
-    h = [plt.Line2D([], [], color=C["correct"], lw=1.1, label="target's colour in the source's answer cell (address); (d) accuracy"),
-         plt.Line2D([], [], color=C["muted"], lw=1.1, label="source's code letter"),
-         plt.Line2D([], [], color=C["ink"], lw=1.1, label="source's colour (content)"),
-         plt.Line2D([], [], color=C["stale"], lw=1.1, label="stale answers"),
-         plt.Line2D([], [], color="#777777", lw=1.1, ls="-", label="labelled-text targets"),
-         plt.Line2D([], [], color="#777777", lw=1.1, ls="--", label="image targets")]
-    fig.legend(handles=h, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.99), fontsize=6.2)
+            ax.set_yticks([-1, 0, 1], ["$-$1", "0", "+1"], fontsize=6.4)
+            ax.set_xticks([0, 0.5, 1.0], ["0", ".5", "1"])
+    H = fig.get_figheight()
+    fig.supxlabel("depth of the patched layer (fraction of layers; shaded: registered window)", fontsize=7.2, y=0.02 / H)
+    fig.text(0.012, 0.5, "change in share of answers", rotation=90, va="center", ha="left", fontsize=7.2)
+    h = [plt.Line2D([], [], color=E["address"], lw=1.5, label="address: target's own colour in the source's answer cell"),
+         plt.Line2D([], [], color=E["value"], lw=1.0, label="source's colour"),
+         plt.Line2D([], [], color=E["letter"], lw=1.0, label="source's code letter"),
+         plt.Line2D([], [], color=E["stale"], lw=1.5, label="stale answers"),
+         plt.Line2D([], [], color=E["correct"], lw=1.5, label="accuracy"),
+         plt.Line2D([], [], color="#555555", lw=1.0, ls="-", label="labelled-text targets"),
+         plt.Line2D([], [], color="#555555", lw=1.0, ls=(0, (3, 1.5)), label="image targets")]
+    fig.legend(handles=h, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.93), handlelength=1.8, columnspacing=1.0)
+    fig.subplots_adjust(top=1 - 0.45 / H, bottom=0.34 / H)
     save(fig, f"fig_p12_{mode}")
 
 FIGS = {"p12": fig_p12, "p12colour": lambda: fig_p12("colour"), "signflip": fig_signflip, "operations": fig_operations, "knockout": fig_knockout, "timing": fig_timing,

@@ -9,8 +9,13 @@
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.misc}
 
-\definecolor{stale}{HTML}{C8414F}
-\definecolor{correct}{HTML}{1B7F5A}
+% semantic palette shared by every figure (colour-vision checked): stale orange, correct/named aqua, address/position
+% blue, value plum; models are shapes, never colours
+\definecolor{stale}{HTML}{D95926}
+\definecolor{correct}{HTML}{1BAF7A}
+\definecolor{cpos}{HTML}{2A78D6}
+\definecolor{cnamed}{HTML}{1BAF7A}
+\definecolor{cvalue}{HTML}{9C2F6F}
 \definecolor{ink}{HTML}{222222}
 \definecolor{muted}{HTML}{7D838C}
 \definecolor{rule}{HTML}{CDD2DA}
@@ -151,16 +156,16 @@ colour and the shape of tile \TCtag'' copied into another grid:};
 \node[anchor=south west, inner sep=0] at (2.75, 2.95) {\includegraphics[width=\gs cm]{assets/tag_moved.png}};
 \node[small, anchor=south] at (1.12, 5.1) {tags as in the source};
 \node[small, anchor=south] at (3.82, 5.1) {tags moved, tiles fixed};
-\cellbox{0.05}{2.95}{\TCsrcpos}{correct, line width=1.3pt}
-\cellbox{2.75}{2.95}{\TCsrcpos}{correct, line width=1.3pt}
-\cellbox{2.75}{2.95}{\TCmovedpos}{ink, dashed, line width=1.0pt}
-\node[small, anchor=north west, align=left] at (0.0, 2.9) {\textcolor{correct}{$\blacksquare$}~the source's position\quad
-  \textcolor{ink}{$\square$}~the tile now tagged \TCtag};
+\cellbox{0.05}{2.95}{\TCsrcpos}{cpos, line width=1.4pt}
+\cellbox{2.75}{2.95}{\TCsrcpos}{cpos, line width=1.4pt}
+\cellbox{2.75}{2.95}{\TCmovedpos}{cnamed, dashed, line width=1.4pt}
+\node[small, anchor=north west, align=left] at (0.0, 2.9) {\textcolor{cpos}{$\blacksquare$}~the source's position\quad
+  \textcolor{cnamed}{$\blacksquare$}~the tile now tagged \TCtag};
 \node[small, anchor=north west] at (0.0, 2.5) {$\bullet$~InternVL\ \ $\blacksquare$~Gemma\ \ $\blacktriangle$~Qwen-7B\ \ $\blacklozenge$~Qwen-32B};
 \begin{axis}[
   width=5.3cm, height=3.0cm, at={(0.05,-0.2)}, anchor=south west,
   ymin=0, ymax=0.72, xmin=-0.35, xmax=3.35,
-  xtick={0,1,2,3}, xticklabels={{aligned:\\source's tile}, {source's\\position}, {now\\tagged \TCtag}, {source's\\value}},
+  xtick={0,1,2,3}, xticklabels={{aligned:\\same tile}, {source's\\position}, {now\\tagged \TCtag}, {source's\\value}},
   xticklabel style={font=\scriptsize, align=center},
   ytick={0,0.2,0.4,0.6}, yticklabel style={font=\scriptsize},
   ylabel={patched answers}, ylabel style={font=\scriptsize, yshift=-5pt},
@@ -169,6 +174,10 @@ colour and the shape of tile \TCtag'' copied into another grid:};
   only marks, every axis plot/.append style={mark size=2.0pt},
   clip=false,
 ]
+\fill[cpos, opacity=0.10] (axis cs:-0.38,0) rectangle (axis cs:0.38,0.72);
+\fill[cpos, opacity=0.10] (axis cs:0.62,0) rectangle (axis cs:1.38,0.72);
+\fill[cnamed, opacity=0.12] (axis cs:1.62,0) rectangle (axis cs:2.38,0.72);
+\fill[cvalue, opacity=0.10] (axis cs:2.62,0) rectangle (axis cs:3.38,0.72);
 \draw[rule, line width=0.4pt] (axis cs:0.5,0) -- (axis cs:0.5,0.72);
 \node[font=\scriptsize, text=muted, anchor=north] at (axis cs:2.0,0.72) {tags moved};
 \ifnum\TCIVLok=1 \addplot[ink, mark=*] coordinates {(-0.12,\TCIVLAl) (0.88,\TCIVLPos) (1.88,\TCIVLName) (2.88,\TCIVLVal)};\fi
