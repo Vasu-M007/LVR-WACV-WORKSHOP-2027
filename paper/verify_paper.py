@@ -1010,7 +1010,7 @@ try:
               if f.endswith(".jsonl")]
 except (subprocess.CalledProcessError, FileNotFoundError):   # reproducibility package: no git, only committed files
     _files = sorted(__import__("glob").glob("results/**/*.jsonl", recursive=True))
-check("committed result rows (millions)", "2.73", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
+check("committed result rows (millions)", "2.79", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
 
 # --------------------------------------------------------------------------------------------- P17 split sources
 # Recomputed from the raw rows (results/<model>/p17_conf*.jsonl), independently of analysis/p17_analysis.py.
@@ -1439,8 +1439,8 @@ for m, key, t in (("GEM", "H34j_SK", "+0.09"), ("GEM", "H34j_SK", "+0.085"), ("I
     _READ.add("summary"); check(f"P23 addendum {m} {key} ({t})", t, P23A[MOD[m]][key][0])
 _READ.add("summary"); check("P23 Gemma H34i lower", "-0.04", P23A[MOD["GEM"]]["H34i_IR_C_s0"][1])
 _READ.add("summary"); check("P23 Gemma H34i upper", "+0.20", P23A[MOD["GEM"]]["H34i_IR_C_s0"][2])
-for s_ in ["(InternVL 0.91 $\\to$ 0.17,\nGemma 0.90 $\\to$ 0.11; the 32B 0.94 $\\to$ 0.16)", "(Gemma 0.43 of them, InternVL and the\n32B 0.17, 0.18)",
-           "(prospective in Gemma and the 32B, $+0.09$, $+0.10$)", "(tag-following $-0.21$, $-0.16$, $-0.25$)", "pass ($+0.08$, $+0.13$, $+0.14$)", "fresh P23 scenes: $+0.53$ to $+0.95$"]:
+for s_ in [
+           "fresh P23 scenes: $+0.53$ to $+0.95$"]:
     intex(s_)
 
 # --------------------------------------------------------------------------------------------- P24 (amendment 35)
@@ -1564,9 +1564,68 @@ for h, v in (("H34f", "POSITION"), ("H34h", "INTRUSION")):
     _READ.add("summary"); flag(f"P23 32B {h}", v, J3[h], J3[h] == v)
 for h, v in (("H34j", "SHAPE-KEYED"), ("H34i", "NOT SHOWN"), ("H34k", "NOT SHOWN")):
     _READ.add("summary"); flag(f"P23 32B {h}", v, A3[h], A3[h].startswith(v))
-for s_ in ["follows the position (0.39 vs.\\ 0.09; $+0.17$ [$+0.10$, $+0.24$], 95\\%)", "the 32B 0.94 $\\to$ 0.16",
-           "($+0.20$, $+0.07$, $+0.24$ over other\nobjects)", "the 32B 0.32 ($+0.33$ [$+0.27$, $+0.38$])"]:
+for s_ in [
+           "the 32B 0.32 ($+0.33$ [$+0.27$, $+0.38$])"]:
     intex(s_)
+
+# 7B (secondary model) and four-model ranges in the scene paragraph (amendment 34; addenda 34a, 34b)
+_READ.add("raw")
+check("P23 arm G 7B position share (deranged, clean)", "0.48", p23g("7B", "permuted", True)["at_src_pos"])
+check("P23 arm G 7B name share (deranged, clean)", "0.08", p23g("7B", "permuted", True)["at_name_pos"])
+check("P23 7B shape exchange: colour = partner's", "0.07", p23b("7B", "X1u"))
+check("P23 7B mention only: colour = partner's", "0.01", p23b("7B", "M1"))
+_READ.clear()
+J7, A7 = P23J[MOD["7B"]], P23A[MOD["7B"]]
+for key, i, t in (("G_PN_s0", 0, "+0.29"), ("G_PN_s0", 1, "+0.22"), ("G_PN_s0", 2, "+0.36"), ("G_gate_A0", 0, "+0.62"),
+                  ("G_damage_sf", 0, "0.88"), ("G_damage_sf_aligned", 0, "0.39"), ("B_intrusion", 0, "+0.06"), ("B_intrusion", 1, "+0.03"),
+                  ("B_intrusion", 2, "+0.09"), ("C_location", 0, "+0.25"), ("C_swap_tagfollow_s0", 0, "-0.34"), ("C_A0", 0, "+0.17")):
+    _READ.add("summary"); check(f"P23 7B {key}[{i}]", t, J7[key][i])
+for key, i, t in (("H34i_IR_C_s0", 0, "+0.12"), ("H34i_IR_C_s0", 1, "+0.03"), ("H34i_IR_C_s0", 2, "+0.21"), ("H34j_SK", 0, "+0.12"),
+                  ("H34j_SK", 1, "+0.07"), ("H34j_SK", 2, "+0.17"), ("H34k_IR_G", 0, "-0.03"), ("H34k_IR_G", 1, "-0.05"), ("H34k_IR_G", 2, "-0.01")):
+    _READ.add("summary"); check(f"P23 7B addendum {key}[{i}]", t, A7[key][i])
+for h, v in (("H34f", "POSITION"), ("H34h", "INTRUSION")):
+    _READ.add("summary"); flag(f"P23 7B {h}", v, J7[h], J7[h] == v)
+for h, v in (("H34i", "ROLE POINTER"), ("H34j", "SHAPE-KEYED"), ("H34k", "NOT SHOWN")):
+    _READ.add("summary"); flag(f"P23 7B {h}", v, A7[h], A7[h].startswith(v))
+_rng = lambda key, sub=None: [(P23J[MOD[m]][key][sub] if sub else P23J[MOD[m]][key][0]) for m in M4]
+for name, vals, lo, hi in (("control none correct", _rng("C_profile_none", "correct"), "0.90", "0.94"),
+                           ("control sf correct", _rng("C_profile_sf", "correct"), "0.11", "0.17"),
+                           ("location", _rng("C_location"), "+0.07", "+0.25"), ("tag-following", _rng("C_swap_tagfollow_s0"), "-0.34", "-0.16"),
+                           ("address A0", _rng("C_A0"), "+0.08", "+0.17")):
+    _READ.add("summary"); check(f"P23 scene range {name} min", lo, min(vals))
+    _READ.add("summary"); check(f"P23 scene range {name} max", hi, max(vals))
+_cv = [P23J[MOD[m]]["C_profile_sf"]["content"] for m in ("IVL", "7B", "32B")]
+_READ.add("summary"); check("P23 source value min (not Gemma)", "0.12", min(_cv)); _READ.add("summary"); check("P23 source value max (not Gemma)", "0.18", max(_cv))
+_sk = [P23A[MOD[m]]["H34j_SK"][0] for m in ("GEM", "7B", "32B")]
+_READ.add("summary"); check("P23 shape key min (prospective)", "+0.09", min(_sk)); _READ.add("summary"); check("P23 shape key max (prospective)", "+0.12", max(_sk))
+for s_ in ["(accuracy 0.90--0.94\n$\\to$ 0.11--0.17 in the four models)", "(0.12--0.18 of them; Gemma 0.43)", "($+0.07$ to $+0.25$ over other objects)",
+           "(prospective in Gemma, the 7B and the 32B, $+0.09$ to $+0.12$)", "($+0.48$; prospectively $+0.12$; not in Gemma or the 32B)",
+           "(tag-following $-0.16$ to $-0.34$)", "address tests pass ($+0.08$ to $+0.17$)",
+           "(the 7B 0.48 vs.\\ 0.08, $+0.29$ [$+0.22$, $+0.36$]; the 32B 0.39 vs.\\ 0.09, $+0.17$ [$+0.10$,\n$+0.24$]; 95\\%)",
+           "the 7B 0.07 ($+0.06$ [$+0.03$, $+0.09$])"]:
+    intex(s_)
+# P22, 7B (secondary): from the raw rows
+_READ.add("raw")
+_p7 = p22("7B", "L"); _p7a = p22("7B", "A")
+for k, t in (("J2f", "0.65"), ("B_sep", "0.22"), ("J9", "0.08"), ("Delta1", "+0.57"), ("Delta2", "-0.43"), ("S1c_shape_alone", "0.60")):
+    check(f"P22 7B L {k}", t, _p7[k])
+check("P22 7B A Delta1", "+0.43", _p7a["Delta1"])
+def _s1c_order(m):
+    by = defaultdict(dict)
+    for r in _rows(m, "p22_conf"):
+        if r["cond"] == "L" and r["seq"] == "S1c" and r["iface"] in ("TFcs", "TFsc"):
+            by[r["iface"]][(r["grid"], r["t"])] = r
+    after = np.mean([r["correct2"] for r in by["TFcs"].values()])    # colour first, shape second
+    before = np.mean([r["correct1"] for r in by["TFsc"].values()])   # shape first
+    return float(after), float(before)
+_a7, _b7 = _s1c_order("7B")
+check("P22 7B S1c shape field after colour", "0.94", _a7); check("P22 7B S1c shape field before colour", "0.52", _b7)
+_READ.clear()
+_R7 = P22J[f"{MOD['7B']}|L"]
+for key, i, t in (("Delta1", 1, "+0.54"), ("Delta1", 2, "+0.60"), ("K_split", 0, "-0.14")):
+    _READ.add("summary"); check(f"P22 7B {key}[{i}]", t, _R7[key][i])
+_READ.add("summary"); flag("P22 7B H33a", "JOINT-CODE COST", _R7["H33a"], _R7["H33a"].startswith("JOINT-CODE COST"))
+intex("the 7B $+0.57$ [$+0.54$, $+0.60$]")
 
 # --------------------------------------------------------------------------------------------- text snippets
 for s in ["$+0.218$ $[+0.180, +0.260]$", "0.40--0.58", "0.37--0.61", "0.29--0.50", "0.09--0.40", "0.44--0.79",

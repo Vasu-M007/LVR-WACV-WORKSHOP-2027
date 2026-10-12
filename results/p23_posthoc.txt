@@ -11,6 +11,12 @@
   2. s2cs: other shape, other object: 0.148 (n = 515); same shape, other object: 0.233 (n = 176); same shape, role b: 0.205 (n = 156)
   2. s2sc: other shape, other object: 0.151 (n = 515); same shape, other object: 0.199 (n = 176); same shape, role b: 0.212 (n = 156)
   3. P19 grids: none: d/e 0.045, b 0.016; sf: d/e 0.136, b 0.097; s0: d/e 0.194, b 0.319; s2cs: d/e 0.201, b 0.180; x1u: d/e 0.236, b 0.193
+== qwen2.5-vl-7b
+  2. sf: other shape, other object: 0.094 (n = 498); same shape, other object: 0.198 (n = 182); same shape, role c: 0.234 (n = 167)
+  2. s0: other shape, other object: 0.111 (n = 515); same shape, other object: 0.278 (n = 176); same shape, role b: 0.327 (n = 156)
+  2. s2cs: other shape, other object: 0.142 (n = 515); same shape, other object: 0.250 (n = 176); same shape, role b: 0.237 (n = 156)
+  2. s2sc: other shape, other object: 0.136 (n = 515); same shape, other object: 0.193 (n = 176); same shape, role b: 0.237 (n = 156)
+  3. P19 grids: none: d/e 0.035, b 0.018; sf: d/e 0.108, b 0.065; s0: d/e 0.120, b 0.457; s2cs: d/e 0.132, b 0.191; x1u: d/e 0.159, b 0.203
 == qwen2.5-vl-32b-4bit
   2. sf: other shape, other object: 0.122 (n = 498); same shape, other object: 0.220 (n = 182); same shape, role c: 0.234 (n = 167)
   2. s0: other shape, other object: 0.113 (n = 515); same shape, other object: 0.256 (n = 176); same shape, role b: 0.269 (n = 156)

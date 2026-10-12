@@ -289,3 +289,13 @@ Multiplicity is declared in the registration.
   Paper updated (abstract, intro (iii), contributions, sections 5 and 6, discussion, limitations, conclusion, teaser
   caption; supplement P23 paragraph, registration rows). The new verifier checks caught two more of my own double
   roundings (32B lower bound +0.10 not +0.11; control-patch accuracy 0.16 not 0.17), fixed before commit. 1512/1512.
+- 15:41 IST (12 Oct): **7B confirmation complete** (job 184; validators 0 errors: arm C, arm G, P22). Secondary,
+  95%: H34f **POSITION** (+0.294 [+0.222, +0.363]; 0.48 vs 0.08), H34i **ROLE POINTER confirmed prospectively**
+  (+0.123 [+0.034, +0.212]), H34j SHAPE-KEYED (+0.121), H34k NOT SHOWN (−0.027), H34h INTRUSION but small (0.07 vs
+  0.01; +0.057). P22: H33a JOINT-CODE COST (+0.571 [+0.539, +0.604]; images +0.427); Δ2 −0.428 (two fields far better
+  than separate questions, like InternVL; inconclusive by rule); K −0.142. Position in 3 of 4 models — all three with a
+  Qwen language model; Gemma, the one other lineage, carries the value. This lineage caveat is now stated in Section
+  5 and the limitations. Scene paragraph rewritten with four-model ranges; the per-object sentence now says "about as
+  often" (7B 0.33 vs 0.28, Gemma 0.26 vs 0.22; "no more often" was too strong). Figures: teaser axis raised (the 7B's
+  aligned point 0.67 exceeded 0.62), Figure 6 legend moved above the bars. A wildcard git add had staged smoke files
+  and the 7B's P24 files being written by job 186; unstaged before commit. Verifier 1572/1572; 5 markers left (P24).

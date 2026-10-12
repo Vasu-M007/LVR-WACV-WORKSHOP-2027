@@ -159,7 +159,7 @@ colour and the shape of tile \TCtag'' copied into another grid:};
 \node[small, anchor=north west] at (0.0, 2.5) {$\bullet$~InternVL\ \ $\blacksquare$~Gemma\ \ $\blacktriangle$~Qwen-7B\ \ $\blacklozenge$~Qwen-32B};
 \begin{axis}[
   width=5.3cm, height=3.0cm, at={(0.05,-0.2)}, anchor=south west,
-  ymin=0, ymax=0.62, xmin=-0.35, xmax=3.35,
+  ymin=0, ymax=0.72, xmin=-0.35, xmax=3.35,
   xtick={0,1,2,3}, xticklabels={{aligned:\\source's tile}, {source's\\position}, {now\\tagged \TCtag}, {source's\\value}},
   xticklabel style={font=\scriptsize, align=center},
   ytick={0,0.2,0.4,0.6}, yticklabel style={font=\scriptsize},
@@ -169,8 +169,8 @@ colour and the shape of tile \TCtag'' copied into another grid:};
   only marks, every axis plot/.append style={mark size=2.0pt},
   clip=false,
 ]
-\draw[rule, line width=0.4pt] (axis cs:0.5,0) -- (axis cs:0.5,0.62);
-\node[font=\scriptsize, text=muted, anchor=north] at (axis cs:2.0,0.62) {tags moved};
+\draw[rule, line width=0.4pt] (axis cs:0.5,0) -- (axis cs:0.5,0.72);
+\node[font=\scriptsize, text=muted, anchor=north] at (axis cs:2.0,0.72) {tags moved};
 \ifnum\TCIVLok=1 \addplot[ink, mark=*] coordinates {(-0.12,\TCIVLAl) (0.88,\TCIVLPos) (1.88,\TCIVLName) (2.88,\TCIVLVal)};\fi
 \ifnum\TCGEMok=1 \addplot[ink, mark=square*] coordinates {(-0.04,\TCGEMAl) (0.96,\TCGEMPos) (1.96,\TCGEMName) (2.96,\TCGEMVal)};\fi
 \ifnum\TCSEVok=1 \addplot[ink, mark=triangle*, mark size=2.4pt] coordinates {(0.04,\TCSEVAl) (1.04,\TCSEVPos) (2.04,\TCSEVName) (3.04,\TCSEVVal)};\fi

@@ -42,6 +42,28 @@
   H34g control source, deranged: PN +1.067 [+1.005, +1.131]; accuracy damage +0.856 [+0.820, +0.889] (aligned +0.667 [+0.614, +0.714])
   split sources: PN (deranged) -0.041 [-0.086, +0.006]; E (aligned) +0.150 [+0.109, +0.191]
   arm G tag readback (minimum over feature x overlay) 0.989
+== qwen2.5-vl-7b arm C (CLEVR; L* 22; 158 pairs; primary level 0.95)
+  H34a address transfer A0 +0.168 [+0.095, +0.241] -> ADDRESS TRANSFERS
+  H34b split E (colour) +0.275 [+0.166, +0.381], Dc +0.062 [-0.030, +0.158], Dl +0.066 [-0.014, +0.149] -> MIXED ROUTING
+  H34c content carried (sf) +0.082 [+0.044, +0.120] -> CONTENT CARRIED
+  H34d control damage (sf) +0.725 [+0.671, +0.778] -> DAMAGE
+  H34e location +0.249 [+0.179, +0.317] (n = 309 rows) -> LOCATION-FOLLOWING
+  x1u over-update route (colour) -0.013 [-0.044, +0.019]; swapped overlay tag-following (s0) -0.342 [-0.456, -0.228]
+  profile none  (colour, n 316): correct 0.896 at b 0.025 at c 0.028 content 0.000 letter 0.000
+  profile sf    (colour, n 316): correct 0.171 at b 0.177 at c 0.339 content 0.117 letter 0.057
+  profile s0    (colour, n 316): correct 0.114 at b 0.345 at c 0.158 content 0.117 letter 0.047
+  profile s2cs  (colour, n 316): correct 0.161 at b 0.256 at c 0.142 content 0.146 letter 0.073
+  profile s2sc  (colour, n 316): correct 0.193 at b 0.259 at c 0.146 content 0.133 letter 0.076
+  profile x1u   (colour, n 316): correct 0.161 at b 0.165 at c 0.335 content 0.139 letter 0.063
+== qwen2.5-vl-7b behaviour (CLEVR): readback colour 0.937 shape 0.950
+  H34h intrusion (colour, X1u vs M1) +0.057 [+0.028, +0.089] -> INTRUSION
+  split following colour +0.680 [+0.616, +0.744], shape +0.712 [+0.649, +0.775]
+== qwen2.5-vl-7b arm G (tagged grids; L* 22; 80 pairs)
+  gate: aligned positive control +0.619 [+0.573, +0.667]
+  H34f position or name (s0, deranged) PN +0.294 [+0.222, +0.363] -> POSITION
+  H34g control source, deranged: PN +1.336 [+1.275, +1.398]; accuracy damage +0.878 [+0.847, +0.908] (aligned +0.387 [+0.331, +0.447])
+  split sources: PN (deranged) +0.107 [+0.066, +0.149]; E (aligned) +0.219 [+0.166, +0.273]
+  arm G tag readback (minimum over feature x overlay) 0.999
 == qwen2.5-vl-32b-4bit arm C (CLEVR; L* 51; 158 pairs; primary level 0.95)
   H34a address transfer A0 +0.136 [+0.066, +0.209] -> ADDRESS TRANSFERS
   H34b split E (colour) +0.233 [+0.136, +0.326], Dc +0.067 [-0.032, +0.166], Dl +0.086 [+0.003, +0.169] -> MIXED ROUTING

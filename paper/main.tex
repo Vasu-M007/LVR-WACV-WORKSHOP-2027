@@ -39,8 +39,8 @@
   text): each colour in the code list fetches its entry in the \emph{original} state, and the question turns the swaps
   into an address that picks a code; without the moves the address is the queried cell itself (stale). Knockouts (1, 2)
   and interchange (3) test each step. (c) What a transplanted question state carries (registered): copied into another
-  grid whose number tags are as in the source or moved to other tiles, InternVL's and the 32B's answers follow the
-  source's \emph{position}, Gemma's mostly return the source's \emph{value}; shares of patched answers on items where neither
+  grid whose number tags are as in the source or moved to other tiles, the answers of InternVL and the two Qwen models
+  follow the source's \emph{position}, Gemma's mostly return the source's \emph{value}; shares of patched answers on items where neither
   marked tile holds the correct answer.}
   \label{fig:mechanism}
 \end{center}
@@ -55,7 +55,7 @@ answered with one token) and causal interventions, we find that in four VLMs the
 \emph{stale}: the queried cell's original content. The answer is read from the original entries, text lines or image
 patches, and the question carries an \emph{address} into them; a stale answer is the default address. That address is
 not a portable name: with number tags moved over fixed tiles, a transplanted question state follows the source's
-position in InternVL and the 32B and carries the retrieved value in Gemma, and across rendered scenes with other layouts it never
+position in three models and carries the retrieved value in Gemma, and across rendered scenes with other layouts it never
 selects the named object. Reading through an address predicts over-updates: after a one-feature exchange, a question
 about the untouched feature retrieves the partner's value. Recombined tiles are reported correctly field by field, but
 not through one joint code. All tests were registered internally before their data.
@@ -82,7 +82,7 @@ predicts, and whether failures on recombined objects reflect what the model comp
 (ii) The answer is fetched from the original entries, text lines or image patches, and the question carries an address
 into them: copied into an item on another grid, the question state moves the answer to the target's own value in the
 source's cell; a stale answer is the default address (\cref{sec:mechanism}). (iii) The transplanted state is not a
-portable name. With tags moved over fixed tiles it follows the source's position (InternVL, the 32B) or carries the
+portable name. With tags moved over fixed tiles it follows the source's position (InternVL, the 7B, the 32B) or carries the
 retrieved value (Gemma); between scenes with different layouts it points to the source object's location, shape and value, and to
 the object that the target's own instruction names, not to the named object (\cref{sec:what}). (iv) Reading through an address predicts \emph{over-updates}: exchanging one
 feature of two tiles makes a question about the untouched feature retrieve the partner's value, less often but still
@@ -94,7 +94,7 @@ when it is a field of a two-field answer; with a separate source per feature the
 \item Causal evidence that silent updates re-address the \emph{original} state, image patches included, with stale
 answers as the default address.
 \item Registered tests that separate position, name and value: the transplanted state is never a portable name; in
-InternVL and the 32B it is a position, in Gemma mostly the value, which explains why it transfers between grids but not between
+three models it is a position, in Gemma mostly the value, which explains why it transfers between grids but not between
 scenes with different layouts.
 \item Two consequences: an error that perfectly selective feature updating would not produce (over-updates), and a
 response-interface boundary for recombined objects (joint codes fail where two-field answers succeed).
@@ -290,25 +290,27 @@ and text are unchanged, and models read the tags (readback $\ge 0.98$). With ali
 source's tile, as in P19 ($+0.46$ InternVL, $+0.15$ Gemma). With deranged tags, InternVL's answers follow the
 \emph{position}: 0.46 go to the tile at the source's position and 0.05 to the tile that now carries the named tag
 (registered contrast $+0.28$ [$+0.20$, $+0.36$]). Gemma's do not separate (contrast $-0.06$ [$-0.13$, $+0.01$], \emph{mixed}):
-about half of its patched answers are the source's own \emph{value}, whatever the tags. The 32B, a secondary model,
-follows the position (0.39 vs.\ 0.09; $+0.17$ [$+0.10$, $+0.24$], 95\%) \TBD{7B.} Some answers go to the tile that the
-target's own instruction copies from (InternVL $+0.17$, Gemma $+0.06$; the 32B $+0.03$, not shown; registered after a
-pattern found in InternVL's scene data).
+about half of its patched answers are the source's own \emph{value}, whatever the tags. The two secondary models
+follow the position too (the 7B 0.48 vs.\ 0.08, $+0.29$ [$+0.22$, $+0.36$]; the 32B 0.39 vs.\ 0.09, $+0.17$ [$+0.10$,
+$+0.24$]; 95\%). Some answers go to the tile that the target's own instruction copies from (InternVL $+0.17$, Gemma
+$+0.06$; not in the secondary models; registered after a pattern found in InternVL's scene data).
 
 \paragraph{Scenes with different layouts.} In fresh CLEVR scene pairs (158 pairs; the same roles carry the same number
 tags in both scenes), the patch no longer delivers a reference that the target resolves through its tags\reg. A control
-patch, which asks about the same tag after an unrelated change, destroys the target's answer (InternVL 0.91 $\to$ 0.17,
-Gemma 0.90 $\to$ 0.11; the 32B 0.94 $\to$ 0.16). Answers go to the source's value (Gemma 0.43 of them, InternVL and the
-32B 0.17, 0.18), to the target object nearest the source object's \emph{location} ($+0.20$, $+0.07$, $+0.24$ over other
-objects), to objects of the source object's \emph{shape} (prospective in Gemma and the 32B, $+0.09$, $+0.10$), and in InternVL to the object that the target's own instruction copies from
-($+0.48$; not confirmed with this source in Gemma). Exchanging two tags in the target image does not move them
-(tag-following $-0.21$, $-0.16$, $-0.25$). The registered scene address tests pass ($+0.08$, $+0.13$, $+0.14$), but our pairing made the
-source's addressed object share its shape with the target's, and the target's tagged object is chosen no more often than
-other objects of that shape (supplement): the passes are carried by shape, not by the tag.
+patch, which asks about the same tag after an unrelated change, destroys the target's answer (accuracy 0.90--0.94
+$\to$ 0.11--0.17 in the four models). Answers go to the source's value (0.12--0.18 of them; Gemma 0.43), to the target
+object nearest the source object's \emph{location} ($+0.07$ to $+0.25$ over other objects), to objects of the source
+object's \emph{shape} (prospective in Gemma, the 7B and the 32B, $+0.09$ to $+0.12$), and in InternVL and the 7B to the
+object that the target's own instruction copies from ($+0.48$; prospectively $+0.12$; not in Gemma or the 32B).
+Exchanging two tags in the target image does not move them (tag-following $-0.16$ to $-0.34$). The registered scene
+address tests pass ($+0.08$ to $+0.17$), but our pairing made the source's addressed object share its shape with the
+target's, and the target's tagged object is chosen about as often as other objects of that shape (supplement): the
+passes are carried by shape, not by the tag.
 
 Thus the question state that re-addresses the original entries is not an abstract reference to a named object. In
-InternVL it is a position plus a role in the instruction, which the target resolves in its own image and text, and in
-the 32B a position; in Gemma it is dominated by the retrieved value. Either way it transfers between grids with one layout and fails between scenes
+InternVL, the 7B and the 32B it is a position (in InternVL and the 7B also a role in the instruction), which the target
+resolves in its own image and text; in Gemma it is dominated by the retrieved value. The three position models share a
+Qwen language model, so this split may follow lineage. Either way it transfers between grids with one layout and fails between scenes
 with different layouts. A position-based address connects re-addressing to the position-based binding of static
 scenes~\cite{assouel2025visual,cui2026dual}; the content-carrying state of Gemma is what P12 already saw in its image arm.
 
@@ -352,8 +354,8 @@ the operation and the query: after a one-feature \emph{copy}, InternVL and the 7
 CLEVR scenes attributes follow their stated sources (P21: $+0.61$ to $+0.95$; fresh P23 scenes: $+0.53$ to $+0.95$)\reg.
 The over-update there is model-specific: when two objects exchange their shapes and the colour of one is asked, InternVL
 answers with the partner's colour 0.64 of the time (registered contrast over a mention-only control $+0.63$ [$+0.56$,
-$+0.69$]), the 32B 0.32 ($+0.33$ [$+0.27$, $+0.38$]), Gemma 0.03 ($+0.01$ [$-0.02$, $+0.04$], \emph{none})
-\TBD{7B}. This three-colour test replaces P21's
+$+0.69$]), the 32B 0.32 ($+0.33$ [$+0.27$, $+0.38$]), the 7B 0.07 ($+0.06$ [$+0.03$, $+0.09$]), Gemma 0.03
+($+0.01$ [$-0.02$, $+0.04$], \emph{none}). This three-colour test replaces P21's
 binary material test, which could not identify the source of the errors.
 
 Part of the spill belongs to the question. Asked alone after a one-feature copy, InternVL answers the unchanged shape
@@ -403,11 +405,12 @@ shared with the separate questions and every answer scored after the same kind o
 In labelled text, both features of a split-copied tile are named correctly in 0.84 (InternVL) and 0.87 (Gemma) of
 two-field responses, against 0.59 and 0.89 for two separate questions and 0.25 and 0.07 for the tile code\reg\
 (\cref{fig:joint}). The deficit is the joint code (two fields minus tile code $+0.59$ [$+0.55$, $+0.63$] and $+0.79$
-[$+0.76$, $+0.82$]; \TBD{7B}), not naming two features in one response: Gemma shows no cost ($+0.02$ [$-0.00$,
-$+0.05$]) and InternVL is \emph{better} with one response than with two questions ($-0.25$ [$-0.29$, $-0.21$]; the
-registered rule anticipated only a cost and records this as inconclusive). Forcing the first field shows that the fields
+[$+0.76$, $+0.82$]; the 7B $+0.57$ [$+0.54$, $+0.60$]), not naming two features in one response: Gemma shows no cost
+($+0.02$ [$-0.00$, $+0.05$]) and InternVL and the 7B are \emph{better} with one response than with two questions
+($-0.25$ [$-0.29$, $-0.21$]; $-0.43$; the registered rule anticipated only a cost and records this as inconclusive). Forcing the first field shows that the fields
 are not tied to one object: in Gemma the second field is independent of the first, and in InternVL, when the colour
-field is forced to one source's colour, the shape field moves to the \emph{other} source's shape (carry-over $K=-0.14$).
+field is forced to one source's colour, the shape field moves to the \emph{other} source's shape (carry-over $K=-0.14$;
+the 7B the same).
 In InternVL a one-feature copy shows the same: asked alone, the unchanged shape is answered with the copied tile's shape
 0.37 of the time (an over-update), but as a field of a two-field response it is right 0.99 of the time. A
 feature-explicit question adds little ($+0.03$, $+0.00$). Images agree (two fields 0.43 and 0.64, separate questions 0.30 and 0.57, tile code 0.11 and 0.07).
@@ -425,7 +428,7 @@ through a single joint option may understate what a model represents~\cite{wang2
 \paragraph{What the models compute.} In these silent tasks the interventions support a retrieval strategy: the question
 turns the operations into an address into the \emph{original} entries. When the operations fail to move it, the
 original value is returned (stale); when one feature moves, the partner's other features can come along (over-update).
-The address is not a portable name: in InternVL and the 32B it is a position (in InternVL plus the role an object plays in the instruction),
+The address is not a portable name: in InternVL, the 7B and the 32B it is a position (in InternVL and the 7B plus the role an object plays in the instruction),
 resolved against the image the model is looking at, and in Gemma the same state mostly carries the retrieved value; in
 no model does it survive a change of layout. This does not show that no updated state exists: a changed mapping into unchanged
 entries is itself a state. A question naming both features of a recombined tile is answered well, so failures on joint
@@ -442,9 +445,10 @@ its question state carries and in scene over-updates; three further lineages
 failed a competence gate. Two models run with 4-bit weights. Knockouts are coarse, and interchange replaces everything
 the question tokens carry at one layer: the address is defined by its effect, not located in a subspace, and the patch
 also carries some of the source's value. The position test uses one tag layout per pair and one frozen layer, and
-separates position from name in one of the two primary models and in the 32B; our CLEVR
+separates position from name in one of the two primary models and both secondary models, all three with Qwen language
+models; our CLEVR
 pairing created a shape correspondence that confounds the registered scene address test (supplement). The over-update's
-strongest form is not general, and in rendered scenes it appears in InternVL and the 32B but not in Gemma. Registration is internal. We make no circuit claim.
+strongest form is not general, and in rendered scenes it appears in the three Qwen-based models (weakly in the 7B) but not in Gemma. Registration is internal. We make no circuit claim.
 
 % ======================================================================================================================
 \section{Conclusion}
@@ -453,7 +457,7 @@ strongest form is not general, and in rendered scenes it appears in InternVL and
 In our silent tracking tasks, VLMs re-address the original state: the question turns the operations into a pointer
 into the original image or text, and the answer is read through it. A stale answer is the read-out with the queried
 cell's own address and an over-update the read-out with the partner's; the pointer is tied to the layout (a position in
-InternVL and the 32B) or carries the value itself (Gemma), so a question state moved to a scene with another layout points to the
+InternVL and the two Qwen models) or carries the value itself (Gemma), so a question state moved to a scene with another layout points to the
 wrong object. Evaluations of latent visual reasoning should check where updates
 live and what they point to, and composition benchmarks should not rely on a single joint code.
 

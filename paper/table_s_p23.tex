@@ -1,23 +1,23 @@
-\begin{tabular}{@{}l c c c@{}}
+\begin{tabular}{@{}l c c c c@{}}
 \toprule
- & InternVL$^\dagger$ & Gemma$^\dagger$ & Qwen 32B \\
-\midrule\multicolumn{4}{l}{\emph{CLEVR scene pairs (layouts differ)}} \\
-address: at $b$, whole copy $-$ control (H34a) & +0.08 [+0.01, +0.16] A & +0.13 [+0.07, +0.20] A & +0.14 [+0.07, +0.21] A \\
-split copy $E$, colour (H34b) & +0.19 [+0.08, +0.29] M & +0.19 [+0.11, +0.28] F & +0.23 [+0.14, +0.33] M \\
-source's value carried, control patch (H34c) & +0.14 [+0.09, +0.19] C & +0.39 [+0.32, +0.47] C & +0.17 [+0.13, +0.22] C \\
-accuracy lost to the control patch (H34d) & +0.74 [+0.67, +0.80] D & +0.78 [+0.72, +0.84] D & +0.78 [+0.72, +0.84] D \\
-source object's location (H34e) & +0.20 [+0.13, +0.26] L & +0.07 [+0.02, +0.12] L & +0.24 [+0.17, +0.31] L \\
-target instruction's source object (H34i) & +0.48 [+0.37, +0.59] (disc.) & +0.08 [$-$0.04, +0.20] -- & +0.03 [$-$0.06, +0.13] -- \\
-source object's shape, control patch (H34j) & +0.10 [+0.04, +0.16] (disc.) & +0.09 [+0.03, +0.15] S & +0.10 [+0.05, +0.16] S \\
-tag-following, tags of $b$, $c$ exchanged (reported) & $-$0.21 [$-$0.30, $-$0.11] & $-$0.16 [$-$0.24, $-$0.08] & $-$0.25 [$-$0.35, $-$0.14] \\
-over-update after a shape exchange (behaviour, H34h) & +0.63 [+0.56, +0.69] I & +0.01 [$-$0.02, +0.04] N & +0.33 [+0.27, +0.38] I \\
-\midrule\multicolumn{4}{l}{\emph{tagged grids (same layout)}} \\
-aligned tags: at $b$, whole copy $-$ control (gate) & +0.46 [+0.40, +0.53] & +0.15 [+0.10, +0.20] & +0.36 [+0.30, +0.42] \\
-tags moved: position $-$ name, whole copy (H34f) & +0.28 [+0.20, +0.36] P & $-$0.06 [$-$0.13, +0.01] M & +0.17 [+0.10, +0.24] P \\
-accuracy lost to the control patch, moved / aligned & 0.83 / 0.33 & 0.86 / 0.67 & 0.90 / 0.53 \\
-target instruction's source tile (H34k) & +0.17 [+0.13, +0.21] R & +0.06 [+0.02, +0.09] R & +0.03 [$-$0.01, +0.06] -- \\
-split copy: position $-$ name, tags moved & +0.10 [+0.06, +0.14] & $-$0.04 [$-$0.09, +0.01] & +0.17 [+0.12, +0.22] \\
-split copy $E$, aligned tags & +0.10 [+0.06, +0.13] & +0.15 [+0.11, +0.19] & +0.31 [+0.25, +0.37] \\
-tag readback (minimum) & 0.995 & 0.989 & 1.000 \\
+ & InternVL$^\dagger$ & Gemma$^\dagger$ & Qwen 7B & Qwen 32B \\
+\midrule\multicolumn{5}{l}{\emph{CLEVR scene pairs (layouts differ)}} \\
+address: at $b$, whole copy $-$ control (H34a) & +0.08 [+0.01, +0.16] A & +0.13 [+0.07, +0.20] A & +0.17 [+0.09, +0.24] A & +0.14 [+0.07, +0.21] A \\
+split copy $E$, colour (H34b) & +0.19 [+0.08, +0.29] M & +0.19 [+0.11, +0.28] F & +0.28 [+0.17, +0.38] M & +0.23 [+0.14, +0.33] M \\
+source's value carried, control patch (H34c) & +0.14 [+0.09, +0.19] C & +0.39 [+0.32, +0.47] C & +0.08 [+0.04, +0.12] C & +0.17 [+0.13, +0.22] C \\
+accuracy lost to the control patch (H34d) & +0.74 [+0.67, +0.80] D & +0.78 [+0.72, +0.84] D & +0.72 [+0.67, +0.78] D & +0.78 [+0.72, +0.84] D \\
+source object's location (H34e) & +0.20 [+0.13, +0.26] L & +0.07 [+0.02, +0.12] L & +0.25 [+0.18, +0.32] L & +0.24 [+0.17, +0.31] L \\
+target instruction's source object (H34i) & +0.48 [+0.37, +0.59] (disc.) & +0.08 [$-$0.04, +0.20] -- & +0.12 [+0.03, +0.21] R & +0.03 [$-$0.06, +0.13] -- \\
+source object's shape, control patch (H34j) & +0.10 [+0.04, +0.16] (disc.) & +0.09 [+0.03, +0.15] S & +0.12 [+0.07, +0.17] S & +0.10 [+0.05, +0.16] S \\
+tag-following, tags of $b$, $c$ exchanged (reported) & $-$0.21 [$-$0.30, $-$0.11] & $-$0.16 [$-$0.24, $-$0.08] & $-$0.34 [$-$0.46, $-$0.23] & $-$0.25 [$-$0.35, $-$0.14] \\
+over-update after a shape exchange (behaviour, H34h) & +0.63 [+0.56, +0.69] I & +0.01 [$-$0.02, +0.04] N & +0.06 [+0.03, +0.09] I & +0.33 [+0.27, +0.38] I \\
+\midrule\multicolumn{5}{l}{\emph{tagged grids (same layout)}} \\
+aligned tags: at $b$, whole copy $-$ control (gate) & +0.46 [+0.40, +0.53] & +0.15 [+0.10, +0.20] & +0.62 [+0.57, +0.67] & +0.36 [+0.30, +0.42] \\
+tags moved: position $-$ name, whole copy (H34f) & +0.28 [+0.20, +0.36] P & $-$0.06 [$-$0.13, +0.01] M & +0.29 [+0.22, +0.36] P & +0.17 [+0.10, +0.24] P \\
+accuracy lost to the control patch, moved / aligned & 0.83 / 0.33 & 0.86 / 0.67 & 0.88 / 0.39 & 0.90 / 0.53 \\
+target instruction's source tile (H34k) & +0.17 [+0.13, +0.21] R & +0.06 [+0.02, +0.09] R & $-$0.03 [$-$0.05, $-$0.01] -- & +0.03 [$-$0.01, +0.06] -- \\
+split copy: position $-$ name, tags moved & +0.10 [+0.06, +0.14] & $-$0.04 [$-$0.09, +0.01] & +0.11 [+0.07, +0.15] & +0.17 [+0.12, +0.22] \\
+split copy $E$, aligned tags & +0.10 [+0.06, +0.13] & +0.15 [+0.11, +0.19] & +0.22 [+0.17, +0.27] & +0.31 [+0.25, +0.37] \\
+tag readback (minimum) & 0.995 & 0.989 & 0.999 & 1.000 \\
 \bottomrule
 \end{tabular}

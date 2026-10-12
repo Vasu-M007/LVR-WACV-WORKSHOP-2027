@@ -225,15 +225,17 @@ measure perception.
   33 & P22 & separate questions, one two-field response and one tile code on the same split copies (4 models; fresh
   grids 2400--2559): joint-code cost (H33a), one-response cost (H33b), object carry-over (H33c), instruction (H33d) &
   H33a joint-code cost in InternVL and Gemma; H33b none in Gemma, inconclusive in InternVL (two fields better, $-0.25$);
-  H33c complementary (InternVL) / independent (Gemma); 32B not confirmed (gate failed, addendum 34c); \TBD{7B} \\
+  H33c complementary (InternVL) / independent (Gemma); 7B: H33a joint-code cost, H33b inconclusive ($-0.43$), H33c
+  inconclusive ($K=-0.14$); 32B not confirmed (gate failed, addendum 34c) \\
   34 & P23 & what a transplanted question state carries (CLEVR pairs with other layouts; tagged grids with moved tags):
   address across layouts (H34a), split $E$ (H34b), value (H34c), damage (H34d), location (H34e), position or name
   (H34f), identifiable intrusion (H34h) & H34f position (InternVL), mixed (Gemma); H34a passes but is confounded with
   shape; H34c, H34d, H34e in all three; H34h intrusion (InternVL), none (Gemma); 32B: H34f position, H34h intrusion;
-  \TBD{7B} \\
+  7B: H34f position, H34h intrusion (small) \\
   34a, 34b & P23 & 7B gates; instruction-role pointer, shape key and arm G role pointer (found in InternVL, tested in the
   other models) & H34j shape-keyed (Gemma); H34i not shown with the whole copy (Gemma); H34k role pointer (InternVL,
-  Gemma); 32B: H34j shape-keyed, H34i and H34k not shown; \TBD{7B} \\
+  Gemma); 32B: H34j shape-keyed, H34i and H34k not shown; 7B: H34i role pointer, H34j shape-keyed, H34k
+  not shown \\
   35 & P24 & over-updates after one-feature exchanges: single question vs a field of a two-field response (fresh grids
   2760--2879) & H35a field removes in text in InternVL and Gemma (a reduction: InternVL 0.44 to 0.24); images: no
   difference (Gemma), described (InternVL, gate failed); \TBD{7B, 32B} \\
@@ -250,7 +252,7 @@ Qwen/Qwen2.5-VL-7B-Instruct (bf16), Qwen/Qwen2.5-VL-32B-Instruct (language model
 vision encoder and output head in bf16), OpenGVLab/InternVL3\_5-8B-HF (bf16; Qwen3 language model) and
 google/gemma-3-27b-it (4-bit NF4, as the 32B), loaded with Hugging Face Transformers and PyTorch scaled-dot-product
 attention on one 40\,GB A100. All runs are zero-shot single forward passes, except the written-reasoning runs (greedy
-generation, then the last letter parsed; parse rates 0.96--1.00, and 0.78--1.00 in P17). The committed result files hold 2.73 million scored
+generation, then the last letter parsed; parse rates 0.96--1.00, and 0.78--1.00 in P17). The committed result files hold 2.79 million scored
 forward passes (every study, pilot, smoke test and unused run; every condition, layer and intervention counted). They
 are not independent items: each grid enters many conditions; \cref{tab:s-counts} gives the items per study.
 
@@ -717,7 +719,10 @@ separate questions ($-0.25$ [$-0.29$, $-0.21$]; the registered rule foresaw only
 source moves the shape field to the other) and independent fields in Gemma ($-0.03$, H33c \emph{independent}). The
 feature-explicit question changes little (H33d: $+0.03$ InternVL, $+0.00$ Gemma). In InternVL's one-feature copies the
 unchanged shape is answered correctly 0.63 of the time when asked alone and 0.99 as a field; Gemma is near ceiling in both
-(1.00). Images agree: two fields 0.43 / 0.64, separate questions 0.30 / 0.57, tile code 0.11 / 0.07 (InternVL / Gemma; H33a $+0.32$ and $+0.57$); \TBD{7B}.
+(1.00). Images agree: two fields 0.43 / 0.64, separate questions 0.30 / 0.57, tile code 0.11 / 0.07 (InternVL / Gemma; H33a $+0.32$ and $+0.57$). The 7B (secondary, 95\%) follows InternVL: in text two fields 0.65,
+separate questions 0.22, tile code 0.08 (H33a $+0.57$ [$+0.54$, $+0.60$], joint-code cost; $\Delta_2 = -0.43$), complementary
+forced fields ($K = -0.14$; inconclusive by rule), and images agree (H33a $+0.43$). After a colour copy its unchanged
+shape is right 0.60 of the time asked alone and, as a field, 0.94 after the colour field but 0.52 before it.
 
 \begin{table*}[t]
   \centering\scriptsize

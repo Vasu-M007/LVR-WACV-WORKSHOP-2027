@@ -75,7 +75,7 @@ def fig_joint():
     ax.set_xticks(range(len(keys)), [k[1] for k in keys], fontsize=6.4)
     ax.set_ylabel("both features right\n(split copies, labelled text)", fontsize=6.4)
     ax.set_ylim(0, 1)
-    ax.legend(frameon=False, fontsize=5.8, ncol=2, loc="upper right")
+    ax.legend(frameon=False, fontsize=5.8, ncol=len(have), loc="lower center", bbox_to_anchor=(0.5, 1.0))
     ax = axs[1]
     rows = [("Δ2: separate − two fields", "Delta2"), ("Δ1: two fields − tile code", "Delta1"),
             ("object carry-over K", "K_split")]
