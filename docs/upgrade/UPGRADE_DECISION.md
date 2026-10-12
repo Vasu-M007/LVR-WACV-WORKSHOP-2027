@@ -299,3 +299,10 @@ Multiplicity is declared in the registration.
   often" (7B 0.33 vs 0.28, Gemma 0.26 vs 0.22; "no more often" was too strong). Figures: teaser axis raised (the 7B's
   aligned point 0.67 exceeded 0.62), Figure 6 legend moved above the bars. A wildcard git add had staged smoke files
   and the 7B's P24 files being written by job 186; unstaged before commit. Verifier 1572/1572; 5 markers left (P24).
+- 16:31 IST (12 Oct): **P24 secondary (job 186) done; all GPU work for the upgrade finished; runner stopped.** 7B:
+  development gates PASS (L validity ≥ 0.977, RB/M2 0.975; A PASS); confirmation 18,000 rows, validator 0 errors.
+  H35a INCONCLUSIVE with the unforeseen sign: the field *raises* the over-update (text 0.131 alone vs 0.254 as a field,
+  D −0.116 [−0.146, −0.086]; images 0.093 vs 0.161, D −0.047). 32B: development gate FAIL in text (single-field validity
+  0.457–0.570, as in P22) and images → no confirmation (amendment 35 rule, applied by the job). Paper: the P24 paragraph
+  now says the format changes the spill in a model-dependent direction (reduces in InternVL and Gemma, raises in the
+  7B); intro (iv) and the discussion sentence updated accordingly.

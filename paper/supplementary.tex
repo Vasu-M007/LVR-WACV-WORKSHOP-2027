@@ -238,7 +238,8 @@ measure perception.
   not shown \\
   35 & P24 & over-updates after one-feature exchanges: single question vs a field of a two-field response (fresh grids
   2760--2879) & H35a field removes in text in InternVL and Gemma (a reduction: InternVL 0.44 to 0.24); images: no
-  difference (Gemma), described (InternVL, gate failed); \TBD{7B, 32B} \\
+  difference (Gemma), described (InternVL, gate failed); 7B inconclusive (the field raises the over-update, $D=-0.12$);
+  32B not confirmed (gate failed) \\
   \bottomrule
   \end{tabularx}
   \caption{Every registered test and its outcome (continued: amendments 21--32).}
@@ -252,7 +253,7 @@ Qwen/Qwen2.5-VL-7B-Instruct (bf16), Qwen/Qwen2.5-VL-32B-Instruct (language model
 vision encoder and output head in bf16), OpenGVLab/InternVL3\_5-8B-HF (bf16; Qwen3 language model) and
 google/gemma-3-27b-it (4-bit NF4, as the 32B), loaded with Hugging Face Transformers and PyTorch scaled-dot-product
 attention on one 40\,GB A100. All runs are zero-shot single forward passes, except the written-reasoning runs (greedy
-generation, then the last letter parsed; parse rates 0.96--1.00, and 0.78--1.00 in P17). The committed result files hold 2.79 million scored
+generation, then the last letter parsed; parse rates 0.96--1.00, and 0.78--1.00 in P17). The committed result files hold 2.81 million scored
 forward passes (every study, pilot, smoke test and unused run; every condition, layer and intervention counted). They
 are not independent items: each grid enters many conditions; \cref{tab:s-counts} gives the items per study.
 

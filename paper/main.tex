@@ -85,9 +85,9 @@ source's cell; a stale answer is the default address (\cref{sec:mechanism}). (ii
 portable name. With tags moved over fixed tiles it follows the source's position (InternVL, the 7B, the 32B) or carries the
 retrieved value (Gemma); between scenes with different layouts it points to the source object's location, shape and value, and to
 the object that the target's own instruction names, not to the named object (\cref{sec:what}). (iv) Reading through an address predicts \emph{over-updates}: exchanging one
-feature of two tiles makes a question about the untouched feature retrieve the partner's value, less often but still
-when it is a field of a two-field answer; with a separate source per feature the address is chosen per feature
-(\cref{sec:over}). (v) Joint answers fail at the joint code: two fields of one response are right as often as two separate questions or more often, and a single tile code fails (\cref{sec:joint}).
+feature of two tiles makes a question about the untouched feature retrieve the partner's value; asking for both
+features in one answer lowers this in two models and raises it in a third; with a separate source per feature the
+address is chosen per feature (\cref{sec:over}). (v) Joint answers fail at the joint code: two fields of one response are right as often as two separate questions or more often, and a single tile code fails (\cref{sec:joint}).
 
 \paragraph{Contributions.}
 \begin{itemize}\setlength\itemsep{1pt}
@@ -358,14 +358,16 @@ $+0.69$]), the 32B 0.32 ($+0.33$ [$+0.27$, $+0.38$]), the 7B 0.07 ($+0.06$ [$+0.
 ($+0.01$ [$-0.02$, $+0.04$], \emph{none}). This three-colour test replaces P21's
 binary material test, which could not identify the source of the errors.
 
-Part of the spill belongs to the question. Asked alone after a one-feature copy, InternVL answers the unchanged shape
+The answer format changes the spill, but not in one direction. Asked alone after a one-feature copy, InternVL answers the unchanged shape
 with the copied tile's shape 0.37 of the time; as the second field of a response that names both features it is right
 0.99 of the time (\cref{sec:joint}). After P15's exchanges (P24, fresh grids), a two-field response lowers the partner's
 value on the untouched feature in text from 0.44 to 0.24 (InternVL) and from 0.14 to 0.04 (Gemma) (net of a mention-only
 control $+0.19$ [$+0.14$, $+0.23$] and $+0.10$ [$+0.08$, $+0.13$], 97.5\%), while the moved feature changes little
 (0.64 to 0.74; 0.88 to 0.85)\reg. The reduction is partial: InternVL still over-updates in a quarter of its two-field
-answers, and with images Gemma's smaller over-update is unchanged (0.08 vs.\ 0.09; registered \emph{no difference})
-\TBD{7B, 32B}.
+answers, and with images Gemma's smaller over-update is unchanged (0.08 vs.\ 0.09; registered \emph{no difference}).
+In the 7B the effect reverses: as a field the untouched feature takes the partner's value more often than asked alone
+(0.25 vs.\ 0.13 in text; $-0.12$ [$-0.15$, $-0.09$], 95\%; \emph{inconclusive} by the registered rule, which foresaw a
+reduction or none); the 32B failed the development gate.
 
 
 \begin{table}[t]
@@ -376,7 +378,7 @@ answers, and with images Gemma's smaller over-update is unchanged (0.08 vs.\ 0.0
   not measurable). Middle: partner entry hidden from the read-out; asked as a field of a two-field answer instead of
   alone (P24); ``changed?'' answered no; possessions. Bottom: stated / other source; interchange, stated minus other
   source over a control source (pooled over features); CLEVR: over-update after a shape exchange minus a mention-only control (P23).
-  $^\times$: registered test not passed.}
+  $^\times$: registered test not passed; n.c.: not confirmed (development gate failed).}
   \label{tab:over}
 \end{table}
 
@@ -432,8 +434,8 @@ The address is not a portable name: in InternVL, the 7B and the 32B it is a posi
 resolved against the image the model is looking at, and in Gemma the same state mostly carries the retrieved value; in
 no model does it survive a change of layout. This does not show that no updated state exists: a changed mapping into unchanged
 entries is itself a state. A question naming both features of a recombined tile is answered well, so failures on joint
-codes are a property of how the state is queried; over-updates are so only in part (two-field answers reduce them in
-text, by about half in InternVL, and not with images).
+codes are a property of how the state is queried; over-updates depend on it too, in model-specific ways (two-field
+answers halve them in InternVL's text, cut them by two thirds in Gemma's and raise them in the 7B's).
 Writing each feature's source out before answering did not meet a prespecified $+0.05$ improvement over generic written
 reasoning in development tests (supplement). Latent visual workspaces can be tested the same way: does the answer
 survive hiding the original entries, and does a transplanted state carry a value, a name or a position?

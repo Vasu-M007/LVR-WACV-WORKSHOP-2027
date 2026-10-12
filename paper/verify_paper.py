@@ -1010,7 +1010,7 @@ try:
               if f.endswith(".jsonl")]
 except (subprocess.CalledProcessError, FileNotFoundError):   # reproducibility package: no git, only committed files
     _files = sorted(__import__("glob").glob("results/**/*.jsonl", recursive=True))
-check("committed result rows (millions)", "2.79", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
+check("committed result rows (millions)", "2.81", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
 
 # --------------------------------------------------------------------------------------------- P17 split sources
 # Recomputed from the raw rows (results/<model>/p17_conf*.jsonl), independently of analysis/p17_analysis.py.
@@ -1490,11 +1490,25 @@ for i, m in enumerate(M4):   # Table 3 row "asked as a field" (P24, labelled tex
         a_, b_ = cell.split("^")[0].split("\\to")
         check(f"Table 3 P24 {m} alone", a_.replace(".", "0.", 1), p24(m, "L")["X_single"])
         check(f"Table 3 P24 {m} field", b_.replace(".", "0.", 1), p24(m, "L")["X_field"])
+_p247 = {c: p24("7B", c) for c in ("L", "A")}
+for c, txt in (("L", "0.131 0.254 0.000 0.008 -0.12 0.23 0.36 0.29 0.22"), ("A", "0.093 0.161 0.018 0.039 -0.05")):
+    keys = ("X_single", "X_field", "M2_single", "M2_field", "D", "X_mv_single", "X_mv_field", "X_first", "X_second")
+    for k, t in zip(keys, txt.split()):
+        check(f"P24 7B {c} {k}", t, _p247[c][k])
 _READ.clear()
 P24J = json.load(open("results/p24_registered.json"))
 for m, c, lo, hi in (("IVL", "L", "+0.14", "+0.23"), ("GEM", "L", "+0.08", "+0.13"), ("GEM", "A", "-0.03", "+0.00")):
     _READ.add("summary"); check(f"P24 {m} {c} D lower", lo, P24J[f"{MOD[m]}|{c}"]["D"][1])
     _READ.add("summary"); check(f"P24 {m} {c} D upper", hi, P24J[f"{MOD[m]}|{c}"]["D"][2])
+for c, lo, hi in (("L", "-0.15", "-0.09"), ("A", "-0.07", "-0.02")):
+    _READ.add("summary"); check(f"P24 7B {c} D lower", lo, P24J[f"{MOD['7B']}|{c}"]["D"][1])
+    _READ.add("summary"); check(f"P24 7B {c} D upper", hi, P24J[f"{MOD['7B']}|{c}"]["D"][2])
+    _READ.add("summary"); flag(f"P24 7B {c} verdict", "INCONCLUSIVE", P24J[f"{MOD['7B']}|{c}"]["H35a"], P24J[f"{MOD['7B']}|{c}"]["H35a"] == "INCONCLUSIVE")
+flag("P24 32B: no confirmation (gate failed)", "absent", f"{MOD['32B']}|L" in P24J, f"{MOD['32B']}|L" not in P24J)
+if os.path.exists("logs/p24_gate_qwen2.5-vl-32b-4bit.txt"):   # logs are local (not in git or the package)
+    _g32 = open("logs/p24_gate_qwen2.5-vl-32b-4bit.txt").read()
+    flag("P24 32B gate L failed", "FAIL", "FAIL" in _g32.split("GATE L:")[1][:6], "FAIL" in _g32.split("GATE L:")[1][:6])
+intex("(0.25 vs.\\ 0.13 in text; $-0.12$ [$-0.15$, $-0.09$], 95\\%;")
 for m, c, verdict in (("IVL", "L", "FIELD REMOVES"), ("GEM", "L", "FIELD REMOVES"), ("GEM", "A", "NO DIFFERENCE")):
     _READ.add("summary"); flag(f"P24 {m} {c} verdict", verdict, P24J[f"{MOD[m]}|{c}"]["H35a"], P24J[f"{MOD[m]}|{c}"]["H35a"] == verdict)
 for s_ in ["from 0.44 to 0.24 (InternVL) and from 0.14 to 0.04 (Gemma)", "control $+0.19$ [$+0.14$, $+0.23$] and $+0.10$ [$+0.08$, $+0.13$]",

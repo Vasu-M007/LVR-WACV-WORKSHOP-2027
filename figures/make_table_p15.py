@@ -81,7 +81,7 @@ if P17:   # amendment 29: one operation gives the colour and the shape different
     P23 = json.load(open("results/p23_registered.json"))    # amendment 34: identifiable over-update in scenes (H34h)
     rows.append(("over-update\\reg", [(s2(P23[m]["B_intrusion"][0]) + ("" if P23[m]["H34h"] == "INTRUSION" else "$^\\times$"))
                                              if m in P23 and "B_intrusion" in P23[m] else "\\TBD{?}" for m in MODELS]))
-lines = ["\\begin{tabular}{@{}l@{\\hspace{4pt}}cccc@{}}", "\\toprule",
+lines = ["\\setlength{\\tabcolsep}{5pt}", "\\begin{tabular}{@{}l@{\\hspace{4pt}}cccc@{}}", "\\toprule",
          " & InternVL & 7B & Gemma & 32B \\\\", "\\midrule"]
 for name, vals in rows:
     lines.append(name + " \\\\" if vals is None else name + " & " + " & ".join(vals) + " \\\\")

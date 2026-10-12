@@ -1,4 +1,4 @@
-# Final evidence reassessment (12 Oct 2026; P24 for the 7B and the 32B still running; finalize at freeze)
+# Final evidence reassessment (12 Oct 2026; all registered runs complete; HEAD and hashes at freeze)
 
 Format follows `docs/RESEARCH_UPGRADE_SCORECARD_2026_10_11.md`. Ratings are judgements, not measurements. They were
 written from the evidence first and only then compared with the requested 8.5.
@@ -12,7 +12,7 @@ Scope in two sentences. In silent forced-choice state tracking, four VLMs answer
 transplanted question state is never a portable name: it follows the source's position in three models (InternVL, the
 7B, the 32B, all with Qwen language models), mostly carries the retrieved value in Gemma, and selects the named object
 in no model across scenes with other layouts. Recombined tiles are reported correctly field by field but fail through
-one joint code, and over-updates are partly, not wholly, a property of single-feature questions.
+one joint code, and the answer format changes over-updates in a model-dependent direction.
 
 ## 2. Axes (prior → proposed; evidence)
 
@@ -30,7 +30,7 @@ one joint code, and over-updates are partly, not wholly, a property of single-fe
 | Clarity / visualization | 6.5 | 7.5 | Teaser panel (c) with real stimuli and four models; "where do answers go" figure; joint-answer figure | Dense main text |
 | Reproducibility | 7.5 | 8.0 | Manifest categories, CLEVR provenance, one refresh script for all upgrade outputs, anonymous package tested unpacked in isolation (verifier passes there, 7 array checks skipped) | Full reproduction needs a 40 GB GPU and the pinned checkpoints |
 | Transparency | 8.5 | 9.0 | Development exposure logged; post hoc vs registered separated; own design confound disclosed; validator false alarm and rounding errors recorded (note 34d, decision log) | — |
-| Practical usefulness | 6.5 | 7.0 | Concrete evaluation guidance: score composition with field answers, not one joint code; control layout and labels in interchange; two-field answers reduce but do not remove over-updates | No repair method |
+| Practical usefulness | 6.5 | 7.0 | Concrete evaluation guidance: score composition with field answers, not one joint code; control layout and labels in interchange; two-field answers change over-updates, in a model-dependent direction | No repair method |
 
 ## 3. Strongest contributions / objections
 
@@ -56,18 +56,18 @@ Objections:
 | P23 arm C (amendment 34) | 158 CLEVR scene pairs; pair clusters | Address tests pass (+0.08 to +0.17) but are carried by shape; control patch destroys answers (0.90–0.94 → 0.11–0.17); location (+0.07 to +0.25), value, shape key; tag-following negative (−0.16 to −0.34) | Swapped-tag overlay; no-image readback at chance; identity | Shape confound from our pairing (disclosed) | Layout change: transfer fails (boundary) |
 | Addendum 34b (H34i–k) | as above | Shape key confirmed prospectively in Gemma, the 7B, the 32B; role pointer confirmed in the 7B (+0.12 [+0.03, +0.21]), not in Gemma or the 32B; arm G role pointer in Gemma (+0.06), not in the secondary models | sf control source | InternVL is the discovery sample (reported, not tested) | — |
 | H34h (scene over-update) | 158 pairs | INTRUSION in InternVL (0.64; +0.63), the 32B (0.32; +0.33), the 7B (0.07; +0.06); none in Gemma | mention-only control | — | Replaces P21's unidentifiable material test |
-| P24 (amendment 35) | 120 fresh grids; 18,000 rows per model | Text: FIELD REMOVES in InternVL (0.44 → 0.24; D +0.19 [+0.14, +0.23]) and Gemma (0.14 → 0.04; +0.10); a reduction, not removal. Images: Gemma NO DIFFERENCE. 7B and 32B: pending (7B passed both gates) | mention-only control; moved feature (H35b) | InternVL image arm described (gate failed) | — |
+| P24 (amendment 35) | 120 fresh grids; 18,000 rows per model | Text: FIELD REMOVES in InternVL (0.44 → 0.24; D +0.19 [+0.14, +0.23]) and Gemma (0.14 → 0.04; +0.10); a reduction, not removal. Images: Gemma NO DIFFERENCE. 7B: the opposite sign (0.13 → 0.25; D −0.12 [−0.15, −0.09]), INCONCLUSIVE by rule | mention-only control; moved feature (H35b) | InternVL image arm described (gate failed); 32B failed the development gate (not confirmed) | The interface effect does not generalize in direction |
 
 GPU cost (measured): P22+P23 confirmation InternVL 1.4 h, Gemma 5.4 h, 7B 5.4 h (two jobs), 32B 5.9 h (P23 only);
-P24 primary 1.9 h; development and gates about 5 h in all.
+P24 primary 1.9 h, secondary 1.5 h; development and gates about 5 h in all.
 
 ## 5. Not established
 
 Natural scenes; additional language-model lineages (three failed the competence gate; Gemma is the only non-Qwen
 language model); subspace or circuit localization of the pointer; a repair method; position-based addressing in Gemma;
-whether the position/value split is a lineage property.
+whether the position/value split is a lineage property; why two-field answers raise the over-update in the 7B.
 
-## 6. Holistic verdict (provisional until P24 secondary is in)
+## 6. Holistic verdict
 
 The upgrade adds a genuine advance: a test that separates position, name and value in a transplanted state, with a
 consistent registered result in three of four models and a clear boundary (no transfer across layouts), plus a

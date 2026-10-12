@@ -14,3 +14,11 @@
   over-update: single 0.083, field 0.093 (u first 0.128, u second 0.058); mention control single 0.019, field 0.015
   H35a D -0.014 [-0.030, +0.003] -> NO DIFFERENCE
   moved feature right: single 0.632, field 0.685; single - field -0.053 [-0.086, -0.024]
+== qwen2.5-vl-7b L (120 grids; level 0.95)
+  over-update: single 0.131, field 0.254 (u first 0.290, u second 0.218); mention control single 0.000, field 0.008
+  H35a D -0.116 [-0.146, -0.086] -> INCONCLUSIVE
+  moved feature right: single 0.226, field 0.356; single - field -0.130 [-0.158, -0.102]
+== qwen2.5-vl-7b A (120 grids; level 0.95)
+  over-update: single 0.093, field 0.161 (u first 0.199, u second 0.124); mention control single 0.018, field 0.039
+  H35a D -0.047 [-0.071, -0.023] -> INCONCLUSIVE
+  moved feature right: single 0.203, field 0.288; single - field -0.085 [-0.108, -0.064]
