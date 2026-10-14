@@ -22,7 +22,7 @@
 \def\confName{WACV}
 \def\confYear{2027}
 
-\title{Re-addressing Original States:\\Stale Answers and Feature Over-Updates in Vision-Language Models}
+\title{Re-addressing Original States:\\How Vision-Language Models Silently Answer About Scenes That Changed}
 
 \author{Anonymous submission}
 
@@ -53,7 +53,7 @@ How does a vision-language model (VLM) answer a question about a scene it was to
 anything down? With a controlled diagnostic (a $3\times3$ grid as image or text, a list of operations, one question
 answered with one token) and causal interventions, we find that in four VLMs the characteristic silent error is
 \emph{stale}: the queried cell's original content. The answer is read from the original entries, text lines or image
-patches, and the question carries an \emph{address} into them; a stale answer is the default address. That address is
+patches, and the question carries an \emph{address}, a pointer, into them; a stale answer is the default address. That address is
 not a portable name: with number tags moved over fixed tiles, a transplanted question state follows the source's
 position in three models and carries the retrieved value in Gemma, and across rendered scenes with other layouts it never
 selects the named object. Reading through an address predicts over-updates: after a one-feature exchange, a question

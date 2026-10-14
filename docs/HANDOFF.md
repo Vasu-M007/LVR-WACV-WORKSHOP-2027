@@ -12,7 +12,9 @@
   paper-ID check (author-supplied, `paper/paperid.tex`). Body ends on page 8.
 - Regenerate everything after any change to results: `tools/refresh_upgrade_outputs.sh <models...>` (refuses a model
   with a running job). Manifest: `tools/make_manifest.py`. Package: `tools/make_package.py` (tested unpacked in isolation).
-- Open: co-author briefing (offered, not requested yet); paper ID; final read by the authors.
+- **Final title (14 Oct, author's choice):** "Re-addressing Original States: How Vision-Language Models Silently Answer
+  About Scenes That Changed" (main and supplement). Figures redesigned 12 Oct (`figures/style.py`).
+- Open: paper ID; final read by the authors; co-author briefing (offered, not requested).
 
 ## Earlier state (8–10 Oct)
 
