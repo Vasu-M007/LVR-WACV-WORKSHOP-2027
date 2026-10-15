@@ -12,7 +12,7 @@
   paper-ID check (author-supplied, `paper/paperid.tex`). Body ends on page 8.
 - Regenerate everything after any change to results: `tools/refresh_upgrade_outputs.sh <models...>` (refuses a model
   with a running job). Manifest: `tools/make_manifest.py`. Package: `tools/make_package.py` (tested unpacked in isolation).
-- **Final title (14 Oct, author's choice):** "Re-addressing Original States: How Vision-Language Models Silently Answer
+- **Final title (15 Oct, author's choice):** "Re-addressing Original States: How Vision-Language Models Answer
   About Scenes That Changed" (main and supplement). Figures redesigned 12 Oct (`figures/style.py`).
 - **15 Oct final-review pass:** supplement rebuilt (25 → 14 pages; figures from `figures/make_figures_supp.py`), main-text
   claims scoped per `docs/FINAL_SUBMISSION_REVIEW_FOR_CLAUDE_2026_10_15.md`; `paper/submission.pdf` = 24 pages (10 + 14).
