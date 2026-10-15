@@ -32,6 +32,11 @@ for doc in ("main", "supplementary"):
     need("undefined" not in log.lower(), f"{doc}: no undefined references or citations")
     over = re.findall(r"Overfull \\hbox \(([\d.]+)pt", log)
     need(not over, f"{doc}: no overfull boxes", f"{len(over)} found" if over else "")
+    # a float taller than the page is clipped content; LaTeX only warns and still exits normally
+    big = re.findall(r"Float too large for page by ([\d.]+)pt", log)
+    need(not big, f"{doc}: no float taller than the page", f"{len(big)} found ({', '.join(big)} pt)" if big else "")
+    vover = [float(x) for x in re.findall(r"Overfull \\vbox \(([\d.]+)pt", log)]
+    need(not [x for x in vover if x > 2.0], f"{doc}: no overfull vertical boxes", f"{len(vover)} found" if vover else "")
     info = run("pdfinfo", f"{P}/{doc}.pdf")
     need("612 x 792" in info, f"{doc}: US-letter pages")
     fonts = run("pdffonts", f"{P}/{doc}.pdf").splitlines()[2:]

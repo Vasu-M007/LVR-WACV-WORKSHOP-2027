@@ -991,8 +991,9 @@ for m in M4:
         check(f"P16 profile {m} layer {L}", printed, v)
         flag(f"P16 profile {m} layer {L} equals registered summary", round(v, 6), round(P16J[MOD[m]]["by_layer"][str(L)]["H28a_lk_minus_sf"][0], 6),
              abs(v - P16J[MOD[m]]["by_layer"][str(L)]["H28a_lk_minus_sf"][0]) < 1e-9)
-for m, name in (("IVL", "InternVL"), ("7B", "7B"), ("GEM", "Gemma"), ("32B", "32B")):
-    intex(", ".join(f"${v}$" for v in PROF[m].split()) + f" ({name}")
+# 15 Oct: the supplement no longer lists these values in text; Figure S6 (figures/make_figures_supp.py, fig_p16) plots
+# them straight from results/p16_registered.json, whose values the raw recomputation above reproduces.
+flag("P16 profile shown in Figure S6", True, "figS_p16" in TEX, "figS_p16" in TEX)
 # pair resampling (supplement, post hoc): no registered decision changes; lowest H28a lower bound at the reported layers
 PS = summary_json(f"{R}/pair_sensitivity.json")
 flag("pair resampling: P12 decisions unchanged", [], PS["summary"]["p12_decision_changes"], PS["summary"]["p12_decision_changes"] == [])
@@ -1117,7 +1118,7 @@ flag("P17 written: lenient parse 9 of 9 correct", (9, 9), (_W["lenient"], _W["le
 _READ.clear()
 for s in ["$+0.26$ to $+0.84$", "$+0.08$ to $+0.24$", "$+0.20$ to $+0.68$", "(0.58, 0.90)", "(0.02, 0.03)",
           "$+0.21$ [$+0.15$, $+0.27$]", "142 of the 144 parsed", "39, 30, 40 and 33 of 40 attempted",
-          "perfectly selective feature updating would not", "this spill depends on",
+          "Perfectly selective re-binding of the moved feature would", "this spill depends on",   # 15 Oct: contributions list compressed; the claim is stated in Sec. 6
           "$+0.58$ to $+0.86$", "$+0.11$ to $+0.31$", "$+0.16$ to $+0.74$", "$+0.43$ to $+0.92$", "0.07--0.58", "(0.81, 0.80)",
           "($+0.58$, $+0.90$)", "($+0.02$, $+0.03$)", "0.104"]:
     intex(s)
@@ -1304,7 +1305,9 @@ check("P21 development Gemma material readback", "0.73",
       float(np.mean([r["correct"] for r in _dev if r["cond"] == "A" and r["seq"] == "RB" and r["attr"] == "material"])))
 _READ.clear()
 for s_ in ["$G$ is $+0.18$ to $+0.71$", "($+0.12$ to $+0.61$)", "($+0.11$ to $+0.42$)", "only 0.07--0.38 of the time",
-           "0.49--0.62 of the time in text for InternVL, the 7B and Gemma, but only 0.17 for the 32B, and 0.55--0.70 with\nimages", "($+0.43$ to $+0.88$)", "($-0.02$ to $+0.11$)",
+           "0.49--0.62 of the time in text for InternVL, the 7B and Gemma, but only 0.17 for the 32B, and 0.55--0.70 with\nimages",
+           # 15 Oct: the P20a one-feature-copy sentence ((+0.43 to +0.88), (-0.02 to +0.11)) was dropped when P20a became a
+           # short precursor of P22 in the supplement; the numeric checks on those values remain above.
            "0.15 / 0.40 / 0.33 / 0.22", "0.12 / 0.55 / 0.57 / 0.28", "(0.88--0.95)", "($+0.01$ [$-0.04$, $+0.05$], inconclusive)",
            "($+0.28$, $+0.49$)", "Gemma fails on material (0.73)"]:
     intex(s_)
@@ -1403,7 +1406,7 @@ for m, h, v in (("IVL", "H33a", "JOINT-CODE COST"), ("GEM", "H33a", "JOINT-CODE 
     _READ.add("summary"); flag(f"P22 {m} {h}", v, P22J[f"{MOD[m]}|L"][h], P22J[f"{MOD[m]}|L"][h].startswith(v))
 for s_ in ["$+0.59$ [$+0.55$, $+0.63$] and $+0.79$\n[$+0.76$, $+0.82$]", "0.84 (InternVL) and 0.87 (Gemma) of\ntwo-field responses, against 0.59 and 0.89",
            "0.25 and 0.07 for the tile code", "two fields 0.43 and 0.64, separate questions 0.30 and 0.57, tile code 0.11 and 0.07",
-           "two fields 0.43 / 0.64, separate questions 0.30 / 0.57, tile code 0.11 / 0.07 (InternVL / Gemma; H33a $+0.32$ and $+0.57$)"]:
+           "two fields 0.43 / 0.64, separate questions 0.30 / 0.57, tile code 0.11 / 0.07 (InternVL / Gemma; H33a $+0.32$ and $+0.57$; the 7B $+0.43$)"]:   # 15 Oct: sentence extended with the 7B
     intex(s_)
 
 P23J = json.load(open("results/p23_registered.json"))
@@ -1512,7 +1515,8 @@ intex("(0.25 vs.\\ 0.13 in text; $-0.12$ [$-0.15$, $-0.09$], 95\\%;")
 for m, c, verdict in (("IVL", "L", "FIELD REMOVES"), ("GEM", "L", "FIELD REMOVES"), ("GEM", "A", "NO DIFFERENCE")):
     _READ.add("summary"); flag(f"P24 {m} {c} verdict", verdict, P24J[f"{MOD[m]}|{c}"]["H35a"], P24J[f"{MOD[m]}|{c}"]["H35a"] == verdict)
 for s_ in ["from 0.44 to 0.24 (InternVL) and from 0.14 to 0.04 (Gemma)", "control $+0.19$ [$+0.14$, $+0.23$] and $+0.10$ [$+0.08$, $+0.13$]",
-           "(0.64 to 0.74; 0.88 to 0.85)", "(0.08 vs.\\ 0.09; registered \\emph{no difference})"]:
+           # 15 Oct: "changes little" corrected after the review
+           "(0.64 to 0.74) and declines slightly in Gemma (0.88 to 0.85)", "(0.08 vs.\\ 0.09; registered \\emph{no difference})"]:
     intex(s_)
 
 # --------------------------------------------------------------------------------------------- P23 arm G shares

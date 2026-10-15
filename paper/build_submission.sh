@@ -6,6 +6,7 @@ set -e
 cd "$(dirname "$0")"
 pdflatex -interaction=nonstopmode main > /dev/null; bibtex main > /dev/null; pdflatex -interaction=nonstopmode main > /dev/null
 pdflatex -interaction=nonstopmode main > /dev/null
+pdflatex -interaction=nonstopmode supplementary > /dev/null; bibtex supplementary > /dev/null
 pdflatex -interaction=nonstopmode supplementary > /dev/null; pdflatex -interaction=nonstopmode supplementary > /dev/null
 pdfunite main.pdf supplementary.pdf submission.pdf
 echo "built main.pdf ($(pdfinfo main.pdf | awk '/^Pages/{print $2}') pages), supplementary.pdf ($(pdfinfo supplementary.pdf | awk '/^Pages/{print $2}') pages), submission.pdf ($(pdfinfo submission.pdf | awk '/^Pages/{print $2}') pages, $(du -h submission.pdf | cut -f1))"

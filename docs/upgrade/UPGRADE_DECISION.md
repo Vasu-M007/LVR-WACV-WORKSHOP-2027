@@ -322,3 +322,24 @@ Multiplicity is declared in the registration.
   gains a row of real stimuli (tagged grids, CLEVR source/target) with the answer locations outlined in the bar colours;
   Figure 5 (joint answers) becomes a dot-and-line chart plus a forest plot with model shapes. Float order adjusted so
   each body page carries one visual. Numbers unchanged (verifier 1595/1595); body ends on page 8; submission.pdf 35 pages.
+- 15 Oct 12:53 IST: **final-review pass** (docs/FINAL_SUBMISSION_REVIEW_FOR_CLAUDE_2026_10_15.md) and supplement rebuild
+  (user request: shorter, relevant, more result figures). Supplement 25 → 14 pages, reorganised by the reader's question
+  (S1 task/models/scoring, S2 retrieval, S3 position-name-content, S4 over-updates and interfaces, S5 statistics,
+  ledger, integrity notes, stopped studies). New result figures, all generated from result files or the stimulus
+  renderers (`figures/make_figures_supp.py`): stimulus gallery; knockout heatmap (replaces the routes figure, the routes
+  table and the P11 table; values identical); P16 depth profile; P23 per-object plot (the shape confound); P24
+  dumbbell. Removed: two head figures (compact table kept with its non-specificity caveat), timing, order, photo,
+  written and repaint figures, the P13 per-operation table, the P20a and P21 tables (key numbers kept in text). The
+  clipped registration table is split into three tables that fit; captions fixed; ledger rows corrected (H34c-e in all
+  four models; H33c inconclusive by rule with negative carry-over). Scoring section states the two-field sequential
+  decoding exception; counts table gains P24; option-mass summary scoped. Main text, per the review: position/name
+  claims scoped to the tested layers ("does not act as a portable name", "does not reliably transfer a tag reference"),
+  with one sentence that the intervention does not rule out object-name representations elsewhere; P22 wording ("the
+  largest deficit occurs under the joint-code interface"; Fig. 5 "Joint-code answers understate feature-wise
+  performance"; the sequential-decoding caveat); Gemma's K within the ±0.05 band (not "independent"); statistics and
+  registration paragraph corrected (blocks, 20-160 clusters, P12/P16 target-grid analysis plus post hoc pair check;
+  "confirmatory tests were internally registered; exploratory analyses and exceptions are disclosed"); denominators for
+  the tagged-grid shares and the figure categories; the H34h estimator defined; P24 moved-feature wording; abstract
+  boundary on image arms. Contributions list compressed to a paragraph to keep the body at 8 pages. Build runs BibTeX for
+  the supplement; the checker now rejects floats taller than the page and overfull vertical boxes. Verifier 1590/1590
+  (six text checks retargeted or retired with documented reasons; numeric checks unchanged). submission.pdf 24 pages.

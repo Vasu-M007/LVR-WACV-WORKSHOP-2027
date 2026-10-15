@@ -24,6 +24,8 @@ $PY analysis/p24_analysis.py p24_conf $P24M
 $PY analysis/p23_posthoc.py $MODELS > /dev/null
 $PY figures/make_figures_upgrade.py joint where
 cp figures/fig_joint.pdf figures/fig_where.pdf paper/figs/
+$PY figures/make_figures_supp.py p16 p23obj p24 knockmap > /dev/null   # supplement figures that read result files
+for f in figS_p16 figS_p23obj figS_p24 figS_knockmap; do cp figures/$f.pdf paper/figs/; done
 $PY figures/make_teaser_c.py > /dev/null
 (cd paper/figs && pdflatex -interaction=nonstopmode fig1_teaser > /dev/null)
 $PY figures/make_table_s_p22_p23.py
