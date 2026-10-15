@@ -14,7 +14,9 @@
   with a running job). Manifest: `tools/make_manifest.py`. Package: `tools/make_package.py` (tested unpacked in isolation).
 - **Final title (14 Oct, author's choice):** "Re-addressing Original States: How Vision-Language Models Silently Answer
   About Scenes That Changed" (main and supplement). Figures redesigned 12 Oct (`figures/style.py`).
-- Open: paper ID; final read by the authors; co-author briefing (offered, not requested).
+- **15 Oct final-review pass:** supplement rebuilt (25 → 14 pages; figures from `figures/make_figures_supp.py`), main-text
+  claims scoped per `docs/FINAL_SUBMISSION_REVIEW_FOR_CLAUDE_2026_10_15.md`; `paper/submission.pdf` = 24 pages (10 + 14).
+- Open: paper ID (`paper/paperid.tex`, then `bash paper/build_submission.sh`); final read by the authors.
 
 ## Earlier state (8–10 Oct)
 
