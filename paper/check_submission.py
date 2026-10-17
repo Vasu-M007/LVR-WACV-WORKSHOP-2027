@@ -63,15 +63,15 @@ for ds in ("CLEVR", "TRANCE", "Imagenette"):
     need(ds not in supp or ds in maintext, f"supplement: {ds} only if the main paper introduces it")
 need("2607.12815v1" in "".join(pages[p] for p in range(9, NM + 1)), "main: reference to Osaka et al. cites arXiv v1")
 import os
-sub = f"{P}/submission.pdf"
+sub = f"{P}/LVR_WACV_SUBMISSION_2027.pdf"
 if os.path.exists(sub):
     NS = npages(f"{P}/supplementary.pdf")
-    need(npages(sub) == NM + NS, "submission.pdf: main pages then supplement pages", f"{npages(sub)} = {NM} + {NS}?")
+    need(npages(sub) == NM + NS, "LVR_WACV_SUBMISSION_2027.pdf: main pages then supplement pages", f"{npages(sub)} = {NM} + {NS}?")
     same = all(run("pdftotext", "-f", str(p), "-l", str(p), sub, "-") == pages[p] for p in (1, 8, NM))
     first_supp = run("pdftotext", "-f", str(NM + 1), "-l", str(NM + 1), sub, "-")
-    need(same and "Supplementary" in first_supp, "submission.pdf: body and references first, then the supplement")
-    need(os.path.getsize(sub) < 50e6, "submission.pdf: under 50 MB", f"{os.path.getsize(sub) / 1e6:.1f} MB")
+    need(same and "Supplementary" in first_supp, "LVR_WACV_SUBMISSION_2027.pdf: body and references first, then the supplement")
+    need(os.path.getsize(sub) < 50e6, "LVR_WACV_SUBMISSION_2027.pdf: under 50 MB", f"{os.path.getsize(sub) / 1e6:.1f} MB")
 else:
-    need(False, "submission.pdf built (paper/build_submission.sh)")
+    need(False, "LVR_WACV_SUBMISSION_2027.pdf built (paper/build_submission.sh)")
 print(("\nALL CHECKS PASS" if not fails else f"\n{len(fails)} CHECK(S) FAIL: " + "; ".join(fails)))
 sys.exit(1 if fails else 0)

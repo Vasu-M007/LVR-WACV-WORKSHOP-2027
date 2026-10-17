@@ -15,7 +15,7 @@
 - **Final title (15 Oct, author's choice):** "Re-addressing Original States: How Vision-Language Models Answer
   About Scenes That Changed" (main and supplement). Figures redesigned 12 Oct (`figures/style.py`).
 - **15 Oct final-review pass:** supplement rebuilt (25 → 14 pages; figures from `figures/make_figures_supp.py`), main-text
-  claims scoped per `docs/FINAL_SUBMISSION_REVIEW_FOR_CLAUDE_2026_10_15.md`; `paper/submission.pdf` = 24 pages (10 + 14).
+  claims scoped per `docs/FINAL_SUBMISSION_REVIEW_FOR_CLAUDE_2026_10_15.md`; `paper/LVR_WACV_SUBMISSION_2027.pdf` = 24 pages (10 + 14).
 - Open: paper ID (`paper/paperid.tex`, then `bash paper/build_submission.sh`); final read by the authors.
 
 ## Earlier state (8–10 Oct)
@@ -32,7 +32,7 @@ package ready target Sat 17 Oct 16:30 IST. Extension plan validated in `docs/rev
   competence gate (`analysis/p17_gate.py --newmodel`; runs under `.venv-molmo`, transformers 4.57.1).
 - Next: register P20 (Amendment 31; draft design: P20a grids 2200-2259, P20b grids 2260-2299) and P21 (Amendment 32;
   CLEVR, `tools/p21_select.py` frozen selection, 120 confirmation scenes) after their development gates.
-- Single submission PDF: `paper/build_submission.sh` -> `paper/submission.pdf` (body, references, supplement);
+- Single submission PDF: `paper/build_submission.sh` -> `paper/LVR_WACV_SUBMISSION_2027.pdf` (body, references, supplement);
   `paper/check_submission.py` checks it. Wording fixes in main.tex (5.1, 5.3, 6) done.
 - Disk: Idefics3-8B weights deleted (re-downloadable); Molmo2 bf16 copy in `models_local/` (15 GB); CLEVR subset
   (scene file + 189 images, range-read from the official zip, CC BY 4.0) in `data_ext/clevr/` (git-ignored).

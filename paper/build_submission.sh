@@ -8,5 +8,5 @@ pdflatex -interaction=nonstopmode main > /dev/null; bibtex main > /dev/null; pdf
 pdflatex -interaction=nonstopmode main > /dev/null
 pdflatex -interaction=nonstopmode supplementary > /dev/null; bibtex supplementary > /dev/null
 pdflatex -interaction=nonstopmode supplementary > /dev/null; pdflatex -interaction=nonstopmode supplementary > /dev/null
-pdfunite main.pdf supplementary.pdf submission.pdf
-echo "built main.pdf ($(pdfinfo main.pdf | awk '/^Pages/{print $2}') pages), supplementary.pdf ($(pdfinfo supplementary.pdf | awk '/^Pages/{print $2}') pages), submission.pdf ($(pdfinfo submission.pdf | awk '/^Pages/{print $2}') pages, $(du -h submission.pdf | cut -f1))"
+pdfunite main.pdf supplementary.pdf LVR_WACV_SUBMISSION_2027.pdf
+echo "built main.pdf ($(pdfinfo main.pdf | awk '/^Pages/{print $2}') pages), supplementary.pdf ($(pdfinfo supplementary.pdf | awk '/^Pages/{print $2}') pages), LVR_WACV_SUBMISSION_2027.pdf ($(pdfinfo LVR_WACV_SUBMISSION_2027.pdf | awk '/^Pages/{print $2}') pages, $(du -h LVR_WACV_SUBMISSION_2027.pdf | cut -f1))"
