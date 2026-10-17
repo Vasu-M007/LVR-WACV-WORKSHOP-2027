@@ -343,3 +343,12 @@ Multiplicity is declared in the registration.
   boundary on image arms. Contributions list compressed to a paragraph to keep the body at 8 pages. Build runs BibTeX for
   the supplement; the checker now rejects floats taller than the page and overfull vertical boxes. Verifier 1590/1590
   (six text checks retargeted or retired with documented reasons; numeric checks unchanged). submission.pdf 24 pages.
+- 18 Oct 01:28 IST: **pre-submission audit.** References: 43 arXiv entries matched against the arXiv API (titles,
+  first authors; Osaka et al. deliberately cited as v1, title confirmed on the v1 page); seven venue claims confirmed
+  (ICLR 2026 x2, ICML 2026, Findings of ACL 2026, COLM 2025, CVPR 2025 x2); Wong et al. title aligned with the ACL
+  Anthology ("Question-Answering"). Text: no AI-style phrasing, placeholders or internal notes in the PDF; internal
+  registration labels (addendum 34b/34c, note 34d) replaced by self-contained wording or ledger references; option-mass
+  sentence scoped to the one-token studies; study codes defined; one dangling "the same" fixed; "locate such a failure"
+  softened; Figure 1(c) caption clarified; P17 ledger row says "intrusion upper bound above 0.10"; unused \TBD macro
+  and a stale source comment removed. Anonymity: no PDF metadata, no identifying strings, relative figure paths only.
+  Checker passes except the paper ID; verifier 1590/1590; every page inspected.

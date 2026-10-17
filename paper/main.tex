@@ -1,5 +1,5 @@
 % LVR @ WACV 2027 (archival track). Built from the official WACV 2027 author kit (wacv.sty, ieeenat_fullname.bst).
-% Every number in this draft comes from results/phase2_report.txt, docs/PROGRESS.md or figures/make_*.py.
+% Numbers come from the committed result files via the analysis and figure scripts; paper/verify_paper.py checks them.
 \documentclass[10pt,twocolumn,letterpaper]{article}
 
 \usepackage[review,algorithms]{wacv}
@@ -13,7 +13,6 @@
 \usepackage{capt-of}
 \newcommand{\reg}{\textsuperscript{R}}      % registered before data
 \newcommand{\expl}{\textsuperscript{E}}     % exploratory
-\newcommand{\TBD}[1]{\textcolor{red}{#1}}   % DRAFT marker: pending numbers
 
 \definecolor{wacvblue}{rgb}{0.21,0.49,0.74}
 \usepackage[pagebackref,breaklinks,colorlinks,allcolors=wacvblue]{hyperref}
@@ -40,8 +39,8 @@
   into an address that picks a code; without the moves the address is the queried cell itself (stale). Knockouts (1, 2)
   and interchange (3) test each step. (c) What a transplanted question state carries (registered): copied into another
   grid whose number tags are as in the source or moved to other tiles, the answers of InternVL and the two Qwen models
-  follow the source's \emph{position}, Gemma's mostly return the source's \emph{value}; shares of patched answers where neither marked tile holds the correct answer
-  (or, for value, the source's value).}
+  follow the source's \emph{position}, Gemma's mostly return the source's \emph{value}; shares on items where neither marked tile
+  holds the correct answer (value: answers that neither tile explains).}
   \label{fig:mechanism}
 \end{center}
 \vspace{0.6em}
@@ -71,7 +70,7 @@ sometimes without words~\cite{li2025lvr,wang2025monet,hao2024coconut}, while ima
 ahead~\cite{fu2024isobench,cohen2026metbench}. Underneath both lies a capability that is rarely isolated: can a VLM
 \emph{silently} update a represented scene, and when it fails, what does it compute instead?
 
-We isolate that capability with a diagnostic built for causal analysis. A model sees a $3\times3$ grid, a numbered list
+We isolate that capability with a diagnostic built for causal analysis (\cref{fig:mechanism}). A model sees a $3\times3$ grid, a numbered list
 of operations (``Swap the tiles in the top-left and bottom-middle cells'') and one question about one cell, answered with
 one letter code and no written reasoning; the grid is an image or text, and the net effect of the operations is fixed
 while their number varies. Text-only work found that language models aggregate operations when the query
@@ -125,8 +124,8 @@ tokens~\cite{zhang2025crossmodal,kaduri2025whats}, a direct route~\cite{salazar2
 options~\cite{testa2026vision}, and is needed only up to a depth~\cite{osaka2026vab}; multimodal retrieval heads partly overlap between text and images~\cite{li2026retrieval}.
 Text often beats images on matched tasks~\cite{fu2024isobench,cohen2026metbench}, though not always~\cite{mayer2025ivispar};
 VLMs drift toward the original when predicting transformations~\cite{wang2026readable,yu2026mindedit}. Correct
-extraction and correct solving do not guarantee a correct direct answer~\cite{wang2026seeing}; we locate such a failure in
-the answer interface. Latent visual reasoning methods~\cite{li2025lvr,wang2025monet} are often weakly causal in
+extraction and correct solving do not guarantee a correct direct answer~\cite{wang2026seeing}; we show how such a failure
+depends on the answer interface. Latent visual reasoning methods~\cite{li2025lvr,wang2025monet} are often weakly causal in
 use~\cite{li2026imagination,guo2026beyond,zhang2026visual,park2026reason,fan2026recompute}; our interventions show one
 way to test where a silent update lives.
 
@@ -155,8 +154,8 @@ number-tagged tiles, boxes, framed Imagenette photographs~\cite{howard2019imagen
 \emph{row-list} text gives rows (\texttt{Row 2: yellow, brown, black}) and \emph{labelled} text one line per cell
 (\texttt{middle-right: black}). The prompt lists a random letter code per value (full prompts in the supplement); we score the
 next-token log-probabilities of the listed codes after an assistant prefill fixed per model on pilot grids; without
-interventions the codes receive a median of at least 96\% of the probability mass in every condition but one (0.81;
-supplement). Chance accuracy, and the chance stale share, is $1/9$.
+interventions the codes receive a median of at least 96\% of the probability mass in every one-token condition of the
+earlier studies but one (0.81); the later two-field studies check letter validity per interface (supplement). Chance accuracy, and the chance stale share, is $1/9$.
 
 \paragraph{Models.} Qwen2.5-VL-7B and -32B~\cite{bai2025qwen25vl}, InternVL3.5-8B~\cite{wang2025internvl35} and
 Gemma-3-27B~\cite{gemma2025gemma3}, zero-shot; the 32B and 27B language models run with 4-bit NF4
@@ -169,7 +168,8 @@ share items for paired comparisons. Intervals are 4000-resample cluster bootstra
 scenes or disjoint pairs) and level given per study; P12 and P16 were analysed by target grid, and a post hoc bootstrap
 over disjoint source--target pairs changed no registered decision. Confirmatory rules were committed to a time-stamped
 git log before their confirmation data (an internal registration, not an external registry); \reg\ marks registered
-results, \expl\ exploratory ones; pilot-derived tests, exceptions and failed tests are listed in the supplement.
+results, \expl\ exploratory ones; study codes (P1--P24) index the supplement, which lists pilot-derived tests,
+exceptions and failed tests.
 
 \begin{figure*}[t]
   \centering
@@ -403,7 +403,7 @@ colour field is forced to one source's colour, the shape field moves to the \emp
 $K=-0.14$; the 7B the same; inconclusive by rule). Two-field answers use constrained sequential decoding (the first code
 is chosen, appended with the second field's prefix, and the second code scored), so the contrast tests answer-interface
 dependence, including factorisation and sequential conditioning.
-In InternVL a one-feature copy shows the same: asked alone, the unchanged shape is answered with the copied tile's shape
+Fields also help after a one-feature copy in InternVL: asked alone, the unchanged shape is answered with the copied tile's shape
 0.37 of the time (an over-update), but as a field of a two-field response it is right 0.99 of the time. A
 feature-explicit question adds little ($+0.03$, $+0.00$). Images agree (two fields 0.43 and 0.64, separate questions 0.30 and 0.57, tile code 0.11 and 0.07).
 

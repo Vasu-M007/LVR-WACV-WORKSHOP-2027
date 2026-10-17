@@ -107,8 +107,8 @@ the 32B failed them (\cref{sec:s-interface}).
 \paragraph{Models.} Qwen/Qwen2.5-VL-7B-Instruct (bf16), Qwen/Qwen2.5-VL-32B-Instruct (language model in 4-bit
 NF4~\cite{dettmers2023qlora}, vision encoder and output head in bf16), OpenGVLab/InternVL3\_5-8B-HF (bf16; Qwen3 language
 model) and google/gemma-3-27b-it (4-bit NF4, as the 32B), with Hugging Face Transformers and PyTorch scaled-dot-product
-attention on one 40\,GB A100, zero-shot. The committed result files hold 2.81 million scored forward passes (every study,
-pilot, smoke test and unused run); they are not independent items: each grid enters many conditions, and
+attention on one 40\,GB A100, zero-shot. Our result files hold 2.81 million scored passes (every study, pilot, smoke test
+and unused run); they are not independent items: each grid enters many conditions, and
 \cref{tab:s-counts} gives the items and clusters per study.
 
 \begin{table*}[t]
@@ -280,7 +280,7 @@ two Qwen models.
 InternVL, the 7B and Gemma). Labelled lines in a fixed shuffled order still beat the image in three models (image minus
 shuffled $-0.120$, $-0.106$, $-0.276$; InternVL $+0.055$): naming each cell in its line, not reading order, makes text
 addressable. The code step amplifies stale answers (\cref{tab:s-colour}), but with colour words they remain above chance
-in seven of eight model--format pairs, and the knockout result holds with colour words (registered, Amendment 11).
+in seven of eight model--format pairs, and the knockout result holds with colour words (registered; amendment 11 in \cref{tab:s-reg1}).
 Repaints of the queried cell are answered correctly 0.75--0.99 of the time (labelled text). In the 32B (registered, P10)
 stale answers occur with photographs (0.29 at 3 swaps vs.\ 0.09 at 1 swap); hiding the queried photograph cuts them to
 0.16, hiding the correct one cuts accuracy from 0.34 to 0.18; InternVL and Gemma show the same signature\expl. Naming the
@@ -384,12 +384,12 @@ costs 0.83 of accuracy with deranged tags against 0.33 with aligned tags in Inte
 (secondary, 95\%) follows the position too (aligned $+0.36$; deranged $+0.17$ [$+0.10$, $+0.24$], 0.39 at the source's
 position, 0.09 at the named tag; control source 0.90 and 0.53), and so does the 7B (aligned $+0.62$; deranged $+0.29$
 [$+0.22$, $+0.36$], 0.48 and 0.08; control source 0.88 and 0.39). Answers also go to the tile that the target's own
-instruction copies from (addendum 34b, H34k: InternVL $+0.17$ [$+0.13$, $+0.21$], Gemma $+0.06$ [$+0.02$, $+0.09$];
+instruction copies from (H34k, registered after InternVL's scene data: InternVL $+0.17$ [$+0.13$, $+0.21$], Gemma $+0.06$ [$+0.02$, $+0.09$];
 not shown in the 32B, $+0.03$ [$-0.01$, $+0.06$], or the 7B, $-0.03$ [$-0.05$, $-0.01$]). \emph{Scenes.} The address
 tests pass (H34a $+0.08$ InternVL, $+0.13$ Gemma, $+0.17$ 7B, $+0.14$ 32B); the control patch destroys the answer (H34d)
 and carries the source's value (H34c; Gemma 0.43 of answers); answers follow the source object's location (H34e,
 $+0.20$, $+0.07$, $+0.25$, $+0.24$); exchanging the tags of $b$ and $c$ does not move them (tag-following $-0.21$,
-$-0.16$, $-0.34$, $-0.25$). \emph{Confound (found after the InternVL data; addendum 34b).} The pairing rule (S.shape[$c$]
+$-0.16$, $-0.34$, $-0.25$). \emph{Confound (found after the InternVL data; follow-up tests registered before the other models' data).} The pairing rule (S.shape[$c$]
 = T.shape[$q$], T.shape[$c$] = S.shape[$q$]), chosen to separate content for shape questions, makes the source's $b$
 share its shape with the target's $b$, so retrieval by shape mimics the registered address test. Prospectively,
 shape-keyed retrieval holds in Gemma (H34j $+0.085$ [$+0.03$, $+0.15$]), the 7B ($+0.12$ [$+0.07$, $+0.17$]) and the 32B
@@ -416,7 +416,7 @@ object-name representations elsewhere in the models.
   \caption{\textbf{P23: registered estimates} (CLEVR: 158 confirmation pairs; tagged grids: 80 pairs; P19's layers;
   pair-cluster bootstrap, 97.5\% for the primary models ($^\dagger$), 95\% otherwise). Verdict codes: A address
   transfers, M mixed, F feature-specific, L location-following, P position, R role pointer, S shape-keyed, N none, (disc.)
-  discovery sample of addendum 34b (reported, not tested). The scene address tests are confounded with shape.}
+  discovery sample of the follow-up tests H34i--k (reported, not tested). The scene address tests are confounded with shape.}
   \label{tab:s-p23}
 \end{table*}
 
@@ -536,7 +536,7 @@ the forced arm the second field is scored after each possible first letter: obje
 second field's agreement with an object when the first is forced to that object's value. \emph{Results}
 (\cref{tab:s-p22}). Development gates passed in InternVL, Gemma and the 7B (two-field readback and stated combination
 $\ge 0.94$; letter validity $\ge 0.98$); the 32B failed (letter mass above 0.5 in only 0.49--0.83 of single-question text
-rows; addendum 34c) and is described from its 20 development grids: both fields right 0.99 (images 0.94), both separate
+rows) and is described from its 20 development grids: both fields right 0.99 (images 0.94), both separate
 answers 0.95 (0.78), tile code 0.45 (0.25). In labelled text the largest deficit occurs under the tile code (H33a, two
 fields minus tile code: InternVL $+0.59$ [$+0.55$, $+0.63$], Gemma $+0.79$ [$+0.76$, $+0.82$], 98.75\%; the 7B $+0.57$
 [$+0.54$, $+0.60$]). Naming both features in one response costs nothing in Gemma (H33b $+0.02$ [$-0.00$, $+0.05$]) and
@@ -685,7 +685,7 @@ list every registered test and its outcome.
   Amend. & Study & Registered test (primary) & Outcome \\
   \midrule
   29 & P17 & split sources (4 models): stated minus other source (H29a); interchange, per-feature vs single address
-  (H29b) & H29a partial in all four (single address fails in all four; intrusion above 0.10 in all four); H29b
+  (H29b) & H29a partial in all four (single address fails in all four; intrusion upper bound above 0.10 in all four); H29b
   per-feature address in all four \\
   29a & gates & competence gate for further models (Ministral-3-14B, Idefics3-8B) & both fail (one whole-tile swap 0.425
   and 0.463 $<$ 0.50); Idefics3 run as an exploratory arm \\
@@ -704,7 +704,7 @@ list every registered test and its outcome.
   one-response cost (H33b), object carry-over (H33c), instruction (H33d) & H33a joint-code cost in InternVL, Gemma and the
   7B; H33b none in Gemma, inconclusive in InternVL ($-0.25$) and the 7B ($-0.43$; two fields better); H33c inconclusive by
   rule in InternVL and the 7B (negative carry-over, $K=-0.14$), within the band in Gemma; H33d none; 32B not confirmed
-  (gate failed, addendum 34c) \\
+  (development gate failed) \\
   34 & P23 & what a transplanted question state carries (CLEVR pairs with other layouts; tagged grids with moved tags):
   address across layouts (H34a), split $E$ (H34b), value (H34c), damage (H34d), location (H34e), position or name (H34f),
   identifiable intrusion (H34h) & H34f position in InternVL, the 7B and the 32B, mixed in Gemma; H34a passes but is
@@ -740,9 +740,9 @@ data to compare answers among the nine codes (4 of 1,920 rows; scores identical)
 \item P20b: the token budget and arm set were changed on development data before the ledger was compared. P21: the
 tag-placement rule was revised after a visual audit and before any model output.
 \item P23: the scene pairing created the shape confound described in \cref{sec:s-position} (found after the InternVL
-data; addendum 34b registered the follow-up tests before the other models' data). A validator false alarm (a generator
+data; the follow-up tests H34i--k were registered before the other models' data). A validator false alarm (a generator
 flag that compared predictions over different option sets; scores identical) stopped one 7B job; the validator now
-recomputes identity from the rows, and the remaining steps reran unchanged (note 34d).
+recomputes identity from the rows, and the remaining steps reran unchanged.
 \item Independent validators (prompts and targets rebuilt from seeds) report 0 errors on every P22--P24 file.
 \end{itemize}
 
