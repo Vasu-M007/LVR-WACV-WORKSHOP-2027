@@ -16,7 +16,7 @@
   About Scenes That Changed" (main and supplement). Figures redesigned 12 Oct (`figures/style.py`).
 - **15 Oct final-review pass:** supplement rebuilt (25 → 14 pages; figures from `figures/make_figures_supp.py`), main-text
   claims scoped per `docs/FINAL_SUBMISSION_REVIEW_FOR_CLAUDE_2026_10_15.md`; `paper/LVR_WACV_SUBMISSION_2027.pdf` = 24 pages (10 + 14).
-- Open: paper ID (`paper/paperid.tex`, then `bash paper/build_submission.sh`); final read by the authors.
+- **Submitted 18 Oct 2026: OpenReview submission #30** (paper ID set in `paper/paperid.tex`); final PDF `paper/LVR_WACV_SUBMISSION_2027.pdf`.
 
 ## Earlier state (8–10 Oct)
 
