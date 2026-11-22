@@ -1,0 +1,75 @@
+Family: 73 registered tests behind main-text claims; Holm FWER 0.05 and BH FDR 0.05 (one-sided).
+Nominal passes (registered interval above 0): 68; Holm: 68; BH: 68; nominal passes lost under Holm: 0; Holm passes whose registered rule failed: 0
+1 stale answers belong to traced updates       32B       P8 swaps minus repaints (text)                                         +0.500 [+0.455, +0.545] 95%  p=1.9e-105  Holm p=8.9e-104 PASS
+1 stale answers belong to traced updates       InternVL  P8 swaps minus repaints (text)                                         +0.763 [+0.722, +0.802] 95%  p=3.3e-306  Holm p=2.2e-304 PASS
+1 stale answers belong to traced updates       7B        P8 swaps minus repaints (text)                                         +0.640 [+0.575, +0.702] 95%  p=3.7e-87  Holm p=1.4e-85 PASS
+1 stale answers belong to traced updates       Gemma     P8 swaps minus repaints (text)                                         +0.358 [+0.313, +0.402] 95%  p=2.6e-56  Holm p=8.0e-55 PASS
+2 the answer is read from the original entry   InternVL  P3c read-out knockout (text)                                           +0.218 [+0.180, +0.260] 95%  p=6.2e-27  Holm p=1.4e-25 PASS
+2 the answer is read from the original entry   InternVL  P11a code-list knockout (image)                                        +0.398 [+0.365, +0.432] 95%  p=3.1e-120  Holm p=1.6e-118 PASS
+2 the answer is read from the original entry   InternVL  P11a code-list knockout (text)                                         +0.798 [+0.758, +0.835] 95%  p=0.0e+00  Holm p=0.0e+00 PASS
+2 the answer is read from the original entry   7B        P11a code-list knockout (text)                                         +0.717 [+0.675, +0.757] 95%  p=9.1e-258  Holm p=5.9e-256 PASS
+2 the answer is read from the original entry   Gemma     P11a code-list knockout (image)                                        +0.485 [+0.437, +0.530] 95%  p=3.5e-93  Holm p=1.5e-91 PASS
+2 the answer is read from the original entry   Gemma     P11a code-list knockout (text)                                         +0.485 [+0.450, +0.522] 95%  p=6.0e-154  Holm p=3.2e-152 PASS
+3 the question carries an address              InternVL  P12 H12a address transfers (image, layer 22)                           +0.235 [+0.158, +0.308] 99%  p=3.9e-08  Holm p=3.9e-07 PASS
+3 the question carries an address              InternVL  P12 H12b unmoved source makes the target stale (image, layer 18)       +0.423 [+0.368, +0.475] 99%  p=8.4e-92  Holm p=3.5e-90 PASS
+3 the question carries an address              InternVL  P12 H12c 1-swap source repairs 3-swap targets (image, layer 22)        +0.148 [+0.095, +0.205] 99%  p=1.0e-11  Holm p=1.4e-10 PASS
+3 the question carries an address              InternVL  P12 H12a address transfers (text, layer 22)                            +0.131 [+0.077, +0.187] 99%  p=5.0e-08  Holm p=4.5e-07 PASS
+3 the question carries an address              InternVL  P12 H12b unmoved source makes the target stale (text, layer 18)        +0.495 [+0.457, +0.533] 99%  p=2.0e-246  Holm p=1.3e-244 PASS
+3 the question carries an address              InternVL  P12 H12c 1-swap source repairs 3-swap targets (text, layer 25)         +0.320 [+0.273, +0.367] 99%  p=1.9e-68  Holm p=6.7e-67 PASS
+3 the question carries an address              7B        P12 H12a address transfers (image, layer 14)                           +0.008 [-0.025, +0.037] 99%  p=1.0e+00  Holm p=1.0e+00 -
+3 the question carries an address              7B        P12 H12b unmoved source makes the target stale (image, layer 17)       +0.330 [+0.273, +0.382] 99%  p=1.9e-54  Holm p=5.7e-53 PASS
+3 the question carries an address              7B        P12 H12c 1-swap source repairs 3-swap targets (image, layer 20)        +0.147 [+0.105, +0.190] 99%  p=1.3e-18  Holm p=2.4e-17 PASS
+3 the question carries an address              7B        P12 H12a address transfers (text, layer 22)                            +0.253 [+0.160, +0.347] 99%  p=5.5e-09  Holm p=6.0e-08 PASS
+3 the question carries an address              7B        P12 H12b unmoved source makes the target stale (text, layer 17)        +0.470 [+0.418, +0.523] 99%  p=2.9e-117  Holm p=1.5e-115 PASS
+3 the question carries an address              7B        P12 H12c 1-swap source repairs 3-swap targets (text, layer 22)         +0.363 [+0.310, +0.418] 99%  p=9.0e-67  Holm p=3.2e-65 PASS
+3 the question carries an address              Gemma     P12 H12a address transfers (image, layer 31)                           +0.064 [+0.028, +0.107] 99%  p=7.9e-02  Holm p=3.9e-01 -
+3 the question carries an address              Gemma     P12 H12b unmoved source makes the target stale (image, layer 31)       +0.505 [+0.443, +0.565] 99%  p=2.4e-69  Holm p=9.0e-68 PASS
+3 the question carries an address              Gemma     P12 H12c 1-swap source repairs 3-swap targets (image, layer 31)        +0.195 [+0.150, +0.238] 99%  p=8.7e-30  Holm p=2.2e-28 PASS
+3 the question carries an address              Gemma     P12 H12a address transfers (text, layer 37)                            +0.780 [+0.724, +0.836] 99%  p=2.5e-180  Holm p=1.4e-178 PASS
+3 the question carries an address              Gemma     P12 H12b unmoved source makes the target stale (text, layer 31)        +0.932 [+0.908, +0.953] 99%  p=0.0e+00  Holm p=0.0e+00 PASS
+3 the question carries an address              Gemma     P12 H12c 1-swap source repairs 3-swap targets (text, layer 37)         +0.542 [+0.472, +0.610] 99%  p=1.2e-90  Holm p=5.1e-89 PASS
+3 the question carries an address              32B       P12 H12a address transfers (text, layer 51)                            +0.636 [+0.549, +0.722] 99%  p=6.6e-61  Holm p=2.2e-59 PASS
+3 the question carries an address              32B       P12 H12b unmoved source makes the target stale (text, layer 45)        +0.797 [+0.757, +0.838] 99%  p=0.0e+00  Holm p=0.0e+00 PASS
+3 the question carries an address              32B       P12 H12c 1-swap source repairs 3-swap targets (text, layer 51)         +0.488 [+0.433, +0.543] 99%  p=3.3e-115  Holm p=1.6e-113 PASS
+4 the transplanted state follows position, not InternVL  P23 H34f position minus name                                           +0.280 [+0.203, +0.356] 97.5%  p=1.3e-16  Holm p=2.4e-15 PASS
+4 the transplanted state follows position, not 7B        P23 H34f position minus name                                           +0.294 [+0.222, +0.363] 95%  p=1.3e-16  Holm p=2.4e-15 PASS
+4 the transplanted state follows position, not 32B       P23 H34f position minus name                                           +0.173 [+0.105, +0.244] 95%  p=5.1e-07  Holm p=3.5e-06 PASS
+4 the transplanted state follows position, not Gemma     P23 H34f position minus name                                           -0.061 [-0.130, +0.012] 97.5%  p=9.7e-01  Holm p=1.0e+00 -
+5 over-updates                                 InternVL  P15 H27a partner minus bystander (text)                                +0.490 [+0.455, +0.522] 95%  p=1.6e-179  Holm p=8.9e-178 PASS
+5 over-updates                                 7B        P15 H27a partner minus bystander (text)                                +0.515 [+0.472, +0.558] 95%  p=4.9e-123  Holm p=2.6e-121 PASS
+5 over-updates                                 32B       P15 H27a partner minus bystander (text)                                +0.400 [+0.364, +0.436] 95%  p=1.1e-103  Holm p=5.2e-102 PASS
+5 over-updates                                 Gemma     P15 H27a partner minus bystander (text)                                +0.577 [+0.524, +0.628] 95%  p=1.2e-106  Holm p=5.7e-105 PASS
+5 over-updates                                 InternVL  P15 H27c hiding the partner removes the over-update                    +0.556 [+0.519, +0.594] 95%  p=5.8e-186  Holm p=3.5e-184 PASS
+5 over-updates                                 7B        P15 H27c hiding the partner removes the over-update                    +0.683 [+0.642, +0.723] 95%  p=7.0e-240  Holm p=4.3e-238 PASS
+5 over-updates                                 Gemma     P15 H27c hiding the partner removes the over-update                    +0.573 [+0.523, +0.621] 95%  p=1.5e-116  Holm p=7.4e-115 PASS
+5 over-updates                                 32B       P15 H27c hiding the partner removes the over-update                    +0.525 [+0.487, +0.560] 95%  p=3.7e-175  Holm p=2.1e-173 PASS
+5 over-updates                                 InternVL  P16 H28a interchange carries the partner's address (layer 25)          +0.233 [+0.177, +0.290] 99%  p=3.0e-26  Holm p=6.6e-25 PASS
+5 over-updates                                 7B        P16 H28a interchange carries the partner's address (layer 22)          +0.454 [+0.381, +0.523] 99%  p=7.2e-61  Holm p=2.3e-59 PASS
+5 over-updates                                 32B       P16 H28a interchange carries the partner's address (layer 51)          +0.375 [+0.325, +0.423] 99%  p=3.0e-86  Holm p=1.1e-84 PASS
+5 over-updates                                 Gemma     P16 H28a interchange carries the partner's address (layer 37)          +0.402 [+0.342, +0.467] 99%  p=2.9e-61  Holm p=9.8e-60 PASS
+6 feature-specific retrieval is available      InternVL  P17 H29a stated minus other source (text)                              +0.417 [+0.356, +0.477] 95%  p=5.8e-42  Holm p=1.7e-40 PASS
+6 feature-specific retrieval is available      InternVL  P17 H29b per-feature address (interchange, text)                       +0.254 [+0.185, +0.325] 95%  p=4.7e-13  Holm p=6.6e-12 PASS
+6 feature-specific retrieval is available      InternVL  P19 per-feature address (image only)                                   +0.065 [+0.042, +0.088] 97.5%  p=1.5e-10  Holm p=1.8e-09 PASS
+6 feature-specific retrieval is available      7B        P17 H29a stated minus other source (text)                              +0.258 [+0.190, +0.329] 95%  p=2.0e-13  Holm p=3.1e-12 PASS
+6 feature-specific retrieval is available      7B        P17 H29b per-feature address (interchange, text)                       +0.204 [+0.148, +0.256] 95%  p=7.3e-14  Holm p=1.2e-12 PASS
+6 feature-specific retrieval is available      7B        P19 per-feature address (image only)                                   +0.070 [+0.043, +0.097] 95%  p=1.7e-07  Holm p=1.4e-06 PASS
+6 feature-specific retrieval is available      32B       P17 H29a stated minus other source (text)                              +0.775 [+0.721, +0.827] 95%  p=6.1e-180  Holm p=3.6e-178 PASS
+6 feature-specific retrieval is available      32B       P17 H29b per-feature address (interchange, text)                       +0.483 [+0.404, +0.562] 95%  p=2.6e-33  Holm p=7.3e-32 PASS
+6 feature-specific retrieval is available      32B       P19 per-feature address (image only)                                   +0.213 [+0.176, +0.251] 95%  p=3.2e-29  Holm p=7.8e-28 PASS
+6 feature-specific retrieval is available      Gemma     P17 H29a stated minus other source (text)                              +0.838 [+0.783, +0.887] 95%  p=3.6e-218  Holm p=2.2e-216 PASS
+6 feature-specific retrieval is available      Gemma     P17 H29b per-feature address (interchange, text)                       +0.683 [+0.619, +0.746] 95%  p=6.9e-99  Holm p=3.1e-97 PASS
+6 feature-specific retrieval is available      Gemma     P19 per-feature address (image only)                                   +0.195 [+0.156, +0.232] 97.5%  p=2.1e-30  Holm p=5.4e-29 PASS
+7 rendered scenes                              InternVL  P21 H32a attributes follow their stated sources                        +0.608 [+0.546, +0.665] 95%  p=6.6e-90  Holm p=2.6e-88 PASS
+7 rendered scenes                              7B        P21 H32a attributes follow their stated sources                        +0.787 [+0.727, +0.842] 95%  p=4.1e-160  Holm p=2.2e-158 PASS
+7 rendered scenes                              32B       P21 H32a attributes follow their stated sources                        +0.952 [+0.919, +0.979] 95%  p=0.0e+00  Holm p=0.0e+00 PASS
+7 rendered scenes                              Gemma     P21 H32a attributes follow their stated sources                        +0.846 [+0.798, +0.892] 95%  p=5.7e-274  Holm p=3.8e-272 PASS
+7 rendered scenes                              InternVL  P23 H34h scene over-update (partner minus bystander, net of mention)   +0.627 [+0.557, +0.693] 97.5%  p=5.8e-95  Holm p=2.5e-93 PASS
+7 rendered scenes                              7B        P23 H34h scene over-update (partner minus bystander, net of mention)   +0.057 [+0.028, +0.089] 95%  p=1.0e-04  Holm p=6.1e-04 PASS
+7 rendered scenes                              32B       P23 H34h scene over-update (partner minus bystander, net of mention)   +0.326 [+0.272, +0.380] 95%  p=8.0e-33  Holm p=2.2e-31 PASS
+7 rendered scenes                              Gemma     P23 H34h scene over-update (partner minus bystander, net of mention)   +0.013 [-0.016, +0.041] 97.5%  p=1.6e-01  Holm p=6.4e-01 -
+8 answer interface                             InternVL  P22 H33a two fields minus one tile code                                +0.590 [+0.549, +0.631] 98.8%  p=1.6e-288  Holm p=1.1e-286 PASS
+8 answer interface                             7B        P22 H33a two fields minus one tile code                                +0.571 [+0.539, +0.604] 95%  p=1.4e-255  Holm p=9.0e-254 PASS
+8 answer interface                             Gemma     P22 H33a two fields minus one tile code                                +0.795 [+0.764, +0.824] 98.8%  p=0.0e+00  Holm p=0.0e+00 PASS
+8 answer interface                             InternVL  P24 H35a two-field answer lowers over-updates                          +0.187 [+0.144, +0.226] 97.5%  p=8.1e-25  Holm p=1.6e-23 PASS
+8 answer interface                             7B        P24 H35a two-field answer lowers over-updates                          -0.116 [-0.146, -0.086] 95%  p=1.0e+00  Holm p=1.0e+00 -
+8 answer interface                             Gemma     P24 H35a two-field answer lowers over-updates                          +0.104 [+0.082, +0.126] 97.5%  p=4.0e-26  Holm p=8.5e-25 PASS

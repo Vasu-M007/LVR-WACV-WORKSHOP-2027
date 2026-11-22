@@ -134,7 +134,7 @@ def _where_plot(data, G, P):
     from matplotlib.gridspec import GridSpec
     from experiments.escape.p17_split import grid
     from experiments.escape.p23_tagged_grid import render as grender
-    from experiments.transfer.p23_scene_routes import render as srender
+    from experiments.transfer.p25_factorial import render as srender
     ST.apply()
     E = ST.SEM
     fig = plt.figure(figsize=(ST.TEXTW, 2.95))
@@ -169,16 +169,13 @@ def _where_plot(data, G, P):
         box(ax, named, E["correct"], ls=(0, (2.5, 1.5)), inset=16 if named == b else 6)
         ax.set_title(title, fontsize=7.4, loc="center")
         bare(ax)
-    pick = None                                     # a confirmation pair where the three marked objects differ
+    pick = None                                     # P25: the first confirmation pair (direction 01), incongruent
     for pp in sorted(P.values(), key=lambda q: q["pair"]):
-        if pp["split"] != "conf":
+        if pp["split"] != "conf" or pp["cond"] != "incongruent":
             continue
         S_, T_ = pp["members"][0], pp["members"][1]
-        xy = S_["objects"][S_["roles"]["b"]]["pixel_coords"][:2]
-        jn = min(range(len(T_["objects"])), key=lambda i: math.dist(T_["objects"][i]["pixel_coords"][:2], xy))
-        if len({T_["roles"]["b"], jn, T_["roles"]["e"]}) == 3:
-            pick = (S_, T_, jn)
-            break
+        pick = (S_, T_, T_["pos_as_target"])
+        break
     S_, T_, jn = pick
     xs_ = [2 * o["pixel_coords"][0] for mm in (S_, T_) for o in mm["objects"]]
     ys_ = [2 * o["pixel_coords"][1] for mm in (S_, T_) for o in mm["objects"]]
@@ -233,14 +230,14 @@ def fig_where():
     import math
     from experiments.escape.p23_tagged_grid import groups
     G = {g["key"]: g for g in groups(2600, 2759)}
-    P = {p["pair"]: p for p in json.load(open("data/clevr/p23_pairs.json"))["pairs"]}
+    P = {p["pair"]: p for p in json.load(open("data/clevr/p25_pairs.json"))["pairs"]}
     cats = WHERE_CATS
     data = {}
     REG = json.load(open("results/p23_registered.json"))   # only models whose P23 confirmation was analysed
     for m, name in [(m, n) for m, n in MODELS if m in REG]:
         try:
             RG = [json.loads(l) for l in open(f"results/{m}/p23g_routes_conf.jsonl")]
-            RC = [json.loads(l) for l in open(f"results/{m}/p23_routes_conf.jsonl")]
+            RC = [json.loads(l) for l in open(f"results/{m}/p25_routes_conf.jsonl")]
         except FileNotFoundError:
             continue
         for ov in ("aligned", "permuted"):
@@ -258,23 +255,21 @@ def fig_where():
                         cnt[k] += 1
                         break
             data[(m, ov)] = {k: c / len(rows) for k, c in cnt.items()}
-        rows = [r for r in RC if r.get("overlay") == "orig" and r.get("feat") == "color" and r["stype"] == "s0" and r["layer"] == r["lstar"]]
+        rows = [r for r in RC if r["stype"] == "s0"]        # P25 confirmation, whole-copy source, frozen layer
         cnt = {c[0]: 0 for c in cats}
         for r in rows:
             p = P[r["pair"]]
-            T = next(mm for mm in p["members"] if mm["image_index"] == r["scene"])
-            S = next(mm for mm in p["members"] if mm["image_index"] == r["s_scene"])
-            xy = S["objects"][S["roles"]["b"]]["pixel_coords"][:2]
-            j = min(range(len(T["objects"])), key=lambda i: math.dist(T["objects"][i]["pixel_coords"][:2], xy))
+            T = p["members"][1 if r["dir"] == "01" else 0]
+            col = lambda i: T["objects"][i]["color"]
             v = r["pred"]
-            for k, hit in (("named", r["phys_b"]), ("pos", v == T["objects"][j]["color"]), ("role", r["phys_e"]),
-                           ("content", r["at_content"]), ("own", r["correct"])):
+            for k, hit in (("named", v == col(T["roles"]["b"])), ("pos", v == col(T["pos_as_target"])),
+                           ("role", v == col(T["roles"]["e"])), ("content", v == r["s_pred"]), ("own", r["correct"])):
                 if hit:
                     cnt[k] += 1
                     break
         data[(m, "scene")] = {k: c / len(rows) for k, c in cnt.items()}
     _where_plot(data, G, P)
-    json.dump({f"{m}|{st}": v for (m, st), v in data.items()}, open("results/p23_where.json", "w"), indent=1)
+    json.dump({f"{m}|{st}": v for (m, st), v in data.items()}, open("results/p25_where.json", "w"), indent=1)
 
 
 if __name__ == "__main__":

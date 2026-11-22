@@ -1,0 +1,895 @@
+% Appendix (TMLR: in the same PDF, after the references). Converted from the WACV supplement (supplementary_wacv.tex).
+\section*{Appendix overview}
+
+The appendix gives the details behind each finding of the main text. \Cref{app:stimuli} shows the stimuli, prompts,
+models and scoring; \cref{app:retrieval} the evidence that answers are read from the original entries (Finding 2);
+\cref{app:position} what a transplanted question state carries (Finding 3), including the redesigned scene experiment;
+\cref{app:interface} over-updates and answer interfaces (Finding 4); \cref{app:reg} statistics, error control across
+the paper, every registered test and every deviation from plan; \cref{app:lvr} the LVR-7B pilot; and \cref{app:ai} the
+use of AI tools and how the claims were checked. Here, unlike in the main text, experiments are identified by study codes
+(P1--P25) and hypotheses by codes (H1--H36), which match the registration log and the released code.
+\Cref{tab:s-map} maps the codes to the main text.
+
+\begin{table}[h]
+  \centering\small
+  \caption{\textbf{Study codes and where each study appears in the main text.}}
+  \label{tab:s-map}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X l@{}}
+  \toprule
+  Code & What it tests & Main text \\
+  \midrule
+  P1, P5$'$ & formats, number of swaps, written reasoning & \cref{sec:stale} \\
+  P8 & stated repaints vs traced swaps & \cref{sec:stale} \\
+  P3c, P3f, P11 & attention knockouts: where the answer is read from & \cref{sec:lookup} \\
+  P3e & heads shared by text and images & \cref{sec:lookup} \\
+  P10 & photographs in the tiles & \cref{sec:lookup} \\
+  P12 & interchange at the question: address, default address, rescue & \cref{sec:addr} \\
+  P13 & one global operation (rotation, flip, shift) & \cref{sec:addr} \\
+  P23, tagged grids & position or tag, same layout & \cref{sec:tags} \\
+  P23 scenes, P25 & what transfers across scene layouts & \cref{sec:layouts} \\
+  P15, P16 & over-updates; their interchange & \cref{sec:over} \\
+  P17, P19, P21 & split sources (text, image, CLEVR) & \cref{sec:split} \\
+  P20a, P22, P24 & separate, two-field and joint answers & \cref{sec:joint} \\
+  P9, P9b, P9c, P14 & where the question is placed; naming the source cell & appendix only \\
+  LVR pilot & latent visual reasoning model & \cref{sec:lvr} \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ======================================================================================================================
+\section{Task, models and scoring}
+\label{sec:s-task}\label{app:stimuli}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/figS_gallery.pdf}
+  \caption{\textbf{Every stimulus family}, rendered by the experiment code (one example each; study codes below).
+  Text conditions list the same state in lines; image conditions show only the image. Tile edges lie on vision-token
+  boundaries. The operations always name cells, boxes or tags, never contents.}
+  \label{fig:s-gallery}
+\end{figure}
+
+\paragraph{Stimuli (\cref{fig:s-gallery}).} Colour grids hold nine colours (red, orange, yellow, green, blue, purple, pink,
+brown, black), one per cell, arranged at random per grid id; cells are named \emph{top-left} \ldots\ \emph{bottom-right}.
+Images are $504\times504$ pixels before the model's own resizing, with tile edges on 28-pixel token boundaries and a
+12\% grey border inside each cell; InternVL3.5 sees one 448-pixel view ($16\times16$ tokens, no tiling), Gemma-3 one
+896-pixel view (256 tokens, pan-and-scan off), Qwen2.5-VL $18\times18$ tokens. Shapes (P7) replace the colours; photo
+grids (P10) use one centre-cropped Imagenette~\citep{howard2019imagenette} validation photo per class (nine of ten
+classes per grid). Feature grids (P15--P24) give each tile one of nine colours and one of nine shapes; number-tagged
+grids (P23) add a tag per tile; CLEVR v1.0~\citep{johnson2017clevr} validation scenes (P21, P23; CC BY 4.0, read from the
+official archive) carry number tags on objects whose tag is clear of neighbours. Box and people tasks (P15, P17) are
+text only.
+
+\paragraph{Operations.} For each grid we draw five net swaps $(a\,b)$: \emph{minimal} (the net swap alone), \emph{3 swaps}
+and \emph{5 swaps} (random sequences of genuine swaps composing to $(a\,b)$, no step undone by the next). Repaints (P8)
+state a new colour for three tiles, the queried one included, with the same final colour as the swap item. We query the
+two cells whose content changes.
+
+\paragraph{Prompt.} One user turn, then an assistant prefill. Labelled text, code answers:
+{\scriptsize\begin{verbatim}
+Here is a 3x3 grid of colored tiles:
+top-left: brown
+top-middle: green
+... (nine lines)
+Apply the following operations to the grid,
+in order. Each operation moves whole tiles;
+tiles keep their color.
+1. Swap the tiles in the top-right and
+   bottom-middle cells.
+2. Swap the tiles in the top-left and
+   bottom-middle cells.
+3. Swap the tiles in the top-right and
+   bottom-middle cells.
+Color codes: purple = K, brown = D, blue = F,
+black = T, pink = V, green = X, red = G,
+yellow = P, orange = N.
+After all the operations, what is the code of
+the color of the tile in the top-left cell?
+Answer with one letter.
+\end{verbatim}}
+\noindent(Line breaks inside sentences added for width.) The image format replaces the header and the nine lines with
+``The image shows a 3x3 grid of colored tiles.'' (image first); the row-list format uses three lines
+\pt{Row 1: brown, green, purple}. Colour-word answers end with ``what color is the tile in the top-left cell? Answer
+with one word.'' and omit the codes. Correct: the code of the source cell's original colour; stale: the code of brown.
+
+\paragraph{Scoring.} The prefill is \pt{Answer: **} (\pt{Answer:} for Qwen2.5-VL-7B), chosen per model by a rule fixed
+before the confirmatory runs (highest minimum option mass on pilot grids). One-token interfaces score the next-token
+log-probabilities of the listed options (log-sum-exp over case variants for colour words) and take the highest; each
+such answer is one forward pass. \emph{Exception:} the two-field answers of P22 and P24 are scored by constrained
+sequential decoding: after the prefill ``Color code:'' (or ``Shape code:'') the first field's most probable listed letter
+is chosen, appended with the second field's prefix, and the second field is scored in a second pass. Written-reasoning
+runs use greedy generation and parse the last letter (parse rates 0.96--1.00; 0.78--1.00 in P17). Readback items (no
+operations) measure perception. Without interventions the median probability on the listed options is at least 0.96
+with codes and 0.97 with colour words in the one-token conditions of P1--P21 (exception: InternVL naming the source cell
+in P14, 0.81; P15's shape words, 0.24--1.00); the P22/P24 development gates checked letter validity per interface, and
+the 32B failed them (\cref{sec:s-interface}).
+
+\paragraph{Models.} Qwen/Qwen2.5-VL-7B-Instruct (bf16), Qwen/Qwen2.5-VL-32B-Instruct (language model in 4-bit
+NF4~\citep{dettmers2023qlora}, vision encoder and output head in bf16), OpenGVLab/InternVL3\_5-8B-HF (bf16; Qwen3 language
+model) and google/gemma-3-27b-it (4-bit NF4, as the 32B), with Hugging Face Transformers and PyTorch scaled-dot-product
+attention on one 40\,GB A100, zero-shot. Our result files hold 2.81 million scored passes (every study, pilot, pipeline test
+and unused run; P25 adds 16{,}000); they are not independent items: each grid enters many conditions, and
+\cref{tab:s-counts} gives the items and clusters per study.
+
+\begin{table}[t]
+  \centering\footnotesize
+  \resizebox{\textwidth}{!}{\begin{tabular}{@{}l l r@{}}
+  \toprule
+  Study & grids, sets or scenes (clusters) & scored items \\
+  \midrule
+  P1 formats, depth (4 models) & 160--219 & 35{,}520 / model \\
+  P7 shapes (32B, InternVL) & 160--219 & 5{,}220 / model \\
+  P3c knockouts (InternVL, 7B, Gemma) & 220--279 & 44{,}400--88{,}800 \\
+  P3f steps hidden; P3e heads (selection / evaluation) & 220--279; 220--249 / 250--279 & 10{,}800--21{,}600; 1{,}200--10{,}800 \\
+  P5$'$ written reasoning & 160--219 & 160 / model \\
+  P8 repaints, P9, P9b (4 models) & 280--339 & 4{,}200--4{,}800 each \\
+  P10 photos (pilot 900--919) & 400--459 & 3{,}480 + 22{,}800--26{,}400 \\
+  P12 interchange (InternVL, 7B, Gemma; 32B) & 340--399 (30 disjoint pairs) & 30{,}600 per arm \\
+  P13 one global operation (4 models) & 460--519 & 13{,}680 + 19{,}200 / model \\
+  P14 where vs what (4 models) & 520--579 & 31{,}680 / model \\
+  P15 over-updates: grids / framed photos / boxes, people & 580--619 / 640--679 / sets 1000--1119 & 32{,}640 / model \\
+  P16 interchange on over-updates & 680--719 (20 disjoint pairs) & 19{,}680 / model \\
+  P17 split sources (behaviour / interchange / written) & 720--759 (40), sets 1120--1239 & 12{,}240 / 9{,}840 / 40 \\
+  P19 image interchange (pilot 1900--1939) & 2000--2159 (80 pairs) & 22{,}080 / model \\
+  P20a separate vs joint queries (dev.\ 1800--1819) & 2200--2259 (60) & 10{,}800 / model \\
+  P20b ledger, development only & 1820--1839 & 240--1{,}440 / model \\
+  P21 CLEVR scenes (dev.\ 30 scenes) & 120 scenes & 5{,}880 / model \\
+  P22 joint answers (dev.\ 2300--2319) & 2400--2559 (160) & 40{,}320 / model (32B: dev.\ only) \\
+  P23 scenes / tagged grids (dev.\ 24 pairs / 2560--2599) & 158 pairs / 2600--2759 (80 pairs) & 32{,}232 / 16{,}640 / model \\
+  P24 over-updates, two-field answers (dev.\ 2880--2899) & 2760--2879 (120) & 18{,}000 / model (32B: dev.\ only) \\
+  P25 scenes: tag, position, shape, role (dev.\ 16 pairs) & 200 pairs & 2{,}400 + 1{,}600 / model \\
+  \bottomrule
+  \end{tabular}}
+  \caption{\textbf{Grid ranges and item counts} (rows of scored passes; development and pilot rows are never used for
+  claims). Each block of studies used grids that no earlier block had used; studies within a block share items, so
+  their comparisons are paired (P7 and P5$'$ use the P1 grids; P3f, P3e and P11 the P3c items; P9, P9b and P9c the P8
+  items). Clusters are grids unless pairs or sets are given.}
+  \label{tab:s-counts}
+\end{table}
+
+% ======================================================================================================================
+\section{Reading from the original entries}
+\label{sec:s-retrieval}\label{app:retrieval}
+
+\paragraph{Knockouts.} We wrap the attention function of every text-decoder layer and add $-\infty$ to the logits from
+chosen query positions to chosen key positions at layers $\ell' \ge \ell$; the vision encoder is untouched. A cell's key
+set is its labelled line, or the image tokens whose centres lie inside its coloured square (16 tokens in every model).
+The \emph{read-out} is every position from the code list to the answer; P11a splits it into the \emph{code list}
+(``Color codes:'' to the question) and the \emph{question} (``After all the operations'' to the answer position, chat
+template and prefill included). Before any data, an empty mask reproduced the unmasked logits exactly and
+head-restricted masks blocked only the chosen heads.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/figS_knockmap.pdf}
+  \caption{\textbf{Where the answer is read from} (3-swap items, code answers, knockouts from layer 0; P3c routes and the
+  P11a read-out split). Orange cells: stale share (the queried cell's original colour); aqua cells: accuracy. Hiding the
+  queried cell's entry from the read-out, or from the code list alone, removes the stale answers; hiding the correct
+  entry removes the correct ones; hiding the swap steps from the question makes nearly every answer stale; an untouched
+  control entry and the question's own read of the entries matter little.}
+  \label{fig:s-knockmap}
+\end{figure}
+
+\paragraph{Results (\cref{fig:s-knockmap}).} The queried (stale) entry matters through the read-out, not through the swap
+steps, except in Gemma, whose step processing also reads it (hiding it from the steps lowers Gemma's text accuracy from
+0.28 to 0.16; this is why Gemma's all-token registered test fails while its read-out effect is as large as in the other
+models). The correct entry is needed by the read-out (accuracy at most 0.023 without it). Within the read-out, the code
+list does the reading. Registered contrasts (stale share with a control cell hidden from the same part minus with the
+queried entry hidden): code list $+0.798$ $[+0.758, +0.835]$ (InternVL text), $+0.398$ (image), $+0.717$ (7B), $+0.485$
+(Gemma text and image), all above zero; question $+0.063$, $+0.070$, $+0.112$, $-0.007$ $[-0.038, +0.025]$ (Gemma
+text) and $+0.123$ (Gemma image), so the question's own read is small and not general. With colour-word answers (no code
+list; P11b) the swap steps hidden from the question still make answers stale (InternVL $+0.635$ $[+0.602, +0.667]$, 7B
+$+0.607$ $[+0.582, +0.632]$); from three-quarter depth the steps no longer matter (InternVL $+0.000$ $[-0.007, +0.007]$;
+7B $+0.007$ $[+0.002, +0.014]$) while hiding the queried entry still removes stale answers (InternVL $+0.206$
+$[+0.182, +0.230]$; 7B $+0.427$ $[+0.405, +0.448]$), so in InternVL the entries are read after the move information; in
+the 7B no order is claimed. With codes the entries mostly stop mattering by half depth.
+
+\paragraph{Shared heads (P3e).} Per-head attention from the read-out to the queried and source entries correlates between
+labelled text and image (Spearman $\rho = 0.85$ InternVL, $0.90$ Gemma, $0.88$ 32B; 11 of the top 16 heads shared in
+InternVL and Gemma, 8 in the 32B). Blocking the queried entry in heads selected on the other format removes stale answers:
+64 text-selected heads remove $+0.253$ $[+0.213, +0.290]$ of InternVL's image stale answers (own top-64: $+0.217$),
+image-selected heads $+0.283$ in text (own: $+0.310$), layer-matched random heads nothing ($-0.007$, $-0.010$); in
+Gemma, 16 text-selected heads remove $+0.257$ in images and 64 image-selected heads $+0.113$ in text. The heads are not
+specific to the queried cell (\cref{tab:s-heads}): attention to an uninvolved cell correlates across formats as
+strongly, and the top heads attend to the queried and correct cells only 1.1 times as much as to it; they are mainly
+the heads through which the code list reads every cell (the code list attends to the entries 1.8 to 5.9 times as
+strongly per token as the question). The registered top-16 knockout was not shown in any model, and the read-out is not
+sparse: 64 heads (3--8\% of all) remove from a sixth to nearly all of what blocking every head removes. We make no
+circuit claim.
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l ccc c@{}}
+  \toprule
+  & \multicolumn{3}{c}{$\rho$, text vs.\ image, per head} & ratio \\
+  \cmidrule(lr){2-4}
+  & queried+correct & control cell & excess & \\
+  \midrule
+  InternVL3.5-8B & 0.85 & 0.84 & 0.36 & 1.1 \\
+  Gemma-3-27B    & 0.90 & 0.90 & 0.25 & 1.1 \\
+  Qwen2.5-VL-32B & 0.88 & 0.87 & 0.32 & 1.1 \\
+  \bottomrule
+  \end{tabular}
+  \caption{\textbf{Head specificity} (exploratory). Excess: attention per queried/correct cell minus attention to the
+  control cell. Ratio: median over the top-64 text heads of attention per queried/correct cell to attention to the control
+  cell.}
+  \label{tab:s-heads}
+\end{table}
+
+\paragraph{Interchange at the question (P12).} A target item runs with the residual stream entering one decoder layer at
+its question positions replaced by that of a \emph{source} item asking about the same cell (question tokens identical,
+checked token by token). Sources come from another grid (30 ids away) and contain one swap: the queried cell with the
+target's correct source cell (\emph{same cell}); with another cell (\emph{another cell}); two other cells, so the
+queried cell is unmoved (\emph{own cell}); or \emph{another cell} with the state in the other format. Each patched answer
+is compared with predictions computed from the source's answer in cell $a$: the target's colour in $a$ (\emph{address}),
+the source's colour (\emph{content}), the source's letter (\emph{letter}) and the code listed where the source's was
+(\emph{index}). The window (0.5--0.9 of depth), 99\% intervals (Bonferroni over five layers) and decision rules were fixed
+before the data. At layer 0 the patch changes no answer; a same-cell source on another grid leaves accuracy unchanged;
+at the last layer every arm follows the source. \Cref{tab:s-p12} gives the outcomes and \cref{fig:s-p12colour} the
+colour-word profiles; in the 7B's image arm, where the colour transfers more than the address, the address leads among
+sources that answered correctly ($+0.17$ vs.\ $+0.10$)~(exploratory).
+
+\begin{table}[t]
+  \centering\footnotesize
+  \input{table_p12}
+  \caption{\textbf{Interchange at the question (P12): registered outcomes.} Change in the share of answers (fresh grids):
+  address (the target's colour in the source's answer cell, \emph{another cell} source); content (the source's colour,
+  same layer); own cell (stale answers when the source's cell is unmoved); rescue (accuracy of 3-swap targets, \emph{same
+  cell} source); other format (address with the source state in the other format). Largest effect over the layers where
+  the registered rule passed ($\checkmark$), or over the window if it failed ($\times$).}
+  \label{tab:s-p12}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig_p12_colour.pdf}
+  \caption{\textbf{Interchange with colour-word answers.} As \cref{fig:address}, with colour-word answers: the
+  question carries the address (blue) before the colour (plum).}
+  \label{fig:s-p12colour}
+\end{figure}
+
+\paragraph{Resampling unit (post hoc).} In P12 and P16 each grid is a target and also the source grid of its partner, so one
+source--target pair enters two target clusters; the registered analysis resampled target grids. Re-running the
+registered decision code with the 30 (P12) or 20 (P16) disjoint pairs as the unit, and, for P12, scoring every
+prediction among all offered letters, changes no registered decision in any arm. One passing layer is lost (InternVL,
+codes, text, H12d: 0.6 depth only), and P16's H28a intervals at the reported layers stay above zero (lowest lower bound
+$+0.16$). This check was added after an external review and was not registered.
+
+\paragraph{One global operation (P13).} One numbered step: a rotation (90\textdegree\ either way, 180\textdegree), a flip
+(horizontal, vertical), a reflection across either diagonal, or a row shift; every changed cell is queried (fresh grids
+460--519). Stale answers exceed correct ones for every operation, model and format with codes, and the registered tests
+H13a--d hold in every arm (\cref{tab:s-global}). With colour words stale answers also dominate in InternVL and the 7B
+(text 0.62 and 0.72) but not in Gemma's text (0.07) or the 32B (0.17), whose errors are often in the inverse direction.
+With the queried entry hidden, correct answers exceed chance (H13e: text 0.215, 0.235, 0.244 in InternVL, Gemma and the
+32B) and exceed answers another operation would give (H13f, fixed before it was computed: text $+0.06$ in all three) in
+five arms, not in the 7B ($-0.03$, $-0.04$). Hiding the queried entry only from half depth leaves 0.67 (InternVL), 0.22
+(7B), 0.60 (Gemma) and 0.23 (32B) stale answers: most of the fetch precedes half depth in InternVL and Gemma, not in the
+two Qwen models.
+
+\begin{table}[t]
+  \centering\footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{\input{table_p13}}
+  \caption{\textbf{One global operation (P13)} (eight operations pooled, fresh grids, codes). Stale: the queried cell's
+  visible colour; inverse: rotations by 90\textdegree\ and the shift; $a\to b$: $a$ hidden from $b$ (entry: the queried
+  cell's); correct $-$ other op.: among non-stale answers, entry hidden. \checkmark/$\times$: registered test.}
+  \label{tab:s-global}
+\end{table}
+
+\paragraph{Formats, answer modes and other controls.}\label{app:formats} \Cref{fig:s-signflip} shows the image--text gap of
+\cref{sec:stale}: against labelled text the images tie or lose ($-0.072$, $+0.010$, $-0.057$, $-0.209$ for the 32B,
+InternVL, the 7B and Gemma). Labelled lines in a fixed shuffled order still beat the image in three models (image minus
+shuffled $-0.120$, $-0.106$, $-0.276$; InternVL $+0.055$): naming each cell in its line, not reading order, makes text
+addressable. The code step amplifies stale answers (\cref{tab:s-colour}), but with colour words they remain above chance
+in seven of eight model--format pairs, and the knockout result holds with colour words (registered; amendment 11 in \cref{tab:s-reg1}).
+Repaints of the queried cell are answered correctly 0.75--0.99 of the time (labelled text). In the 32B (registered, P10)
+stale answers occur with photographs (0.29 at 3 swaps vs.\ 0.09 at 1 swap); hiding the queried photograph cuts them to
+0.16, hiding the correct one cuts accuracy from 0.34 to 0.18; InternVL and Gemma show the same signature~(exploratory). Naming the
+queried cell after the state raised stale answers in three cells (P9, P9b); blocking only the naming sentence from the
+queried entry (P9c) met its registered two-of-three rule but explains little of the increase (31\%, 4\%, reversed in
+Gemma), so the main text does not attribute the order effect to it.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/fig_signflip.pdf}
+  \caption{\textbf{The image--text gap depends on the text format (P1).} Accuracy, image minus text (1 and 3 swaps
+  pooled; 95\% grid-bootstrap intervals). Left: code answers; right: colour words.}
+  \label{fig:s-signflip}
+\end{figure}
+
+\begin{table}[t]
+  \centering\small
+  \begin{tabular}{@{}l cc cc@{}}
+  \toprule
+  & \multicolumn{2}{c}{labelled text} & \multicolumn{2}{c}{image} \\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+  & colour & code & colour & code \\
+  \midrule
+  Qwen2.5-VL-32B & 0.17 & 0.49 & 0.19 & 0.42 \\
+  InternVL3.5-8B & 0.29 & 0.82 & 0.31 & 0.39 \\
+  Qwen2.5-VL-7B  & 0.69 & 0.80 & 0.39 & 0.55 \\
+  Gemma-3-27B    & 0.05 & 0.44 & 0.36 & 0.57 \\
+  \bottomrule
+  \end{tabular}
+  \caption{\textbf{Stale share by answer mode} (3 swaps; chance $1/9$).}
+  \label{tab:s-colour}
+\end{table}
+
+% ======================================================================================================================
+\section{Position, name and content}
+\label{sec:s-position}\label{app:position}
+
+\paragraph{Split sources in images (P19).} Fresh feature grids 2000--2159 in 80 disjoint pairs, shown only as images. A
+target asks the colour or the shape code of the tile in $q$ after a whole-tile swap of two other cells; its question
+positions are replaced at one layer by those of a source on the partner grid: a split copy (colour from $b$, shape from
+$c$; both clause orders), a whole copy from $b$ (positive control), a swap of two other cells (control), an exchange of
+the \emph{other} feature of $q$ and $b$ (the over-update route), or the target itself (identity). The layer was fixed on
+practice grids from the positive control alone, as the 0.5--0.9-depth layer with the largest effect (InternVL 22 of 36,
+7B 22 of 28, Gemma 37 of 62, 32B 51 of 64); P23 reuses these layers. Competence on practice grids: image readback 0.89--1.00 per
+feature, whole copy 0.67--0.98. E = (share at the stated source of the asked feature $-$ share at the other source) for
+split sources minus the same for the control; the stated source must also beat the source's value (D$_c$) and its
+letter (D$_l$). \emph{Results} (\cref{tab:s-p19}): E $+0.07$ to $+0.21$ (InternVL $+0.07$ [$+0.04$, $+0.09$] and
+Gemma $+0.19$ [$+0.16$, $+0.23$], 97.5\%), beyond the source's value ($+0.24$ to $+0.38$) and letter ($+0.20$ to
+$+0.30$): a feature-specific address in all four (H30a). This is the pooled contrast: by feature the colour interval
+reaches zero in InternVL ($+0.04$ [$0.00$, $+0.08$]) and lies at or below zero in the 7B ($-0.06$), whose effect comes
+from shape ($+0.20$). A post hoc matched cohort that also removes items where the source's correct value collides with
+the target's values keeps D$_c$ at $+0.26$ to $+0.38$; this changes the cohort and does not show that no content is
+ever carried. Exchanging the other feature moves answers to $b$ ($+0.10$ to $+0.21$): the over-update route (H30b). The identity patch
+reproduces every unpatched answer (1,920 of 1,920 per model). Answers name the stated source less often than in
+labelled text (InternVL $+0.07$ vs $+0.25$; Gemma $+0.19$ vs $+0.68$; descriptive), and the clause order matters in
+opposite directions in InternVL ($+0.31$ for the feature named last) and the 7B ($-0.10$).
+
+\begin{table}[t]
+  \centering\scriptsize
+  \resizebox{\textwidth}{!}{\input{table_s_p19}}
+  \caption{\textbf{P19: registered estimates} (grid shown only as an image; fresh grids 2000--2159, 80 pair clusters;
+  layer fixed on practice grids from the positive control; pair-cluster bootstrap, 97.5\% for the primary models
+  ($^\dagger$), 95\% otherwise). F: feature-specific address (E above 0 and the stated source beats the source's value
+  and letter). Colour / shape asked and named last $-$ first: reported, not tested.}
+  \label{tab:s-p19}
+\end{table}
+
+\paragraph{Rendered scenes, first test (P21).} Fresh CLEVR scenes chosen by a rule frozen before any model output (120
+confirmation scenes); the change is named by tags (``Object 3 takes the color of object 5 and the shape of object 1; its
+material does not change.''). Without the image every attribute is at chance, and answers follow another scene's image
+when shown (0.88--0.95). After a split copy each attribute follows its own source in all four models (H32a, $+0.61$ to
+$+0.95$). The untouched material comes from the colour's source in the 7B and the 32B ($+0.11$, $+0.13$ over mention
+only; H32b), not in InternVL ($+0.01$ [$-0.04$, $+0.05$], inconclusive); Gemma fails on material (0.73) in development, and its
+material readback (0.71) makes H32b not measurable. \emph{Limitation:} material has two values and the selection makes
+A's material differ from B's, so every wrong material answer equals B's material by construction, and C's material
+equals B's in 58\% of the selected rows: H32b cannot identify the source of the errors. P23's three-colour test replaces
+it. A one-feature colour copy carries B's material in InternVL and the 7B ($+0.28$, $+0.49$).
+
+\paragraph{What a question state carries to another image (P23).}\label{app:p23} The patched span is the question (``After the change''
+to the answer position), at P19's layers. \emph{Tagged grids (arm G).} Fresh feature grids 2600--2759 (80 pairs;
+development 2560--2599) shown as images in which every tile carries a number tag; the text names tags only. The target
+is rendered with the source's tag arrangement (\emph{aligned}) and with every tag moved to another tile
+(\emph{deranged}); its text is identical. With deranged tags, a pointer to a \emph{position} predicts the target's value
+at the source's addressed position, a pointer to a \emph{name} the value of the tile that now carries the addressed tag.
+H34f is the patched minus unpatched (position $-$ name) share over its registered cohort; the raw shares quoted below
+use the items where neither candidate tile holds the target's correct answer. \emph{Scenes (arm C).} Fresh CLEVR scenes
+disjoint from P21, paired by a rule fixed before any model output: five tagged objects with roles $q,b,c,d,e$; in a
+pair the roles carry the same tag numbers, the six $q/b/c$ colours of the two scenes differ, and the colour code books
+make the address, the source's answer, its letter, the stale answer and the other source five different colours (158
+confirmation pairs). A target asks the colour of $q$ after an unrelated change of $d$; its question is replaced by that
+of a source on the partner scene (split copy, whole copy from $b$, the same unrelated change as a control, the other
+feature of $q$ and $b$ exchanged, or itself). Each scene is also shown with the tags of $b$ and $c$ exchanged.
+
+\paragraph{P23 results (\cref{tab:s-p23}).} \emph{Tagged grids.} Tags are read in both overlays (readback $\ge 0.98$).
+With aligned tags the whole-copy patch moves answers to the source's tile ($+0.46$ InternVL, $+0.15$ Gemma). With
+deranged tags the registered contrast is \emph{position} in InternVL ($+0.28$ [$+0.20$, $+0.36$], 97.5\%) and
+\emph{mixed} in Gemma ($-0.06$ [$-0.13$, $+0.01$]). InternVL's patched answers go to the tile at the source's position
+(0.46 of items where neither tile holds the correct answer) and rarely to the tile that now carries the named tag (0.05);
+about half of Gemma's are the source's own value under either overlay (0.53 aligned, 0.51 deranged). The control source
+costs 0.83 of accuracy with deranged tags against 0.33 with aligned tags in InternVL (Gemma 0.86 and 0.67). The 32B
+(secondary, 95\%) follows the position too (aligned $+0.36$; deranged $+0.17$ [$+0.10$, $+0.24$], 0.39 at the source's
+position, 0.09 at the named tag; control source 0.90 and 0.53), and so does the 7B (aligned $+0.62$; deranged $+0.29$
+[$+0.22$, $+0.36$], 0.48 and 0.08; control source 0.88 and 0.39). Answers also go to the tile that the target's own
+instruction copies from (H34k, registered after InternVL's scene data: InternVL $+0.17$ [$+0.13$, $+0.21$], Gemma $+0.06$ [$+0.02$, $+0.09$];
+not shown in the 32B, $+0.03$ [$-0.01$, $+0.06$], or the 7B, $-0.03$ [$-0.05$, $-0.01$]). \emph{Scenes.} The address
+tests pass (H34a $+0.08$ InternVL, $+0.13$ Gemma, $+0.17$ 7B, $+0.14$ 32B); the control patch destroys the answer (H34d)
+and carries the source's value (H34c; Gemma 0.43 of answers); answers follow the source object's location (H34e,
+$+0.20$, $+0.07$, $+0.25$, $+0.24$); exchanging the tags of $b$ and $c$ does not move them (tag-following $-0.21$,
+$-0.16$, $-0.34$, $-0.25$). \emph{Confound (found after the InternVL data; follow-up tests registered before the other models' data).} The pairing rule (S.shape[$c$]
+= T.shape[$q$], T.shape[$c$] = S.shape[$q$]), chosen to separate content for shape questions, makes the source's $b$
+share its shape with the target's $b$, so retrieval by shape mimics the registered address test. Prospectively,
+shape-keyed retrieval holds in Gemma (H34j $+0.085$ [$+0.03$, $+0.15$]), the 7B ($+0.12$ [$+0.07$, $+0.17$]) and the 32B
+($+0.10$ [$+0.05$, $+0.16$]; InternVL, the discovery sample, $+0.10$). Per object (\cref{fig:s-p23obj}; post hoc), the
+target's $b$ is chosen about as often as other objects of its shape (whole copy: InternVL 0.12 vs 0.27, Gemma 0.26 vs
+0.22, the 7B 0.33 vs 0.28, the 32B 0.27 vs 0.26; other shapes 0.11--0.13): the scene address tests do not show a tag
+reference. The instruction-role pointer found in InternVL ($+0.48$) is not confirmed in Gemma ($+0.08$ [$-0.04$,
+$+0.20$]) or the 32B ($+0.03$ [$-0.06$, $+0.13$]), but is confirmed prospectively in the 7B ($+0.12$ [$+0.03$,
+$+0.21$]). These results characterise what this intervention transfers at the tested layers; they do not rule out
+object-name representations elsewhere in the models. Because of the confound, the main text does not use the P23 scene
+address tests; the redesigned experiment in \cref{app:p25} separates tag, position, shape and role.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/figS_p23obj.pdf}
+  \caption{\textbf{The scene ``address'' is carried by shape} (P23 scenes, whole-copy source; post hoc). Share of patched
+  answers giving each target object's colour (objects whose colour is unique and not the correct answer). The tagged
+  object $b$ is chosen about as often as other objects of the same shape, far more than objects of another shape.}
+  \label{fig:s-p23obj}
+\end{figure}
+
+\begin{table}[t]
+  \centering\scriptsize
+  \resizebox{\textwidth}{!}{\input{table_s_p23}}
+  \caption{\textbf{P23: registered estimates} (CLEVR: 158 confirmation pairs; tagged grids: 80 pairs; P19's layers;
+  pair-cluster bootstrap, 97.5\% for the primary models ($^\dagger$), 95\% otherwise). Verdict codes: A address
+  transfers, M mixed, F feature-specific, L location-following, P position, R role pointer, S shape-keyed, N none, (disc.)
+  discovery sample of the follow-up tests H34i--k (reported, not tested). The scene address tests are confounded with shape.}
+  \label{tab:s-p23}
+\end{table}
+
+
+\subsection{Scenes with different layouts, redesigned (P25)}
+\label{app:p25}
+
+\paragraph{Why.} The P23 scene pairing gave the source's addressed object $b$ the same shape as the target's tagged $b$,
+so an answer at the target's $b$ could reflect the tag or the shape. P25 was registered (amendment 36) after the
+review of an earlier version of this paper asked for a pairing that varies tag, position, shape and role
+independently.
+
+\paragraph{Design.} Fresh CLEVR v1.0 validation scenes, disjoint from every scene used or fetched for P21 and P23, were
+paired by a rule fixed before any model output (\pt{tools/p25\_select.py}; 16 development and 200 confirmation pairs). The
+prompts, rendering, tags and patching code are those of P23. Objects are named only by number tags; roles $q, b, d, e$
+carry the same tags in both scenes of a pair. The source asks about $q$ after ``Object $q$ takes the color and the shape
+of object $b$'' (it answers from its $b$); the control source asks after the unrelated change ``Object $d$ takes the
+color and the shape of object $e$''; the target asks about $q$ after that unrelated change, so its correct answer is its
+own $q$'s colour. In each direction of a pair, the target scene contains three different objects with unique colours:
+the tagged $b$ (\emph{tag}), the object nearest in the image to the source's $b$ (\emph{position}; at least 20 pixels
+nearer than the next object) and the target's $e$ (\emph{role}: what the target's own instruction copies from). The
+target's $q$ is a fourth. The source's answers are none of these colours, and the code books make each source letter
+name a fifth colour in the target's book, so the correct, tag, position, role, content and letter predictions are
+distinct. In 100 pairs the tagged $b$ has the source $b$'s shape (\emph{congruent}, as in P23) and in 100 it does not
+(\emph{incongruent}). Patching uses each model's P19 layer (InternVL 22, 7B 22, Gemma 37, 32B 51), the question tokens
+only, the copying source (s0), the control source (sf) and an identity patch.
+
+\paragraph{Tests.} (H36a) On incongruent pairs, the share of answers at the tagged $b$'s colour under s0 minus under
+sf, 95\% pair-cluster interval: \emph{tag transfers} if the lower bound is above 0 and the estimate is at least 0.05;
+\emph{no tag transfer} if the upper bound is below 0.05. (H36b) The same effect on congruent minus incongruent pairs.
+(H36c) For every eligible target object (unique colour; not $q$ or $d$; colour none of the source answers or of the
+colours their letters name), the difference between being named under s0 and under sf, regressed on indicators for tag,
+position, role and same shape as the source's $b$, with covariates for size and material (same as the source's $b$),
+carrying a tag, and the control source's own position and shape; 98.75\% intervals (Bonferroni over the four effects).
+
+\paragraph{Results.} PENDING-P25-APP
+
+
+% ======================================================================================================================
+\section{Over-updates and answer interfaces}
+\label{sec:s-interface}\label{app:interface}
+
+\paragraph{Over-updates (P15).} Feature grids (fresh grids 580--619): three cell pairs per grid; ``Swap the tiles in the X
+and Y cells.'', ``Swap the colors of the tiles in the X and Y cells; the shapes do not move.'' and the shape version; one
+operation, or three of one kind with the same net exchange; separate letter codes for colours and shapes; labelled text
+(``top-left: red circle'') and image. Controls: a comprehension probe (``Has the shape of the tile in the X cell
+changed? yes/no''); the partner's or a control cell's line hidden from the read-out; a one-sided change to another tile's
+value, or to a \emph{novel} value no tile holds; mention only (nothing moves). Boxes, people (the registered boundary)
+and framed photos (\cref{fig:s-gallery}) repeat the design. The bystander rate is the mean rate of the other values
+present; an arm is measurable if readback $\ge 0.80$ and the moved feature is answered correctly $\ge 0.25$ of the time.
+\Cref{tab:s-p15} gives every registered estimate. With three operations the moved feature is rarely correct (0.08, 0.02,
+0.33, 0.20) and over-updates are rare (0.03, 0.01, 0.07, 0.05). Naming both cells without moving anything yields no
+partner answers (at most 0.002); word answers over-update too (0.25--0.79 over both features). A one-sided change to a
+value another tile holds also brings that tile's other feature, and a novel value does not (untouched-feature accuracy
+$+0.21$ to $+0.63$, registered).
+
+\begin{table}[t]
+  \centering\scriptsize
+  \resizebox{\textwidth}{!}{\input{table_s_p15}}
+  \caption{\textbf{P15: every registered estimate} (one operation, codes unless stated; 95\% grid or set bootstrap
+  intervals; \checkmark/$\times$: registered test). Over-update: the partner's value for the feature the operation left in
+  place; moved: accuracy on the feature it moved; $^\dagger$ not measurable (moved $< 0.25$). H27c: over-update with a
+  control entry minus with the partner's entry hidden from the read-out. H27f: an existing whole tile minus the correct
+  new combination, after a feature-only exchange; control: the partner tile after a whole-tile swap.}
+  \label{tab:s-p15}
+\end{table}
+
+\paragraph{Interchange on over-updates (P16).} Fresh feature grids 680--719; labelled text, codes. The target asks feature
+$f$ of $q$ after a whole-tile swap of two other cells; its question positions are replaced by those of a source on the
+grid 20 ids away asking the same question after one operation: \emph{lk} (only the other feature of $q$ and its partner
+$p$ exchanged, $f$ untouched), \emph{mv} (only $f$ exchanged), a whole-tile swap (positive control) or a swap of two
+other cells (control). The outcome is the share of target answers equal to the target's own value of $f$ in $p$, minus
+the same without the patch (\cref{tab:s-p16}; H28a, H28b and H28c hold in all four). \Cref{fig:s-p16} gives H28a across
+the window: the effect appears at 0.6--0.8 of depth, as the address of P12, and fades by the last layer. At the reported
+layer over-updating \emph{lk} sources move answers about as strongly as \emph{mv} sources whose feature really moved
+(InternVL $+0.44$ vs.\ $+0.40$; 7B $+0.65$ vs.\ $+0.68$; Gemma $+0.59$ vs.\ $+0.68$; 32B $+0.63$ vs.\ $+0.68$), and
+\emph{lk} sources that answered correctly still do ($+0.11$ to $+0.29$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/figS_p16.pdf}
+  \caption{\textbf{The over-update travels with the question} (P16, labelled text). H28a, a one-feature source asked about
+  the untouched feature minus a control source, by depth of the patched layer (shaded: registered window).}
+  \label{fig:s-p16}
+\end{figure}
+
+\begin{table}[t]
+  \centering\footnotesize
+  \input{table_s_p16}
+  \caption{\textbf{P16: registered estimates} (99\% grid-bootstrap intervals, Bonferroni over five window layers; at the
+  layer where H28a is largest). PC: whole-tile source. H28b: among over-updating sources, address minus content. H28c:
+  over-updating minus correctly answering sources.}
+  \label{tab:s-p16}
+\end{table}
+
+\paragraph{Split sources (P17).} Fresh feature grids 720--759 and box sets 1120--1239. Per grid three triples $(q,b,c)$; a
+split copy (``The tile in the $q$ cell takes the color of the tile in the $b$ cell and the shape of the tile in the $c$
+cell.''; clause order counterbalanced), a whole copy, one-feature copies, two exchanges, mention only. H29a (labelled
+text): stated $-$ other source; \emph{feature-conditioned} if its lower bound is above 0 and the intrusion (other $-$
+bystander) has an upper bound below 0.10, \emph{single address} if stated $-$ other lies within $\pm 0.10$, otherwise
+\emph{partial}. H29b: interchange at the model's P16 layer (pair-cluster bootstrap). \emph{Results}
+(\cref{tab:s-p17}): the stated source wins in all four models ($+0.26$ to $+0.84$), the other source intrudes ($+0.08$ to
+$+0.24$; Gemma's upper bound, 0.104, just exceeds 0.10), and the feature named last is answered better ($+0.11$ to
+$+0.31$): H29a is \emph{partial} in all four, and the single-address criterion fails in all four. H29b passes in all four
+(positive control $+0.58$ to $+0.86$). When a letter that only the source's code book offers may also win, InternVL's
+H29b estimate is $+0.21$ [$+0.15$, $+0.27$] instead of $+0.25$ (post hoc). A one-feature copy carries the source's other
+feature in InternVL and the 7B ($+0.58$, $+0.90$) but hardly in Gemma and the 32B ($+0.02$, $+0.03$). Images and box texts
+agree ($+0.16$ to $+0.74$ and $+0.43$ to $+0.92$). Whole-tile answers name the new combination 0.07--0.58 of the time; the
+7B and Gemma mostly name an original tile (0.81, 0.80). With written reasoning, 142 of the 144 parsed answers are correct
+(39, 30, 40 and 33 of 40 attempted per model). Idefics3-8B (failed the competence gate; exploratory) shows both
+patterns in text (stated $-$ other $+0.50$, intrusion $+0.16$).
+
+\begin{table}[t]
+  \centering\scriptsize
+  \resizebox{\textwidth}{!}{\input{table_s_p17}}
+  \caption{\textbf{P17: registered estimates} (labelled text unless stated; 95\% grid or set bootstrap; interchange:
+  pair-cluster bootstrap at the layer fixed in advance). Verdicts: P partial, F feature-conditioned (H29a) or
+  feature-specific address (H29b), S single address. $^\dagger$ not measurable. Idefics3: exploratory.}
+  \label{tab:s-p17}
+\end{table}
+
+\paragraph{Joint queries, first test (P20a).} Fresh feature grids 2200--2259; three separate calls per item with matched
+feature vocabularies (the tile question lists the nine colour--shape combinations of $q$, $b$, $c$; the colour and shape
+questions their three values each). $G$ = P(both separate answers right) $-$ P(tile right) over split copies, beyond a
+stated-combination control: $G$ is $+0.18$ to $+0.71$, beyond the control ($+0.12$ to $+0.61$), and images agree
+($+0.11$ to $+0.42$) (registered verdict ``composition boundary'' in all four, an operational label for a query-dependent
+gap). A stated new combination is named as a whole (0.87--0.99), which does not show that mapping a retrieved pair onto
+nine alternatives is as easy. Among items with both features right the tile is right only 0.07--0.38 of the time; wrong
+tile answers name an original tile 0.49--0.62 of the time in text for InternVL, the 7B and Gemma, but only 0.17 for the
+32B, and 0.55--0.70 with images. Decoding the nine tile scores by their colour and shape marginals gives both features
+right in 0.22 / 0.06 / 0.08 / 0.34 of split items, close to the tile answer (0.24 / 0.06 / 0.08 / 0.36) and far below two
+separate questions (0.44 / 0.24 / 0.79 / 0.64) (post hoc; InternVL / 7B / Gemma / 32B). The interfaces still differed in
+candidate count, code book and number of calls; P22 matches the code books and adds a two-field answer.
+
+\paragraph{A written ledger (P20b, development only).} Writing each feature's source out before answering had to beat
+generic written reasoning on whole-tile accuracy by at least 0.05 on development items. Silent / reasoning / ledger /
+correct sources stated: 0.15 / 0.40 / 0.33 / 0.22 (InternVL) and 0.12 / 0.55 / 0.57 / 0.28 (Gemma). The ledger did not
+meet the threshold ($-0.07$, $+0.02$), so no repair is claimed and no confirmation was run; this does not show that
+ledgers cannot help. Mean generated tokens: 574 (reasoning) vs 633 (ledger) in InternVL and 364 vs 385 in Gemma;
+InternVL reached the 1024-token limit on 13\% and 7\% of items.
+
+\paragraph{Joint answers (P22).} Fresh feature grids 2400--2559 (160 grids); labelled lines (primary) and images. Per grid
+three triples $(q,b,c)$ and six sequences (no operation; a stated new combination; whole copy; colour copy; split copy in
+both clause orders). One colour code book and one shape code book per item (the values of $q,b,c$) serve every
+interface except the tile code, and both code lines are shown. Interfaces: two separate questions; one response with two
+fields (``Color code: K. Shape code: M.''), in both field orders, with a neutral or a feature-explicit question; and one
+tile code among the nine combinations. Two-field answers use constrained sequential decoding (\cref{sec:s-task}), so the
+contrast with the tile code tests answer-interface dependence, including factorisation and sequential conditioning, not
+a matched single decision. On split copies, $B_{\mathrm{sep}}$ is both separate answers right, $J_{2f}$ both fields right
+(mean over orders), $J_9$ the tile code right; $\Delta_2 = B_{\mathrm{sep}} - J_{2f}$ and $\Delta_1 = J_{2f} - J_9$. In
+the forced arm the second field is scored after each possible first letter: object carry-over $K$ is the change in the
+second field's agreement with an object when the first is forced to that object's value. \emph{Results}
+(\cref{tab:s-p22}). Development gates passed in InternVL, Gemma and the 7B (two-field readback and stated combination
+$\ge 0.94$; letter validity $\ge 0.98$); the 32B failed (letter mass above 0.5 in only 0.49--0.83 of single-question text
+rows) and is described from its 20 development grids: both fields right 0.99 (images 0.94), both separate
+answers 0.95 (0.78), tile code 0.45 (0.25). In labelled text the largest deficit occurs under the tile code (H33a, two
+fields minus tile code: InternVL $+0.59$ [$+0.55$, $+0.63$], Gemma $+0.79$ [$+0.76$, $+0.82$], 98.75\%; the 7B $+0.57$
+[$+0.54$, $+0.60$]). Naming both features in one response costs nothing in Gemma (H33b $+0.02$ [$-0.00$, $+0.05$]) and
+helps in InternVL ($-0.25$ [$-0.29$, $-0.21$]) and the 7B ($-0.43$) (inconclusive by rule, which foresaw only a cost or
+none). Forcing the first field gives negative carry-over in InternVL and the 7B ($K = -0.14$; the shape field moves to the
+other source; inconclusive by rule), and Gemma's $K$ ($-0.03$) lies within the registered $\pm 0.05$ band. The
+feature-explicit question changes little (H33d: $+0.03$ InternVL, $+0.00$ Gemma). After a one-feature copy InternVL
+answers the unchanged shape correctly 0.63 of the time asked alone and 0.99 as a field. Images agree: two fields 0.43 /
+0.64, separate questions 0.30 / 0.57, tile code 0.11 / 0.07 (InternVL / Gemma; H33a $+0.32$ and $+0.57$; the 7B $+0.43$).
+
+\begin{table}[t]
+  \centering\scriptsize
+  \resizebox{\textwidth}{!}{\input{table_s_p22}}
+  \caption{\textbf{P22: registered estimates} (fresh grids 2400--2559; split copies; grid-cluster bootstrap; 98.75\% for
+  $\Delta_1$ and $\Delta_2$ in the primary models ($^\dagger$), 95\% otherwise). $B_{\mathrm{sep}}$: both separate answers
+  right; $J_{2f}$: both fields right; $J_X$: the same with the feature-explicit question; $J_9$: tile code right. Codes: J
+  joint-code cost, O one-response cost, K carry-over, I within the equivalence band, X instruction effect, N none, ?
+  inconclusive.}
+  \label{tab:s-p22}
+\end{table}
+
+\paragraph{Over-updates under two-field answers (P24).} Fresh feature grids 2760--2879 (120 grids; development
+2880--2899); per grid three pairs $(q,b)$; sequences: no operation, colours of $q$ and $b$ exchanged, shapes exchanged,
+whole tiles swapped, and $q$ and $b$ named with nothing changed (mention control); interfaces and decoding as in P22.
+H35a tests $D = OU_{\mathrm{single}} - OU_{\mathrm{field}}$ minus the same on the mention control, where $OU$ is the
+share of answers giving $b$'s value for the feature of $q$ the exchange left in place (\emph{field removes} if the lower
+bound is above 0; \emph{no difference} inside $\pm 0.05$). \emph{Results} (\cref{fig:s-p24}). In text a two-field
+response lowers the over-update in InternVL (0.443 alone vs.\ 0.244 as a field, mention control 0.026 / 0.015, $D =
++0.19$ [$+0.14$, $+0.23$]) and Gemma (0.143 vs.\ 0.040, control 0.000 / 0.001, $D = +0.10$ [$+0.08$, $+0.13$]; 97.5\%;
+registered \emph{field removes}, meaning a lower bound above zero, not elimination). The moved feature is not impaired in
+InternVL (0.64 alone, 0.74 as a field) and declines slightly in Gemma (0.88, 0.85). With images Gemma shows no difference
+(0.083 vs.\ 0.093, $D = -0.01$ [$-0.03$, $+0.00$]); InternVL's image arm is described (gate failed: 0.30 vs.\ 0.21 with a
+control of 0.21 / 0.13). The 7B passed both gates and its over-update is larger as a field (text 0.131 vs.\ 0.254, $D =
+-0.12$ [$-0.15$, $-0.09$]; images 0.093 vs.\ 0.161, $D = -0.05$ [$-0.07$, $-0.02$]; inconclusive by rule, which did not
+foresee a negative $D$), more so when the untouched feature is the first field (0.29 vs.\ 0.22). The 32B failed the
+development gate (single-feature letter validity 0.46--0.57 in text) and was not confirmed.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/figS_p24.pdf}
+  \caption{\textbf{Two-field answers change over-updates in a model-dependent direction} (P24, fresh grids 2760--2879).
+  Partner's value for the untouched feature, asked alone (open) and as a field of a two-field answer (filled), with the
+  mention-only control (ticks).}
+  \label{fig:s-p24}
+\end{figure}
+
+% ======================================================================================================================
+\section{Statistics and registration}
+\label{sec:s-reg}\label{app:reg}
+
+\paragraph{Statistics.} Intervals are percentile intervals from a paired cluster bootstrap with 4000 resamples; the
+cluster is the grid (sets in the box and people tasks, scenes in P21, disjoint pairs in P19, P23 and the P12/P16
+sensitivity check) and every condition of a resampled cluster enters with the same weight. Levels: 95\% unless stated;
+99\% in P12 and P16 (Bonferroni over five window layers); 97.5\% or 98.75\% for the primary models of P19, P22, P23 and
+P24 and 95\% for their secondary models. Clusters per study range from 20 disjoint pairs (P16) to 160 grids (P22).
+Each study corrects only within itself; \cref{app:fwer} controls error across the paper. Effects reported at the best
+passing layer are selected.
+Counts of queries, layers or interventions are not counts of independent samples. $U$ (P3c) is the share of correct
+answers among non-stale answers (chance $1/8$); the 40-item written-reasoning comparisons use item bootstraps.
+
+\paragraph{Registration.} The plan and every amendment were committed to a git repository with its decision rule before
+the confirmation data it governs (local timestamps retained; hashes withheld for anonymity). This is an internal
+registration, not an external registry; studies were designed in sequence, each after the results and pilots before it,
+so registration fixes each study's tests and rules, not the choice of studies. \Cref{tab:s-reg1,tab:s-reg2,tab:s-reg3}
+list every registered test and its outcome.
+
+\begin{table}[t]
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  Amend. & Study & Registered test (primary) & Outcome \\
+  \midrule
+  plan, 1 & H1--H7 & Phase 1 (image vs row-list text, 32B and 7B): image advantage (H1), not layout (H2), pixel channel (H3), capture (H4), no depth tax (H5), inert steps (H6), silent-specific (H7) & H1, H2, H6 hold; H3 fails; H4 fragile; H5: no tax; H7 inconclusive (ceiling) \\
+  2 & H8 & 7B, answer-position mask on the row-list state & guard triggered: access necessary for any answer \\
+  3 & H9 & code answers magnify the image advantage via capture & holds (pilot-derived for the 32B) \\
+  4, 9 & models & non-Qwen language model; competence rule & Gemma-3-12B fails the rule; Gemma-3-27B admitted \\
+  5 & P1 & image minus labelled text, fresh grids & no image advantage over labelled text (InternVL ties, three models lose) \\
+  6 & -- & P2, P4, P6 and a Gemma rerun & dropped before data (\cref{sec:s-dropped}) \\
+  7 & H10, P5$'$ & depth cost of labelled text; silent vs written & H10a holds; H10b, H10c fail in Gemma; P5$'$ holds (InternVL) \\
+  8 & P3a$'$ & answer-position mask on one cell's line & positive control fails: no conclusion \\
+  10 & P3c & hide the queried line from all later tokens (InternVL) & holds ($+0.218$; $U=0.33$) \\
+  11 & P3c ext. & same in the 7B and Gemma; colour mode & holds in 7B (both modes); fails in Gemma (all-token route); 2-of-3 rule met \\
+  12 & P5$'$ ext. & written reasoning reduces stale answers (7B, Gemma) & holds in 7B; not shown in Gemma \\
+  13 & P3e, P3f & lookup heads (top-16 knockout, attention balance AUC); steps hidden from the read-out & top-16: not shown (all three models); AUC: holds in InternVL (text) and Gemma, fails in the 7B; P3f holds in all \\
+  14 & transfer & heads selected on the other format remove stale answers & holds both ways (InternVL); Gemma image $k$=16, 64 and text $k$=64 \\
+  15 & P8 & swaps vs repaints & holds in all four models \\
+  16 & P9 & naming the cell first reduces stale answers (text) & holds in all four models \\
+  17 & P9b & before minus after the state (text) & holds in 3 of 4 (7B not shown) \\
+  18 & P10 & photos: stale answers; queried / correct photo knockout; steps hidden (32B) & all three hold \\
+  19 & P10h & colour-selected heads on photos (32B) & fails (text-selected heads) \\
+  20 & dose & 256 heads, exploratory & colour-selected heads carry about 30\% \\
+  \bottomrule
+  \end{tabularx}
+  \caption{\textbf{Registered tests and outcomes (1/3):} plan and amendments 1--20. P10 pilot rules (fixed before the
+  pilot): image readback $\ge 0.85$ and 3-swap accuracy between $1/9$ and 0.90; only the 32B passed; the other three
+  models ran the same design as exploratory checks.}
+  \label{tab:s-reg1}
+\end{table}
+
+\begin{table}[t]
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  Amend. & Study & Registered test (primary) & Outcome \\
+  \midrule
+  21 & P11a, P11b, P9c & which read-out part reads the entries and the steps; steps hidden with colour words; the naming
+  sentence hidden from the queried entry & code list reads the original entries in all three models; the question's own
+  read is small, not general; P11b holds (InternVL, 7B), order reversed in InternVL; P9c: 2 of 3 cells, but explains
+  little (31\%, 4\%, reversed in Gemma) \\
+  22 & P12 & interchange at the question (InternVL, 7B, Gemma): address beats content, letter and list position (H12a); an
+  unmoved cell's question state makes targets stale (H12b); a correct address repairs 3-swap targets (H12c); address
+  across formats (H12d); address before colour (H12e) & H12a holds in all three labelled-text arms and InternVL's image
+  arm, fails in the 7B and Gemma image arms (colour also transfers); H12b and H12c hold in all ten arms; H12d: codes,
+  image to text in InternVL and Gemma, text to image in Gemma only (cross-format claim fails), colour words both ways in
+  both models; H12e holds in all four colour-word arms \\
+  23 & P12, 32B & the same design in the 32B (labelled text, codes) & H12a, H12b, H12c and H12d (image to text) all hold \\
+  24 & P13 & one global operation (InternVL, 7B, Gemma): stale answers dominate (H13a); the visible entry reaches the
+  answer through the read-out (H13b) and the code list (H13c); the question reads the operation (H13d); correct answers
+  beyond chance with the entry hidden (H13e) & H13a--d hold in all text and image arms; H13e holds in InternVL's and
+  Gemma's text and Gemma's image arm, fails in the 7B \\
+  25 & P13, 32B; H13f & the same design in the 32B; correct answers beyond those another operation would give (H13f,
+  fixed before it was computed) & H13f holds in InternVL's and Gemma's text and Gemma's image arm, fails in the 7B; 32B:
+  H13a--f all hold, text and image \\
+  26 & P14 & where vs what (4 models): naming the source cell vs reporting its colour (H14a); identity default in the
+  named cell (H14b); a stated source restores the answer (H14c); less with images (H14d); the queried image entry
+  competes (H14e); position of the question or code list (H14f) & H14a: $+0.06$ to $+0.14$ in text, $+0.08$ to $+0.23$
+  in images; H14b holds in 3 of 4 (not the 32B); H14c holds in all eight arms; H14d in 3 of 4 (not Gemma); H14e in the
+  image arms of InternVL, the 7B and Gemma; H14f: no consistent direction \\
+  27 & P15 & over-updates (4 models): above bystanders (H27a); at least half the moved-feature rate (H27b); partner-entry
+  knockout (H27c); the rule is stated (H27d); a novel value removes it (H27e); no new conjunctions (H27f); boxes (H27g);
+  framed photos (H27h); possessions boundary (H27i) & H27a holds in every measurable arm; H27b fails in the 32B (grid
+  text), so the claim is narrowed to ``over-update''; H27c, d, e hold in all four; H27f in 2 of 4; H27g holds; H27h:
+  H27a holds, H27b in 2 of 4 (text), 1 of 4 (images); H27i in 3 of 4 (the 7B over-updates possessions) \\
+  28 & P16 & interchange on over-updates (4 models): the untouched-feature question carries the partner's address
+  (H28a); address, not content (H28b); the item's outcome is in the question (H28c) & H28a, H28b and H28c hold in all
+  four (positive control passes; layer 0 changes no answer) \\
+  \bottomrule
+  \end{tabularx}
+  \caption{\textbf{Registered tests and outcomes (2/3):} amendments 21--28.}
+  \label{tab:s-reg2}
+\end{table}
+
+\begin{table}[t]
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  Amend. & Study & Registered test (primary) & Outcome \\
+  \midrule
+  29 & P17 & split sources (4 models): stated minus other source (H29a); interchange, per-feature vs single address
+  (H29b) & H29a partial in all four (single address fails in all four; intrusion upper bound above 0.10 in all four); H29b
+  per-feature address in all four \\
+  29a & gates & competence gate for further models (Ministral-3-14B, Idefics3-8B) & both fail (one whole-tile swap 0.425
+  and 0.463 $<$ 0.50); Idefics3 run as an exploratory arm \\
+  30 & P19 & split sources with the grid only as an image: stated minus other source beyond the source's value and letter
+  (H30a); over-update route (H30b) & H30a feature-specific address in all four (identity patches exact); H30b holds in all
+  four \\
+  30a & gate & competence gate for Molmo2-O-7B (OLMo-3 language model) & fails (0.221 / 0.208 $<$ 0.50); not run \\
+  31 & P20a & matched feature vocabularies, separate calls: both features right minus whole tile right, split copy vs a
+  stated new combination (H31a) & composition boundary (operational verdict) in all four \\
+  31a & P20b & feature-wise ledger vs generic written reasoning (development rule: $\ge$ reasoning $+0.05$) & rule not
+  met (InternVL $-0.07$, Gemma $+0.02$); not run \\
+  32 & P21 & CLEVR scenes: attributes follow their stated sources (H32a); untouched material from the colour's source
+  (H32b) & H32a in all four; H32b in the 7B and 32B, inconclusive in InternVL, not measurable in Gemma (material readback
+  0.71); binary material cannot identify the source of the errors \\
+  33 & P22 & separate questions, one two-field response and one tile code on the same split copies: joint-code cost (H33a),
+  one-response cost (H33b), object carry-over (H33c), instruction (H33d) & H33a joint-code cost in InternVL, Gemma and the
+  7B; H33b none in Gemma, inconclusive in InternVL ($-0.25$) and the 7B ($-0.43$; two fields better); H33c inconclusive by
+  rule in InternVL and the 7B (negative carry-over, $K=-0.14$), within the band in Gemma; H33d none; 32B not confirmed
+  (development gate failed) \\
+  34 & P23 & what a transplanted question state carries (CLEVR pairs with other layouts; tagged grids with moved tags):
+  address across layouts (H34a), split $E$ (H34b), value (H34c), damage (H34d), location (H34e), position or name (H34f),
+  identifiable intrusion (H34h) & H34f position in InternVL, the 7B and the 32B, mixed in Gemma; H34a passes but is
+  confounded with shape; H34c, H34d, H34e in all four models; H34h intrusion in InternVL, the 32B and the 7B (small),
+  none in Gemma \\
+  34a--c & P23 & 7B and 32B gates; instruction-role pointer (H34i), shape key (H34j) and arm G role pointer (H34k), found
+  in InternVL and tested in the other models & H34j shape-keyed in Gemma, the 7B and the 32B; H34i role pointer in the
+  7B, not shown in Gemma or the 32B; H34k in Gemma, not shown in the 7B or the 32B \\
+  35 & P24 & over-updates after one-feature exchanges: single question vs a field of a two-field response & H35a field
+  removes in text in InternVL and Gemma (a reduction); images: no difference (Gemma), described (InternVL, gate failed);
+  7B inconclusive (the field raises the over-update, $D=-0.12$); 32B not confirmed (gate failed) \\
+    36 & P25 & CLEVR pairs that vary tag, position, shape and role independently: tag reference on shape-incongruent pairs
+  (H36a); shape at the tagged object (H36b); separate effects of tag, position, role and shape (H36c) & PENDING-P25-REG \\
+\bottomrule
+  \end{tabularx}
+  \caption{\textbf{Registered tests and outcomes (3/3):} amendments 29--36.}
+  \label{tab:s-reg3}
+\end{table}
+
+\subsection{Error control across the paper}
+\label{app:fwer}
+
+Each registered study controlled error within itself: its own interval level, and Bonferroni correction over the
+layers it searched. To control error across the paper, we pooled every registered confirmatory test that a claim of the
+main text relies on (\cref{tab:s-fwer}). The registered analyses saved percentile-bootstrap intervals, not $p$-values, so
+we recovered a one-sided $p$-value for each test from its interval by the normal approximation to the bootstrap
+distribution ($\mathrm{SE} = (\mathrm{hi} - \mathrm{lo}) / (2 z_{(1+\mathrm{level})/2})$, $p = 1 - \Phi(\mathrm{est} /
+\mathrm{SE})$). Where a registered rule required several intervals to clear zero, $p$ is the largest of their
+$p$-values; where it allowed the effect at any of $k$ searched layers, $p$ is the smallest layer $p$-value times $k$. We
+then applied Holm's step-down procedure at a family-wise error rate of 0.05 (and, for reference, Benjamini--Hochberg at
+a false discovery rate of 0.05). This analysis was added after review and was not registered
+(\pt{analysis/familywise.py}).
+
+\begin{table}[h]
+  \centering\small
+  \caption{\textbf{Error control across the paper} (post hoc). For each group of claims: the number of registered
+  tests in the family, how many passed their own registered rule, and how many of those also pass Holm's procedure
+  over the whole family. The tests that did not pass are the ones the main text reports as model-specific or failed.}
+  \label{tab:s-fwer}
+  \input{table_familywise}
+\end{table}
+
+\paragraph{Deviations from plan.} \Cref{tab:s-dev} lists every departure from a registered plan and every
+implementation error that touched registered data, with its consequence. Independent validators, which rebuild every
+prompt, target and prediction from the random seeds and the stimulus metadata without using the experiment code, report
+no errors on any file of P15--P25.
+
+\begin{table}[h]
+  \centering\small
+  \caption{\textbf{Deviations from the registered plans and implementation errors.}}
+  \label{tab:s-dev}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  Study & What happened & Consequence \\
+  \midrule
+  H9, H10 & H9 was committed after the 32B's code-book data had been generated; the 7B's H10 data generation started
+  before H10 was committed. & H9 counts as pilot-derived for the 32B; H10 is confirmatory only for Gemma. \\
+  P12 & The analysis was run once on an incomplete results file (half of one arm), because our job-completion check
+  was triggered by a test run. & No design choice, rule or analysis step changed afterwards; the reported analysis uses
+  the complete file. \\
+  P14 & A scripting error replaced the answer prefill with an invalid string for three models; their outputs were at
+  chance, including readback. & Those outputs were discarded, and the three models were rerun with the registered prefill
+  on the same grids. \\
+  P16 & The primary contrasts were fixed after an InternVL pilot on practice grids, which followed an exploratory
+  analysis of P15. & Disclosed; the confirmation used fresh grids. \\
+  P17 & After registration, a pipeline test printed three model answers from the pilot; two later code fixes affected
+  only the exploratory Idefics3 arm. & None on registered tests. \\
+  P19 & The layer was chosen on practice grids from the positive control alone. An earlier pipeline test printed answer
+  shares for every source type (rows deleted). The identity check was corrected after InternVL's data to compare answers
+  among the nine codes (4 of 1{,}920 rows; scores identical). & None on the layer choice or any score. \\
+  P20b & The token budget and set of arms were changed on development data before the ledger was compared. &
+  Development only; no confirmation was run. \\
+  P21 & The tag-placement rule was revised after a visual audit, before any model output. & None. \\
+  P23 & The scene pairing created the shape confound (found after InternVL's data; follow-up tests registered before the
+  other models' data). A validator false alarm stopped one 7B job; the validator now recomputes identity from the stored
+  rows, and the remaining steps reran unchanged. & The confounded scene tests are not used for the main-text claim; P25
+  replaces them. \\
+  P25 & Before registration, the pair-selection constraints were relaxed twice to reach 200 pairs (metadata only), and a
+  pipeline test on two development groups checked option mass and identity. & None. \\
+  \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Experiments that were dropped or failed.}
+\label{sec:s-dropped}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Rotations and reflections over several steps were too hard without writing (all models near chance), so we moved
+to swaps before any confirmatory run; P13 returned to one global operation. P13's inverse task and its interchange were
+registered but not run (pilot accuracy 0.18--0.21; too few correct sources).
+\item P2, P4 and P6 were dropped before any data, because P1 showed that their premise held only against row lists.
+P3a$'$ failed its positive control (0.557 vs.\ 0.552) and was replaced by P3c.
+\item An attention-balance index predicted correct vs.\ stale answers in InternVL's text (AUC 0.64) and in Gemma (0.69),
+but not in the 7B (0.43) or InternVL's images (0.37); we make no claim from it.
+\item Ministral-3-14B, Idefics3-8B and Molmo2-O-7B failed the competence check fixed in advance (one whole-tile swap
+below 0.50; the four studied models score 0.535--0.873). Pixtral-12B was not run, and Llama-3.2-11B-Vision was not
+accessible to us.
+\end{itemize}
+
+% ======================================================================================================================
+\section{The LVR-7B pilot}
+\label{app:lvr}
+
+LVR-7B~\citep{li2025lvr} is Qwen2.5-VL-7B trained to emit latent steps that reconstruct the visual embeddings of image
+regions. We ran it as in the code base's step decoding: after the latent-start token, the final-layer hidden state is fed
+back as the next input embedding for $K = 4$ steps, followed by the latent-end token and the forced-choice answer. The
+pilot used practice grids 0--19 (image format, code answers, 1 and 3 swaps and readback), not the confirmation grids,
+and was not registered. \Cref{tab:s-lvr} gives every arm; intervals in the main text are 95\% grid-bootstrap intervals
+over the 20 grids (\pt{analysis/lvr\_pilot\_summary.py}). Latent-to-cell similarity (centred cosine with each cell's
+mean visual embedding) was near zero (0.01--0.04 in absolute value).
+
+\begin{table}[h]
+  \centering\small
+  \caption{\textbf{LVR-7B pilot} (exploratory; 20 practice grids; image; code answers; four latent positions). Stale and
+  accuracy: swap items (1 and 3 swaps pooled); readback: the unchanged grid.}
+  \label{tab:s-lvr}
+  \begin{tabular}{@{}lccc@{}}
+  \toprule
+  What fills the four latent positions & stale & accuracy & readback \\
+  \midrule
+  the model's own latents & 0.38 & 0.09 & 0.79 \\
+  the batch-mean latent (item-independent) & 0.37 & 0.08 & 0.76 \\
+  latents generated for another grid (same family, same cell) & 0.41 & 0.10 & 0.83 \\
+  random vectors with the latents' norms & 0.60 & 0.07 & 0.95 \\
+  placeholder tokens only & 0.66 & 0.05 & 0.94 \\
+  own latents, hidden from all later positions & 0.67 & 0.05 & 0.94 \\
+  no latent block & 0.66 & 0.05 & 0.94 \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+% ======================================================================================================================
+\section{Use of AI tools and verification of claims}
+\label{app:ai}
+
+% AUTHORS: confirm or edit the description of your own role (second sentence) before submission.
+An AI coding assistant (Claude Code, Anthropic) was used throughout this project. It wrote most of the experiment,
+analysis and figure code, ran the experiments on our hardware, drafted the registration entries, and drafted most of
+the text, including this revision. The authors chose the research question and the studies to pursue or drop, and are
+responsible for every claim. Because of this, the project was built so that every claim can be checked without trusting
+the code that produced it:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \emph{Registration.} Each confirmatory test and its decision rule were committed to a time-stamped git log before
+its confirmation data (\cref{app:reg}).
+\item \emph{Independent validators.} For each confirmatory study, a separate script rebuilds every prompt, target and
+prediction from the random seeds and the stimulus metadata, and checks every stored answer against them.
+\item \emph{Number verification.} A script recomputes every number printed in this paper (main text, figures and
+appendix) from the per-item result files or from the saved registered summaries, and fails on any mismatch.
+\item \emph{Public record.} The supplementary material contains the per-item results, the registration log and every
+script, so that any number can be recomputed by hand from the raw rows.
+\end{itemize}

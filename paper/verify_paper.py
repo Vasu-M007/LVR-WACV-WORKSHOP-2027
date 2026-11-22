@@ -1,4 +1,4 @@
-"""Check the numbers quoted in paper/main.tex, figs/fig1_teaser.tex and paper/supplementary.tex against the results.
+"""Check the numbers quoted in paper/main.tex, figs/fig1_teaser.tex and paper/appendix.tex against the results.
 
 Each numeric check: (where, the value as printed in the paper, the value computed here, decimals). It passes if the
 printed value equals the computed value rounded to the printed precision. Every check is tagged with its source, and
@@ -28,7 +28,7 @@ from scipy.stats import spearmanr
 
 R = "results"
 MOD = {"32B": "qwen2.5-vl-32b-4bit", "IVL": "internvl3.5-8b", "7B": "qwen2.5-vl-7b", "GEM": "gemma3-27b-4bit"}
-TEX = (open("paper/main.tex").read() + open("paper/figs/fig1_teaser.tex").read() + open("paper/supplementary.tex").read()
+TEX = (open("paper/main.tex").read() + open("paper/figs/fig1_teaser.tex").read() + open("paper/appendix.tex").read()
        + "".join(open(f).read() for f in sorted(__import__("glob").glob("paper/supp_*.tex"))))   # \input files
 REPORT = open("results/phase2_report.txt").read()
 P = ["minimal", "noncancel3"]
@@ -1252,9 +1252,9 @@ check("P21 Gemma material readback", "0.71", P21V["GEM"]["rb_mat"])
 for i, m in enumerate(M4):   # Table 3 image interchange row (P19)
     check(f"Table 3 interchange, image {m}", T3["interchange, image\\reg"][i].replace("+.", "+0."), P19V[m]["E"])
 _READ.clear()
-for s_ in ["($+0.18$ to $+0.71$ in text\\reg; P20a)", "(0.87--0.99)", "P21: $+0.61$ to $+0.95$", "($+0.11$, $+0.13$ over mention only; H32b)",
-           "material readback (0.71) makes H32b not measurable", "binary material test, which could not identify the source of the errors",
-           "three further lineages\nfailed a competence gate"]:
+for s_ in ["($+0.18$ to $+0.71$ in text)", "(0.87--0.99)", "($+0.61$ to $+0.95$; on fresh scenes", "($+0.11$, $+0.13$ over mention only; H32b)",
+           "material readback (0.71) makes H32b not measurable", "H32b cannot identify the source of the errors",
+           "Three further lineages failed the competence check"]:
     intex(s_)
 
 # --------------------------------------------------------------------------------------------- P20a / P20b / P21 supplement
@@ -1404,7 +1404,7 @@ _READ.add("summary"); check("P22 Gemma K split", "-0.03", P22J[f"{MOD['GEM']}|L"
 for m, h, v in (("IVL", "H33a", "JOINT-CODE COST"), ("GEM", "H33a", "JOINT-CODE COST"), ("GEM", "H33b", "NO ONE-RESPONSE COST"),
                 ("IVL", "H33b", "INCONCLUSIVE"), ("GEM", "H33c", "INDEPENDENT FIELDS")):
     _READ.add("summary"); flag(f"P22 {m} {h}", v, P22J[f"{MOD[m]}|L"][h], P22J[f"{MOD[m]}|L"][h].startswith(v))
-for s_ in ["$+0.59$ [$+0.55$, $+0.63$] and $+0.79$\n[$+0.76$, $+0.82$]", "0.84 (InternVL) and 0.87 (Gemma) of\ntwo-field responses, against 0.59 and 0.89",
+for s_ in ["$+0.59$ [$+0.55$, $+0.63$] in InternVL, $+0.79$ [$+0.76$, $+0.82$] in Gemma", "0.84 (InternVL) and 0.87 (Gemma) of\ntwo-field responses, against 0.59 and 0.89",
            "0.25 and 0.07 for the tile code", "two fields 0.43 and 0.64, separate questions 0.30 and 0.57, tile code 0.11 and 0.07",
            "two fields 0.43 / 0.64, separate questions 0.30 / 0.57, tile code 0.11 / 0.07 (InternVL / Gemma; H33a $+0.32$ and $+0.57$; the 7B $+0.43$)"]:   # 15 Oct: sentence extended with the 7B
     intex(s_)
@@ -1443,7 +1443,7 @@ for m, key, t in (("GEM", "H34j_SK", "+0.09"), ("GEM", "H34j_SK", "+0.085"), ("I
 _READ.add("summary"); check("P23 Gemma H34i lower", "-0.04", P23A[MOD["GEM"]]["H34i_IR_C_s0"][1])
 _READ.add("summary"); check("P23 Gemma H34i upper", "+0.20", P23A[MOD["GEM"]]["H34i_IR_C_s0"][2])
 for s_ in [
-           "fresh P23 scenes: $+0.53$ to $+0.95$"]:
+           "on fresh scenes $+0.53$ to\n$+0.95$"]:
     intex(s_)
 
 # --------------------------------------------------------------------------------------------- P24 (amendment 35)
@@ -1511,12 +1511,12 @@ flag("P24 32B: no confirmation (gate failed)", "absent", f"{MOD['32B']}|L" in P2
 if os.path.exists("logs/p24_gate_qwen2.5-vl-32b-4bit.txt"):   # logs are local (not in git or the package)
     _g32 = open("logs/p24_gate_qwen2.5-vl-32b-4bit.txt").read()
     flag("P24 32B gate L failed", "FAIL", "FAIL" in _g32.split("GATE L:")[1][:6], "FAIL" in _g32.split("GATE L:")[1][:6])
-intex("(0.25 vs.\\ 0.13 in text; $-0.12$ [$-0.15$, $-0.09$], 95\\%;")
+intex("(0.25 vs.\\ 0.13; $-0.12$ [$-0.15$, $-0.09$])")
 for m, c, verdict in (("IVL", "L", "FIELD REMOVES"), ("GEM", "L", "FIELD REMOVES"), ("GEM", "A", "NO DIFFERENCE")):
     _READ.add("summary"); flag(f"P24 {m} {c} verdict", verdict, P24J[f"{MOD[m]}|{c}"]["H35a"], P24J[f"{MOD[m]}|{c}"]["H35a"] == verdict)
-for s_ in ["from 0.44 to 0.24 (InternVL) and from 0.14 to 0.04 (Gemma)", "control $+0.19$ [$+0.14$, $+0.23$] and $+0.10$ [$+0.08$, $+0.13$]",
+for s_ in ["from 0.44 to 0.24 in InternVL and from 0.14 to 0.04 in Gemma", "control:\n$+0.19$ [$+0.14$, $+0.23$] and $+0.10$ [$+0.08$, $+0.13$]",
            # 15 Oct: "changes little" corrected after the review
-           "(0.64 to 0.74) and declines slightly in Gemma (0.88 to 0.85)", "(0.08 vs.\\ 0.09; registered \\emph{no difference})"]:
+           "(0.64 to 0.74) and with a slight decline in Gemma (0.88 to 0.85)", "(0.08 vs.\\ 0.09)"]:
     intex(s_)
 
 # --------------------------------------------------------------------------------------------- P23 arm G shares
@@ -1616,11 +1616,10 @@ _cv = [P23J[MOD[m]]["C_profile_sf"]["content"] for m in ("IVL", "7B", "32B")]
 _READ.add("summary"); check("P23 source value min (not Gemma)", "0.12", min(_cv)); _READ.add("summary"); check("P23 source value max (not Gemma)", "0.18", max(_cv))
 _sk = [P23A[MOD[m]]["H34j_SK"][0] for m in ("GEM", "7B", "32B")]
 _READ.add("summary"); check("P23 shape key min (prospective)", "+0.09", min(_sk)); _READ.add("summary"); check("P23 shape key max (prospective)", "+0.12", max(_sk))
-for s_ in ["(accuracy 0.90--0.94\n$\\to$ 0.11--0.17 in the four models)", "(0.12--0.18 of them; Gemma 0.43)", "($+0.07$ to $+0.25$ over other objects)",
-           "(prospective in Gemma, the 7B and the 32B, $+0.09$ to $+0.12$)", "($+0.48$; prospectively $+0.12$; not in Gemma or the 32B)",
-           "(tag-following $-0.16$ to $-0.34$)", "address tests pass ($+0.08$ to $+0.17$)",
-           "(the 7B 0.48 vs.\\ 0.08, $+0.29$ [$+0.22$, $+0.36$]; the 32B 0.39 vs.\\ 0.09, $+0.17$ [$+0.10$,\n$+0.24$]; 95\\%)",
-           "the 7B 0.07 ($+0.06$ [$+0.03$, $+0.09$])"]:
+# TMLR revision: the P23 scene numbers (main text of the WACV version) now appear only in the appendix
+for s_ in ["(0.48 vs.\\ 0.08, $+0.29$ [$+0.22$, $+0.36$]; 0.39 vs.\\ 0.09, $+0.17$ [$+0.10$, $+0.24$])",
+           "the 7B 0.07 ($+0.06$ [$+0.03$, $+0.09$])", "(H34e,\n$+0.20$, $+0.07$, $+0.25$, $+0.24$)",
+           "(tag-following $-0.21$,\n$-0.16$, $-0.34$, $-0.25$)"]:
     intex(s_)
 # P22, 7B (secondary): from the raw rows
 _READ.add("raw")
@@ -1646,10 +1645,10 @@ _READ.add("summary"); flag("P22 7B H33a", "JOINT-CODE COST", _R7["H33a"], _R7["H
 intex("the 7B $+0.57$ [$+0.54$, $+0.60$]")
 
 # --------------------------------------------------------------------------------------------- text snippets
-for s in ["$+0.218$ $[+0.180, +0.260]$", "0.40--0.58", "0.37--0.61", "0.29--0.50", "0.09--0.40", "0.44--0.79",
-          "0.00--0.15", "$+0.23$ to $+0.45$", "$+0.44$ to $+0.65$", "$+0.40$ to $+0.68$", "$+0.28$ to $+0.48$",
-          "0.53--0.73", "0.00--0.04", "$+0.21$ to $+0.63$", "0.94--1.00", "0.89--1.00", "0.25--0.79", "0.02--0.33",
-          "0.01--0.07", "0.22--0.40", "$+0.11$ to $+0.29$", "0.6--0.8 of depth", "at most 0.002", "($+0.14$ above"]:
+for s in ["$+0.218$ [$+0.180$, $+0.260$]", "0.40\nto 0.58", "(0.37 to 0.61)", "(0.29 to 0.50 in\ntext", "0.09 to 0.40 with images", "0.44 to 0.79",
+          "0.00 to 0.15", "$+0.23$ to $+0.45$", "$+0.44$ to $+0.65$", "$+0.40$ to $+0.68$", "$+0.28$ to\n$+0.48$",
+          "0.53--0.73", "0.00--0.04", "$+0.21$ to $+0.63$", "(0.94 to 1.00)", "(0.89\nto 1.00)", "0.25--0.79", "(0.02 to 0.33)",
+          "(0.01 to 0.07)", "0.22 to 0.40 of the time", "$+0.11$ to $+0.29$", "0.6--0.8 of depth", "at most 0.002", "($+0.14$ above"]:
     intex(s)
 
 _tbd = len(re.findall(r"\\TBD\{", TEX + open("paper/table_p15.tex").read()))

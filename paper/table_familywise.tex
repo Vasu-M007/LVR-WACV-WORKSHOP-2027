@@ -1,0 +1,16 @@
+\begin{tabularx}{\textwidth}{@{}l c c c >{\raggedright\arraybackslash}X@{}}
+\toprule
+Claims & tests & registered passes & Holm passes & not passed \\
+\midrule
+Stale answers belong to traced updates & 4 & 4 & 4 & -- \\
+The answer is read from the original entry & 6 & 6 & 6 & -- \\
+The question carries an address & 21 & 19 & 19 & 7B: address with images; Gemma: address with images \\
+Position, not tag (same layout) & 4 & 3 & 3 & Gemma: carries the value \\
+Over-updates & 12 & 12 & 12 & -- \\
+Feature-specific retrieval & 12 & 12 & 12 & -- \\
+Rendered scenes & 8 & 7 & 7 & Gemma: no scene over-update \\
+Answer interface & 6 & 5 & 5 & 7B: reversed \\
+\midrule
+All & 73 & 68 & 68 & \\
+\bottomrule
+\end{tabularx}

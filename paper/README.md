@@ -1,5 +1,16 @@
 # paper/
 
+**TMLR revision (23 Nov 2026, branch `tmlr-revision`).** `main.tex` (TMLR style: `tmlr.sty`, `tmlr.bst`,
+`fancyhdr.sty`) with `appendix.tex` after the references, in one PDF. Build: `bash paper/build_tmlr.sh` →
+`paper/LVR_TMLR_SUBMISSION.pdf`. Check every number: `PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py`
+(repository root). New tables: `table_familywise.tex` (`analysis/familywise.py`), `table_p25.tex`
+(`figures/make_table_p25.py`). How each review point was addressed: `docs/REVIEW_RESPONSE_2026_11_23.md`.
+
+The WACV version is kept as `main_wacv.tex` + `supplementary_wacv.tex` (submitted PDF: `LVR_WACV_SUBMISSION_2027.pdf`);
+the notes below describe that version.
+
+# paper/
+
 First draft of the LVR @ WACV 2027 archival submission (WACV 2027 author kit: `wacv.sty`, `ieeenat_fullname.bst`).
 
 ```bash
