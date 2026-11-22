@@ -1282,6 +1282,48 @@ controls; forced arm (u after the moved field is forced to q's or b's value).
 **Kill / narrow.** No model, rule or parser changed after the data. Independent validator `analysis/p24_validate.py`
 (targets and options recomputed from the prompt text with `analysis/provenance.py`).
 
+## Amendment 36 (Mon 23 Nov 2026, ~01:00 IST; committed before any confirmation data): tag, position, shape or role across scene layouts? (P25)
+**Why.** Review of the WACV submission (reviewer ue25, weakness 4): P23's cross-layout scene test was confounded,
+because the pairing rule of `tools/p23_select.py` gave the source's addressed object the same shape as the target
+object carrying its tag (addendum 34b). The registered address test (H34a) passed, but it could not separate a tag
+reference from shape-keyed retrieval. The reviewer asked for "a redesigned scene-pairing experiment that independently
+varies tag, position, shape, and role". P25 is that experiment. It uses P19's frozen layers (InternVL 22, 7B 22,
+Gemma 37, 32B 51) and P23's prompts, rendering and interchange code, restricted to the whole-copy source (s0) and the
+control source (sf).
+**Design** (`tools/p25_select.py`, frozen before any model output; `data/clevr/p25_pairs.json`, sha256 2c1a8437…).
+Fresh CLEVR v1.0 validation scenes, disjoint from every P21 and P23 scene (selected, reserve or fetched); 16
+development and **200 confirmation pairs** (100 congruent, 100 incongruent), formed from metadata only. In each
+direction of a pair, three different target objects have unique colours: the object carrying the source's addressed
+tag (NAME = the target's b), the object nearest in the image to the source's addressed object (POSITION, at least 20 px
+nearer than the next object) and the object the target's own instruction copies from (ROLE = the target's e). The
+target's q (the correct answer) is a fourth. The source's two answers (s0: its b's colour; sf: its q's colour) are none
+of these four colours, and code books make each source letter name a fifth colour in the target's book. **Shape is
+varied by design:** in congruent pairs the NAME object has the source object's shape (as in P23); in incongruent pairs
+it does not. Generator `experiments/transfer/p25_factorial.py`: behaviour (readback of q, b, d, e; S0; W) and routes
+(targets ask the colour of q after W; patched at L* from s0 or sf on the partner scene; identity at L*). 400 target
+groups per model.
+**Estimands and tests** (`analysis/p25_analysis.py`, written and committed with this amendment; pair-cluster
+bootstrap, 4000 resamples; each model tested on its own, with no primary/secondary split):
+- **H36a** (NAME, de-confounded; incongruent pairs): N0 = share at the target's b | s0 − the same | sf, 95%. NAME
+  TRANSFERS if lower > 0 and N0 ≥ 0.05; NO NAME TRANSFER if upper < 0.05; otherwise INCONCLUSIVE.
+- **H36b** (SHAPE at the tagged object): N0(congruent) − N0(incongruent), 95%. SHAPE CARRIED if lower > 0.
+- **H36c** (independent effects): per eligible target object, D = [answer = its colour | s0] − [same | sf], regressed
+  (OLS) on NAME, POSITION, ROLE and SHAPE (same shape as the source's b), with covariates size, material, tagged, and
+  the sf source's own position and shape. 98.75% intervals for the four effects (Bonferroni over four); PRESENT if
+  lower > 0. Eligible objects: unique colour; not the target's q or d; colour none of the source answers or of the
+  colours their letters name.
+**Predictions from P23** (stated before data): NAME: no transfer in any model; POSITION present in all four (H34e);
+SHAPE present in Gemma, the 7B and the 32B (H34j); ROLE present in InternVL and the 7B (H34i).
+**Development gate** (16 pairs; `analysis/p25_analysis.py <model> gate` prints only colour readback, median option mass,
+identity and the s0 source's accuracy): readback ≥ 0.80, median option mass ≥ 0.80 and every identity patch exact. A
+model that fails is reported descriptively from its development rows and is not run on the confirmation pairs.
+Validator `analysis/p25_validate.py` (targets, books, letters and identity recomputed from the metadata; exit status 1
+on any error). Measurability on the confirmation scenes: colour readback ≥ 0.80. Before this commit, a smoke test on
+InternVL (two development target groups of pair 0, six behaviour items; `results/internvl3.5-8b/p25_*_smoke.jsonl`)
+checked only that the code runs, the option mass and that identity patches are exact; no candidate share was computed.
+**Kill / narrow.** No model, layer, rule or eligibility change after the data. Whatever the verdicts, P25 replaces
+P23's confounded scene test in the paper's cross-layout claim; P23 arm C stays in the supplement.
+
 ## Kill / narrow rules
 - **M1 fails** (the 32B gap disappears under format-robust scoring): the 32B is dropped. The paper rests on 7B + non-Qwen at u ≤ 2 if H1 holds there; otherwise stop.
 - **H1 fails in the 32B** at 60 grids: stop the archival paper. The fallback (user's decision) is the non-archival 4-page track.
