@@ -26,6 +26,12 @@ for k, lab in (("name", "carries the source object's tag"), ("pos", "nearest to 
                ("shape", "has the source object's shape"), ("role", "is what the target's instruction copies from")):
     rows.append(lab + " & " + " & ".join(cell(S[m]["H36c"][k], S[m]["H36c"][k]["verdict"] == "PRESENT") for m, _ in MODELS)
                 + r" \\")
+rows += [r"\midrule",
+         r"\multicolumn{5}{@{}l}{\emph{Share of patched answers, copying / control source (all pairs; descriptive)}} \\"]
+for k, lab in (("name", "the tagged object"), ("pos", "the object nearest the source object"),
+               ("role", "the object the target's instruction copies from"), ("content", "the source's own answer")):
+    rows.append(lab + " & " + " & ".join(f"{S[m]['descriptive']['all']['s0'][k]:.2f} / {S[m]['descriptive']['all']['sf'][k]:.2f}"
+                                          for m, _ in MODELS) + r" \\")
 rows += [r"\bottomrule", r"\end{tabular}"]
 open("paper/table_p25.tex", "w").write("\n".join(rows) + "\n")
 print("\n".join(rows))

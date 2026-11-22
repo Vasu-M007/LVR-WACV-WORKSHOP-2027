@@ -454,7 +454,26 @@ colours their letters name), the difference between being named under s0 and und
 position, role and same shape as the source's $b$, with covariates for size and material (same as the source's $b$),
 carrying a tag, and the control source's own position and shape; 98.75\% intervals (Bonferroni over the four effects).
 
-\paragraph{Results.} PENDING-P25-APP
+\paragraph{Results.} All four models passed the development check (colour readback 0.92--0.95, median option mass
+at least 0.99, every identity patch exact) and were measurable on the confirmation scenes (colour readback
+X32RB; the copying source itself answered correctly 0.92--0.95 of the time). Validators: 0 errors (1,600 patched and
+2,400 behaviour rows per model). \Cref{tab:p25} in the main text gives the registered estimates.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \emph{H36a (tag).} No tag transfer in X32H36A; inconclusive in Gemma ($+0.005$ [$-0.045$, $+0.060]$: no
+effect, but the upper bound exceeds 0.05). The prediction from P23 (no transfer in any model) holds.
+\item \emph{H36b (shape at the tagged object).} Not shown in any model (congruent minus incongruent: InternVL $-0.04$,
+the 7B $-0.02$, X32H36B, Gemma $+0.06$, all intervals including zero).
+\item \emph{H36c (separate effects, 98.75\%).} Shape: present in all four (InternVL $+0.10$, the 7B $+0.17$, X32SHAPE,
+Gemma $+0.08$); P23 predicted it in Gemma, the 7B and the 32B. Role: present in InternVL ($+0.33$ [$+0.07$, $+0.57$]),
+as P23 found; not shown in the other models (the 7B's estimate is negative: under the control source the 7B already
+names the target's copied-from object 0.18 of the time). Position: not shown in any model, against P23's prediction.
+In the raw shares the nearest object gains answers under the copying source (InternVL 0.15 vs.\ 0.12, the 7B 0.35 vs.\
+0.12, X32POS, Gemma 0.11 vs.\ 0.07), but the regression attributes the gain to the object's attributes: in the 7B,
+shape ($+0.17$), size ($+0.12$) and material ($+0.16$) all carry weight, and objects near the source object's location
+tend to resemble it. Single-object effects have wide intervals here ($\pm 0.2$), so P25 cannot exclude a location effect
+of the size P23 reported ($+0.07$ to $+0.25$); it does show that the tag, whatever its role within a layout, is not what
+transfers across layouts.
+\end{itemize}
 
 
 % ======================================================================================================================

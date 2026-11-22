@@ -1651,6 +1651,103 @@ for s in ["$+0.218$ [$+0.180$, $+0.260$]", "0.40\nto 0.58", "(0.37 to 0.61)", "(
           "(0.01 to 0.07)", "0.22 to 0.40 of the time", "$+0.11$ to $+0.29$", "0.6--0.8 of depth", "at most 0.002", "($+0.14$ above"]:
     intex(s)
 
+# --------------------------------------------------------------------------------------------- P25 (TMLR revision)
+_P25 = {p["pair"]: p for p in json.load(open("data/clevr/p25_pairs.json"))["pairs"]}
+
+
+def _p25_raw(m):
+    """Shares of patched answers at the tagged / nearest / role object and the source's answer, recomputed from rows."""
+    G = defaultdict(dict)
+    for line in open(f"{R}/{MOD[m]}/p25_routes_conf.jsonl"):
+        r = json.loads(line)
+        if r.get("stype") in ("s0", "sf"):
+            G[(r["pair"], r["dir"])][r["stype"]] = r
+    out = {}
+    for sub in ("all", "incongruent"):
+        cnt = defaultdict(float); n = 0
+        for (pid, d), g in G.items():
+            p = _P25[pid]
+            if sub != "all" and p["cond"] != sub:
+                continue
+            T = p["members"][1 if d == "01" else 0]
+            col = lambda i: T["objects"][i]["color"]
+            n += 1
+            for st in ("s0", "sf"):
+                v = g[st]["pred"]
+                cnt[(st, "name")] += v == col(T["roles"]["b"]); cnt[(st, "pos")] += v == col(T["pos_as_target"])
+                cnt[(st, "role")] += v == col(T["roles"]["e"]); cnt[(st, "content")] += v == g[st]["s_pred"]
+        out[sub] = {k: c / n for k, c in cnt.items()}
+    return out
+
+
+_p25m = [m for m in ("IVL", "7B", "32B", "GEM") if os.path.exists(f"{R}/{MOD[m]}/p25_summary.json")]
+_PR = {m: _p25_raw(m) for m in _p25m}
+_PS = {m: json.load(open(f"{R}/{MOD[m]}/p25_summary.json")) for m in _p25m}
+for m in _p25m:
+    _n0 = _PR[m]["incongruent"][("s0", "name")] - _PR[m]["incongruent"][("sf", "name")]
+    check(f"P25 {m} H36a estimate (raw)", f"{_PS[m]['H36a']['est']:+.3f}", _n0)
+    for st in ("s0", "sf"):
+        for k in ("name", "pos", "role", "content"):
+            check(f"P25 {m} {st} {k} share (raw vs summary)", f"{_PS[m]['descriptive']['all'][st][k]:.3f}", _PR[m]["all"][(st, k)])
+if "IVL" in _p25m:
+    check("P25 IVL H36a", "-0.04", _PR["IVL"]["incongruent"][("s0", "name")] - _PR["IVL"]["incongruent"][("sf", "name")])
+    _READ.add("summary"); check("P25 IVL H36a lo", "-0.09", _PS["IVL"]["H36a"]["lo"]); _READ.add("summary"); check("P25 IVL H36a hi", "+0.01", _PS["IVL"]["H36a"]["hi"])
+    check("P25 IVL role s0", "0.56", _PR["IVL"]["all"][("s0", "role")]); check("P25 IVL role sf", "0.20", _PR["IVL"]["all"][("sf", "role")])
+    check("P25 IVL pos s0", "0.15", _PR["IVL"]["all"][("s0", "pos")]); check("P25 IVL pos sf", "0.12", _PR["IVL"]["all"][("sf", "pos")])
+    for k, t in (("role", "+0.33"), ("shape", "+0.10")):
+        _READ.add("summary"); check(f"P25 IVL H36c {k}", t, _PS["IVL"]["H36c"][k]["est"])
+    _READ.add("summary"); check("P25 IVL role lo", "+0.07", _PS["IVL"]["H36c"]["role"]["lo"]); _READ.add("summary"); check("P25 IVL role hi", "+0.57", _PS["IVL"]["H36c"]["role"]["hi"])
+    _READ.add("summary"); check("P25 IVL H36b", "-0.04", _PS["IVL"]["H36b"]["est"])
+if "7B" in _p25m:
+    check("P25 7B H36a", "-0.01", _PR["7B"]["incongruent"][("s0", "name")] - _PR["7B"]["incongruent"][("sf", "name")])
+    _READ.add("summary"); check("P25 7B H36a lo", "-0.06", _PS["7B"]["H36a"]["lo"]); _READ.add("summary"); check("P25 7B H36a hi", "+0.05", _PS["7B"]["H36a"]["hi"])
+    check("P25 7B pos s0", "0.35", _PR["7B"]["all"][("s0", "pos")]); check("P25 7B pos sf", "0.12", _PR["7B"]["all"][("sf", "pos")])
+    check("P25 7B role sf", "0.18", _PR["7B"]["all"][("sf", "role")])
+    for k, t in (("shape", "+0.17"), ("size", "+0.12"), ("material", "+0.16")):
+        _READ.add("summary"); check(f"P25 7B H36c {k}", t, _PS["7B"]["H36c"][k]["est"])
+    _READ.add("summary"); check("P25 7B H36b", "-0.02", _PS["7B"]["H36b"]["est"])
+if "GEM" in _p25m:
+    check("P25 GEM H36a", "+0.005", _PR["GEM"]["incongruent"][("s0", "name")] - _PR["GEM"]["incongruent"][("sf", "name")])
+    _READ.add("summary"); check("P25 GEM H36a lo", "-0.045", _PS["GEM"]["H36a"]["lo"]); _READ.add("summary"); check("P25 GEM H36a hi", "+0.060", _PS["GEM"]["H36a"]["hi"])
+    check("P25 GEM content s0", "0.42", _PR["GEM"]["all"][("s0", "content")])
+    check("P25 GEM pos s0", "0.11", _PR["GEM"]["all"][("s0", "pos")]); check("P25 GEM pos sf", "0.07", _PR["GEM"]["all"][("sf", "pos")])
+    _READ.add("summary"); check("P25 GEM H36c shape", "+0.08", _PS["GEM"]["H36c"]["shape"]["est"])
+    _READ.add("summary"); check("P25 GEM H36b", "+0.06", _PS["GEM"]["H36b"]["est"])
+_READ.add("summary"); check("P25 shape min over models", "+0.08", min(_PS[m]["H36c"]["shape"]["est"] for m in _p25m))
+for m in _p25m:
+    _READ.add("summary"); flag(f"P25 {m} shape PRESENT", "PRESENT", _PS[m]["H36c"]["shape"]["verdict"], _PS[m]["H36c"]["shape"]["verdict"] == "PRESENT")
+for s_ in ["$-0.04$ [$-0.09$, $+0.01$] in InternVL", "$-0.01$ [$-0.06$, $+0.05$] in the 7B", "$+0.01$ [$-0.05$, $+0.06$] in Gemma",
+           "(0.56 of patched answers, against 0.20 under the control)", "(0.35 vs.\\ 0.12)", "0.42 of its patched answers"]:
+    intex(s_)
+
+# --------------------------------------------------------------------------------------------- LVR-7B pilot (raw rows)
+_LV = defaultdict(lambda: defaultdict(list))
+for line in open(f"{R}/lvr-7b/esc_lvr_controls_pilot.jsonl"):
+    r = json.loads(line)
+    if r["family"] == "readback":
+        _LV[r["arm"]]["readback"].append(r["correct"])
+    else:
+        _LV[r["arm"]]["stale"].append(r["pred"] == r["orig"]); _LV[r["arm"]]["acc"].append(r["correct"])
+_lv = lambda a, k: float(np.mean(_LV[a][k]))
+for a, st, ac, rb in (("own", "0.38", "0.09", "0.79"), ("mean", "0.37", "0.08", "0.76"), ("other", "0.41", "0.10", "0.83"),
+                      ("random", "0.60", "0.07", "0.95"), ("pad", "0.66", "0.05", "0.94"), ("ko", "0.67", "0.05", "0.94"),
+                      ("none", "0.66", "0.05", "0.94")):
+    check(f"LVR {a} stale", st, _lv(a, "stale")); check(f"LVR {a} accuracy", ac, _lv(a, "acc")); check(f"LVR {a} readback", rb, _lv(a, "readback"))
+check("LVR own - none stale", "-0.29", _lv("own", "stale") - _lv("none", "stale"))
+check("LVR own - none readback", "-0.15", _lv("own", "readback") - _lv("none", "readback"))
+check("LVR own - mean stale", "+0.01", _lv("own", "stale") - _lv("mean", "stale"))
+_LS = summary_json(f"{R}/lvr_pilot_summary.json")["contrasts"]
+for k, lo, hi in (("stale: own - none", "-0.36", "-0.20"), ("readback: own - none", "-0.22", "-0.08"), ("stale: own - mean", "-0.02", "+0.03")):
+    _READ.add("summary"); check(f"LVR {k} lo", lo, _LS[k][1]); _READ.add("summary"); check(f"LVR {k} hi", hi, _LS[k][2])
+for s_ in ["0.38 with it; difference $-0.29$ [$-0.36$, $-0.20$]", "(0.94 to 0.79; $-0.15$ [$-0.22$, $-0.08$])", "own minus mean $+0.01$ [$-0.02$, $+0.03$]"]:
+    intex(s_)
+
+# --------------------------------------------------------------------------------------------- error control across the paper
+_FW = summary_json(f"{R}/familywise.json")
+_READ.add("summary"); flag("familywise: every registered pass survives Holm", 0,
+                           sum(f["nominal"] and not f["holm"] for f in _FW), all(f["holm"] for f in _FW if f["nominal"]))
+_READ.add("summary"); check("familywise: number of tests", str(len(_FW)), len(_FW))
+
 _tbd = len(re.findall(r"\\TBD\{", TEX + open("paper/table_p15.tex").read()))
 print(f"pending \\TBD markers in the paper: {_tbd}" + (" (the paper is NOT final)" if _tbd else ""))
 if SKIPPED:

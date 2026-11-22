@@ -43,7 +43,7 @@ We call this state an \emph{address}, as a name for its causal effect, not for a
 predicts a new error that we confirm: after two objects exchange one feature, a question about the other feature
 retrieves the partner's value. What the transplanted state carries depends on the model. In the three models built on
 Qwen language models it behaves like a position in the image; in Gemma it mostly carries the retrieved value; in no
-model does it act as a reference to a tagged object that survives a change of scene layout. Finally, models report
+model does it carry a reference to a tagged object into a scene with another layout. Finally, models report
 recombined objects far better field by field than through one joint answer code. All results come from synthetic
 grids, tagged objects and rendered CLEVR scenes.
 \end{abstract}
@@ -101,7 +101,8 @@ recombined objects reflect the model's state or the way it is asked.
   \item \textbf{The address is tied to the layout or to the value, not to a portable name} (\cref{sec:what}). When we
   move number tags to other tiles, the transplanted state follows the source's position in the three Qwen-based
   models and mostly carries the retrieved value in Gemma. Across rendered scenes with different layouts it does not
-  deliver a reference to the tagged object in any model (\cref{sec:layouts}).
+  deliver a reference to the tagged object in any model; answers drift instead to objects that share the source
+  object's shape (\cref{sec:layouts}).
   \item \textbf{Reading through an address has visible consequences} (\cref{sec:over}). After two tiles exchange one
   feature, a question about the other feature retrieves the partner's value (an \emph{over-update}) in all four models
   in text. Recombined tiles are reported far better field by field than through one joint answer code.
@@ -222,19 +223,22 @@ registered. \Cref{app:reg} lists every registered test, its outcome, and every d
   A question state from an unmoved cell makes the target stale & \yes & \yes & \yes & \yes & \ref{sec:addr} \\
   One-feature exchanges cause over-updates; hiding the partner's entry removes them & \yes & \yes & \yes & \yes & \ref{sec:over} \\
   Split sources: each feature comes mostly from its stated source (the other still intrudes) & \yes & \yes & \yes & \yes & \ref{sec:split} \\
-  The transplanted state does not deliver a tag reference across scene layouts & \yes & \yes & \yes & \yes & \ref{sec:layouts} \\
+  Across scene layouts, the transplanted state does not send answers to the tagged object & \yes & \yes & X32T1 & \partly$^{d}$ & \ref{sec:layouts} \\
+  Across scene layouts, answers go to objects with the source object's shape & \yes & \yes & X32T2 & \yes & \ref{sec:layouts} \\
   \midrule
   \multicolumn{6}{@{}l}{\emph{Model-dependent}} \\
   The address also holds with images (the colour does not transfer with it) & \yes & \no & \nt & \no & \ref{sec:addr} \\
   With tags moved, the transplanted state follows the source's position & \yes & \yes & \yes & \no$^{b}$ & \ref{sec:tags} \\
   Over-updates in rendered CLEVR scenes & \yes & \partly & \yes & \no & \ref{sec:split} \\
+  Across scene layouts, answers go to what the target's own instruction copies from & \yes & \no & X32T3 & \no & \ref{sec:layouts} \\
   Two fields in one answer reduce over-updates & \yes & \no$^{c}$ & \nt & \yes & \ref{sec:joint} \\
   Two fields in one answer beat one joint tile code & \yes & \yes & \nt & \yes & \ref{sec:joint} \\
   \bottomrule
   \end{tabularx}
   \\[2pt]\raggedright\footnotesize $^{a}$ With photographs in the tiles. $^{b}$ Gemma's transplanted state mostly carries
-  the source's value. $^{c}$ Reversed: the field raises the over-update. The 32B failed the development checks of the
-  two answer-interface experiments, so its results there are descriptive.
+  the source's value. $^{c}$ Reversed: the field raises the over-update. $^{d}$ No transfer detected
+  ($+0.01$), but the interval's upper bound (0.06) exceeds the registered 0.05 margin. The 32B failed the development
+  checks of the two answer-interface experiments, so its results there are descriptive.
 \end{table}
 
 % ======================================================================================================================
@@ -395,16 +399,37 @@ as a control, with a source that made an unrelated change. We measure how much m
 under the copying patch than under the control, and estimate the separate contribution of tag, position, shape and
 role with a regression over objects (\cref{app:p25}).
 
-\paragraph{Results.} PENDING-P25
+\paragraph{Results.} The tagged object did not attract answers in any model (\cref{tab:p25}). On shape-incongruent
+pairs, the copying source changed the share of answers at the tagged object by $-0.04$ [$-0.09$, $+0.01$] in InternVL,
+$-0.01$ [$-0.06$, $+0.05$] in the 7B, X32A in the 32B and $+0.01$ [$-0.05$, $+0.06$] in Gemma. By the registered
+rule this is no tag transfer in X32VERDICT, and inconclusive in Gemma, whose upper bound (0.06) just exceeds the
+0.05 margin. What did transfer was the source object's \emph{shape}: objects sharing it were named more often under the
+copying patch in all four models (regression, $+0.08$ to X32SHAPEMAX). In InternVL the answer also moved to the object
+that the target's own instruction copies from (0.56 of patched answers, against 0.20 under the control), as in our first
+scene experiment; the other models did not show this. The object nearest the source object gained answers in the raw
+shares, clearly in the 7B (0.35 vs.\ 0.12) and little in the others, but the regression attributes this gain to the
+object's shape, size and material and isolates no separate position effect in any model. Gemma again carried the
+source's value: 0.42 of its patched answers were the source's own colour.
 
-Thus, at the tested layers, the question state that re-addresses the original entries does not act as an abstract
-reference to a named object. This describes what the intervention transfers; it does not rule out object-name
-representations elsewhere in the model. In InternVL, the 7B and the 32B, the state behaves like a position (in InternVL
-and the 7B also like the role in the instruction), which the target resolves in its own image and text. In Gemma it is
-dominated by the retrieved value. Because the three position-like models share a Qwen language model, this split may
-follow model lineage. A position-like address connects re-addressing to position-based binding in static
-scenes~\citep{assouel2025visual,cui2026dual}; Gemma's content-carrying state matches its image arm in
-\cref{sec:addr}.
+\begin{table}[t]
+  \centering\small
+  \caption{\textbf{Across scene layouts, the transplanted state does not find the tagged object} (registered; 200 fresh
+  CLEVR pairs; one patched layer per model, fixed in advance). Top: change in answers at the tagged object, copying
+  minus control source, on pairs where it does not share the source object's shape. Middle: separate effects of four
+  properties of a target object on how often it is named (copying minus control source; regression over objects);
+  bold: interval above zero. Bottom: raw shares of patched answers.}
+  \label{tab:p25}
+  \resizebox{\textwidth}{!}{\input{table_p25}}
+\end{table}
+
+Thus, at the tested layers, the question state that re-addresses the original entries does not act as a reference to a
+tagged object. This describes what the intervention transfers; it does not rule out object-name representations
+elsewhere in the model. Within one layout, the state behaves like a position in InternVL, the 7B and the 32B, which the
+target resolves in its own image and text; in Gemma it is dominated by the retrieved value. Across layouts, it lands on
+objects that resemble the source object, and in InternVL on the object that the target's own instruction names.
+Because the three position-like models share a Qwen language model, the split between position and value may follow
+model lineage. A position-like address connects re-addressing to position-based binding in static
+scenes~\citep{assouel2025visual,cui2026dual}; Gemma's content-carrying state matches its image arm in \cref{sec:addr}.
 
 % ======================================================================================================================
 \section{Finding 4: consequences of reading through an address}

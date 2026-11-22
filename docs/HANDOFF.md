@@ -1,4 +1,31 @@
-# Session handoff — LVR @ WACV 2027 paper
+# Session handoff — LVR paper
+
+**23 Nov 2026, ~02:00 IST — TMLR revision in progress (branch `tmlr-revision`; read this block first).**
+- Target venue: TMLR. Submit by ~30 Nov 2026; TMLR paused new submissions from 2 Dec to ~5 Jan in each of the last two
+  years. Review response: `docs/REVIEW_RESPONSE_2026_11_23.md`. Authors' hand check: `docs/HAND_CHECK.md`.
+- Paper: `paper/main.tex` + `paper/appendix.tex` (TMLR style); build: `bash paper/build_tmlr.sh` (run in background).
+  WACV version kept as `paper/main_wacv.tex` + `paper/supplementary_wacv.tex`.
+- New experiment P25 = PREREG amendment 36 (commit 0b3c0dc, registered before confirmation data). InternVL, Gemma and
+  the 7B are done and analysed (`results/<model>/p25_summary.json`). **The 32B job (`204_p25_qwen2.5-vl-32b-4bit`) was
+  running at 02:00 IST** under the tmux runner (`logs/204_p25_qwen2.5-vl-32b-4bit.log`; `logs/runner.log` shows END
+  when done).
+- **Next steps (run the long ones in the background — the user's standing preference):**
+  1. Confirm `END 204_p25` in `logs/runner.log` and 0 validator errors in the job log.
+  2. `.venv/bin/python analysis/p25_analysis.py qwen2.5-vl-32b-4bit conf`
+  3. `.venv/bin/python figures/make_table_p25.py`; `.venv/bin/python analysis/familywise.py` (adds the P25 tests:
+     update "73 registered tests" in main.tex Sec. 3 and in REVIEW_RESPONSE to the new count, and re-check that every
+     registered pass survives Holm)
+  4. `PYTHONPATH=$PWD .venv/bin/python figures/make_figures_upgrade.py where && cp figures/fig_where.pdf paper/figs/`
+  5. Fill the 32B slots: `grep -n "X32\|PENDING" paper/main.tex paper/appendix.tex` (main: X32A, X32VERDICT,
+     X32SHAPEMAX, Table 1 X32T1–T3; appendix: X32RB, X32H36A, X32H36B, X32SHAPE, X32POS, PENDING-P25-REG). Add 32B
+     checks to the P25 block of `paper/verify_paper.py`.
+  6. Verify (`PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py`, background; last run 1685/1687 before two small
+     fixes), rebuild, check that the main body still ends on page 12, and commit.
+  7. If the user says yes: build the anonymized supplementary ZIP (≤100 MB; no names, paths or GitHub links;
+     `tools/make_package.py` is the starting point).
+- Authors still to do: the hand check; confirm the role sentence in Appendix G (marked `% AUTHORS`); read the
+  TMLR LLM FAQ; read the PDF once.
+
 
 **12 Oct 2026, evening IST (research upgrade complete; read this block first).** Plan: the 11 Oct research upgrade
 (`docs/*RESEARCH_UPGRADE_PLAN_2026_10_11.md`). Log: `docs/upgrade/UPGRADE_DECISION.md`; verdict:
