@@ -1,16 +1,18 @@
-\begin{thebibliography}{47}
+\begin{thebibliography}{48}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[Assouel et~al.(2025)Assouel, Campbell, Bengio, and
+\bibitem[Assouel et~al.(2026)Assouel, Campbell, Bengio, and
   Webb]{assouel2025visual}
 Rim Assouel, Declan Campbell, Yoshua Bengio, and Taylor Webb.
 \newblock {Visual symbolic mechanisms: Emergent symbol processing in vision
   language models}.
-\newblock arXiv:2506.15871, 2025.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+\newblock arXiv:2506.15871.
 
 \bibitem[Bai et~al.(2025)Bai, Chen, Liu, Wang, Ge, Song,
   et~al.]{bai2025qwen25vl}
@@ -28,7 +30,7 @@ Declan Campbell, Sunayana Rane, Tyler Giallanza, Nicol{\`o}~De Sabbata, Kia
   (NeurIPS)}, 2024.
 \newblock arXiv:2411.00238.
 
-\bibitem[Cohen and Mooney(2026)]{cohen2026metbench}
+\bibitem[Cohen \& Mooney(2026)Cohen and Mooney]{cohen2026metbench}
 Vanya Cohen and Raymond Mooney.
 \newblock {MET-Bench: Multimodal Entity Tracking for Evaluating the Limitations
   of Vision-Language and Reasoning Models}.
@@ -59,12 +61,12 @@ Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer.
 \newblock arXiv:2305.14314.
 
 \bibitem[Fan et~al.(2026)Fan, Fu, Li, Liu, He, Ma, et~al.]{fan2026recompute}
-Wenxiao Fan, Jingling Fu, Fang Li, Luohang Liu, Yu He, Lichen Ma, et~al.
+Wenxiao Fan, Jingling Fu, Fang Li, Luohang Liu, Yu~He, Lichen Ma, et~al.
 \newblock {Recompute or Reuse? Diagnosing and Mitigating Textual Shortcuts in
   VLM Self-Reflection}.
 \newblock arXiv:2608.01930, 2026.
 
-\bibitem[Feng and Steinhardt(2024)]{feng2024binding}
+\bibitem[Feng \& Steinhardt(2024)Feng and Steinhardt]{feng2024binding}
 Jiahai Feng and Jacob Steinhardt.
 \newblock {How do Language Models Bind Entities in Context?}
 \newblock In \emph{International Conference on Learning Representations
@@ -96,8 +98,8 @@ Mor Geva, Jasmijn Bastings, Katja Filippova, and Amir Globerson.
 
 \bibitem[Guo et~al.(2026{\natexlab{a}})Guo, Chen, Wang, Li, Zhao, Liu, Dong,
   Zhai, and Zhou]{guo2026beyond}
-Jiawei Guo, Yu Chen, Xiang Wang, Shuai Li, Xinpei Zhao, Huaxing Liu, Shuai
-  Dong, Feifei Zhai, and Yu Zhou.
+Jiawei Guo, Yu~Chen, Xiang Wang, Shuai Li, Xinpei Zhao, Huaxing Liu, Shuai
+  Dong, Feifei Zhai, and Yu~Zhou.
 \newblock {Beyond Visual Memory: Mechanistic Diagnostics of Latent Visual
   Reasoning}.
 \newblock arXiv:2606.01287, 2026{\natexlab{a}}.
@@ -117,15 +119,6 @@ Yoav Gur-Arieh, Mor Geva, and Atticus Geiger.
   (ICLR)}, 2026.
 \newblock arXiv:2510.06182.
 
-\bibitem[Hao et~al.(2025)Hao, Sukhbaatar, Su, Li, Hu, Weston, and
-  Tian]{hao2024coconut}
-Shibo Hao, Sainbayar Sukhbaatar, DiJia Su, Xian Li, Zhiting Hu, Jason Weston,
-  and Yuandong Tian.
-\newblock {Training Large Language Models to Reason in a Continuous Latent
-  Space}.
-\newblock In \emph{Conference on Language Modeling (COLM)}, 2025.
-\newblock arXiv:2412.06769.
-
 \bibitem[Haputhanthri et~al.(2026)Haputhanthri, Campbell, Assouel, Cohen, and
   Webb]{haputhanthri2026point}
 Udith Haputhanthri, Declan Campbell, Rim Assouel, Jonathan~D. Cohen, and
@@ -139,9 +132,20 @@ Jeremy Howard.
   {ImageNet}.
 \newblock \url{https://github.com/fastai/imagenette}, 2019.
 
+\bibitem[Izadi et~al.(2026)Izadi, Hasani, Askari, Bagherian, Mohammadian,
+  Izadi, and Baghshah]{izadi2026grounding}
+Amirmohammad Izadi, Hosein Hasani, Fatemeh Askari, Mobin Bagherian, Sadegh
+  Mohammadian, Mohammad Izadi, and Mahdieh~Soleymani Baghshah.
+\newblock {Uncovering Grounding IDs: How External Cues Shape Multi-Modal
+  Binding}.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, volume
+  306 of \emph{Proceedings of Machine Learning Research}, pp.\  50205--50229,
+  2026.
+\newblock arXiv:2509.24072.
+
 \bibitem[Johnson et~al.(2017)Johnson, Hariharan, van~der Maaten, Fei-Fei,
   Zitnick, and Girshick]{johnson2017clevr}
-Justin Johnson, Bharath Hariharan, Laurens van~der Maaten, Li Fei-Fei,
+Justin Johnson, Bharath Hariharan, Laurens van~der Maaten, Li~Fei-Fei,
   C.~Lawrence Zitnick, and Ross Girshick.
 \newblock {CLEVR: A Diagnostic Dataset for Compositional Language and
   Elementary Visual Reasoning}.
@@ -173,7 +177,7 @@ Raphi Kang, Hongqiao Chen, Georgia Gkioxari, and Pietro Perona.
   (ICLR)}, 2026.
 \newblock arXiv:2601.12626.
 
-\bibitem[Kim and Schuster(2023)]{kim2023entity}
+\bibitem[Kim \& Schuster(2023)Kim and Schuster]{kim2023entity}
 Najoung Kim and Sebastian Schuster.
 \newblock {Entity Tracking in Language Models}.
 \newblock In \emph{Annual Meeting of the Association for Computational
@@ -182,7 +186,7 @@ Najoung Kim and Sebastian Schuster.
 
 \bibitem[Li et~al.(2026{\natexlab{a}})Li, Wang, Zhao, Du, Li, Ren,
   et~al.]{li2026retrieval}
-Aaron Branson~Cigres Li, Zhaowei Wang, Yu Zhao, Yiming Du, Haobo Li, Xiyu Ren,
+Aaron Branson~Cigres Li, Zhaowei Wang, Yu~Zhao, Yiming Du, Haobo Li, Xiyu Ren,
   et~al.
 \newblock {Can Retrieval Heads See Images? Multimodal Retrieval Heads in
   Long-Context Vision-Language Models}.
@@ -190,28 +194,36 @@ Aaron Branson~Cigres Li, Zhaowei Wang, Yu Zhao, Yiming Du, Haobo Li, Xiyu Ren,
   Processing (EMNLP)}, 2026{\natexlab{a}}.
 \newblock arXiv:2605.27243.
 
-\bibitem[Li et~al.(2025{\natexlab{a}})Li, Sun, Liu, Wang, Wu, Yu, Chen,
+\bibitem[Li et~al.(2026{\natexlab{b}})Li, Sun, Liu, Wang, Wu, Yu, Chen,
   Barsoum, Chen, and Liu]{li2025lvr}
-Bangzheng Li, Ximeng Sun, Jiang Liu, Ze Wang, Jialian Wu, Xiaodong Yu, Hao
+Bangzheng Li, Ximeng Sun, Jiang Liu, Ze~Wang, Jialian Wu, Xiaodong Yu, Hao
   Chen, Emad Barsoum, Muhao Chen, and Zicheng Liu.
 \newblock {Latent Visual Reasoning}.
-\newblock arXiv:2509.24251, 2025{\natexlab{a}}.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026{\natexlab{b}}.
+\newblock arXiv:2509.24251.
 
-\bibitem[Li et~al.(2025{\natexlab{b}})Li, Guo, and Andreas]{li2025track}
+\bibitem[Li et~al.(2025)Li, Guo, and Andreas]{li2025track}
 Belinda~Z. Li, Zifan~Carl Guo, and Jacob Andreas.
 \newblock {(How) Do Language Models Track State?}
-\newblock In \emph{International Conference on Machine Learning (ICML)},
-  2025{\natexlab{b}}.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
 \newblock arXiv:2503.02854.
 
-\bibitem[Li et~al.(2026{\natexlab{b}})Li, Chen, Li, Zeng, Huang, Xu, and
+\bibitem[Li et~al.(2026{\natexlab{c}})Li, Chen, Li, Zeng, Huang, Xu, and
   Sun]{li2026imagination}
 You Li, Chi Chen, Yanghao Li, Fanhu Zeng, Kaiyu Huang, Jinan Xu, and Maosong
   Sun.
 \newblock {Imagination Helps Visual Reasoning, But Not Yet in Latent Space}.
 \newblock In \emph{International Conference on Machine Learning (ICML)},
-  2026{\natexlab{b}}.
+  2026{\natexlab{c}}.
 \newblock arXiv:2602.22766.
+
+\bibitem[Liu \& Lee(2026)Liu and Lee]{liu2026shell}
+Tiedong Liu and Wee~Sun Lee.
+\newblock {Can Vision-Language Models Solve the Shell Game?}
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing (EMNLP)}, 2026.
+\newblock arXiv:2603.08436.
 
 \bibitem[Mayer et~al.(2025)Mayer, Ballout, Jassim, Nezami, and
   Bruni]{mayer2025ivispar}
@@ -221,11 +233,13 @@ Julius Mayer, Mohamad Ballout, Serwan Jassim, Farbod~Nosrat Nezami, and Elia
   VLMs}.
 \newblock arXiv:2502.03214, 2025.
 
-\bibitem[Oh and Demberg(2026)]{oh2026rebinding}
+\bibitem[Oh \& Demberg(2026)Oh and Demberg]{oh2026rebinding}
 Soyoung Oh and Vera Demberg.
 \newblock {A retrieval conditioned rebinding circuit for dynamic entity
   tracking in large language models}.
-\newblock arXiv:2606.08644, 2026.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing (EMNLP)}, 2026.
+\newblock arXiv:2606.08644.
 
 \bibitem[Osaka et~al.(2026)Osaka, Taniguchi, Minegishi, Yamashita, Suzuki, and
   Matsuo]{osaka2026vab}
@@ -292,7 +306,7 @@ Davide Testa, Hugh~Mee Wong, Alessandro Lenci, Bernardo Magnini, and Albert
   EMNLP}, 2026.
 \newblock arXiv:2609.05149.
 
-\bibitem[Wang and Sun(2025)]{wang2025unable}
+\bibitem[Wang \& Sun(2025)Wang and Sun]{wang2025unable}
 Chupei Wang and Jiaqiu~Vince Sun.
 \newblock {Unable to Forget: Proactive Interference Reveals Working Memory
   Limits in LLMs Beyond Context Length}.
@@ -306,33 +320,35 @@ Lexin Wang, Shenghua Liu, Yiwei Wang, Jiafeng Guo, and Xueqi Cheng.
   Vision-Language Models}.
 \newblock arXiv:2606.07641, 2026{\natexlab{a}}.
 
-\bibitem[Wang et~al.(2025{\natexlab{a}})Wang, Shi, Wang, Zhang, Wan, Gai, Ying,
+\bibitem[Wang et~al.(2026{\natexlab{b}})Wang, Shi, Wang, Zhang, Wan, Gai, Ying,
   and Wang]{wang2025monet}
 Qixun Wang, Yang Shi, Yifei Wang, Yuanxing Zhang, Pengfei Wan, Kun Gai,
   Xianghua Ying, and Yisen Wang.
-\newblock {Monet: Reasoning in Latent Visual Space Beyond Images and Language}.
-\newblock arXiv:2511.21395, 2025{\natexlab{a}}.
+\newblock {Monet: Reasoning in Latent Visual Space Beyond Image and Language}.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, 2026{\natexlab{b}}.
+\newblock arXiv:2511.21395.
 
-\bibitem[Wang et~al.(2025{\natexlab{b}})Wang, Gao, Gu, Pu, Cui, Wei,
+\bibitem[Wang et~al.(2025)Wang, Gao, Gu, Pu, Cui, Wei,
   et~al.]{wang2025internvl35}
 Weiyun Wang, Zhangwei Gao, Lixin Gu, Hengjun Pu, Long Cui, Xingguang Wei,
   et~al.
 \newblock {InternVL3.5: Advancing Open-Source Multimodal Models in Versatility,
   Reasoning, and Efficiency}.
-\newblock arXiv:2508.18265, 2025{\natexlab{b}}.
+\newblock arXiv:2508.18265, 2025.
 
-\bibitem[Wang et~al.(2026{\natexlab{b}})Wang, Xie, Liu, Wu, Li, and
+\bibitem[Wang et~al.(2026{\natexlab{c}})Wang, Xie, Liu, Wu, Li, and
   Dai]{wang2026seeing}
 Ziheng Wang, Mingxuan Xie, Yilin Liu, Dayan Wu, Yang Li, and Pengwen Dai.
 \newblock {Seeing and Solving Are Not Enough for Vision-Language Models}.
-\newblock arXiv:2609.33694, 2026{\natexlab{b}}.
+\newblock arXiv:2609.33694, 2026{\natexlab{c}}.
 
 \bibitem[Wong et~al.(2026)Wong, Nouwen, and Gatt]{wong2026decide}
 Hugh~Mee Wong, Rick Nouwen, and Albert Gatt.
 \newblock {When Models Decide and When They Bind: A Two-Stage Computation for
   Multiple-Choice Question-Answering}.
 \newblock In \emph{Findings of the Association for Computational Linguistics:
-  ACL}, pages 22804--22821, 2026.
+  ACL}, pp.\  22804--22821, 2026.
 
 \bibitem[Xu et~al.(2026)Xu, Gao, Fan, Ding, Yang, Xiao, and
   Lin]{xu2026instabind}
