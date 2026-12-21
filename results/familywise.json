@@ -11,7 +11,7 @@
   "src": "phase2_report P8",
   "nominal": true,
   "holm": true,
-  "p_holm": 8.935228872629263e-104,
+  "p_holm": 1.1977008914375395e-103,
   "bh": true
  },
  {
@@ -26,7 +26,7 @@
   "src": "phase2_report P8",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.2171410311270353e-304,
+  "p_holm": 2.7388212737451613e-304,
   "bh": true
  },
  {
@@ -41,7 +41,7 @@
   "src": "phase2_report P8",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.4460488349326152e-85,
+  "p_holm": 2.0392996390075345e-85,
   "bh": true
  },
  {
@@ -56,7 +56,7 @@
   "src": "phase2_report P8",
   "nominal": true,
   "holm": true,
-  "p_holm": 8.03265973832738e-55,
+  "p_holm": 1.2178548635528607e-54,
   "bh": true
  },
  {
@@ -71,7 +71,7 @@
   "src": "phase2_report P3c",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.4241797388821838e-25,
+  "p_holm": 2.4149134702784856e-25,
   "bh": true
  },
  {
@@ -86,7 +86,7 @@
   "src": "phase2_report P11a",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.6151670265109295e-118,
+  "p_holm": 2.1121414962066e-118,
   "bh": true
  },
  {
@@ -116,7 +116,7 @@
   "src": "phase2_report P11a",
   "nominal": true,
   "holm": true,
-  "p_holm": 5.918655012882906e-256,
+  "p_holm": 7.375554708361776e-256,
   "bh": true
  },
  {
@@ -131,7 +131,7 @@
   "src": "phase2_report P11a",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.5020615597707565e-91,
+  "p_holm": 2.0609681866622008e-91,
   "bh": true
  },
  {
@@ -146,7 +146,7 @@
   "src": "phase2_report P11a",
   "nominal": true,
   "holm": true,
-  "p_holm": 3.2353089668572863e-152,
+  "p_holm": 4.193919031111297e-152,
   "bh": true
  },
  {
@@ -161,7 +161,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 3.944053056359562e-07,
+  "p_holm": 9.46572733526295e-07,
   "bh": true
  },
  {
@@ -176,7 +176,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 3.5239126908642975e-90,
+  "p_holm": 4.866355620717363e-90,
   "bh": true
  },
  {
@@ -191,7 +191,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.355004243509868e-10,
+  "p_holm": 3.022701773983552e-10,
   "bh": true
  },
  {
@@ -206,7 +206,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 4.49026113498024e-07,
+  "p_holm": 1.1475111789393946e-06,
   "bh": true
  },
  {
@@ -221,7 +221,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.2579383554442332e-244,
+  "p_holm": 1.577414763176102e-244,
   "bh": true
  },
  {
@@ -236,7 +236,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 6.663351561501878e-67,
+  "p_holm": 9.6248411443916e-67,
   "bh": true
  },
  {
@@ -266,7 +266,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 5.743340006160332e-53,
+  "p_holm": 8.806454676112509e-53,
   "bh": true
  },
  {
@@ -281,7 +281,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.4385413655041242e-17,
+  "p_holm": 4.4920498838233865e-17,
   "bh": true
  },
  {
@@ -296,7 +296,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 6.012581588211568e-08,
+  "p_holm": 1.4211556481227342e-07,
   "bh": true
  },
  {
@@ -311,7 +311,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.4953197264988193e-115,
+  "p_holm": 1.9644396406945274e-115,
   "bh": true
  },
  {
@@ -326,7 +326,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 3.15574733495243e-65,
+  "p_holm": 4.598374688073541e-65,
   "bh": true
  },
  {
@@ -341,7 +341,7 @@
   "src": "phase2_report P12",
   "nominal": false,
   "holm": false,
-  "p_holm": 0.39453435017131266,
+  "p_holm": 1.0,
   "bh": false
  },
  {
@@ -356,7 +356,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 8.999042374875125e-68,
+  "p_holm": 1.289052015860491e-67,
   "bh": true
  },
  {
@@ -371,7 +371,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.1840947075864155e-28,
+  "p_holm": 3.581915320441721e-28,
   "bh": true
  },
  {
@@ -386,7 +386,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.4495710968972887e-178,
+  "p_holm": 1.8426751231745194e-178,
   "bh": true
  },
  {
@@ -416,7 +416,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 5.1071861866718334e-89,
+  "p_holm": 7.100234454641329e-89,
   "bh": true
  },
  {
@@ -431,7 +431,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.1736767411773455e-59,
+  "p_holm": 3.2275806156875736e-59,
   "bh": true
  },
  {
@@ -461,7 +461,7 @@
   "src": "phase2_report P12",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.6101043127652802e-113,
+  "p_holm": 2.1358526597906777e-113,
   "bh": true
  },
  {
@@ -476,7 +476,7 @@
   "src": "p23_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.384594988221408e-15,
+  "p_holm": 4.5042349777515485e-15,
   "bh": true
  },
  {
@@ -491,7 +491,7 @@
   "src": "p23_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.384594988221408e-15,
+  "p_holm": 4.5042349777515485e-15,
   "bh": true
  },
  {
@@ -506,7 +506,7 @@
   "src": "p23_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 3.5490538308660938e-06,
+  "p_holm": 1.0647161492598282e-05,
   "bh": true
  },
  {
@@ -536,7 +536,7 @@
   "src": "p15_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 8.871593485919644e-178,
+  "p_holm": 1.1361865341616386e-177,
   "bh": true
  },
  {
@@ -551,7 +551,7 @@
   "src": "p15_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.602715634595383e-121,
+  "p_holm": 3.3884411091902156e-121,
   "bh": true
  },
  {
@@ -566,7 +566,7 @@
   "src": "p15_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 5.182578056368141e-102,
+  "p_holm": 6.9852139020614075e-102,
   "bh": true
  },
  {
@@ -581,7 +581,7 @@
   "src": "p15_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 5.691854888417063e-105,
+  "p_holm": 7.589139851222751e-105,
   "bh": true
  },
  {
@@ -596,7 +596,7 @@
   "src": "p15_report",
   "nominal": true,
   "holm": true,
-  "p_holm": 3.4781388810739244e-184,
+  "p_holm": 4.4056425826936373e-184,
   "bh": true
  },
  {
@@ -611,7 +611,7 @@
   "src": "p15_report",
   "nominal": true,
   "holm": true,
-  "p_holm": 4.335108195257236e-238,
+  "p_holm": 5.4538457940332964e-238,
   "bh": true
  },
  {
@@ -626,7 +626,7 @@
   "src": "p15_report",
   "nominal": true,
   "holm": true,
-  "p_holm": 7.410788801972646e-115,
+  "p_holm": 9.782241218603894e-115,
   "bh": true
  },
  {
@@ -641,7 +641,7 @@
   "src": "p15_report",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.095346498697658e-173,
+  "p_holm": 2.6940169268969883e-173,
   "bh": true
  },
  {
@@ -656,7 +656,7 @@
   "src": "p16_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 6.586263724576206e-25,
+  "p_holm": 1.1376273706086174e-24,
   "bh": true
  },
  {
@@ -671,7 +671,7 @@
   "src": "p16_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.312278434722303e-59,
+  "p_holm": 3.4684176520834543e-59,
   "bh": true
  },
  {
@@ -686,7 +686,7 @@
   "src": "p16_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.1375872297119796e-84,
+  "p_holm": 1.6165713264328131e-84,
   "bh": true
  },
  {
@@ -701,7 +701,7 @@
   "src": "p16_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 9.794711065899772e-60,
+  "p_holm": 1.4403986861617313e-59,
   "bh": true
  },
  {
@@ -716,7 +716,7 @@
   "src": "p17_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.6861746551360637e-40,
+  "p_holm": 2.616477913142168e-40,
   "bh": true
  },
  {
@@ -731,7 +731,7 @@
   "src": "p17_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 6.635507395147948e-12,
+  "p_holm": 1.4218944418174174e-11,
   "bh": true
  },
  {
@@ -746,7 +746,7 @@
   "src": "p19_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.7512096989656753e-09,
+  "p_holm": 3.9402218226727696e-09,
   "bh": true
  },
  {
@@ -761,7 +761,7 @@
   "src": "p17_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 3.057527998686413e-12,
+  "p_holm": 6.318891197285253e-12,
   "bh": true
  },
  {
@@ -776,7 +776,7 @@
   "src": "p17_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.1655058239937434e-12,
+  "p_holm": 2.331011647987487e-12,
   "bh": true
  },
  {
@@ -791,7 +791,7 @@
   "src": "p19_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.39366678930533e-06,
+  "p_holm": 3.8325836705896575e-06,
   "bh": true
  },
  {
@@ -806,7 +806,7 @@
   "src": "p17_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 3.5576005122328583e-178,
+  "p_holm": 4.5390075500901985e-178,
   "bh": true
  },
  {
@@ -821,7 +821,7 @@
   "src": "p17_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 7.336816350910314e-32,
+  "p_holm": 1.152928283714478e-31,
   "bh": true
  },
  {
@@ -836,7 +836,7 @@
   "src": "p19_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 7.78961634963482e-28,
+  "p_holm": 1.2982693916058035e-27,
   "bh": true
  },
  {
@@ -851,7 +851,7 @@
   "src": "p17_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.1830733982275553e-216,
+  "p_holm": 2.7556828141560946e-216,
   "bh": true
  },
  {
@@ -866,7 +866,7 @@
   "src": "p17_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 3.109788751215285e-97,
+  "p_holm": 4.215491418314053e-97,
   "bh": true
  },
  {
@@ -881,7 +881,7 @@
   "src": "p19_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 5.426994283346003e-29,
+  "p_holm": 8.766683073097391e-29,
   "bh": true
  },
  {
@@ -896,7 +896,7 @@
   "src": "p21_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.620713467113057e-88,
+  "p_holm": 3.66899885395828e-88,
   "bh": true
  },
  {
@@ -911,7 +911,7 @@
   "src": "p21_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.2471699427048506e-158,
+  "p_holm": 2.9008921078553525e-158,
   "bh": true
  },
  {
@@ -941,7 +941,7 @@
   "src": "p21_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 3.7824530630095894e-272,
+  "p_holm": 4.6994113813149445e-272,
   "bh": true
  },
  {
@@ -956,7 +956,7 @@
   "src": "p23_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.5471712006857193e-93,
+  "p_holm": 3.4734152736623444e-93,
   "bh": true
  },
  {
@@ -971,7 +971,7 @@
   "src": "p23_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 0.0006129563096674295,
+  "p_holm": 0.0020431876988914314,
   "bh": true
  },
  {
@@ -986,7 +986,7 @@
   "src": "p23_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 2.153104576388265e-31,
+  "p_holm": 3.4290183994331627e-31,
   "bh": true
  },
  {
@@ -1001,7 +1001,7 @@
   "src": "p23_registered.json",
   "nominal": false,
   "holm": false,
-  "p_holm": 0.6383263714976644,
+  "p_holm": 1.0,
   "bh": false
  },
  {
@@ -1016,7 +1016,7 @@
   "src": "p22_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.0895837911368008e-286,
+  "p_holm": 1.3497829054381264e-286,
   "bh": true
  },
  {
@@ -1031,7 +1031,7 @@
   "src": "p22_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 8.993032811939218e-254,
+  "p_holm": 1.1241291014924022e-253,
   "bh": true
  },
  {
@@ -1061,7 +1061,7 @@
   "src": "p24_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 1.6254896253030605e-23,
+  "p_holm": 2.925881325545509e-23,
   "bh": true
  },
  {
@@ -1091,7 +1091,247 @@
   "src": "p24_registered.json",
   "nominal": true,
   "holm": true,
-  "p_holm": 8.459460746400652e-25,
+  "p_holm": 1.4904764172229718e-24,
+  "bh": true
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "InternVL",
+  "test": "P25 H36a tag (incongruent pairs)",
+  "est": -0.039999999999999994,
+  "lo": -0.085,
+  "hi": 0.0049999999999999975,
+  "level": 0.95,
+  "p": 0.9592624166230234,
+  "src": "p25_summary.json",
+  "nominal": false,
+  "holm": false,
+  "p_holm": 1.0,
+  "bh": false
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "InternVL",
+  "test": "P25 H36c pos",
+  "est": 0.06357991791046812,
+  "lo": -0.1260137395274874,
+  "hi": 0.255864804845594,
+  "level": 0.9875,
+  "p": 0.20278956969439288,
+  "src": "p25_summary.json",
+  "nominal": false,
+  "holm": false,
+  "p_holm": 1.0,
+  "bh": false
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "InternVL",
+  "test": "P25 H36c shape",
+  "est": 0.10430978433473521,
+  "lo": 0.032341795973385254,
+  "hi": 0.17683247275175903,
+  "level": 0.9875,
+  "p": 0.00015532388525366477,
+  "src": "p25_summary.json",
+  "nominal": true,
+  "holm": true,
+  "p_holm": 0.0029511538198196308,
+  "bh": true
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "InternVL",
+  "test": "P25 H36c role",
+  "est": 0.33088322175306467,
+  "lo": 0.07127523346259039,
+  "hi": 0.5725897884547372,
+  "level": 0.9875,
+  "p": 0.0004883969090341102,
+  "src": "p25_summary.json",
+  "nominal": true,
+  "holm": true,
+  "p_holm": 0.008791144362613985,
+  "bh": true
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "7B",
+  "test": "P25 H36a tag (incongruent pairs)",
+  "est": -0.009999999999999995,
+  "lo": -0.06,
+  "hi": 0.045,
+  "level": 0.95,
+  "p": 0.6455472622020246,
+  "src": "p25_summary.json",
+  "nominal": false,
+  "holm": false,
+  "p_holm": 1.0,
+  "bh": false
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "7B",
+  "test": "P25 H36c pos",
+  "est": 0.06663921766318448,
+  "lo": -0.1111307100688019,
+  "hi": 0.22890390562927806,
+  "level": 0.9875,
+  "p": 0.16379261349956742,
+  "src": "p25_summary.json",
+  "nominal": false,
+  "holm": false,
+  "p_holm": 1.0,
+  "bh": false
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "7B",
+  "test": "P25 H36c shape",
+  "est": 0.1654665636309682,
+  "lo": 0.09418140367817374,
+  "hi": 0.2422581071095392,
+  "level": 0.9875,
+  "p": 1.1884113953034613e-08,
+  "src": "p25_summary.json",
+  "nominal": true,
+  "holm": true,
+  "p_holm": 2.971028488258653e-07,
+  "bh": true
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "7B",
+  "test": "P25 H36c role",
+  "est": -0.2925168217617831,
+  "lo": -0.5178773249755929,
+  "hi": -0.08178022536021153,
+  "level": 0.9875,
+  "p": 0.9995969994290537,
+  "src": "p25_summary.json",
+  "nominal": false,
+  "holm": false,
+  "p_holm": 1.0,
+  "bh": false
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "32B",
+  "test": "P25 H36a tag (incongruent pairs)",
+  "est": -0.06,
+  "lo": -0.115,
+  "hi": -0.0049999999999999906,
+  "level": 0.95,
+  "p": 0.9837474114239435,
+  "src": "p25_summary.json",
+  "nominal": false,
+  "holm": false,
+  "p_holm": 1.0,
+  "bh": false
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "32B",
+  "test": "P25 H36c pos",
+  "est": 0.13813195110937623,
+  "lo": -0.0030896062635215257,
+  "hi": 0.27290074097600536,
+  "level": 0.9875,
+  "p": 0.006206490970536428,
+  "src": "p25_summary.json",
+  "nominal": false,
+  "holm": false,
+  "p_holm": 0.09930385552858285,
+  "bh": true
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "32B",
+  "test": "P25 H36c shape",
+  "est": 0.19539079751409993,
+  "lo": 0.11947589847090108,
+  "hi": 0.27141868012479287,
+  "level": 0.9875,
+  "p": 6.643595612916986e-11,
+  "src": "p25_summary.json",
+  "nominal": true,
+  "holm": true,
+  "p_holm": 1.860206771616756e-09,
+  "bh": true
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "32B",
+  "test": "P25 H36c role",
+  "est": -0.1983258240255844,
+  "lo": -0.39516359159891085,
+  "hi": -0.0037885533068559613,
+  "level": 0.9875,
+  "p": 0.9943192676897273,
+  "src": "p25_summary.json",
+  "nominal": false,
+  "holm": false,
+  "p_holm": 1.0,
+  "bh": false
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "Gemma",
+  "test": "P25 H36a tag (incongruent pairs)",
+  "est": 0.0050000000000000044,
+  "lo": -0.045000000000000005,
+  "hi": 0.06,
+  "level": 0.95,
+  "p": 0.42596234116575493,
+  "src": "p25_summary.json",
+  "nominal": false,
+  "holm": false,
+  "p_holm": 1.0,
+  "bh": false
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "Gemma",
+  "test": "P25 H36c pos",
+  "est": 0.08620507793685976,
+  "lo": -0.05183620276635071,
+  "hi": 0.23523982728508172,
+  "level": 0.9875,
+  "p": 0.06680009798442132,
+  "src": "p25_summary.json",
+  "nominal": false,
+  "holm": false,
+  "p_holm": 0.9352013717818985,
+  "bh": false
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "Gemma",
+  "test": "P25 H36c shape",
+  "est": 0.08097928052225828,
+  "lo": 0.016386438484718456,
+  "hi": 0.14385398317939718,
+  "level": 0.9875,
+  "p": 0.0007529315941958589,
+  "src": "p25_summary.json",
+  "nominal": true,
+  "holm": true,
+  "p_holm": 0.012799837101329602,
+  "bh": true
+ },
+ {
+  "claim": "4b across layouts (P25)",
+  "model": "Gemma",
+  "test": "P25 H36c role",
+  "est": 0.14324589836429322,
+  "lo": -0.017771373196351806,
+  "hi": 0.3076535820625745,
+  "level": 0.9875,
+  "p": 0.013943041889262348,
+  "src": "p25_summary.json",
+  "nominal": false,
+  "holm": false,
+  "p_holm": 0.2091456283389352,
   "bh": true
  }
 ]

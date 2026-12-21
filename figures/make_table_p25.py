@@ -7,7 +7,10 @@ MODELS = [("internvl3.5-8b", "InternVL"), ("qwen2.5-vl-7b", "7B"), ("qwen2.5-vl-
 
 
 def f(x):
-    return ("$-$" if x < 0 else "+") + f"{abs(x):.2f}"
+    """Two decimals, half away from zero after rounding to three (the rounding used in the text and the verifier)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    v = Decimal(str(round(abs(x), 3))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return ("$-$" if x < 0 and v != 0 else ("$-$" if x < 0 else "+")) + f"{v:.2f}"
 
 
 def cell(d, bold):

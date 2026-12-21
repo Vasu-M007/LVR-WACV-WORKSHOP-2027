@@ -1,0 +1,86 @@
+{
+ "internvl3.5-8b|aligned": {
+  "named": 0.515625,
+  "pos": 0.0,
+  "role": 0.209375,
+  "content": 0.059375,
+  "own": 0.0421875
+ },
+ "internvl3.5-8b|permuted": {
+  "named": 0.0515625,
+  "pos": 0.453125,
+  "role": 0.265625,
+  "content": 0.0484375,
+  "own": 0.025
+ },
+ "internvl3.5-8b|scene": {
+  "named": 0.0475,
+  "pos": 0.145,
+  "role": 0.555,
+  "content": 0.0825,
+  "own": 0.04
+ },
+ "gemma3-27b-4bit|aligned": {
+  "named": 0.2375,
+  "pos": 0.0,
+  "role": 0.1109375,
+  "content": 0.371875,
+  "own": 0.0515625
+ },
+ "gemma3-27b-4bit|permuted": {
+  "named": 0.115625,
+  "pos": 0.184375,
+  "role": 0.15,
+  "content": 0.303125,
+  "own": 0.04375
+ },
+ "gemma3-27b-4bit|scene": {
+  "named": 0.105,
+  "pos": 0.105,
+  "role": 0.12,
+  "content": 0.41,
+  "own": 0.08
+ },
+ "qwen2.5-vl-7b|aligned": {
+  "named": 0.665625,
+  "pos": 0.0,
+  "role": 0.040625,
+  "content": 0.09375,
+  "own": 0.0703125
+ },
+ "qwen2.5-vl-7b|permuted": {
+  "named": 0.0828125,
+  "pos": 0.5015625,
+  "role": 0.0421875,
+  "content": 0.1015625,
+  "own": 0.034375
+ },
+ "qwen2.5-vl-7b|scene": {
+  "named": 0.09,
+  "pos": 0.345,
+  "role": 0.125,
+  "content": 0.1625,
+  "own": 0.105
+ },
+ "qwen2.5-vl-32b-4bit|aligned": {
+  "named": 0.4328125,
+  "pos": 0.0,
+  "role": 0.1109375,
+  "content": 0.1703125,
+  "own": 0.0703125
+ },
+ "qwen2.5-vl-32b-4bit|permuted": {
+  "named": 0.0875,
+  "pos": 0.3875,
+  "role": 0.10625,
+  "content": 0.1484375,
+  "own": 0.0359375
+ },
+ "qwen2.5-vl-32b-4bit|scene": {
+  "named": 0.09,
+  "pos": 0.2975,
+  "role": 0.1375,
+  "content": 0.1925,
+  "own": 0.095
+ }
+}

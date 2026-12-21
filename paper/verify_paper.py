@@ -1011,7 +1011,7 @@ try:
               if f.endswith(".jsonl")]
 except (subprocess.CalledProcessError, FileNotFoundError):   # reproducibility package: no git, only committed files
     _files = sorted(__import__("glob").glob("results/**/*.jsonl", recursive=True))
-check("committed result rows (millions)", "2.81", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
+check("committed result rows (millions)", "2.83", sum(sum(1 for _ in open(f)) for f in _files) / 1e6)
 
 # --------------------------------------------------------------------------------------------- P17 split sources
 # Recomputed from the raw rows (results/<model>/p17_conf*.jsonl), independently of analysis/p17_analysis.py.
@@ -1713,11 +1713,25 @@ if "GEM" in _p25m:
     check("P25 GEM pos s0", "0.11", _PR["GEM"]["all"][("s0", "pos")]); check("P25 GEM pos sf", "0.07", _PR["GEM"]["all"][("sf", "pos")])
     _READ.add("summary"); check("P25 GEM H36c shape", "+0.08", _PS["GEM"]["H36c"]["shape"]["est"])
     _READ.add("summary"); check("P25 GEM H36b", "+0.06", _PS["GEM"]["H36b"]["est"])
+if "32B" in _p25m:
+    check("P25 32B H36a", "-0.06", _PR["32B"]["incongruent"][("s0", "name")] - _PR["32B"]["incongruent"][("sf", "name")])
+    _READ.add("summary"); check("P25 32B H36a lo", "-0.12", _PS["32B"]["H36a"]["lo"]); _READ.add("summary"); check("P25 32B H36a hi", "-0.01", _PS["32B"]["H36a"]["hi"])
+    _READ.add("summary"); flag("P25 32B H36a verdict", "NO NAME TRANSFER", _PS["32B"]["H36a"]["verdict"], _PS["32B"]["H36a"]["verdict"] == "NO NAME TRANSFER")
+    check("P25 32B pos s0", "0.30", _PR["32B"]["all"][("s0", "pos")]); check("P25 32B pos sf", "0.09", _PR["32B"]["all"][("sf", "pos")])
+    for k, t in (("shape", "+0.20"), ("size", "+0.10"), ("material", "+0.12"), ("pos", "+0.14")):
+        _READ.add("summary"); check(f"P25 32B H36c {k}", t, _PS["32B"]["H36c"][k]["est"])
+    _READ.add("summary"); check("P25 32B pos lo", "-0.00", _PS["32B"]["H36c"]["pos"]["lo"]); _READ.add("summary"); check("P25 32B pos hi", "+0.27", _PS["32B"]["H36c"]["pos"]["hi"])
+    _READ.add("summary"); check("P25 32B H36b", "+0.08", _PS["32B"]["H36b"]["est"])
+    _READ.add("summary"); check("P25 readback max", "0.95", max(_PS[m]["readback"] for m in _p25m)); _READ.add("summary"); check("P25 readback min", "0.93", min(_PS[m]["readback"] for m in _p25m))
+    _READ.add("summary"); check("P25 s0 source max", "0.96", max(_PS[m]["s0_source_acc"] for m in _p25m)); _READ.add("summary"); check("P25 s0 source min", "0.92", min(_PS[m]["s0_source_acc"] for m in _p25m))
+_READ.add("summary"); check("P25 shape max over models", "+0.20", max(_PS[m]["H36c"]["shape"]["est"] for m in _p25m))
 _READ.add("summary"); check("P25 shape min over models", "+0.08", min(_PS[m]["H36c"]["shape"]["est"] for m in _p25m))
 for m in _p25m:
     _READ.add("summary"); flag(f"P25 {m} shape PRESENT", "PRESENT", _PS[m]["H36c"]["shape"]["verdict"], _PS[m]["H36c"]["shape"]["verdict"] == "PRESENT")
 for s_ in ["$-0.04$ [$-0.09$, $+0.01$] in InternVL", "$-0.01$ [$-0.06$, $+0.05$] in the 7B", "$+0.01$ [$-0.05$, $+0.06$] in Gemma",
-           "(0.56 of patched answers, against 0.20 under the control)", "(0.35 vs.\\ 0.12)", "0.42 of its patched answers"]:
+           "(0.56 of patched answers, against 0.20 under the control)", "(0.35 vs.\\ 0.12 and 0.30 vs.\\ 0.09)",
+           "0.42 of its patched answers", "$-0.06$ [$-0.12$, $-0.01$] in the 32B", "(regression, $+0.08$ to $+0.20$)",
+           "(largest: the 32B, $+0.14$ [$-0.00$, $+0.27$])", "the 32B $+0.20$,", "the 32B 0.30 vs.\\ 0.09"]:
     intex(s_)
 
 # --------------------------------------------------------------------------------------------- LVR-7B pilot (raw rows)

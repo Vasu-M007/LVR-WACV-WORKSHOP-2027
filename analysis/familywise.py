@@ -252,13 +252,17 @@ def latex_table(path="paper/table_familywise.tex"):
     for c, fs in names.items():
         key = c.split()[0]
         def note(t):
-            for k, v in (("H12a", "address with images"), ("H34f", "carries the value"), ("H34h", "no scene over-update"),
-                         ("H35a", "reversed"), ("H36a", "tag"), ("H36c pos", "position"), ("H36c shape", "shape"),
-                         ("H36c role", "role")):
+            for k, v in (("H12a", "address with images"), ("H34f", "carries the value instead"),
+                         ("H34h", "no scene over-update"), ("H35a", "reversed"), ("H36a", "tag (as predicted)"),
+                         ("H36c pos", "position"), ("H36c shape", "shape"), ("H36c role", "role")):
                 if k in t:
                     return v
             return t
-        miss = "; ".join(f"{f['model']}: {note(f['test'])}" for f in fs if not f["nominal"])
+        grp = OrderedDict()
+        for f in fs:
+            if not f["nominal"]:
+                grp.setdefault(note(f["test"]), []).append(f["model"])
+        miss = "; ".join(f"{k}: {'all four' if len(v) == 4 else ', '.join(v)}" for k, v in grp.items())
         rows.append(f"{label.get(key, c)} & {len(fs)} & {sum(f['nominal'] for f in fs)} & "
                     f"{sum(f['nominal'] and f['holm'] for f in fs)} & {miss or '--'} \\\\")
     n = len(fam)

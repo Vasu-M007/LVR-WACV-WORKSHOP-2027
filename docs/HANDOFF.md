@@ -1,49 +1,17 @@
 # Session handoff — LVR paper
 
-**23 Nov 2026, ~02:00 IST — TMLR revision in progress (branch `tmlr-revision`; read this block first).**
-- Target venue: TMLR. Submit by ~30 Nov 2026; TMLR paused new submissions from 2 Dec to ~5 Jan in each of the last two
-  years. Review response: `docs/REVIEW_RESPONSE_2026_11_23.md`. Authors' hand check: `docs/HAND_CHECK.md`.
-- Paper: `paper/main.tex` + `paper/appendix.tex` (TMLR style); build: `bash paper/build_tmlr.sh` (run in background).
-  WACV version kept as `paper/main_wacv.tex` + `paper/supplementary_wacv.tex`.
-- New experiment P25 = PREREG amendment 36 (commit 0b3c0dc, registered before confirmation data). InternVL, Gemma and
-  the 7B are done and analysed (`results/<model>/p25_summary.json`). **The 32B job (`204_p25_qwen2.5-vl-32b-4bit`) was
-  running at 02:00 IST** under the tmux runner (`logs/204_p25_qwen2.5-vl-32b-4bit.log`; `logs/runner.log` shows END
-  when done).
-- **Next steps (run the long ones in the background — the user's standing preference):**
-  1. Confirm `END 204_p25` in `logs/runner.log` and 0 validator errors in the job log.
-  2. `.venv/bin/python analysis/p25_analysis.py qwen2.5-vl-32b-4bit conf`
-  3. `.venv/bin/python figures/make_table_p25.py`; `.venv/bin/python analysis/familywise.py` (adds the P25 tests:
-     update "73 registered tests" in main.tex Sec. 3 and in REVIEW_RESPONSE to the new count, and re-check that every
-     registered pass survives Holm)
-  4. `PYTHONPATH=$PWD .venv/bin/python figures/make_figures_upgrade.py where && cp figures/fig_where.pdf paper/figs/`
-  5. Fill the 32B slots: `grep -n "X32\|PENDING" paper/main.tex paper/appendix.tex` (main: X32A, X32VERDICT,
-     X32SHAPEMAX, Table 1 X32T1–T3; appendix: X32RB, X32H36A, X32H36B, X32SHAPE, X32POS, PENDING-P25-REG). Add 32B
-     checks to the P25 block of `paper/verify_paper.py`.
-  6. Verify (`PYTHONPATH=$PWD .venv/bin/python paper/verify_paper.py`, background; last run 1685/1687 before two small
-     fixes), rebuild, check that the main body still ends on page 12, and commit.
-  7. If the user says yes: build the anonymized supplementary ZIP (≤100 MB; no names, paths or GitHub links;
-     `tools/make_package.py` is the starting point).
-- Authors still to do: the hand check; confirm the role sentence in Appendix G (marked `% AUTHORS`); read the
-  TMLR LLM FAQ; read the PDF once.
-
-
-**12 Oct 2026, evening IST (research upgrade complete; read this block first).** Plan: the 11 Oct research upgrade
-(`docs/*RESEARCH_UPGRADE_PLAN_2026_10_11.md`). Log: `docs/upgrade/UPGRADE_DECISION.md`; verdict:
-`docs/upgrade/FINAL_EVIDENCE_REASSESSMENT.md` (overall 8.0; 8.5 not yet justified, mainly the Qwen-lineage objection).
-- All registered runs done; runner stopped (`jobs/STOP` present). Registered: amendments 33 (P22), 34 (P23), 35 (P24);
-  addenda 34a (7B gates), 34b (H34i–k), 34c (32B gates: P22 fail → descriptive), note 34d (validator false alarm).
-- Results: P23 position (not name) in InternVL, 7B, 32B; Gemma carries the value; no transfer across CLEVR layouts.
-  P22 joint-code cost in InternVL, Gemma, 7B. P24: two-field answers reduce over-updates in InternVL and Gemma (text),
-  raise them in the 7B; 32B failed its gates (P22, P24). Role pointer: InternVL, confirmed prospectively in the 7B.
-- Paper final apart from the paper ID: verifier 1595/1595, 0 \TBD markers; `paper/check_submission.py` fails only the
-  paper-ID check (author-supplied, `paper/paperid.tex`). Body ends on page 8.
-- Regenerate everything after any change to results: `tools/refresh_upgrade_outputs.sh <models...>` (refuses a model
-  with a running job). Manifest: `tools/make_manifest.py`. Package: `tools/make_package.py` (tested unpacked in isolation).
-- **Final title (15 Oct, author's choice):** "Re-addressing Original States: How Vision-Language Models Answer
-  About Scenes That Changed" (main and supplement). Figures redesigned 12 Oct (`figures/style.py`).
-- **15 Oct final-review pass:** supplement rebuilt (25 → 14 pages; figures from `figures/make_figures_supp.py`), main-text
-  claims scoped per `docs/FINAL_SUBMISSION_REVIEW_FOR_CLAUDE_2026_10_15.md`; `paper/LVR_WACV_SUBMISSION_2027.pdf` = 24 pages (10 + 14).
-- **Submitted 18 Oct 2026: OpenReview submission #30** (paper ID set in `paper/paperid.tex`); final PDF `paper/LVR_WACV_SUBMISSION_2027.pdf`.
+**21 Dec 2026 — the revision is complete (branch `tmlr-revision`).**
+- P25 done in all four models (0 validator errors). Paper text, Table 4, Fig. 4 and the error-control analysis are
+  updated: 89 tests, and all 73 registered passes survive Holm. Verifier: 1720/1720. PDF: 36 pages, main body 13.
+- **Venue:** the user decided against TMLR (it is on break until 4 Jan 2027, and they want a decision in 1–2 months).
+  They are choosing another journal; MDPI MAKE was suggested to them (APC CHF 1,800). When they choose, convert
+  `paper/main.tex` + `paper/appendix.tex` to that journal's template.
+- Environment: on 21 Dec `.venv` was found recreated and empty. Only the analysis libraries were reinstalled (pinned
+  versions from `requirements-lock.txt`), plus gridsim (editable, no deps). torch and transformers are NOT installed,
+  and no GPU runs are needed. Run the verifier and figures through `tools/run_without_model_libs.py`. The GPU driver
+  was not loaded after a kernel update.
+- Authors still to do: the hand check (`docs/HAND_CHECK.md`); confirm the role sentence in Appendix G (`% AUTHORS`);
+  read the PDF once.
 
 ## Earlier state (8–10 Oct)
 

@@ -107,8 +107,8 @@ the 32B failed them (\cref{sec:s-interface}).
 \paragraph{Models.} Qwen/Qwen2.5-VL-7B-Instruct (bf16), Qwen/Qwen2.5-VL-32B-Instruct (language model in 4-bit
 NF4~\citep{dettmers2023qlora}, vision encoder and output head in bf16), OpenGVLab/InternVL3\_5-8B-HF (bf16; Qwen3 language
 model) and google/gemma-3-27b-it (4-bit NF4, as the 32B), with Hugging Face Transformers and PyTorch scaled-dot-product
-attention on one 40\,GB A100, zero-shot. Our result files hold 2.81 million scored passes (every study, pilot, pipeline test
-and unused run; P25 adds 16{,}000); they are not independent items: each grid enters many conditions, and
+attention on one 40\,GB A100, zero-shot. Our result files hold 2.83 million scored passes (every study, pilot, pipeline test
+and unused run); they are not independent items: each grid enters many conditions, and
 \cref{tab:s-counts} gives the items and clusters per study.
 
 \begin{table}[t]
@@ -456,20 +456,20 @@ carrying a tag, and the control source's own position and shape; 98.75\% interva
 
 \paragraph{Results.} All four models passed the development check (colour readback 0.92--0.95, median option mass
 at least 0.99, every identity patch exact) and were measurable on the confirmation scenes (colour readback
-X32RB; the copying source itself answered correctly 0.92--0.95 of the time). Validators: 0 errors (1,600 patched and
+0.93--0.95; the copying source itself answered correctly 0.92--0.96 of the time). Validators: 0 errors (1,600 patched and
 2,400 behaviour rows per model). \Cref{tab:p25} in the main text gives the registered estimates.
 \begin{itemize}\setlength\itemsep{1pt}
-\item \emph{H36a (tag).} No tag transfer in X32H36A; inconclusive in Gemma ($+0.005$ [$-0.045$, $+0.060]$: no
+\item \emph{H36a (tag).} No tag transfer in InternVL ($-0.04$), the 7B ($-0.01$) and the 32B ($-0.06$ [$-0.12$, $-0.01$]); inconclusive in Gemma ($+0.005$ [$-0.045$, $+0.060]$: no
 effect, but the upper bound exceeds 0.05). The prediction from P23 (no transfer in any model) holds.
 \item \emph{H36b (shape at the tagged object).} Not shown in any model (congruent minus incongruent: InternVL $-0.04$,
-the 7B $-0.02$, X32H36B, Gemma $+0.06$, all intervals including zero).
-\item \emph{H36c (separate effects, 98.75\%).} Shape: present in all four (InternVL $+0.10$, the 7B $+0.17$, X32SHAPE,
+the 7B $-0.02$, the 32B $+0.08$, Gemma $+0.06$, all intervals including zero).
+\item \emph{H36c (separate effects, 98.75\%).} Shape: present in all four (InternVL $+0.10$, the 7B $+0.17$, the 32B $+0.20$,
 Gemma $+0.08$); P23 predicted it in Gemma, the 7B and the 32B. Role: present in InternVL ($+0.33$ [$+0.07$, $+0.57$]),
 as P23 found; not shown in the other models (the 7B's estimate is negative: under the control source the 7B already
-names the target's copied-from object 0.18 of the time). Position: not shown in any model, against P23's prediction.
+names the target's copied-from object 0.18 of the time). Position: not shown in any model, against P23's prediction (the 32B's interval just reaches zero: $+0.14$ [$-0.00$, $+0.27$]).
 In the raw shares the nearest object gains answers under the copying source (InternVL 0.15 vs.\ 0.12, the 7B 0.35 vs.\
-0.12, X32POS, Gemma 0.11 vs.\ 0.07), but the regression attributes the gain to the object's attributes: in the 7B,
-shape ($+0.17$), size ($+0.12$) and material ($+0.16$) all carry weight, and objects near the source object's location
+0.12, the 32B 0.30 vs.\ 0.09, Gemma 0.11 vs.\ 0.07), but the regression attributes the gain to the object's attributes: in the 7B,
+shape ($+0.17$), size ($+0.12$) and material ($+0.16$) all carry weight (the 32B: $+0.20$, $+0.10$, $+0.12$), and objects near the source object's location
 tend to resemble it. Single-object effects have wide intervals here ($\pm 0.2$), so P25 cannot exclude a location effect
 of the size P23 reported ($+0.07$ to $+0.25$); it does show that the tag, whatever its role within a layout, is not what
 transfers across layouts.
@@ -774,7 +774,7 @@ list every registered test and its outcome.
   removes in text in InternVL and Gemma (a reduction); images: no difference (Gemma), described (InternVL, gate failed);
   7B inconclusive (the field raises the over-update, $D=-0.12$); 32B not confirmed (gate failed) \\
     36 & P25 & CLEVR pairs that vary tag, position, shape and role independently: tag reference on shape-incongruent pairs
-  (H36a); shape at the tagged object (H36b); separate effects of tag, position, role and shape (H36c) & PENDING-P25-REG \\
+  (H36a); shape at the tagged object (H36b); separate effects of tag, position, role and shape (H36c) & H36a no tag transfer in InternVL, the 7B and the 32B; inconclusive in Gemma (no effect detected, interval wider than the margin); H36b not shown in any; H36c shape present in all four, role in InternVL only, tag and position in none \\
 \bottomrule
   \end{tabularx}
   \caption{\textbf{Registered tests and outcomes (3/3):} amendments 29--36.}

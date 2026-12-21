@@ -133,7 +133,8 @@ write out intermediate positions~\citep{liu2026shell}.
 \paragraph{Binding.} Language models bind entities to attributes with binding IDs~\citep{feng2024binding} and ordering
 IDs~\citep{dai2024binding}. VLMs share binding IDs between an object's image tokens and its
 mentions~\citep{saravanan2025binding}, bind through content-independent position IDs~\citep{assouel2025visual}, attach
-linear spatial IDs to object words~\citep{kang2026linear}, and bind by ordering signals from both the vision encoder and
+linear spatial IDs to object words~\citep{kang2026linear}, form grounding IDs when the image carries external cues such as
+grid lines or symbols~\citep{izadi2026grounding}, and bind by ordering signals from both the vision encoder and
 the language model~\citep{cui2026dual}. Static multi-object scenes produce
 misbinding~\citep{campbell2024binding,xu2026instabind}, which serial pointing removes~\citep{haputhanthri2026point}.
 These accounts concern static scenes. We ask whether the state that an update creates is such a position, and at what
@@ -201,7 +202,7 @@ scenes or object sets that no earlier experiment used. Intervals are percentile 
 confirmatory test and its decision rule was committed to a time-stamped git log before its confirmation data. This is
 an internal registration, not an external registry, and experiments were designed one after another, each informed by
 the results before it: registration fixes each test, not the sequence of tests. Each experiment controlled error within
-itself. To control error across the paper, we pooled the 73 registered tests behind the claims in this paper and applied
+itself. To control error across the paper, we pooled the 89 registered tests behind the claims in this paper and applied
 Holm's procedure: every test that passed its own rule also passes at a family-wise error rate of 0.05
 (\cref{app:fwer}). We report 95\% intervals unless stated otherwise. Results labelled \emph{exploratory} were not
 registered. \Cref{app:reg} lists every registered test, its outcome, and every deviation from plan.
@@ -223,14 +224,14 @@ registered. \Cref{app:reg} lists every registered test, its outcome, and every d
   A question state from an unmoved cell makes the target stale & \yes & \yes & \yes & \yes & \ref{sec:addr} \\
   One-feature exchanges cause over-updates; hiding the partner's entry removes them & \yes & \yes & \yes & \yes & \ref{sec:over} \\
   Split sources: each feature comes mostly from its stated source (the other still intrudes) & \yes & \yes & \yes & \yes & \ref{sec:split} \\
-  Across scene layouts, the transplanted state does not send answers to the tagged object & \yes & \yes & X32T1 & \partly$^{d}$ & \ref{sec:layouts} \\
-  Across scene layouts, answers go to objects with the source object's shape & \yes & \yes & X32T2 & \yes & \ref{sec:layouts} \\
+  Across scene layouts, the transplanted state does not send answers to the tagged object & \yes & \yes & \yes & \partly$^{d}$ & \ref{sec:layouts} \\
+  Across scene layouts, answers go to objects with the source object's shape & \yes & \yes & \yes & \yes & \ref{sec:layouts} \\
   \midrule
   \multicolumn{6}{@{}l}{\emph{Model-dependent}} \\
   The address also holds with images (the colour does not transfer with it) & \yes & \no & \nt & \no & \ref{sec:addr} \\
   With tags moved, the transplanted state follows the source's position & \yes & \yes & \yes & \no$^{b}$ & \ref{sec:tags} \\
   Over-updates in rendered CLEVR scenes & \yes & \partly & \yes & \no & \ref{sec:split} \\
-  Across scene layouts, answers go to what the target's own instruction copies from & \yes & \no & X32T3 & \no & \ref{sec:layouts} \\
+  Across scene layouts, answers go to what the target's own instruction copies from & \yes & \no & \no & \no & \ref{sec:layouts} \\
   Two fields in one answer reduce over-updates & \yes & \no$^{c}$ & \nt & \yes & \ref{sec:joint} \\
   Two fields in one answer beat one joint tile code & \yes & \yes & \nt & \yes & \ref{sec:joint} \\
   \bottomrule
@@ -357,8 +358,8 @@ separate these. Both patch at one layer per model, fixed beforehand on other dat
   dashed), and what the target's own instruction copies from (yellow). Bottom: shares of the patched answers after the
   source's question state (``tile/object $q$ takes the colour and the shape of $b$'') replaces the target's; each answer
   is assigned once, in the order of the legend. Left: tags as in the source (position and name agree). Middle: every
-  tag moved to another tile. Right: CLEVR scene pairs with different layouts, in which the tagged object never shares the
-  source object's shape (\cref{sec:layouts}).}
+  tag moved to another tile. Right: CLEVR scene pairs with different layouts (\cref{sec:layouts}; bars pool all 200 pairs; the
+  example is a pair in which the tagged object does not share the source object's shape).}
   \label{fig:where}
 \end{figure}
 
@@ -401,14 +402,15 @@ role with a regression over objects (\cref{app:p25}).
 
 \paragraph{Results.} The tagged object did not attract answers in any model (\cref{tab:p25}). On shape-incongruent
 pairs, the copying source changed the share of answers at the tagged object by $-0.04$ [$-0.09$, $+0.01$] in InternVL,
-$-0.01$ [$-0.06$, $+0.05$] in the 7B, X32A in the 32B and $+0.01$ [$-0.05$, $+0.06$] in Gemma. By the registered
-rule this is no tag transfer in X32VERDICT, and inconclusive in Gemma, whose upper bound (0.06) just exceeds the
+$-0.01$ [$-0.06$, $+0.05$] in the 7B, $-0.06$ [$-0.12$, $-0.01$] in the 32B and $+0.01$ [$-0.05$, $+0.06$] in Gemma. By the registered
+rule this is no tag transfer in InternVL, the 7B and the 32B, and inconclusive in Gemma, whose upper bound (0.06) just exceeds the
 0.05 margin. What did transfer was the source object's \emph{shape}: objects sharing it were named more often under the
-copying patch in all four models (regression, $+0.08$ to X32SHAPEMAX). In InternVL the answer also moved to the object
+copying patch in all four models (regression, $+0.08$ to $+0.20$). In InternVL the answer also moved to the object
 that the target's own instruction copies from (0.56 of patched answers, against 0.20 under the control), as in our first
 scene experiment; the other models did not show this. The object nearest the source object gained answers in the raw
-shares, clearly in the 7B (0.35 vs.\ 0.12) and little in the others, but the regression attributes this gain to the
-object's shape, size and material and isolates no separate position effect in any model. Gemma again carried the
+shares, clearly in the 7B and the 32B (0.35 vs.\ 0.12 and 0.30 vs.\ 0.09) and little in InternVL and Gemma, but the
+regression attributes most of this gain to the object's shape, size and material and isolates no separate position
+effect in any model (largest: the 32B, $+0.14$ [$-0.00$, $+0.27$]). Gemma again carried the
 source's value: 0.42 of its patched answers were the source's own colour.
 
 \begin{table}[t]
