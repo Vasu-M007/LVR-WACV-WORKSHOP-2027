@@ -1,0 +1,40 @@
+\multicolumn{5}{@{}l}{\emph{Errors are stale (Section 4.1)}}\\
+Stale share, 3 swaps minus 3 repaints (text) & 0.76 [0.72, 0.80] & 0.64 [0.58, 0.70] & 0.50 [0.46, 0.55] & 0.36 [0.31, 0.40]\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Answers are read from the original scene (Section 4.2)}}\\
+Accuracy, queried minus control entry hidden from all later tokens (text) & 0.22 [0.18, 0.26] & 0.11 [0.08, 0.14] & -- & $-$0.08 [$-$0.13, $-$0.04]$^{\times}$\\
+Accuracy, instruction minus swaps hidden from the codes and question (text) & 0.40 [0.37, 0.42] & 0.20 [0.19, 0.22] & -- & 0.59 [0.56, 0.61]\\
+Accuracy, instruction minus swaps hidden from the codes and question (images) & 0.33 [0.31, 0.36] & -- & -- & 0.32 [0.29, 0.35]\\
+Stale share, control minus queried entry hidden from the codes (text) & 0.80 [0.76, 0.84] & 0.72 [0.68, 0.76] & -- & 0.49 [0.45, 0.52]\\
+Stale share, control minus queried entry hidden from the codes (images) & 0.40 [0.37, 0.43] & -- & -- & 0.49 [0.44, 0.53]\\
+Photographs: stale share above chance (1/9) (images) & -- & -- & 0.29 [0.27, 0.32] & --\\
+Photographs: stale share, none minus queried entry hidden (images) & -- & -- & 0.13 [0.11, 0.16] & --\\
+Photographs: stale share, swaps minus instruction hidden (images) & -- & -- & 0.59 [0.53, 0.64] & --\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{The question acts as an address, and what the address refers to (Sections 4.3 and 4.4)}}\\
+Address (text) & 0.13 [0.08, 0.19] & 0.25 [0.16, 0.35] & 0.64 [0.55, 0.72] & 0.78 [0.72, 0.84]\\
+Address (images) & 0.23 [0.16, 0.31] & 0.01 [$-$0.03, 0.04]$^{\times}$ & -- & 0.18 [0.10, 0.24]$^{\times}$\\
+Stale share, source with an unmoved cell (text) & 0.52 [0.47, 0.56] & 0.47 [0.42, 0.52] & 0.80 [0.76, 0.84] & 0.93 [0.91, 0.95]\\
+Stale share, source with an unmoved cell (images) & 0.42 [0.37, 0.48] & 0.33 [0.27, 0.38] & -- & 0.51 [0.44, 0.57]\\
+Accuracy of 3-swap targets, 1-swap source (text) & 0.32 [0.27, 0.37] & 0.36 [0.31, 0.42] & 0.49 [0.43, 0.54] & 0.54 [0.47, 0.61]\\
+Accuracy of 3-swap targets, 1-swap source (images) & 0.15 [0.10, 0.21] & 0.16 [0.11, 0.21] & -- & 0.22 [0.16, 0.27]\\
+Tags moved: source's position minus its tag (images) & 0.28 [0.20, 0.36] & 0.29 [0.22, 0.36] & 0.17 [0.10, 0.24] & $-$0.06 [$-$0.13, 0.01]$^{\times}$\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Scenes with different layouts (Section 4.4)}}\\
+Tagged object, copying minus control source (no shared shape) & $-$0.04 [$-$0.09, 0.01]$^{\times}$ & $-$0.01 [$-$0.06, 0.05]$^{\times}$ & $-$0.06 [$-$0.12, $-$0.01]$^{\times}$ & 0.01 [$-$0.05, 0.06]$^{\times}$\\
+Regression effect: nearest to the source object & 0.06 [$-$0.13, 0.26]$^{\times}$ & 0.07 [$-$0.11, 0.23]$^{\times}$ & 0.14 [0.00, 0.27]$^{\times}$ & 0.09 [$-$0.05, 0.24]$^{\times}$\\
+Regression effect: same shape as the source object & 0.10 [0.03, 0.18] & 0.17 [0.09, 0.24] & 0.20 [0.12, 0.27] & 0.08 [0.02, 0.14]\\
+Regression effect: copied from in the target's own change & 0.33 [0.07, 0.57] & $-$0.29 [$-$0.52, $-$0.08]$^{\times}$ & $-$0.20 [$-$0.40, 0.00]$^{\times}$ & 0.14 [$-$0.02, 0.31]$^{\times}$\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Over-updates (Section 4.5; rendered scenes: Section 4.7)}}\\
+Partner's minus any other value, unmoved feature (text) & 0.49 [0.46, 0.52] & 0.52 [0.47, 0.56] & 0.40 [0.36, 0.44] & 0.58 [0.52, 0.63]\\
+Partner's minus any other value, unmoved feature (images) & 0.36 [0.31, 0.42] & -- & 0.32 [0.29, 0.35] & 0.20 [0.16, 0.24]\\
+Partner's value, control minus partner's entry hidden (text) & 0.56 [0.52, 0.59] & 0.68 [0.64, 0.72] & 0.53 [0.49, 0.56] & 0.57 [0.52, 0.62]\\
+Unmoved feature reported as unchanged (rule: above 0.5) (text) & 0.94 [0.92, 0.96] & 1.00 [1.00, 1.00] & 1.00 [0.99, 1.00] & 1.00 [0.99, 1.00]\\
+Partner's address, one-feature minus control source (text) & 0.23 [0.18, 0.29] & 0.45 [0.38, 0.52] & 0.38 [0.33, 0.42] & 0.40 [0.34, 0.47]\\
+Address minus content, over-updating sources (text) & 0.42 [0.30, 0.54] & 0.54 [0.41, 0.65] & 0.57 [0.46, 0.68] & 0.52 [0.41, 0.63]\\
+CLEVR scenes: partner's minus any other color, net of mention & 0.63 [0.56, 0.69] & 0.06 [0.03, 0.09] & 0.33 [0.27, 0.38] & 0.01 [$-$0.02, 0.04]$^{\times}$\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Answer format (Section 4.6)}}\\
+Both features correct, two fields minus one tile code (text) & 0.59 [0.55, 0.63] & 0.57 [0.54, 0.60] & -- & 0.79 [0.76, 0.82]\\
+Over-update, one-feature question minus two-field answer (text) & 0.19 [0.14, 0.23] & $-$0.12 [$-$0.15, $-$0.09]$^{\times}$ & -- & 0.10 [0.08, 0.13]\\

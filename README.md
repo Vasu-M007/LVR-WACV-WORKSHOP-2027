@@ -1,8 +1,35 @@
-# Re-addressing original states: stale answers and feature over-updates in VLMs
+# Re-addressing original states: How vision-language models answer about scenes that changed
 
-Working repository for an **archival 8-page paper** at the *Latent Visual Reasoning: Perception, Imagination, and
-Multimodal Thought* workshop @ WACV 2027 ([CFP](https://chenliu-1996.github.io/LVR-WACV2027/); deadline
-**10 Oct 2026, AoE**; WACV 2027 author kit; OpenReview). Paper: `paper/main.tex` (+ `paper/supplementary.tex`).
+Code, prompts, stored model answers and test log for the paper of the same title.
+
+## Reproduce the numbers of the paper (CPU only)
+
+Run from the repository root, after the installation in section 6:
+
+```bash
+.venv/bin/python paper/spl/scripts/letter_numbers.py     # task, knockouts, patching, moved tags, over-updates, from the raw answers
+.venv/bin/python paper/spl/scripts/letter_tests.py       # the tests behind these results
+.venv/bin/python paper/prl/scripts/prl_numbers.py        # adds new layouts, answer formats and the pilot; pools all 94 tests (Holm)
+.venv/bin/python paper/prl/scripts/recheck.py            # second implementation of 45 results
+python3 paper/prl/scripts/hand_check.py                  # headline numbers by plain counting, with sample rows
+```
+
+| Section of the paper | Raw answers (`results/<model>/`) |
+|---|---|
+| 4.1 Errors are stale | `p1_labelled.jsonl`, `p8_paint.jsonl` |
+| 4.2 Answers are read from the original scene | `p3c_knockout.jsonl`, `p3f_pointer.jsonl`, `p11_split.jsonl`, `p10_*.jsonl` |
+| 4.3 The question acts as an address | `p12_address.jsonl` |
+| 4.4 Moved tags; new layouts | `p23g_routes_conf.jsonl`; `p25_routes_conf.jsonl` with `data/clevr/p25_pairs.json` |
+| 4.5 Over-updates | `esc_feature_conf.jsonl`, `esc_featctl_conf.jsonl`, `esc_p16_conf.jsonl` |
+| 4.6 Answer format | `p22_conf.jsonl`, `p24_conf.jsonl` |
+| 5 Pilot with a latent-reasoning model | `results/lvr-7b/esc_lvr_controls_pilot.jsonl` |
+
+The test log is [docs/PREREG.md](docs/PREREG.md): an internal log with git commit times, not an external registry.
+
+`paper/main.tex` and `paper/main_wacv.tex` are earlier, longer versions of the text. The rest of this file and the
+documents in `docs/` were written while the project was running and describe its state at that time.
+
+---
 
 > **New here? Read in this order:** this README → [docs/HANDOFF.md](docs/HANDOFF.md) (current state, rules, ledger)
 > → [docs/README.md](docs/README.md) (all documents, notation, file map) → [docs/PROGRESS.md](docs/PROGRESS.md)
@@ -20,12 +47,9 @@ answered with a letter from a per-grid **codebook** (or with the colour word). E
 the same final grid (**endpoint control**), so only the path changes. Answers are read from next-token log-probabilities
 over the valid options (**silent forced choice**). Intervals are paired bootstrap intervals that resample grids.
 
-## 2. Status (updated Wed 7 Oct 2026)
+## 2. Status
 
-All registered studies (P1–P16, Amendments 1–28) are done, on four models: Qwen2.5-VL-32B (NF4), InternVL3.5-8B,
-Qwen2.5-VL-7B and Gemma-3-27B (NF4). The paper and supplement are drafted (body exactly 8 pages) and were revised
-after an independent review on 7 Oct (`docs/reviews/REVIEW_2026_10_07.md`; what changed: `docs/HANDOFF.md`).
-Target submission Fri 9 Oct 18:00 IST.
+All studies are complete (P1 to P25 in `docs/PREREG.md`). Sections 3 and 5 below cover the state of October 2026.
 
 ## 3. What the paper claims (observed; numbers in the paper, checked by `paper/verify_paper.py`)
 
