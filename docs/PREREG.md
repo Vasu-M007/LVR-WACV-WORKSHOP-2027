@@ -1282,7 +1282,10 @@ controls; forced arm (u after the moved field is forced to q's or b's value).
 **Kill / narrow.** No model, rule or parser changed after the data. Independent validator `analysis/p24_validate.py`
 (targets and options recomputed from the prompt text with `analysis/provenance.py`).
 
-## Amendment 36 (Mon 23 Nov 2026, 00:38 IST = commit 0b3c0dc; committed before any confirmation data): tag, position, shape or role across scene layouts? (P25)
+## Amendment 36 (Mon 23 Nov 2026, 00:38 IST = commit 3648984; committed before any confirmation data): tag, position, shape or role across scene layouts? (P25)
+*Note, 25 Dec 2026: the messages of the six commits from 22 November to 21 December were shortened before they were first pushed. Their
+contents and times are unchanged, but their ids are new. This commit was 0b3c0dc before.*
+
 **Why.** Review of the WACV submission (reviewer ue25, weakness 4): P23's cross-layout scene test was confounded,
 because the pairing rule of `tools/p23_select.py` gave the source's addressed object the same shape as the target
 object carrying its tag (addendum 34b). The registered address test (H34a) passed, but it could not separate a tag
